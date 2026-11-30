@@ -1,0 +1,624 @@
+(() => {
+  'use strict';
+
+  const course = globalThis.calculusCourse;
+  const chapterLoads = new Map();
+  const main = document.querySelector('#main');
+  const sidebar = document.querySelector('#course-sidebar');
+  const backupDialog = document.querySelector('#backup-dialog');
+  const backupFile = document.querySelector('#backup-file');
+  const restoreButton = document.querySelector('#restore-backup');
+  const restoreStatus = document.querySelector('#restore-status');
+  const storageNotice = document.querySelector('#storage-notice');
+
+  const tasksById = new Map(course.tasks.map((task) => [task.id, task]));
+  const sections = new Map();
+  const tasksBySection = new Map();
+  for (const chapter of course.chapters) {
+    for (const section of chapter.sections) {
+      sections.set(section.number, { chapter, section });
+      tasksBySection.set(section.number, []);
+    }
+  }
+  for (const task of course.tasks) tasksBySection.get(task.sectionNumber).push(task);
+
+  const firstChapter = course.chapters[0];
+  const storageKey = 'calculus-study-notebook/' + course.id + '/v1';
+  const emptyRecord = { completed: false, needsReview: false, notes: '' };
+  const validId = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/u;
+  let state = { version: 1, courseId: course.id, lastTopicId: null, records: Object.create(null) };
+  let storageAvailable = true;
+  let pendingBackup;
+  let selectedTasks;
+
+  function validateState(value) {
+    if (value?.version !== 1 || value.courseId !== course.id ||
+        !(value.lastTopicId === null || (typeof value.lastTopicId === 'string' && validId.test(value.lastTopicId))) ||
+        !value.records || typeof value.records !== 'object' || Array.isArray(value.records)) {
+      throw new Error('此文件不是本课程支持的备份。');
+    }
+    const records = Object.create(null);
+    for (const [id, record] of Object.entries(value.records)) {
+      if (!validId.test(id) || typeof record?.completed !== 'boolean' ||
+          typeof record.needsReview !== 'boolean' || typeof record.notes !== 'string') {
+        throw new Error('备份文件中有格式无效的学习记录。');
+      }
+      records[id] = { completed: record.completed, needsReview: record.needsReview, notes: record.notes };
+    }
+    return { version: 1, courseId: course.id, lastTopicId: value.lastTopicId, records };
+  }
+
+  function reportStorageError() {
+    storageAvailable = false;
+    storageNotice.hidden = false;
+  }
+
+  function syncState() {
+    if (!storageAvailable) return;
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved) state = validateState(JSON.parse(saved));
+    } catch {
+      reportStorageError();
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(state));
+      storageAvailable = true;
+      storageNotice.hidden = true;
+    } catch {
+      reportStorageError();
+    }
+  }
+
+  function recordFor(task) {
+    return state.records[task.id] ?? emptyRecord;
+  }
+
+  function updateRecord(task, changes) {
+    syncState();
+    state.records[task.id] = { ...recordFor(task), ...changes };
+    saveState();
+  }
+
+  const escapedCharacters = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  const escapeHtml = (value) => String(value).replace(/[&<>"']/gu, (character) => escapedCharacters[character]);
+  const taskUrl = (task) => '#/topic/' + task.id;
+  const sectionUrl = (section, number = section.number) =>
+    '#/section/' + section.number + (number === section.number ? '' : '/' + number);
+  const chapterUrl = (chapter) => '#/outline/' + chapter.number;
+
+  function bilingualTitle({ zh, en }) {
+    return `<span class="title-zh">${zh}</span> <span class="title-en" lang="en">${en}</span>`;
+  }
+
+  function searchKey(value) {
+    return value.normalize('NFKC').toLowerCase().replace(/[\s§'’‐‑–-]+/gu, '');
+  }
+
+  function titleText(markup) {
+    const template = document.createElement('template');
+    template.innerHTML = markup;
+    for (const visual of template.content.querySelectorAll('.katex-html')) visual.remove();
+    return template.content.textContent;
+  }
+
+  function searchItem(title, href, description, aliases) {
+    return { title, href, description, keys: [titleText(title.zh), titleText(title.en), ...aliases].map(searchKey) };
+  }
+
+  const searchItems = [];
+  for (const chapter of course.chapters) {
+    const { number, title } = chapter;
+    searchItems.push(searchItem(title, chapterUrl(chapter), `第 ${number} 章`, [number, `第 ${number} 章`, 'Chapter ' + number]));
+    for (const section of chapter.sections) {
+      for (const entry of [section, ...section.subsections]) {
+        const kind = entry === section ? '课程小节' : '细分主题';
+        searchItems.push(searchItem(entry.title, sectionUrl(section, entry.number), kind + ' · ' + entry.number, [entry.number]));
+      }
+    }
+  }
+  for (const task of course.tasks) {
+    searchItems.push(searchItem(task.title, taskUrl(task), '学习任务 · ' + task.outlineNumber, [task.id, task.outlineNumber]));
+  }
+
+  function showSearchResults(value) {
+    const query = searchKey(value);
+    const results = document.querySelector('#course-search-results');
+    const outlineList = document.querySelector('.outline-list');
+    results.hidden = !query;
+    outlineList.hidden = Boolean(query);
+    if (!query) return;
+
+    const matches = searchItems
+      .filter((item) => item.keys.some((key) => key.includes(query)))
+      .sort((a, b) => Number(b.keys.includes(query)) - Number(a.keys.includes(query)));
+    const visible = matches.slice(0, 25);
+    const status = matches.length > visible.length
+      ? `找到 ${matches.length} 项，显示前 ${visible.length} 项。`
+      : `找到 ${matches.length} 项。`;
+
+    results.querySelector('.search-count').textContent = status;
+    results.querySelector('.search-results-list').innerHTML = visible.length
+      ? `<ul class="task-list">${visible.map((item) => `<li><a class="task-row search-result" href="${item.href}">
+          <span><strong>${bilingualTitle(item.title)}</strong><small>${item.description}</small></span>
+        </a></li>`).join('')}</ul>`
+      : '<p class="empty-state">没有找到相关内容。可以换一个名称或输入章节编号。</p>';
+  }
+
+  function buttonLink(href, text, style = '') {
+    return `<a class="button ${style}" href="${href}">${text}</a>`;
+  }
+
+  function stats(tasks) {
+    return {
+      completed: tasks.filter((task) => recordFor(task).completed).length,
+      review: tasks.filter((task) => recordFor(task).needsReview).length,
+      total: tasks.length,
+    };
+  }
+
+  function chapterTasks(chapter) {
+    return chapter.sections.flatMap((section) => tasksBySection.get(section.number));
+  }
+
+  function renderSidebar(activeChapter) {
+    sidebar.innerHTML = `
+      <div class="sidebar-course">
+        <strong>${escapeHtml(course.title.zh)}</strong>
+        <span>${escapeHtml(course.volume.zh)}</span>
+      </div>
+      <nav aria-label="章节目录">
+        <h2>章节</h2>
+        ${course.chapters.map((chapter) => {
+          const progress = stats(chapterTasks(chapter));
+          const active = chapter.number === activeChapter ? ' aria-current="location"' : '';
+          const description = progress.total ? `已学完 ${progress.completed} / ${progress.total} 项` : '章节目录';
+          return `<a class="chapter-link" href="${chapterUrl(chapter)}"${active}>
+            <span class="chapter-indicator">${chapter.number}</span>
+            <span><strong>${bilingualTitle(chapter.title)}</strong><small>${description}</small></span>
+          </a>`;
+        }).join('')}
+      </nav>`;
+  }
+
+  function nextStudyTask() {
+    const previous = tasksById.get(state.lastTopicId);
+    if (previous && !recordFor(previous).completed) return previous;
+    const previousIndex = previous ? course.tasks.indexOf(previous) : -1;
+    return course.tasks.slice(previousIndex + 1).find((task) => !recordFor(task).completed) ??
+      course.tasks.find((task) => !recordFor(task).completed);
+  }
+
+  function dashboard(chapter, next) {
+    const progress = stats(course.tasks);
+    const percent = Math.round(100 * progress.completed / progress.total) || 0;
+    const primary = next
+      ? buttonLink(taskUrl(next), state.lastTopicId ? '继续学习' : '开始学习', 'primary')
+      : buttonLink('#/outline', '查看课程目录', 'primary');
+    const taskHint = next ? `<p class="next-hint">${state.lastTopicId ? '接下来学' : '第一项任务'} <strong>${next.title.zh}</strong></p>` : '';
+    return `
+      <section class="dashboard-hero">
+        <div class="hero-copy">
+          <p class="eyebrow">${escapeHtml(course.volume.zh)} <span aria-hidden="true">·</span> 第 ${chapter.number} 章</p>
+          <h1>${bilingualTitle(chapter.title)}</h1>
+          <div class="hero-actions">
+            ${primary}
+            ${buttonLink(chapterUrl(chapter), '本章目录', 'on-dark')}
+          </div>
+          ${taskHint}
+        </div>
+        <div class="hero-progress">
+          <div class="progress-ring" style="--completion: ${percent}%" aria-hidden="true"><span>${percent}%</span></div>
+          <div><strong>课程进度</strong><p>已学完 ${progress.completed} / ${progress.total} 项</p></div>
+        </div>
+      </section>
+      <div class="dashboard-bar">
+        <h2>第 ${chapter.number} 章 · 学习任务</h2>
+        <a class="review-link" href="#/review"><span>待复习</span> <strong>${progress.review}</strong></a>
+      </div>
+      <div class="section-grid">
+        ${chapter.sections.map((section) => {
+          const sectionProgress = stats(tasksBySection.get(section.number));
+          return `<a class="section-card" href="${sectionUrl(section)}">
+            <span class="section-number">${section.number}</span>
+            <h3>${bilingualTitle(section.title)}</h3>
+            <div class="section-progress"><span>已学完 ${sectionProgress.completed} / ${sectionProgress.total} 项</span>
+              <progress value="${sectionProgress.completed}" max="${sectionProgress.total || 1}" aria-label="本节学习进度"></progress>
+            </div>
+          </a>`;
+        }).join('')}
+      </div>`;
+  }
+
+  function outlineEntry(entry, href) {
+    const title = bilingualTitle(entry.title);
+    return `<div class="outline-entry" id="outline-${entry.number}" tabindex="-1">
+      <span class="outline-number">${entry.number}${entry.starred ? '*' : ''}</span>
+      <span><a href="${href}">${title}</a></span>
+    </div>`;
+  }
+
+  function outlineSection(section) {
+    return `<li>${outlineEntry(section, sectionUrl(section))}
+      ${section.subsections.length ? `<ol>${section.subsections.map((entry) => `<li>${outlineEntry(entry, sectionUrl(section, entry.number))}</li>`).join('')}</ol>` : ''}
+    </li>`;
+  }
+
+  function outline(activeChapter) {
+    return `
+      <header class="page-heading">
+        <p class="eyebrow">${escapeHtml(course.title.zh)} <span aria-hidden="true">·</span> ${escapeHtml(course.volume.zh)}</p>
+        <h1>课程目录</h1>
+      </header>
+      <div class="course-search" role="search" aria-label="课程搜索">
+        <label for="course-search">搜索课程内容</label>
+        <input id="course-search" type="search" placeholder="例如 单侧极限、Riemann、3.5.2" autocomplete="off">
+      </div>
+      <section id="course-search-results" aria-label="搜索结果" hidden>
+        <p class="search-count" role="status"></p>
+        <div class="search-results-list"></div>
+      </section>
+      <div class="outline-list">
+        ${course.chapters.map((chapter) => {
+          const taskCount = chapterTasks(chapter).length;
+          return `<details class="outline-chapter"${chapter.number === activeChapter ? ' open' : ''}>
+            <summary><span class="outline-chapter-label">第 ${chapter.number} 章</span>
+              <strong>${bilingualTitle(chapter.title)}</strong>
+            </summary>
+            <div class="outline-body">
+              ${taskCount ? `<p class="outline-availability">${taskCount} 项学习任务</p>` : ''}
+              <ol>${chapter.sections.map(outlineSection).join('')}</ol>
+              <details class="chapter-practice">
+                <summary>章节练习</summary>
+                <p>习题待补充。</p>
+              </details>
+            </div>
+          </details>`;
+        }).join('')}
+      </div>`;
+  }
+
+  function taskRows(tasks, emptyMessage, withLectures = false) {
+    if (!tasks.length) return `<p class="empty-state">${emptyMessage}</p>`;
+    return `<ul class="task-list">
+      ${tasks.map((task) => {
+        const record = recordFor(task);
+        return `<li${withLectures ? ' class="task-with-lecture"' : ''}><a class="task-row" href="${taskUrl(task)}">
+          <span><strong>${bilingualTitle(task.title)}</strong><small>§${task.outlineNumber}</small></span>
+          <span class="task-labels">
+            ${record.completed ? '<span class="pill completed">已学完</span>' : ''}
+            ${record.needsReview ? '<span class="pill review">待复习</span>' : ''}
+          </span>
+        </a>${withLectures ? `<details class="lesson-preview"><summary>查看讲解 / Open lesson</summary>
+          ${lecturePlaceholder(task)}</details>` : ''}</li>`;
+      }).join('')}
+    </ul>`;
+  }
+
+  function sectionPage({ section, chapter }, subsection, tasks) {
+    const progress = stats(tasks);
+    const entry = subsection ?? section;
+    return `
+      <header class="page-heading">
+        <p class="breadcrumb"><a href="${chapterUrl(chapter)}">第 ${chapter.number} 章目录</a>
+          ${subsection ? `<span aria-hidden="true">/</span> <a href="${sectionUrl(section)}">${section.number} ${section.title.zh}</a>` : ''}
+        </p>
+        <h1>${entry.number} ${bilingualTitle(entry.title)}</h1>
+        <p>已学完 ${progress.completed} / ${progress.total} 项</p>
+      </header>
+      <div class="list-toolbar"><h2>学习任务</h2>
+        <label for="task-filter">筛选
+          <select id="task-filter">
+            <option value="all">全部</option>
+            <option value="todo">未学完</option>
+            <option value="review">待复习</option>
+          </select>
+        </label>
+      </div>
+      <div id="section-task-list">${taskRows(tasks, '本节暂未录入学习任务。', true)}</div>`;
+  }
+
+  function reviewPage() {
+    const tasks = course.tasks.filter((task) => recordFor(task).needsReview);
+    return `<header class="page-heading">
+      <h1>待复习</h1>
+      <p>共 ${tasks.length} 项</p>
+    </header>
+    ${taskRows(tasks, '在知识点页勾选「待复习」，就能在这里找到它。')}`;
+  }
+
+  function lecturePlaceholder(task) {
+    return `<div class="lecture" data-lecture-id="${task.id}">
+      <p class="lecture-loading" role="status">正在加载讲解…</p>
+    </div>`;
+  }
+
+  function loadChapter(number) {
+    if (!chapterLoads.has(number)) {
+      const request = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = './lectures/' + number + '.js';
+        script.addEventListener('load', () => {
+          const lectures = globalThis.calculusLectures?.[number];
+          if (lectures) resolve(lectures);
+          else reject(new Error('Missing chapter content'));
+        }, { once: true });
+        script.addEventListener('error', () => reject(new Error('Unable to load chapter')), { once: true });
+        document.head.append(script);
+      });
+      chapterLoads.set(number, request);
+      request.catch(() => chapterLoads.delete(number));
+    }
+    return chapterLoads.get(number);
+  }
+
+  function rememberTask(id) {
+    if (state.lastTopicId !== id) {
+      state.lastTopicId = id;
+      saveState();
+    }
+  }
+
+  async function populateLecture(container) {
+    if (container.dataset.loaded) return;
+    const task = tasksById.get(container.dataset.lectureId);
+    const number = sections.get(task.sectionNumber).chapter.number;
+    container.dataset.loaded = 'pending';
+    container.setAttribute('aria-busy', 'true');
+    try {
+      const lecture = (await loadChapter(number))[task.id];
+      if (!container.isConnected) return;
+      if (!lecture) throw new Error('Missing topic content');
+      container.innerHTML = lecture.html;
+      for (const spec of lecture.components) {
+        const figure = container.querySelector('[data-component="' + spec.id + '"]');
+        try {
+          globalThis.notebookComponents?.mount(figure, spec);
+        } catch (error) {
+          console.warn('Using the static version of ' + spec.id, error);
+        }
+      }
+      container.dataset.loaded = 'ready';
+    } catch {
+      delete container.dataset.loaded;
+      container.innerHTML = '<p class="lecture-loading" role="status">讲解暂时无法加载。</p>' +
+        '<button class="button small" type="button" data-retry-lecture>重新加载讲解</button>';
+    } finally {
+      container.removeAttribute('aria-busy');
+    }
+  }
+
+  function prerequisiteList(task) {
+    return `<ul class="prerequisite-list">
+      ${task.prerequisites.map((id) => {
+        const prerequisite = tasksById.get(id);
+        return `<li><a href="${taskUrl(prerequisite)}">${bilingualTitle(prerequisite.title)}</a></li>`;
+      }).join('')}
+    </ul>`;
+  }
+
+  function recordStatus() {
+    return storageAvailable ? '已保存在此浏览器' : '暂未保存，请导出备份';
+  }
+
+  function topicPage(task) {
+    const { chapter, section } = sections.get(task.sectionNumber);
+    const record = recordFor(task);
+    const index = course.tasks.indexOf(task);
+    const previous = course.tasks[index - 1];
+    const next = course.tasks[index + 1];
+    return `
+      <header class="page-heading lesson-heading">
+        <p class="breadcrumb">
+          <a href="${chapterUrl(chapter)}">第 ${chapter.number} 章</a> <span aria-hidden="true">/</span>
+          <a href="${sectionUrl(section)}">${section.number} ${section.title.zh}</a>
+        </p>
+        <h1>${bilingualTitle(task.title)}</h1>
+      </header>
+      <div class="lesson-layout">
+        <article class="lesson-content" aria-label="知识点内容">
+          ${task.prerequisites.length ? `<section class="lesson-block"><h2>前置知识点</h2>${prerequisiteList(task)}</section>` : ''}
+          ${lecturePlaceholder(task)}
+          <nav class="topic-navigation" aria-label="知识点导航">
+            ${previous ? buttonLink(taskUrl(previous), '上一个知识点') : '<span></span>'}
+            ${next ? buttonLink(taskUrl(next), '下一个知识点', 'primary') : buttonLink(sectionUrl(section), '返回本节')}
+          </nav>
+        </article>
+        <aside class="learning-record" aria-labelledby="record-title">
+          <h2 id="record-title">学习记录</h2>
+          <label class="checkbox-row"><input id="task-completed" type="checkbox"${record.completed ? ' checked' : ''}> 标记学完</label>
+          <label class="checkbox-row"><input id="task-review" type="checkbox"${record.needsReview ? ' checked' : ''}> 待复习</label>
+          <label class="notes-label" for="personal-notes">个人笔记</label>
+          <textarea id="personal-notes" rows="5" placeholder="记下要点或疑问"></textarea>
+          <p class="record-caption" id="record-caption" role="status">${recordStatus()}</p>
+        </aside>
+      </div>`;
+  }
+
+  function render({ moveFocus = false, rememberVisit = true } = {}) {
+    syncState();
+    const [page, id, entryId] = location.hash.slice(1).split('/').filter(Boolean);
+    let html;
+    let activeNav = 'study';
+    let activeChapter = firstChapter.number;
+    let selectedTask;
+    selectedTasks = undefined;
+
+    if (page === 'topic' && tasksById.has(id)) {
+      selectedTask = tasksById.get(id);
+      if (rememberVisit) rememberTask(id);
+      activeChapter = sections.get(selectedTask.sectionNumber).chapter.number;
+      html = topicPage(selectedTask);
+    } else if (page === 'section' && sections.has(id)) {
+      const context = sections.get(id);
+      const subsection = context.section.subsections.find((entry) => entry.number === entryId);
+      const tasks = tasksBySection.get(id);
+      selectedTasks = subsection ? tasks.filter((task) => task.outlineNumber === subsection.number) : tasks;
+      activeChapter = context.chapter.number;
+      html = sectionPage(context, subsection, selectedTasks);
+    } else if (page === 'outline') {
+      activeNav = 'outline';
+      activeChapter = course.chapters.some((chapter) => chapter.number === id) ? id : firstChapter.number;
+      html = outline(activeChapter);
+    } else if (page === 'review') {
+      activeNav = 'review';
+      activeChapter = undefined;
+      html = reviewPage();
+    } else if (!page) {
+      const next = nextStudyTask();
+      const activeTask = next ?? tasksById.get(state.lastTopicId);
+      const chapter = sections.get(activeTask?.sectionNumber)?.chapter ?? firstChapter;
+      activeChapter = chapter.number;
+      html = dashboard(chapter, next);
+    } else {
+      html = `<header class="page-heading"><h1>未找到页面</h1><p>可以从课程目录查找章节或学习任务。</p>
+        ${buttonLink('#/outline', '课程目录', 'primary')}</header>`;
+    }
+
+    for (const link of document.querySelectorAll('[data-nav]')) {
+      if (link.dataset.nav === activeNav) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+    main.innerHTML = html;
+    if (selectedTask) {
+      document.querySelector('#personal-notes').value = recordFor(selectedTask).notes;
+      populateLecture(main.querySelector('[data-lecture-id]'));
+    }
+    renderSidebar(activeChapter);
+    const target = page === 'outline' && entryId ? document.getElementById('outline-' + entryId) : null;
+    if (target?.closest('details').open) {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'center' });
+      return;
+    }
+    if (moveFocus) {
+      main.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function currentTask() {
+    const [, , id] = location.hash.split('/');
+    return tasksById.get(id);
+  }
+
+  function showSavedStatus(task) {
+    const caption = document.querySelector('#record-caption');
+    if (caption) caption.textContent = recordStatus();
+    renderSidebar(sections.get(task.sectionNumber).chapter.number);
+  }
+
+  main.addEventListener('change', (event) => {
+    const { id, checked, value } = event.target;
+    if (id === 'task-filter' && selectedTasks) {
+      const filtered = selectedTasks.filter((task) => {
+        const record = recordFor(task);
+        if (value === 'todo') return !record.completed;
+        if (value === 'review') return record.needsReview;
+        return true;
+      });
+      document.querySelector('#section-task-list').innerHTML = taskRows(filtered, '没有符合筛选条件的任务。', true);
+      return;
+    }
+    const task = currentTask();
+    if (!task) return;
+    if (id === 'task-completed') updateRecord(task, { completed: checked });
+    else if (id === 'task-review') updateRecord(task, { needsReview: checked });
+    else return;
+    showSavedStatus(task);
+  });
+
+  main.addEventListener('input', (event) => {
+    if (event.target.id === 'course-search') {
+      showSearchResults(event.target.value);
+      return;
+    }
+    if (event.target.id !== 'personal-notes') return;
+    const task = currentTask();
+    if (!task) return;
+    updateRecord(task, { notes: event.target.value });
+    document.querySelector('#record-caption').textContent = recordStatus();
+  });
+
+  main.addEventListener('click', (event) => {
+    const language = event.target.closest('[data-toggle-lesson-language]');
+    if (language) {
+      const panel = document.getElementById(language.getAttribute('aria-controls'));
+      const opening = panel.hidden;
+      if (opening) panel.parentElement.append(panel);
+      panel.hidden = !opening;
+      language.setAttribute('aria-expanded', String(opening));
+      return;
+    }
+    const retry = event.target.closest('[data-retry-lecture]');
+    if (retry) {
+      populateLecture(retry.closest('[data-lecture-id]'));
+      return;
+    }
+    const result = event.target.closest('.search-result');
+    if (result?.hash === location.hash) render({ moveFocus: true });
+  });
+
+  main.addEventListener('toggle', (event) => {
+    const preview = event.target;
+    if (!preview.open || !preview.classList.contains('lesson-preview')) return;
+    const container = preview.querySelector('[data-lecture-id]');
+    syncState();
+    rememberTask(container.dataset.lectureId);
+    populateLecture(container);
+  }, true);
+
+  document.querySelector('#skip-link').addEventListener('click', (event) => {
+    event.preventDefault();
+    main.focus();
+  });
+
+  document.querySelector('#open-backup').addEventListener('click', () => backupDialog.showModal());
+  document.querySelector('#export-backup').addEventListener('click', () => {
+    syncState();
+    const file = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(file);
+    const download = document.createElement('a');
+    download.href = url;
+    download.download = 'calculus.study-backup.json';
+    download.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  backupFile.addEventListener('change', async () => {
+    const file = backupFile.files[0];
+    pendingBackup = undefined;
+    restoreButton.disabled = true;
+    restoreStatus.textContent = '';
+    if (!file) return;
+    try {
+      const backup = validateState(JSON.parse(await file.text()));
+      if (backupFile.files[0] !== file) return;
+      pendingBackup = backup;
+      restoreButton.disabled = false;
+      const count = Object.keys(backup.records).length;
+      restoreStatus.textContent = `备份包含 ${count} 项学习记录。`;
+    } catch (error) {
+      if (backupFile.files[0] !== file) return;
+      restoreStatus.textContent = error instanceof SyntaxError ? '文件格式无效，请选择 JSON 备份。' : error.message;
+    }
+  });
+
+  document.querySelector('#restore-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!pendingBackup) return;
+    state = pendingBackup;
+    saveState();
+    render({ rememberVisit: false });
+    pendingBackup = undefined;
+    backupFile.value = '';
+    restoreButton.disabled = true;
+    restoreStatus.textContent = storageAvailable ? '已恢复学习记录。' : '已在此页面恢复记录，浏览器暂时无法保存。';
+  });
+
+  window.addEventListener('hashchange', () => render({ moveFocus: true }));
+  render();
+})();

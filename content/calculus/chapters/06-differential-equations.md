@@ -1,0 +1,2109 @@
+# Chapter 6 Differential Equations / 常微分方程
+
+[Course index / 课程总目录](../outline.md)
+
+## Topics / 本章知识点
+
+- **6.1 Basic Concepts of Differential Equations / 常微分方程举例及基本概念**
+  - [From a rate law to a differential equation / 从变化率规律到微分方程](#ode-model-introduction)
+  - [Order, solutions, and initial conditions / 阶、解与初始条件](#ode-order-and-solution)
+- **6.2 First-Order Differential Equations / 一阶常微分方程**
+  - [Separation of variables and equilibrium solutions / 分离变量与平衡解](#ode-separation)
+  - [First-order homogeneous equations of ratio type / 比值型一阶齐次方程](#ode-homogeneous-ratio)
+  - [Reducing affine expressions to separable form / 将含一次式的方程化为可分离形式](#ode-affine-substitutions)
+  - [First-order linear equations and integrating factors / 一阶线性方程与积分因子](#ode-integrating-factor)
+  - [Bernoulli’s equation / 伯努利方程](#ode-bernoulli)
+  - [Recognizing a hidden linear equation / 识别可线性化的组合](#ode-other-linearizing-substitutions)
+- **6.3 Reducible Higher-Order Differential Equations / 可降阶的高阶微分方程**
+  - [Order reduction by repeated integration / 用逐次积分降阶](#ode-repeated-integration)
+  - [Reducing order when the dependent variable is absent / 方程不显含因变量时的降阶](#ode-missing-dependent-variable)
+  - [Reducing order when the independent variable is absent / 方程不显含自变量时的降阶](#ode-missing-independent-variable)
+- **6.4 Higher-Order Linear Differential Equations / 高阶线性微分方程**
+  - [Second-order linear models / 二阶线性微分方程的模型](#ode-linear-models)
+  - [Linear equations and homogeneous superposition / 线性方程与齐次解叠加](#ode-linear-superposition)
+  - [Fundamental solution sets and the Wronskian / 基本解组与朗斯基行列式](#ode-fundamental-solutions)
+  - [Structure of the nonhomogeneous solution / 非齐次方程的解的结构](#ode-particular-plus-homogeneous)
+- **6.5 Linear Equations with Constant Coefficients / 常系数线性微分方程**
+  - [Characteristic roots and homogeneous solutions / 特征根与齐次解](#ode-characteristic-roots)
+  - [Higher-order characteristic roots / 高阶常系数方程的重根](#ode-multiple-root-bases)
+  - [Undetermined coefficients and resonance / 待定系数法与共振修正](#ode-undetermined-coefficients)
+- **6.6 Euler’s Differential Equation / 欧拉方程**
+  - [Euler’s differential equation / 欧拉微分方程](#ode-euler-equation)
+- **6.7 Applications of Differential Equations / 微分方程的应用**
+  - [Modeling geometric conditions / 从几何条件建立方程](#ode-curve-models)
+  - [First-order balance models / 一阶收支平衡模型](#ode-balance-models)
+  - [Free, damped, and forced oscillations / 自由振动、阻尼与强迫振动](#ode-oscillations)
+
+<a id="section-6-1"></a>
+
+## 6.1 Basic Concepts of Differential Equations / 常微分方程举例及基本概念
+
+
+<a id="section-6-1-1"></a>
+
+### 6.1.1 Examples of Differential Equations / 常微分方程举例
+
+<a id="ode-model-introduction"></a>
+
+#### From a rate law to a differential equation / 从变化率规律到微分方程
+
+<!-- site:lesson {"id":"ode-model-introduction","status":"deep","phase":4,"prerequisites":["derivative-rate","derivative-higher-order","integral-antiderivative"]} -->
+
+<!-- site:block why -->
+
+##### Start here
+
+**You will be able to translate a statement about acceleration into an equation for an unknown position and recover the motion using starting data.**
+
+Two balls can have the same downward acceleration and still follow different paths. One could be dropped from rest and the other thrown downward. Their starting data carry information that the rate law does not specify.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**先想一想**
+
+**学完后，你能把加速度规律写成关于未知位置的方程，并利用起始数据求出运动。**
+
+两个球的向下加速度可以相同，运动却不同。一个可以从静止释放，另一个可以向下抛出。加速度规律没有指定这些起始数据。
+
+</details>
+
+<!-- site:block rule -->
+
+##### Definition or rule
+
+An ordinary differential equation relates an unknown function of one independent variable to one or more of its derivatives. For free fall with negligible air resistance and constant gravitational acceleration $g>0$, take the downward direction as positive. Then position $s(t)$ satisfies $s''(t)=g$. Its first derivative is velocity, and its second is acceleration.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**定义与规则**
+
+常微分方程把只有一个自变量的未知函数与它的一个或多个导数联系起来。忽略空气阻力并取恒定重力加速度 $g>0$，以向下为正方向，则位置 $s(t)$ 满足 $s''(t)=g$。它的一阶导数是速度，二阶导数是加速度。
+
+</details>
+
+<!-- site:block steps -->
+
+##### Walkthrough
+
+Integrate once to obtain $s'(t)=gt+C_1$. The condition $s'(0)=v_0$ gives $C_1=v_0$. Integrate again to obtain $s(t)=gt^2/2+v_0t+C_2$. The condition $s(0)=s_0$ gives $C_2=s_0$. Differentiate twice and evaluate the initial values to check both the law and the starting data. Use the model only over the interval before impact and where its acceleration assumption holds.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**跟着推一遍**
+
+积分一次得到 $s'(t)=gt+C_1$。条件 $s'(0)=v_0$ 给出 $C_1=v_0$。再积分一次得到 $s(t)=gt^2/2+v_0t+C_2$。条件 $s(0)=s_0$ 给出 $C_2=s_0$。最后求两次导数并代入初值，同时检验运动规律和起始条件。模型只用于碰撞前且加速度假设成立的区间。
+
+</details>
+
+<!-- site:block check -->
+
+##### Quick check
+
+Take $s(0)=0$ and $s'(0)=0$ and approximate $g$ by $10$ meters per second squared. Find the position and velocity at $t=2$ seconds if there has been no impact.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**随读自检**
+
+设 $s(0)=0$、$s'(0)=0$，用 $10$ 米每二次方秒近似 $g$。若尚未发生碰撞，求 $t=2$ 秒时的位置和速度。
+
+</details>
+
+<details class="lesson-answer">
+<summary>Show solution / 查看解析</summary>
+
+Use $s(t)=5t^2$ and $s'(t)=10t$. The position is $20$ meters downward from its starting point, and the velocity is $20$ meters per second downward.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+用 $s(t)=5t^2$ 和 $s'(t)=10t$。物体位于起点下方 $20$ 米，速度为向下 $20$ 米每秒。
+
+</details>
+
+</details>
+
+
+<a id="section-6-1-2"></a>
+
+### 6.1.2 Basic Concepts / 基本概念
+
+<a id="ode-order-and-solution"></a>
+
+#### Order, solutions, and initial conditions / 阶、解与初始条件
+
+<!-- site:lesson {"id":"ode-order-and-solution","status":"deep","phase":4,"prerequisites":["ode-model-introduction","integral-antiderivative"]} -->
+
+<!-- site:block why -->
+
+##### Start here
+
+**You will be able to identify the order, verify a solution on an interval, and distinguish a family from a solution selected by initial data.**
+
+An algebraic equation asks for numbers. A differential equation usually asks for a whole function, and a proposed function must pass the equation at every input in its solution interval.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**先想一想**
+
+**学完后，你能判断方程的阶数，在区间上验证解，并区分解族与初值所选出的解。**
+
+代数方程要求找数，微分方程通常要求找整个函数。候选函数必须在求解区间的每个点都满足方程。
+
+</details>
+
+<!-- site:block rule -->
+
+##### Definition or rule
+
+The order is the highest derivative present in the equation. For example, $(y'')^3+y'=0$ is second order because the highest derivative is $y''$ even though it is cubed. A solution has the needed derivatives and satisfies the equation on its interval, where all terms are defined. A regular $n$th-order initial-value problem typically specifies $y,y',\ldots,y^{(n-1)}$ at one point. Solvability and uniqueness depend on the hypotheses of the particular equation.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**定义与规则**
+
+阶数是方程中最高阶导数的阶。比如 $(y'')^3+y'=0$ 是二阶方程，因为最高阶导数是 $y''$，外面的三次方并不增加阶数。解应具有所需导数，在各项都有定义的区间上处处满足方程。正则 $n$ 阶初值问题一般在同一点指定 $y,y',\ldots,y^{(n-1)}$。解是否存在、是否唯一取决于该方程满足的条件。
+
+</details>
+
+<!-- site:block steps -->
+
+##### Walkthrough
+
+For $y'=2x$, integrate to get the family $y=x^2+C$. To solve $y(1)=3$, impose $1+C=3$, giving $y=x^2+2$. Check the derivative on the whole interval and check the value at $1$ independently. Merely passing through the initial point does not show that the differential equation holds.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**跟着推一遍**
+
+对 $y'=2x$，积分得到解族 $y=x^2+C$。要满足 $y(1)=3$，令 $1+C=3$，得到 $y=x^2+2$。要分别检查整个区间上的导数和在 $1$ 处的函数值。仅仅经过初始点无法说明函数满足微分方程。
+
+</details>
+
+<!-- site:block check -->
+
+##### Quick check
+
+Is $y=x^2$ a solution of $y''=2$ with $y'(0)=1$? Give a function satisfying both requirements.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**随读自检**
+
+$y=x^2$ 是 $y''=2$ 且 $y'(0)=1$ 的解吗？给出一个同时满足两项要求的函数。
+
+</details>
+
+<details class="lesson-answer">
+<summary>Show solution / 查看解析</summary>
+
+It satisfies $y''=2$ but has $y'(0)=0$. For example, $y=x^2+x$ has second derivative $2$ and first derivative $1$ at zero. An arbitrary constant can still be added because the value at zero was not specified.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+它满足 $y''=2$，却有 $y'(0)=0$。例如 $y=x^2+x$ 的二阶导数是 $2$，在零点的一阶导数是 $1$。由于题目未指定零点的函数值，仍可加任意常数。
+
+</details>
+
+</details>
+
+
+<a id="section-6-2"></a>
+
+## 6.2 First-Order Differential Equations / 一阶常微分方程
+
+
+<a id="section-6-2-1"></a>
+
+### 6.2.1 First-Order Separable Differential Equations / 一阶可分离变量的常微分方程
+
+<a id="ode-separation"></a>
+
+#### Separation of variables and equilibrium solutions / 分离变量与平衡解
+
+<!-- site:lesson {"id":"ode-separation","status":"deep","phase":4,"prerequisites":["ode-order-and-solution","integral-first-substitution"]} -->
+
+<!-- site:block why -->
+
+##### Start here
+
+**You will be able to solve a separable equation, record equilibrium solutions before dividing, and fit the initial value.**
+
+When the rate factors into one expression in the input and another in the unknown, the two factors can be integrated separately. A factor that vanishes may already describe a whole solution.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**先想一想**
+
+**学完后，你能求解可分离变量方程，先记录除法可能漏掉的平衡解，再代入初值。**
+
+当变化率可拆成只含自变量和只含未知函数的两个因子时，可把它们分开积分。某个因子等于零时，可能已经给出一个完整的解。
+
+</details>
+
+<!-- site:block rule -->
+
+##### Definition or rule
+
+For $y'=g(x)h(y)$, test constant $y=c$ whenever $h(c)=0$. On a branch where $h(y)\ne0$, take an antiderivative $H$ of $1/h$ and use the chain rule, $(H(y(x)))'=g(x)$. Thus
+$$
+\int\frac{dy}{h(y)}=\int g(x)\,dx+C.
+$$
+After solving, check the branch and the interval. Under a uniqueness hypothesis, a solution through an equilibrium stays there. Without uniqueness, nonconstant branches may need to be joined to equilibrium pieces and checked directly.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**定义与规则**
+
+对 $y'=g(x)h(y)$，凡 $h(c)=0$ 时先检验常值解 $y=c$。在 $h(y)\ne0$ 的分支上，取 $1/h$ 的一个原函数 $H$，由链式法则得 $(H(y(x)))'=g(x)$。因此
+$$
+\int\frac{dy}{h(y)}=\int g(x)\,dx+C.
+$$
+化出解后检查分支和区间。若满足唯一性条件，经过平衡值的解会一直停在那里。若没有唯一性，可能要把非常值分支和平衡段拼接后直接检验。
+
+</details>
+
+<!-- site:block steps -->
+
+##### Walkthrough
+
+Solve $y'=xy$ with $y(0)=-2$. First record $y=0$. For nonzero values separate to obtain $\ln|y|=x^2/2+C$. Exponentiating gives $|y|=Ke^{x^2/2}$ with $K>0$. The initial value chooses the negative branch and $K=2$, so $y=-2e^{x^2/2}$. Its derivative is $xy$, and its value at zero is $-2$.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**跟着推一遍**
+
+解 $y'=xy$ 且 $y(0)=-2$。先记录 $y=0$。对非零值分离变量，得到 $\ln|y|=x^2/2+C$。取指数后 $|y|=Ke^{x^2/2}$，其中 $K>0$。初值选定负分支及 $K=2$，所以 $y=-2e^{x^2/2}$。它的导数为 $xy$，在零点的值为 $-2$。
+
+</details>
+
+<!-- site:block check -->
+
+##### Quick check
+
+For $y'=y(1-y)$, which constant solutions would division by $y(1-y)$ remove?
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**随读自检**
+
+对 $y'=y(1-y)$，若直接除以 $y(1-y)$，会丢失哪些常值解？
+
+</details>
+
+<details class="lesson-answer">
+<summary>Show solution / 查看解析</summary>
+
+The constants are $y=0$ and $y=1$. Both make the right side zero and have derivative zero.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+常值解为 $y=0$ 和 $y=1$。两者都使右边为零，而且导数为零。
+
+</details>
+
+</details>
+
+
+<a id="section-6-2-2"></a>
+
+### 6.2.2 Differential Equations that Can Be Reduced to Variables Separable Forms / 可化为一阶可分离变量的微分方程
+
+<a id="ode-homogeneous-ratio"></a>
+
+#### First-order homogeneous equations of ratio type / 比值型一阶齐次方程
+
+<!-- site:lesson {"id":"ode-homogeneous-ratio","status":"deep","phase":4,"prerequisites":["ode-separation","derivative-arithmetic"]} -->
+
+<!-- site:block why -->
+
+##### Start here
+
+**You will be able to spot a dependence on the ratio of two coordinates and use the ratio as the new unknown.**
+
+At points on the same ray from the origin, the ratio $y/x$ stays fixed. If the slope law depends only on that ratio, it is natural to track how the ratio changes along a solution.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**先想一想**
+
+**学完后，你能识别只依赖两个坐标之比的方程，并把比值作为新未知函数。**
+
+从原点出发的同一条射线上，$y/x$ 保持不变。如果斜率规律只由这个比值决定，就可以沿解曲线追踪比值怎样变化。
+
+</details>
+
+<!-- site:block rule -->
+
+##### Definition or rule
+
+For $y'=F(y/x)$ on an interval excluding $x=0$, set $u=y/x$, so $y=xu$ and $y'=u+xu'$. The resulting equation $xu'=F(u)-u$ separates. Before dividing by $F(u)-u$, test its zeros, since a constant ratio gives a straight-line solution $y=ux$. Here homogeneous refers to the ratio form, a different use of the term from zero forcing in linear equations.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**定义与规则**
+
+对不含 $x=0$ 的区间上的 $y'=F(y/x)$，令 $u=y/x$，于是 $y=xu$ 且 $y'=u+xu'$。得到 $xu'=F(u)-u$，可分离变量。在除以 $F(u)-u$ 前先检验它的零点，因为常值比值给出直线解 $y=ux$。这里的「齐次」指比值形式，与线性方程中右端为零的用法不同。
+
+</details>
+
+<!-- site:block steps -->
+
+##### Walkthrough
+
+For $y'=1+y/x$, substitute to get $u+xu'=1+u$. It reduces to $u'=1/x$. Integrate and convert back:
+$$
+u=\ln|x|+C,\qquad y=x(\ln|x|+C).
+$$
+Check by differentiating the product. Its derivative is $\ln|x|+C+1$, the original right side. Choose the positive or negative half-axis as a working interval.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**跟着推一遍**
+
+对 $y'=1+y/x$，代入后 $u+xu'=1+u$，化为 $u'=1/x$。积分再换回：
+$$
+u=\ln|x|+C,\qquad y=x(\ln|x|+C).
+$$
+对乘积求导核对，得到 $\ln|x|+C+1$，与原方程右边相同。应选正半轴或负半轴作为求解区间。
+
+</details>
+
+<!-- site:block check -->
+
+##### Quick check
+
+For $y'=(y/x)^2$, find the constant-ratio solutions.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**随读自检**
+
+对 $y'=(y/x)^2$，找出比值恒定的解。
+
+</details>
+
+<details class="lesson-answer">
+<summary>Show solution / 查看解析</summary>
+
+Constant ratios satisfy $u^2-u=0$, so $u=0$ or $u=1$. Thus $y=0$ and $y=x$ satisfy the equation on intervals avoiding zero.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+常值比值满足 $u^2-u=0$，所以 $u=0$ 或 $u=1$。因此 $y=0$ 和 $y=x$ 在避开零点的区间上满足方程。
+
+</details>
+
+</details>
+
+
+<a id="ode-affine-substitutions"></a>
+
+#### Reducing affine expressions to separable form / 将含一次式的方程化为可分离形式
+
+<!-- site:lesson {"id":"ode-affine-substitutions","status":"deep","phase":4,"prerequisites":["ode-homogeneous-ratio","ode-separation","derivative-chain-rule"]} -->
+
+<!-- site:block why -->
+
+##### Start here
+
+**You will be able to decide whether a repeated affine expression or a translated ratio gives a separable equation.**
+
+When $x$ and $y$ repeatedly occur together as one expression, name the expression first and see whether its derivative can be written in the same variable.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**先想一想**
+
+**学完后，你能判断该把反复出现的一次式整体代换，还是先平移以得到可分离的比值方程。**
+
+当 $x$ 和 $y$ 总是组合成同一个式子出现，可以先把这个式子作为新未知量，看看它的导数能否也用它表示。
+
+</details>
+
+<!-- site:block rule -->
+
+##### Definition or rule
+
+For $y'=F(ax+by+c)$ with $b\ne0$, set $u=ax+by+c$ and derive $u'=a+bF(u)$. For a ratio of two affine expressions, independent linear parts mean the two zero lines intersect. Shift that intersection to the origin and use the homogeneous ratio method on appropriate intervals. If the linear parts are proportional, use their common linear combination as the substitution. Always exclude points where the original denominator is zero.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**定义与规则**
+
+对 $y'=F(ax+by+c)$ 且 $b\ne0$，令 $u=ax+by+c$，得到 $u'=a+bF(u)$。对于两个一次式的比，若它们的线性部分独立，两条零值直线相交。把交点平移到原点，再在合适区间使用齐次比值法。若线性部分成比例，将共同的线性组合作为代换。始终排除使原分母为零的点。
+
+</details>
+
+<!-- site:block steps -->
+
+##### Walkthrough
+
+For $y'=(x+y+1)^2-1$, choose $u=x+y+1$. Differentiating gives $u'=1+y'=u^2$. One solution is $u=0$; on the nonzero branch $-1/u=x+C$. Convert back using $y=u-x-1$ and avoid any point where $x+C=0$ on the nonzero branch. For a ratio example, $(x+y-2)/(x-y)$ has zero lines meeting at $(1,1)$, so $X=x-1$, $Y=y-1$ turn the ratio into $(X+Y)/(X-Y)$.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**跟着推一遍**
+
+对 $y'=(x+y+1)^2-1$，取 $u=x+y+1$。求导得 $u'=1+y'=u^2$。一个解是 $u=0$，非零分支满足 $-1/u=x+C$。用 $y=u-x-1$ 换回，在非零分支上避开 $x+C=0$。再看分式例子，$(x+y-2)/(x-y)$ 的两条零值直线交于 $(1,1)$，所以取 $X=x-1$、$Y=y-1$ 后，比分化为 $(X+Y)/(X-Y)$。
+
+</details>
+
+<!-- site:block check -->
+
+##### Quick check
+
+For $y'=2x+y+3$, set $u=2x+y+3$. Give the equation for $u$ and the constant value of $u$ that solves it.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**随读自检**
+
+对 $y'=2x+y+3$，令 $u=2x+y+3$。写出 $u$ 的方程，并求满足方程的常值 $u$。
+
+</details>
+
+<details class="lesson-answer">
+<summary>Show solution / 查看解析</summary>
+
+The equation is $u'=2+u$. The constant solution is $u=-2$, which gives $y=-2x-5$ in the original variables.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+方程是 $u'=2+u$。常值解为 $u=-2$，换回原变量得到 $y=-2x-5$。
+
+</details>
+
+</details>
+
+
+<a id="section-6-2-3"></a>
+
+### 6.2.3 First-Order Linear Differential Equations / 一阶线性微分方程
+
+<a id="ode-integrating-factor"></a>
+
+#### First-order linear equations and integrating factors / 一阶线性方程与积分因子
+
+<!-- site:lesson {"id":"ode-integrating-factor","status":"deep","phase":4,"prerequisites":["ode-order-and-solution","derivative-arithmetic","integral-first-substitution"]} -->
+
+<!-- site:block why -->
+
+##### Start here
+
+**You will be able to derive an integrating factor and use it to solve a first-order linear initial-value problem.**
+
+The sum of a derivative and a multiple of the original function resembles the derivative of a product. An integrating factor makes that resemblance exact.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**先想一想**
+
+**学完后，你能推出积分因子，并用它解一阶线性初值问题。**
+
+一个导数加上原函数的若干倍，看起来像乘积的导数。积分因子使这种相似成为精确的等式。
+
+</details>
+
+<!-- site:block rule -->
+
+##### Definition or rule
+
+Write $y'+P(x)y=Q(x)$ after normalizing the coefficient of $y'$. Work on an interval where $P,Q$ are continuous. If $\mu'=\mu P$ then $(\mu y)'=\mu y'+\mu P y$. One positive choice is $\mu(x)=\exp(\int_{x_0}^xP(t)\,dt)$, which gives $\mu(x_0)=1$. With $y(x_0)=y_0$, integrate to obtain
+$$
+y(x)=\frac{y_0+\int_{x_0}^x\mu(t)Q(t)\,dt}{\mu(x)}.
+$$
+Because $\mu$ never vanishes, dividing by it recovers exactly one solution for those initial data.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**定义与规则**
+
+先把 $y'$ 的系数化为一，写成 $y'+P(x)y=Q(x)$，并在 $P,Q$ 连续的区间讨论。若 $\mu'=\mu P$，则 $(\mu y)'=\mu y'+\mu P y$。可取正函数 $\mu(x)=\exp(\int_{x_0}^xP(t)\,dt)$，使 $\mu(x_0)=1$。给定 $y(x_0)=y_0$，积分得到
+$$
+y(x)=\frac{y_0+\int_{x_0}^x\mu(t)Q(t)\,dt}{\mu(x)}.
+$$
+由于 $\mu$ 永不为零，除以它就唯一地得到满足这些初始数据的解。
+
+</details>
+
+<!-- site:block steps -->
+
+##### Walkthrough
+
+Solve $y'+2y=1$ with $y(0)=2$. Multiplying by $\mu=e^{2x}$ gives $(e^{2x}y)'=e^{2x}$. Integrating and dividing yields $y=1/2+Ce^{-2x}$. At $x=0$, the condition gives $C=3/2$. The derivative of the last term cancels twice that term, leaving $1$ in the equation. The solution approaches the constant solution $1/2$ as $x\to+\infty$.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**跟着推一遍**
+
+解 $y'+2y=1$ 且 $y(0)=2$。同乘 $\mu=e^{2x}$，得到 $(e^{2x}y)'=e^{2x}$。积分后再除回，得 $y=1/2+Ce^{-2x}$。在 $x=0$ 处代初值给出 $C=3/2$。末项的导数与末项的两倍抵消，方程左侧只剩 $1$。当 $x\to+\infty$，该解趋于常值解 $1/2$。
+
+</details>
+
+<!-- site:block check -->
+
+##### Quick check
+
+For $xy'+2y=x$ on $x>0$, find an integrating factor after normalizing.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**随读自检**
+
+对 $x>0$ 上的 $xy'+2y=x$，先化为标准形式，再求一个积分因子。
+
+</details>
+
+<details class="lesson-answer">
+<summary>Show solution / 查看解析</summary>
+
+Divide by $x$ to get $y'+(2/x)y=1$. One factor is $e^{2\ln x}=x^2$. It turns the left side into $(x^2y)'$ after multiplication.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+除以 $x$ 得 $y'+(2/x)y=1$。可取积分因子 $e^{2\ln x}=x^2$。同乘后左边成为 $(x^2y)'$。
+
+</details>
+
+</details>
+
+
+<a id="section-6-2-4"></a>
+
+### 6.2.4 Bernoulli’s Equation / 伯努利方程
+
+<a id="ode-bernoulli"></a>
+
+#### Bernoulli’s equation / 伯努利方程
+
+<!-- site:lesson {"id":"ode-bernoulli","status":"deep","phase":4,"prerequisites":["ode-integrating-factor","derivative-chain-rule"]} -->
+
+<!-- site:block why -->
+
+##### Start here
+
+**You will be able to recognize a Bernoulli equation, transform it to a linear one, and recover permitted branches.**
+
+The extra power of the unknown prevents linearity, but the derivative of a suitable power of the unknown can absorb it.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**先想一想**
+
+**学完后，你能识别伯努利方程，将它化为线性方程，并换回允许的分支。**
+
+未知函数的额外幂次使方程不再线性，不过未知函数某个合适幂次的导数可以把这项吸收进去。
+
+</details>
+
+<!-- site:block rule -->
+
+##### Definition or rule
+
+For $y'+Py=Qy^m$ with $m\ne0,1$, work on a nonzero branch where the powers are differentiable. Divide by $y^m$ and set $u=y^{1-m}$, so $u'=(1-m)y^{-m}y'$. Multiplying by $1-m$ gives
+$$
+u'+(1-m)Pu=(1-m)Q.
+$$
+Solve the linear equation for $u$, then invert the power on the chosen branch. Check the zero solution separately if the original equation is defined there.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**定义与规则**
+
+对 $y'+Py=Qy^m$ 且 $m\ne0,1$，在各幂可导的非零分支讨论。除以 $y^m$，令 $u=y^{1-m}$，则 $u'=(1-m)y^{-m}y'$。再乘 $1-m$ 得
+$$
+u'+(1-m)Pu=(1-m)Q.
+$$
+先解 $u$ 的线性方程，再在所选分支上反解幂关系。若原方程在零值处有定义，还应单独检查零解。
+
+</details>
+
+<!-- site:block steps -->
+
+##### Walkthrough
+
+For $y'+y=y^2$, use $u=1/y$ when $y\ne0$. The linear equation is $u'-u=-1$. Its constant solution is $1$ and its homogeneous term is $Ce^x$, so $u=1+Ce^x$. Thus $y=1/(1+Ce^x)$ on intervals where the denominator stays nonzero. Direct substitution also gives $y=0$. The case $C=0$ in the nonzero family gives $y=1$.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**跟着推一遍**
+
+对 $y'+y=y^2$，当 $y\ne0$ 时令 $u=1/y$。线性方程为 $u'-u=-1$。一个常值解是 $1$，齐次项为 $Ce^x$，所以 $u=1+Ce^x$。在分母不为零的区间上，$y=1/(1+Ce^x)$。直接代入原方程还得到 $y=0$。非零解族中取 $C=0$ 得 $y=1$。
+
+</details>
+
+<!-- site:block check -->
+
+##### Quick check
+
+If $m=3$ and you work on $y>0$, what substitution and inverse do you use?
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**随读自检**
+
+若 $m=3$ 且在 $y>0$ 上求解，应该如何代换和反代？
+
+</details>
+
+<details class="lesson-answer">
+<summary>Show solution / 查看解析</summary>
+
+Use $u=y^{-2}=1/y^2$ and recover $y=1/\sqrt u$ where $u>0$. The positive branch was specified before the substitution.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+令 $u=y^{-2}=1/y^2$，在 $u>0$ 时还原 $y=1/\sqrt u$。正分支在换元前已经指定。
+
+</details>
+
+</details>
+
+
+<a id="section-6-2-5"></a>
+
+### 6.2.5 Some Examples that Can Be Reduced to First-Order Linear Equations / 其他可化为一阶线性微分方程的例子
+
+<a id="ode-other-linearizing-substitutions"></a>
+
+#### Recognizing a hidden linear equation / 识别可线性化的组合
+
+<!-- site:lesson {"id":"ode-other-linearizing-substitutions","status":"deep","phase":4,"prerequisites":["ode-integrating-factor","derivative-chain-rule"]} -->
+
+<!-- site:block why -->
+
+##### Start here
+
+**You will be able to recognize an expression and its derivative inside a nonlinear equation and test whether the resulting candidate can be inverted.**
+
+The appearance of $yy'$ next to $y^2$ is a clue. Both are built from the square of the unknown, one as a derivative and the other as a value.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**先想一想**
+
+**学完后，你能从非线性方程中认出同一表达式和它的导数，并检查代换后的解能否反解。**
+
+$yy'$ 与 $y^2$ 同时出现是一个线索。两项都来自未知函数的平方，一项对应导数，一项对应函数值。
+
+</details>
+
+<!-- site:block rule -->
+
+##### Definition or rule
+
+Try $u=\phi(y)$ when the equation contains $\phi(y)$ and a multiple of $\phi'(y)y'$. If the transformed equation is linear, solve it for $u$ first. Choose a real differentiable inverse branch to recover $y$. At points where the inverse formula fails to be differentiable, check any proposed continuation in the original equation.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**定义与规则**
+
+当方程同时含 $\phi(y)$ 和 $\phi'(y)y'$ 的倍数时，可以令 $u=\phi(y)$。若新方程是线性的，先求 $u$，再选实值可导的反函数分支还原 $y$。遇到反代公式不可导的点，要在原方程中检验能否延拓。
+
+</details>
+
+<!-- site:block steps -->
+
+##### Walkthrough
+
+For $yy'+y^2=x$, set $u=y^2$, so $u'=2yy'$. The equation becomes $u'+2u=2x$. Multiplication by $e^{2x}$ or direct verification gives $u=x-1/2+Ce^{-2x}$. On any interval where $u>0$, take $y=\sqrt u$ or $y=-\sqrt u$. Each gives $yy'=u'/2$. A zero of $u$ with $x\ne0$ cannot lie in a differentiable solution: at $y=0$ the original left side is zero and therefore requires $x=0$.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**跟着推一遍**
+
+对 $yy'+y^2=x$，令 $u=y^2$，则 $u'=2yy'$。方程变为 $u'+2u=2x$。同乘 $e^{2x}$ 或直接验证，可得 $u=x-1/2+Ce^{-2x}$。在 $u>0$ 的任一区间取 $y=\sqrt u$ 或 $y=-\sqrt u$，两者都满足 $yy'=u'/2$。若 $u$ 在 $x\ne0$ 时为零，该点不能属于可导解，因为在 $y=0$ 时原方程左侧为零，要求 $x=0$。
+
+</details>
+
+<!-- site:block check -->
+
+##### Quick check
+
+For $3y^2y'+y^3=x$, which substitution gives a linear equation? Write it.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**随读自检**
+
+对 $3y^2y'+y^3=x$，用什么代换可得到线性方程？请写出来。
+
+</details>
+
+<details class="lesson-answer">
+<summary>Show solution / 查看解析</summary>
+
+Use $u=y^3$, giving $u'+u=x$. At a zero of $u$, differentiability of the recovered cube-root solution still needs checking.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+令 $u=y^3$，得到 $u'+u=x$。若 $u$ 为零，还要检查用立方根还原的解是否可导。
+
+</details>
+
+</details>
+
+
+<a id="section-6-3"></a>
+
+## 6.3 Reducible Higher-Order Differential Equations / 可降阶的高阶微分方程
+
+<a id="ode-repeated-integration"></a>
+
+### Order reduction by repeated integration / 用逐次积分降阶
+
+<!-- site:lesson {"id":"ode-repeated-integration","status":"deep","phase":4,"prerequisites":["ode-order-and-solution","integral-antiderivative"]} -->
+
+<!-- site:block why -->
+
+#### Start here
+
+**You will be able to solve an equation giving the highest derivative directly and preserve an independent constant at each step.**
+
+If you know the acceleration, one integration gives velocity and another gives position. Each changes the type of quantity and leaves a separate starting value to determine.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**先想一想**
+
+**学完后，你能求解直接给出最高阶导数的方程，并在每步积分中保留独立常数。**
+
+知道加速度后，积一次得到速度，再积一次得到位置。每一步都换了一种物理量，也留下一个待定的起始值。
+
+</details>
+
+<!-- site:block rule -->
+
+#### Definition or rule
+
+When $y^{(n)}=f(x)$ for continuous $f$ on an interval, integrate successively $n$ times. Keep one new constant each time. With data for derivatives at $x_0$, you can instead integrate from $x_0$ each time and add the specified derivative value there. This is the order-reduction method for equations with no lower derivatives on the right.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**定义与规则**
+
+若 $y^{(n)}=f(x)$ 且 $f$ 在区间上连续，逐次积分 $n$ 次。每一步保留一个新常数。已知 $x_0$ 处各阶导数的数据时，也可以每步从 $x_0$ 作定积分，再加上该阶导数在起点的已知值。这个降阶法适用于右边没有低阶导数的方程。
+
+</details>
+
+<!-- site:block steps -->
+
+#### Walkthrough
+
+Solve $y'''=6$ with $y''(0)=4$, $y'(0)=-1$, and $y(0)=2$. Integrate in descending derivative order. First $y''=6x+4$, then $y'=3x^2+4x-1$, and finally $y=x^3+2x^2-x+2$. The coefficients are introduced as the lower derivatives are recovered. Differentiate the final expression three times and cross-check the three values at zero.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**跟着推一遍**
+
+解 $y'''=6$，其中 $y''(0)=4$、$y'(0)=-1$、$y(0)=2$。按导数阶数从高到低积分，先得 $y''=6x+4$，再得 $y'=3x^2+4x-1$，最后是 $y=x^3+2x^2-x+2$。各系数是在还原低阶导数时逐步确定的。最后求三次导数，并核对零点的三个给定值。
+
+</details>
+
+<!-- site:block check -->
+
+#### Quick check
+
+If $y''=0$ and $y(1)=4$, is the solution unique? Express the remaining freedom.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**随读自检**
+
+若 $y''=0$ 且 $y(1)=4$，解是否唯一？写出仍可自由选取的量。
+
+</details>
+
+<details class="lesson-answer">
+<summary>Show solution / 查看解析</summary>
+
+The slope is an arbitrary constant $A$. Every solution satisfying the data is $y=4+A(x-1)$, so the initial height alone does not fix the slope.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+斜率是任意常数 $A$。满足数据的解是 $y=4+A(x-1)$，所以只指定初始高度不能确定斜率。
+
+</details>
+
+</details>
+
+
+<a id="ode-missing-dependent-variable"></a>
+
+### Reducing order when the dependent variable is absent / 方程不显含因变量时的降阶
+
+<!-- site:lesson {"id":"ode-missing-dependent-variable","status":"deep","phase":4,"prerequisites":["ode-order-and-solution","ode-separation"]} -->
+
+<!-- site:block why -->
+
+#### Start here
+
+**You will be able to lower the order when the equation contains the slope and its derivative but omits the original height.**
+
+If shifting a solution vertically leaves the equation unchanged, solve first for the slope, then restore the height.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**先想一想**
+
+**学完后，你能在方程含斜率及其导数却不显含原高度时进行降阶。**
+
+若把解曲线竖直平移后方程仍成立，可以先求斜率，再还原高度。
+
+</details>
+
+<!-- site:block rule -->
+
+#### Definition or rule
+
+For $y''=F(x,y')$, set $p(x)=y'(x)$ so $p'=F(x,p)$ is first order. Solve for $p$, including any constant slope solutions, then integrate $y'=p$ to recover $y$. The integration adds a constant that determines the vertical shift.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**定义与规则**
+
+对 $y''=F(x,y')$，令 $p(x)=y'(x)$，得到一阶方程 $p'=F(x,p)$。先求 $p$，包括可能的常斜率解，再积分 $y'=p$ 还原 $y$。新增的积分常数决定竖直平移量。
+
+</details>
+
+<!-- site:block steps -->
+
+#### Walkthrough
+
+Solve $y''=2y'$ with $y'(0)=3$ and $y(0)=4$. The slope solves $p'=2p$ and $p(0)=3$, giving $p=3e^{2x}$. One more integration gives $y=(3/2)e^{2x}+C$. The height condition sets $C=5/2$. Even without data, the constant slope $p=0$ must be included, giving the constant-height solutions.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**跟着推一遍**
+
+解 $y''=2y'$ 且 $y'(0)=3$、$y(0)=4$。斜率满足 $p'=2p$ 和 $p(0)=3$，故 $p=3e^{2x}$。再积分得 $y=(3/2)e^{2x}+C$，由高度初值定出 $C=5/2$。即使没有初值，也应把常斜率 $p=0$ 纳入讨论，它给出常值高度解。
+
+</details>
+
+<!-- site:block check -->
+
+#### Quick check
+
+Solve $y''=y'+1$ for solutions with constant slope. What form do they have?
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**随读自检**
+
+求 $y''=y'+1$ 中斜率恒定的解。这些解是什么形式？
+
+</details>
+
+<details class="lesson-answer">
+<summary>Show solution / 查看解析</summary>
+
+For constant $p$, the equation is $0=p+1$, so $p=-1$. Integrating gives $y=-x+C$. Substitution verifies the whole family.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+若 $p$ 恒定，方程化为 $0=p+1$，所以 $p=-1$。积分得到 $y=-x+C$，代回可验证整个解族。
+
+</details>
+
+</details>
+
+
+<a id="ode-missing-independent-variable"></a>
+
+### Reducing order when the independent variable is absent / 方程不显含自变量时的降阶
+
+<!-- site:lesson {"id":"ode-missing-independent-variable","status":"deep","phase":4,"prerequisites":["ode-missing-dependent-variable","derivative-chain-rule","function-inverse"]} -->
+
+<!-- site:block why -->
+
+#### Start here
+
+**You will be able to use position as the local variable for the slope, and explain what needs separate treatment at a turning point.**
+
+When the acceleration law depends on position and velocity but does not mention time, you can compare speeds at different positions. This requires a part of the motion where position can identify time.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**先想一想**
+
+**学完后，你能在局部用位置作斜率的自变量，并解释转向点为什么要单独处理。**
+
+当加速度规律只涉及位置和速度，不显含时间时，可以比较各个位置的速度。为此，要先选一段能由位置辨认时间的运动。
+
+</details>
+
+<!-- site:block rule -->
+
+#### Definition or rule
+
+For $y''=F(y,y')$, on a branch where $y'\ne0$, use the local inverse to write $y'=p(y)$. Then the chain rule gives $y''=p(y)\,dp/dy$. Solve the reduced equation $p\,dp/dy=F(y,p)$ and then solve $dy/dx=p(y)$. Equilibria satisfy $F(c,0)=0$ for the constant solution $y=c$. A turning point may join branches of the same solution, so verify there with the original equation.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**定义与规则**
+
+对 $y''=F(y,y')$，在 $y'\ne0$ 的分支上用局部反函数得到 $y'=p(y)$。链式法则给出 $y''=p(y)\,dp/dy$。先解降阶方程 $p\,dp/dy=F(y,p)$，再解 $dy/dx=p(y)$。常值解 $y=c$ 须满足 $F(c,0)=0$。转向点可能连接同一解的不同分支，要回到原方程检验。
+
+</details>
+
+<!-- site:block steps -->
+
+#### Walkthrough
+
+For $y''=-y$, separate the reduced equation $p\,dp/dy=-y$ to obtain $p^2+y^2=C$. If $y(0)=0$ and $y'(0)=1$, then $C=1$. Near zero the slope is positive, so $dy/dx=\sqrt{1-y^2}$ there. Separation gives $\arcsin y=x$ near zero and hence $y=\sin x$. The sine function verifies the original equation globally. At its peaks it switches slope branches, where using $y$ as a local variable had failed.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**跟着推一遍**
+
+对 $y''=-y$，分离降阶方程 $p\,dp/dy=-y$，得到 $p^2+y^2=C$。若 $y(0)=0$、$y'(0)=1$，则 $C=1$。零点附近斜率为正，所以该处有 $dy/dx=\sqrt{1-y^2}$。分离后在零点附近得到 $\arcsin y=x$，故 $y=\sin x$。正弦函数在全局满足原方程。它在峰谷改换斜率分支，而在那里不能用 $y$ 作局部自变量。
+
+</details>
+
+<!-- site:block check -->
+
+#### Quick check
+
+For $y''=-y$, does $y'=0$ at one instant imply a constant solution? Give an example.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**随读自检**
+
+对 $y''=-y$，某一时刻 $y'=0$ 是否就意味着解为常值？举例说明。
+
+</details>
+
+<details class="lesson-answer">
+<summary>Show solution / 查看解析</summary>
+
+With $y=\cos x$, the slope at zero is zero but $y''(0)=-1$. The only constant solution is $y=0$.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+对 $y=\cos x$，零点斜率为零，但 $y''(0)=-1$。唯一的常值解是 $y=0$。
+
+</details>
+
+</details>
+
+
+<a id="section-6-4"></a>
+
+## 6.4 Higher-Order Linear Differential Equations / 高阶线性微分方程
+
+
+<a id="section-6-4-1"></a>
+
+### 6.4.1 Examples of Linear Differential Equation of Higher-Order / 高阶线性微分方程举例
+
+<a id="ode-linear-models"></a>
+
+#### Second-order linear models / 二阶线性微分方程的模型
+
+<!-- site:lesson {"id":"ode-linear-models","status":"deep","phase":4,"prerequisites":["ode-model-introduction","ode-order-and-solution"]} -->
+
+<!-- site:block why -->
+
+##### Start here
+
+**You will be able to construct a second-order linear model and name the role of each term.**
+
+A displaced spring pulls toward equilibrium. A damper resists velocity. The law of motion adds these forces before relating them to acceleration.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**先想一想**
+
+**学完后，你能建立二阶线性模型，并说出每一项的作用。**
+
+弹簧被拉离平衡处后，回复力朝向平衡位置。阻尼力抵抗速度。运动规律先将这些力相加，再与加速度联系起来。
+
+</details>
+
+<!-- site:block rule -->
+
+##### Definition or rule
+
+With mass $m>0$, damping $c\ge0$, and spring constant $k>0$, let $x(t)$ be displacement from equilibrium. The force balance is
+$$
+m x''+c x'+k x=F(t).
+$$
+It is linear because the unknown and its derivatives occur only in first-degree terms with coefficients independent of them. In a series RLC circuit, the same structure is $Lq''+Rq'+q/C=E(t)$ for charge $q$, with current $q'$ and inductance $L>0$, resistance $R$, and capacitance $C>0$.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**定义与规则**
+
+设质量 $m>0$、阻尼系数 $c\ge0$、劲度系数 $k>0$，令 $x(t)$ 为偏离平衡位置的位移。受力方程为
+$$
+m x''+c x'+k x=F(t).
+$$
+未知函数及其导数只以一次项出现，且系数与它们无关，因此这是线性方程。串联 RLC 电路中，关于电荷 $q$ 的同类方程为 $Lq''+Rq'+q/C=E(t)$，电流为 $q'$，其中电感 $L>0$、电阻为 $R$、电容 $C>0$。
+
+</details>
+
+<!-- site:block steps -->
+
+##### Walkthrough
+
+For $m=2$, $c=3$, $k=8$ and forcing $F(t)=4\cos t$, the equation is $2x''+3x'+8x=4\cos t$. Divide by $2$ to get normal form. If released from rest after displacement $1$, the data are $x(0)=1$ and $x'(0)=0$. Replacing $x$ by $x^3$ in the restoring term would make the equation nonlinear.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**跟着推一遍**
+
+若 $m=2$、$c=3$、$k=8$，外力为 $F(t)=4\cos t$，方程为 $2x''+3x'+8x=4\cos t$。同除以 $2$ 即得标准形式。如果在位移 $1$ 处从静止释放，初始数据是 $x(0)=1$ 和 $x'(0)=0$。若将回复力项中的 $x$ 改为 $x^3$，方程就变为非线性。
+
+</details>
+
+<!-- site:block check -->
+
+##### Quick check
+
+Classify $y''+t y'+(1+t^2)y=\sin t$ by order, linearity, and whether it has forcing.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**随读自检**
+
+判断 $y''+t y'+(1+t^2)y=\sin t$ 的阶数、线性及是否有外加项。
+
+</details>
+
+<details class="lesson-answer">
+<summary>Show solution / 查看解析</summary>
+
+It is second-order and linear, with variable coefficients and nonzero forcing $\sin t$. The coefficients depend on the independent variable only.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+它是二阶线性方程，系数随自变量变化，且有非零外加项 $\sin t$。各系数只依赖自变量。
+
+</details>
+
+</details>
+
+
+<a id="section-6-4-2"></a>
+
+### 6.4.2 Structure of Solutions of Linear Differential Equations / 线性微分方程解的结构
+
+<a id="ode-linear-superposition"></a>
+
+#### Linear equations and homogeneous superposition / 线性方程与齐次解叠加
+
+<!-- site:lesson {"id":"ode-linear-superposition","status":"deep","phase":4,"prerequisites":["ode-linear-models","derivative-arithmetic"]} -->
+
+<!-- site:block why -->
+
+##### Start here
+
+**You will be able to combine solutions correctly and track the forcing term under addition and scaling.**
+
+Differentiating a sum gives the sum of its derivatives. Writing the whole left-hand side as a single operation makes the same rule visible at the equation level.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**先想一想**
+
+**学完后，你能正确叠加解，并追踪相加或数乘后右端怎样变化。**
+
+和的导数等于导数的和。把整个左端记成一个运算，就能在方程层面看出同样的规则。
+
+</details>
+
+<!-- site:block rule -->
+
+##### Definition or rule
+
+For a normalized linear equation, write
+$$
+L[y]=y^{(n)}+a_{n-1}(x)y^{(n-1)}+\cdots+a_0(x)y=r(x).
+$$
+By derivative linearity, $L[\alpha y_1+\beta y_2]=\alpha L[y_1]+\beta L[y_2]$ for constants $\alpha,\beta$. If both right sides vanish, every such combination still solves the homogeneous equation. For nonzero forcing, the right side also combines with those coefficients.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**定义与规则**
+
+将标准形式的线性方程记为
+$$
+L[y]=y^{(n)}+a_{n-1}(x)y^{(n-1)}+\cdots+a_0(x)y=r(x).
+$$
+由求导的线性，对常数 $\alpha,\beta$ 有 $L[\alpha y_1+\beta y_2]=\alpha L[y_1]+\beta L[y_2]$。若两个解的右端均为零，任何这种组合仍解齐次方程。右端非零时，右端也按相同系数组合。
+
+</details>
+
+<!-- site:block steps -->
+
+##### Walkthrough
+
+For $L[y]=y''+y$, both $\cos x$ and $\sin x$ give zero. Hence $3\cos x-2\sin x$ does too. The functions $1$ and $x$ give right sides $1$ and $x$, so $2+x$ gives $2+x$. If two solutions both give the same nonzero $r$, their sum gives $2r$ while their difference gives zero.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**跟着推一遍**
+
+对 $L[y]=y''+y$，$\cos x$ 与 $\sin x$ 都给出零，所以 $3\cos x-2\sin x$ 也给出零。函数 $1$ 和 $x$ 分别给出右端 $1$ 和 $x$，于是 $2+x$ 给出 $2+x$。如果两个解的右端都是同一个非零 $r$，它们的和给出 $2r$，差给出零。
+
+</details>
+
+<!-- site:block check -->
+
+##### Quick check
+
+If $L[u]=r$ and $L[v]=r$, what are $L[2u-v]$ and $L[u+v]$?
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**随读自检**
+
+若 $L[u]=r$ 且 $L[v]=r$，求 $L[2u-v]$ 与 $L[u+v]$。
+
+</details>
+
+<details class="lesson-answer">
+<summary>Show solution / 查看解析</summary>
+
+They are $2r-r=r$ and $r+r=2r$, respectively. The first combination preserves the forcing.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+分别是 $2r-r=r$ 和 $r+r=2r$。第一种组合保留原右端。
+
+</details>
+
+</details>
+
+
+<a id="ode-fundamental-solutions"></a>
+
+#### Fundamental solution sets and the Wronskian / 基本解组与朗斯基行列式
+
+<!-- site:lesson {"id":"ode-fundamental-solutions","status":"deep","phase":4,"prerequisites":["ode-linear-superposition","ode-order-and-solution"]} -->
+
+<!-- site:block why -->
+
+##### Start here
+
+**You will be able to tell whether candidate solutions give enough independent freedom to satisfy initial data.**
+
+Two solutions related by a constant multiple only let you vary one direction of initial data. A second-order equation needs two independent directions if you want to choose both a starting value and a starting slope.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**先想一想**
+
+**学完后，你能判断候选解是否给出了足够多的独立方向来满足初始数据。**
+
+若两个解互为常数倍，只能沿一个方向改变初始数据。对于二阶方程，要能自由选择初始函数值和斜率，就需要两个独立方向。
+
+</details>
+
+<!-- site:block rule -->
+
+##### Definition or rule
+
+For a normalized $n$th-order homogeneous linear equation with continuous coefficients on an interval, a fundamental set consists of $n$ linearly independent solutions. Its Wronskian is the determinant whose row $i$, column $j$ entry is $y_j^{(i-1)}$. For the second-order case:
+$$
+W(y_1,y_2)(x)=
+\begin{vmatrix}y_1(x)&y_2(x)\\y_1'(x)&y_2'(x)\end{vmatrix}
+=y_1y_2'-y_1'y_2.
+$$
+If the determinant at one point is nonzero, the vectors of initial data are independent. Solve for the coefficients of a linear combination that matches any given initial vector. Uniqueness for the linear initial-value problem with continuous coefficients shows that this combination is the entire solution matching those data.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**定义与规则**
+
+对区间上系数连续、已化为标准形式的 $n$ 阶线性齐次方程，基本解组由 $n$ 个线性无关解构成。其朗斯基行列式的第 $i$ 行、第 $j$ 列元素为 $y_j^{(i-1)}$。二阶情形为：
+$$
+W(y_1,y_2)(x)=
+\begin{vmatrix}y_1(x)&y_2(x)\\y_1'(x)&y_2'(x)\end{vmatrix}
+=y_1y_2'-y_1'y_2.
+$$
+若某点的行列式非零，初始数据向量线性无关，能为任意给定初值解出线性组合的系数。对系数连续的线性初值问题，唯一性说明此组合就是满足这组数据的整个区间上的解。
+
+</details>
+
+<!-- site:block steps -->
+
+##### Walkthrough
+
+For $y''+y=0$, both $\cos x$ and $\sin x$ solve the equation. At $x=0$ their initial-data columns are $(1,0)$ and $(0,1)$, so the determinant is $1$. They therefore form a fundamental set. For $y(0)=2$ and $y'(0)=-3$, the two columns immediately give $y=2\cos x-3\sin x$.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**跟着推一遍**
+
+对 $y''+y=0$，$\cos x$ 和 $\sin x$ 都满足方程。在 $x=0$ 处，两列初始数据为 $(1,0)$ 和 $(0,1)$，行列式为 $1$，所以它们构成基本解组。给定 $y(0)=2$、$y'(0)=-3$，由这两列立即得到 $y=2\cos x-3\sin x$。
+
+</details>
+
+<!-- site:block check -->
+
+##### Quick check
+
+Are $\cos x$ and $2\cos x$ a fundamental set for the same equation? Which initial data cannot be matched?
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**随读自检**
+
+$\cos x$ 与 $2\cos x$ 是否构成同一方程的基本解组？哪类初值不能由它们凑出？
+
+</details>
+
+<details class="lesson-answer">
+<summary>Show solution / 查看解析</summary>
+
+The two functions are multiples. Every combination has $y'(0)=0$, so a nonzero initial slope is impossible.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+两者成倍数关系。任意组合都满足 $y'(0)=0$，因此无法得到非零初始斜率。
+
+</details>
+
+</details>
+
+
+<a id="ode-particular-plus-homogeneous"></a>
+
+#### Structure of the nonhomogeneous solution / 非齐次方程的解的结构
+
+<!-- site:lesson {"id":"ode-particular-plus-homogeneous","status":"deep","phase":4,"prerequisites":["ode-linear-superposition","ode-fundamental-solutions"]} -->
+
+<!-- site:block why -->
+
+##### Start here
+
+**You will be able to assemble the general solution of a forced equation from one forced response and the homogeneous family.**
+
+A forced solution responds to a specified input. Any two responses to that same input must differ by a motion that needs no input.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**先想一想**
+
+**学完后，你能用一个非齐次特解和齐次通解，合成非齐次方程的通解。**
+
+非齐次解响应给定的外加输入。对同一个输入，两种响应的差一定是在没有该输入时仍能存在的运动。
+
+</details>
+
+<!-- site:block rule -->
+
+##### Definition or rule
+
+For a linear operator $L$, suppose $L[y_p]=r$ on an interval. Then the entire solution family of $L[y]=r$ has the form
+$$
+y=y_p+y_h,\qquad L[y_h]=0.
+$$
+Subtract to get $L[y-y_p]=r-r=0$ for any forced solution. Conversely adding a homogeneous solution preserves the forcing. Apply the initial conditions after adding both pieces.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**定义与规则**
+
+对线性算子 $L$，设区间上 $L[y_p]=r$。则 $L[y]=r$ 的全部解形如
+$$
+y=y_p+y_h,\qquad L[y_h]=0.
+$$
+任取非齐次解，相减有 $L[y-y_p]=r-r=0$。反过来，加一个齐次解会保留原右端。要把两部分相加之后再套初始条件。
+
+</details>
+
+<!-- site:block steps -->
+
+##### Walkthrough
+
+Solve $y''+y=1$ with $y(0)=0$ and $y'(0)=2$. The constant $y_p=1$ solves the forced equation. Add $C_1\cos x+C_2\sin x$ from the homogeneous equation. At zero, $1+C_1=0$ and $C_2=2$, giving $y=1-\cos x+2\sin x$. Check that the trigonometric terms produce zero under the left side.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**跟着推一遍**
+
+解 $y''+y=1$，初值为 $y(0)=0$、$y'(0)=2$。常值 $y_p=1$ 解非齐次方程。加上齐次部分 $C_1\cos x+C_2\sin x$。在零处有 $1+C_1=0$、$C_2=2$，于是 $y=1-\cos x+2\sin x$。代回左端，验证三角函数项的贡献为零。
+
+</details>
+
+<!-- site:block check -->
+
+##### Quick check
+
+If $u,v$ solve the same nonhomogeneous equation, which of $u-v$ and $(u+v)/2$ is a homogeneous solution?
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**随读自检**
+
+若 $u,v$ 解同一个非齐次方程，$u-v$ 和 $(u+v)/2$ 中哪个是齐次解？
+
+</details>
+
+<details class="lesson-answer">
+<summary>Show solution / 查看解析</summary>
+
+The difference gives zero forcing. The average still gives the original forcing since the two coefficients add to $1$.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+相减得到零右端。平均值仍给出原右端，因为两个系数相加为 $1$。
+
+</details>
+
+</details>
+
+
+<a id="section-6-5"></a>
+
+## 6.5 Linear Equations with Constant Coefficients / 常系数线性微分方程
+
+
+<a id="section-6-5-1"></a>
+
+### 6.5.1 Linear Homogeneous Equations with Constant Coefficients / 常系数线性齐次微分方程
+
+<a id="ode-characteristic-roots"></a>
+
+#### Characteristic roots and homogeneous solutions / 特征根与齐次解
+
+<!-- site:lesson {"id":"ode-characteristic-roots","status":"deep","phase":4,"prerequisites":["ode-fundamental-solutions","derivative-basic-formulas"]} -->
+
+<!-- site:block why -->
+
+##### Start here
+
+**You will be able to turn a second-order constant-coefficient equation into a quadratic and interpret all three root cases.**
+
+For an exponential, each differentiation only multiplies by a constant. This is why a differential equation can become an algebraic equation for that multiplier.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**先想一想**
+
+**学完后，你能把二阶常系数方程转为二次方程，并处理三种根的情形。**
+
+指数函数每求导一次，只多乘一个常数。所以关于导数的方程能变成关于这个常数的代数方程。
+
+</details>
+
+<!-- site:block rule -->
+
+##### Definition or rule
+
+For $y''+py'+qy=0$, substituting $e^{rx}$ yields the characteristic equation $r^2+pr+q=0$. Use the root type to obtain two independent solutions:
+
+- Distinct real roots $r_1,r_2$: $e^{r_1x}$ and $e^{r_2x}$.
+- Double real root $r$: $e^{rx}$ and $xe^{rx}$.
+- Complex roots $\alpha\pm i\beta$, $\beta>0$: $e^{\alpha x}\cos(\beta x)$ and $e^{\alpha x}\sin(\beta x)$.
+
+The complex case follows by taking the real and imaginary parts of a complex exponential. For a double root, writing $y=e^{rx}v$ reduces the equation to $v''=0$. For each listed pair the Wronskian at zero is nonzero, so every solution is a linear combination.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**定义与规则**
+
+对 $y''+py'+qy=0$，代入 $e^{rx}$ 得特征方程 $r^2+pr+q=0$。按根的情形选两个线性无关解：
+
+- 两个不同实根 $r_1,r_2$：$e^{r_1x}$ 和 $e^{r_2x}$。
+- 一个二重实根 $r$：$e^{rx}$ 和 $xe^{rx}$。
+- 共轭复根 $\alpha\pm i\beta$，$\beta>0$：$e^{\alpha x}\cos(\beta x)$ 和 $e^{\alpha x}\sin(\beta x)$。
+
+复根情形来自取复指数的实部、虚部。二重根时，写成 $y=e^{rx}v$ 可将方程化为 $v''=0$。以上每对解在零点的朗斯基行列式均非零，因此任一解都是其线性组合。
+
+</details>
+
+<!-- site:block steps -->
+
+##### Walkthrough
+
+For $y''+4y'+13y=0$, the characteristic equation is $r^2+4r+13=0$ and the roots are $-2\pm3i$. The real solution family is $e^{-2x}(C_1\cos3x+C_2\sin3x)$. Here the angular frequency is $3$ and the exponential factor produces decay as $x\to+\infty$.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**跟着推一遍**
+
+对 $y''+4y'+13y=0$，特征方程为 $r^2+4r+13=0$，根为 $-2\pm3i$。实解族为 $e^{-2x}(C_1\cos3x+C_2\sin3x)$。其中角频率为 $3$，指数因子使解在 $x\to+\infty$ 时衰减。
+
+</details>
+
+<!-- site:block check -->
+
+##### Quick check
+
+Find the general solution of $y''-6y'+9y=0$. Which second function would be missing if you copied the same exponential twice?
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**随读自检**
+
+求 $y''-6y'+9y=0$ 的通解。如果把同一个指数函数写两遍，会漏掉哪个函数？
+
+</details>
+
+<details class="lesson-answer">
+<summary>Show solution / 查看解析</summary>
+
+The polynomial is $(r-3)^2$, so $y=(C_1+C_2x)e^{3x}$. The independent second function is $xe^{3x}$.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+特征多项式为 $(r-3)^2$，所以 $y=(C_1+C_2x)e^{3x}$。第二个独立函数为 $xe^{3x}$。
+
+</details>
+
+</details>
+
+
+<a id="ode-multiple-root-bases"></a>
+
+#### Higher-order characteristic roots / 高阶常系数方程的重根
+
+<!-- site:lesson {"id":"ode-multiple-root-bases","status":"deep","phase":4,"prerequisites":["ode-characteristic-roots","ode-fundamental-solutions"]} -->
+
+<!-- site:block why -->
+
+##### Start here
+
+**You will be able to construct the basis for a higher-order constant-coefficient equation, including repeated roots.**
+
+A repeated root supplies more than one independent mode. The extra solutions arise by multiplying the exponential by successive powers of the independent variable.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**先想一想**
+
+**学完后，你能构造高阶常系数方程的基本解组，包括有重根的情形。**
+
+重根能给出多个独立解。额外的解来自在指数函数前乘以自变量的一系列幂。
+
+</details>
+
+<!-- site:block rule -->
+
+##### Definition or rule
+
+Let $D=d/dx$ and let $P$ be the characteristic polynomial of the operator $P(D)$. A root $r$ of multiplicity $m$ supplies $x^k e^{rx}$ for $k=0,\ldots,m-1$. Indeed,
+$$
+(D-r)(e^{rx}v)=e^{rx}v',
+$$
+so $(D-r)^m$ kills the product when $v$ has degree less than $m$. For a repeated conjugate pair, take real and imaginary parts for each power. To see independence across distinct roots, isolate one root by applying all factors belonging to the other roots. They kill those other groups. On the chosen group each such factor acts on its polynomial by differentiation plus multiplication by a nonzero constant, an invertible operation on polynomials of bounded degree.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**定义与规则**
+
+令 $D=d/dx$，$P$ 为算子 $P(D)$ 的特征多项式。$m$ 重根 $r$ 给出 $x^k e^{rx}$，其中 $k=0,\ldots,m-1$。因为
+$$
+(D-r)(e^{rx}v)=e^{rx}v',
+$$
+若 $v$ 的次数小于 $m$，连续作用 $(D-r)^m$ 就得到零。对重复出现的共轭根，每个幂次分别取实部和虚部。要看不同根对应的组为何独立，可以作用属于其他根的所有因子，把那些组消去。每个这样的因子在所选组的多项式上等于求导再加一个非零常数倍，这是在次数有界的多项式空间上的可逆运算。
+
+</details>
+
+<!-- site:block steps -->
+
+##### Walkthrough
+
+For $(D-1)^2(D+2)y=0$, the root $1$ contributes $e^x$ and $xe^x$, while $-2$ contributes $e^{-2x}$. The total is three independent functions for a third-order equation. The full family is $C_1e^x+C_2xe^x+C_3e^{-2x}$. Counting multiplicities reveals whether a term has been omitted.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**跟着推一遍**
+
+对 $(D-1)^2(D+2)y=0$，根 $1$ 给出 $e^x$、$xe^x$，根 $-2$ 给出 $e^{-2x}$。三阶方程共得到三个线性无关函数，通解为 $C_1e^x+C_2xe^x+C_3e^{-2x}$。按重数计数可检查是否有漏项。
+
+</details>
+
+<!-- site:block check -->
+
+##### Quick check
+
+For $P(r)=(r^2+1)^2$, list the four real basis functions.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**随读自检**
+
+对 $P(r)=(r^2+1)^2$，列出四个实基本解。
+
+</details>
+
+<details class="lesson-answer">
+<summary>Show solution / 查看解析</summary>
+
+The conjugate roots are double. The functions are $\cos x$, $\sin x$, $x\cos x$, and $x\sin x$.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+两个共轭根均为二重根。四个函数为 $\cos x$、$\sin x$、$x\cos x$ 和 $x\sin x$。
+
+</details>
+
+</details>
+
+
+<a id="section-6-5-2"></a>
+
+### 6.5.2 Linear Nonhomogeneous Equations with Constant Coefficients / 常系数线性非齐次方程
+
+<a id="ode-undetermined-coefficients"></a>
+
+#### Undetermined coefficients and resonance / 待定系数法与共振修正
+
+<!-- site:lesson {"id":"ode-undetermined-coefficients","status":"deep","phase":4,"prerequisites":["ode-particular-plus-homogeneous","ode-multiple-root-bases"]} -->
+
+<!-- site:block why -->
+
+##### Start here
+
+**You will be able to choose and solve a trial form for a forced constant-coefficient equation, including resonance.**
+
+Derivative operations keep exponentials, polynomials, sine, and cosine within related families. A trial built from the appropriate family is easier to differentiate and compare with the forcing.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**先想一想**
+
+**学完后，你能为常系数非齐次方程选择待定特解形式，解出系数，并处理共振。**
+
+求导使指数、多项式、正弦和余弦仍留在相关的函数族里。按右端选好同族的试探形式，就便于求导和比较。
+
+</details>
+
+<!-- site:block rule -->
+
+##### Definition or rule
+
+For $P(D)y=e^{\alpha x}P_m(x)$, with $P_m$ a polynomial of degree $m$, try $y_p=x^s e^{\alpha x}Q_m(x)$ with a polynomial $Q_m$ of degree at most $m$. Here $s$ is the multiplicity of $\alpha$ as a root of the characteristic polynomial, or zero if absent. For forcing of the form $e^{\alpha x}[A_m(x)\cos(\beta x)+B_m(x)\sin(\beta x)]$, with $\beta>0$ and polynomial degrees at most $m$, try
+$$
+y_p=x^s e^{\alpha x}[U_m(x)\cos(\beta x)+V_m(x)\sin(\beta x)],
+$$
+where both trial polynomials have degree at most $m$, and $s$ is the multiplicity of $\alpha+i\beta$, or zero if absent. Match coefficients after substitution. The extra power of $x$ compensates for the factor in the differential operator that annihilates the uncorrected mode.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**定义与规则**
+
+对 $P(D)y=e^{\alpha x}P_m(x)$，若 $P_m$ 为 $m$ 次多项式，设 $y_p=x^s e^{\alpha x}Q_m(x)$，其中 $Q_m$ 的次数至多为 $m$。$s$ 为 $\alpha$ 在特征多项式中的重数，不是根时取零。对于形如 $e^{\alpha x}[A_m(x)\cos(\beta x)+B_m(x)\sin(\beta x)]$ 的右端，若 $\beta>0$ 且两个多项式次数至多为 $m$，试探式取
+$$
+y_p=x^s e^{\alpha x}[U_m(x)\cos(\beta x)+V_m(x)\sin(\beta x)],
+$$
+两个待定多项式的次数都至多为 $m$。$s$ 取 $\alpha+i\beta$ 的重数，不是根时取零。代入后比较系数。额外乘的 $x$ 的幂补偿了微分算子中会把原有模式消去的因子。
+
+</details>
+
+<!-- site:block steps -->
+
+##### Walkthrough
+
+For $y''-y=e^x$, the characteristic roots are $1$ and $-1$. A trial $Ae^x$ would give a zero left side, since $1$ is already a simple root. Try $y_p=Axe^x$. Differentiating gives $y_p''=A(x+2)e^x$, hence $y_p''-y_p=2Ae^x$. Match it to the forcing to obtain $A=1/2$. The full family is $C_1e^x+C_2e^{-x}+xe^x/2$.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**跟着推一遍**
+
+解 $y''-y=e^x$，特征根为 $1$ 和 $-1$。由于 $1$ 已是单根，试探式 $Ae^x$ 会使左端为零。改取 $y_p=Axe^x$。求导得 $y_p''=A(x+2)e^x$，从而 $y_p''-y_p=2Ae^x$。与右端比较得 $A=1/2$。通解为 $C_1e^x+C_2e^{-x}+xe^x/2$。
+
+</details>
+
+<!-- site:block check -->
+
+##### Quick check
+
+For $y''+y=\cos(2x)$, give a trial that includes all terms of the trigonometric family. Do you need a factor of $x$?
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**随读自检**
+
+对 $y''+y=\cos(2x)$，写出包含整个三角函数族的试探式。需要额外乘 $x$ 吗？
+
+</details>
+
+<details class="lesson-answer">
+<summary>Show solution / 查看解析</summary>
+
+Try $A\cos(2x)+B\sin(2x)$. The roots are $\pm i$, so $2i$ is not a root and no factor of $x$ is needed. Matching gives $A=-1/3$ and $B=0$.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+取 $A\cos(2x)+B\sin(2x)$。特征根为 $\pm i$，所以 $2i$ 不是根，不用额外乘 $x$。比较系数得 $A=-1/3$、$B=0$。
+
+</details>
+
+</details>
+
+
+<a id="section-6-6"></a>
+
+## 6.6 Euler’s Differential Equation / 欧拉方程
+
+<a id="ode-euler-equation"></a>
+
+### Euler’s differential equation / 欧拉微分方程
+
+<!-- site:lesson {"id":"ode-euler-equation","status":"deep","phase":4,"prerequisites":["ode-characteristic-roots","derivative-chain-rule"]} -->
+
+<!-- site:block why -->
+
+#### Start here
+
+**You will be able to turn a Cauchy–Euler equation into a constant-coefficient equation and state where its solution is valid.**
+
+In an Euler equation each derivative is paired with the corresponding power of the input. A logarithmic coordinate absorbs those powers.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**先想一想**
+
+**学完后，你能把欧拉方程化成常系数方程，并说明所得解在哪些区间有效。**
+
+欧拉方程的各阶导数与自变量的相应幂次配对。改用对数坐标，可以吸收这些幂次。
+
+</details>
+
+<!-- site:block rule -->
+
+#### Definition or rule
+
+On either side of zero set $t=\ln|x|$ and write $y(x)=Y(t)$. Since $dt/dx=1/x$, the chain and product rules give $xy'=Y'$ and $x^2y''=Y''-Y'$, with derivatives of $Y$ taken in $t$. Thus
+$$
+x^2y''+axy'+by=0 \quad\Longrightarrow\quad Y''+(a-1)Y'+bY=0.
+$$
+A root $r$ gives $e^{rt}=|x|^r$. A repeated root also gives $te^{rt}=|x|^r\ln|x|$. At zero the leading coefficient vanishes and the change of variable fails.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**定义与规则**
+
+在零点任一侧，令 $t=\ln|x|$，写 $y(x)=Y(t)$。因为 $dt/dx=1/x$，用链式和乘积法则得到 $xy'=Y'$、$x^2y''=Y''-Y'$，其中 $Y$ 的导数按 $t$ 求。因此
+$$
+x^2y''+axy'+by=0 \quad\Longrightarrow\quad Y''+(a-1)Y'+bY=0.
+$$
+根 $r$ 给出 $e^{rt}=|x|^r$。重根还给出 $te^{rt}=|x|^r\ln|x|$。在零点，最高阶项系数为零，而且换元失效。
+
+</details>
+
+<!-- site:block steps -->
+
+#### Walkthrough
+
+For $x^2y''-xy'+y=0$, the transformed equation is $Y''-2Y'+Y=0$. The characteristic equation is $(r-1)^2=0$, so $Y=e^t(C_1+C_2t)$. On $x>0$, this gives $y=x(C_1+C_2\ln x)$. On $x<0$, use $|x|$ and $\ln|x|$ and choose constants for that side separately.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**跟着推一遍**
+
+对 $x^2y''-xy'+y=0$，新方程为 $Y''-2Y'+Y=0$。特征方程为 $(r-1)^2=0$，所以 $Y=e^t(C_1+C_2t)$。在 $x>0$ 上得到 $y=x(C_1+C_2\ln x)$。在 $x<0$ 上使用 $|x|$ 与 $\ln|x|$，并为该侧另外选择常数。
+
+</details>
+
+<!-- site:block check -->
+
+#### Quick check
+
+Solve $x^2y''+xy'-4y=0$ on $x>0$.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**随读自检**
+
+在 $x>0$ 上解 $x^2y''+xy'-4y=0$。
+
+</details>
+
+<details class="lesson-answer">
+<summary>Show solution / 查看解析</summary>
+
+The transformed equation is $Y''-4Y=0$, whose roots are $2$ and $-2$. Thus $y=C_1x^2+C_2x^{-2}$ on the specified interval.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+变换后为 $Y''-4Y=0$，根为 $2$ 和 $-2$。所以在指定区间上 $y=C_1x^2+C_2x^{-2}$。
+
+</details>
+
+</details>
+
+
+<a id="section-6-7"></a>
+
+## 6.7 Applications of Differential Equations / 微分方程的应用
+
+<a id="ode-curve-models"></a>
+
+### Modeling geometric conditions / 从几何条件建立方程
+
+<!-- site:lesson {"id":"ode-curve-models","status":"deep","phase":4,"prerequisites":["ode-model-introduction","ode-separation","derivative-tangent"]} -->
+
+<!-- site:block why -->
+
+#### Start here
+
+**You will be able to turn a geometric slope rule into an initial-value problem and verify that the curve fits the geometry.**
+
+At every point of an unknown curve, a tangent condition gives a relationship between coordinates and slope. A point on the curve supplies the initial value.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**先想一想**
+
+**学完后，你能把几何斜率规律写成初值问题，再检验所得曲线是否符合几何条件。**
+
+对未知曲线上的任一点，切线条件将坐标与斜率联系起来。曲线经过的一个点可用作初值。
+
+</details>
+
+<!-- site:block rule -->
+
+#### Definition or rule
+
+Take $(x,y(x))$ as a typical point and write the finite tangent slope as $y'$. Translate the geometric constraint into a relationship involving $x,y,y'$, then translate a specified point into $y(x_0)=y_0$. If using a slope quotient, check where its denominator vanishes and whether a vertical direction was excluded.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**定义与规则**
+
+以 $(x,y(x))$ 表示曲线上的一般点，有限的切线斜率记为 $y'$。把几何条件化成关于 $x,y,y'$ 的关系，再把给定点化为 $y(x_0)=y_0$。若用两个增量的比表示斜率，要检查分母在哪里为零，以及是否排除了竖直方向。
+
+</details>
+
+<!-- site:block steps -->
+
+#### Walkthrough
+
+Find a curve through $(1,2)$ whose tangent is parallel to the line joining the origin to the point of tangency. For $x>0$, that line has slope $y/x$, so $y'=y/x$. Separation on the branch through $(1,2)$ gives $\ln|y|=\ln x+C$, hence $y=Kx$ there. The initial point gives $K=2$. The tangent and radial line both have slope $2$, as required. The original slope quotient does not describe the equation at zero.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**跟着推一遍**
+
+求经过 $(1,2)$ 的曲线，使其切线平行于原点到切点的连线。在 $x>0$ 时，连线斜率为 $y/x$，所以 $y'=y/x$。在过 $(1,2)$ 的分支上分离变量得到 $\ln|y|=\ln x+C$，故该处 $y=Kx$。由给定点得 $K=2$。切线和径向连线的斜率均为 $2$，符合条件。原斜率分式不能用来描述零点处的方程。
+
+</details>
+
+<!-- site:block check -->
+
+#### Quick check
+
+At each point of a curve the tangent slope is twice the horizontal coordinate. Write the equation and find the curve through $(1,3)$.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**随读自检**
+
+一条曲线上每点的切线斜率都是横坐标的两倍。写出方程，求经过 $(1,3)$ 的曲线。
+
+</details>
+
+<details class="lesson-answer">
+<summary>Show solution / 查看解析</summary>
+
+The equation is $y'=2x$, so $y=x^2+C$. The condition $y(1)=3$ gives $C=2$, resulting in $y=x^2+2$.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+方程是 $y'=2x$，所以 $y=x^2+C$。由 $y(1)=3$ 得 $C=2$，因此 $y=x^2+2$。
+
+</details>
+
+</details>
+
+
+<a id="ode-balance-models"></a>
+
+### First-order balance models / 一阶收支平衡模型
+
+<!-- site:lesson {"id":"ode-balance-models","status":"deep","phase":4,"prerequisites":["ode-integrating-factor","ode-model-introduction"]} -->
+
+<!-- site:block why -->
+
+#### Start here
+
+**You will be able to build a balance equation from input and output rates, then predict its steady amount.**
+
+In a mixing tank, inflowing solution brings solute in while outflow carries some away. The outflow concentration follows the tank, so the amount already present affects the rate of change.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**先想一想**
+
+**学完后，你能根据流入和流出建立收支方程，并预测长期稳定的含量。**
+
+在混合罐里，流入液体带来溶质，流出液体带走一部分。流出浓度取决于罐内浓度，所以现有溶质量会影响变化率。
+
+</details>
+
+<!-- site:block rule -->
+
+#### Definition or rule
+
+Let $S(t)$ be solute mass. In a perfectly mixed tank of constant volume $V>0$ with equal inflow and outflow $q>0$, the outlet concentration is $S/V$. If inlet concentration $c_{\mathrm{in}}$ is constant, then
+$$
+S'=q c_{\mathrm{in}}-\frac{q}{V}S,\qquad
+S(t)=Vc_{\mathrm{in}}+[S(0)-Vc_{\mathrm{in}}]e^{-qt/V}.
+$$
+Volume per time times mass per volume yields mass per time. The constant solution is $Vc_{\mathrm{in}}$. Subtract it to get a homogeneous first-order equation for the deviation.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**定义与规则**
+
+令 $S(t)$ 为溶质质量。若罐内完全混合，体积恒为 $V>0$，流入和流出速率相同且为 $q>0$，则出口浓度为 $S/V$。若入口浓度 $c_{\mathrm{in}}$ 恒定，则
+$$
+S'=q c_{\mathrm{in}}-\frac{q}{V}S,\qquad
+S(t)=Vc_{\mathrm{in}}+[S(0)-Vc_{\mathrm{in}}]e^{-qt/V}.
+$$
+体积流率乘质量浓度，得到质量变化率。常值解是 $Vc_{\mathrm{in}}$。减去这个常值，就得到偏差的一阶齐次方程。
+
+</details>
+
+<!-- site:block steps -->
+
+#### Walkthrough
+
+Suppose $V=100$ liters, $q=5$ liters per minute, and $c_{\mathrm{in}}=2$ grams per liter. Starting with pure water gives $S(0)=0$. Solute enters at $10$ grams per minute, so $S'=10-S/20$. The solution is $S(t)=200(1-e^{-t/20})$ grams. Its initial derivative is $10$, and it eventually approaches $200$. If the two flow rates differ, the volume is time-dependent and the concentration denominator must change.
+<!-- site:component
+{"id":"mixing-tank-equilibrium","kind":"interactive-plot","mount":"after-current-paragraph","data":{"volume":100,"flow":5,"inletConcentration":2,"equilibriumMass":200,"timeDomain":[0,100],"initialMassChoices":[0,100,200,300],"initialMass":0,"solution":"200+(S0-200)*exp(-t/20)"},"behavior":["Use a keyboard-operable initial mass selector. Plot the trajectory and label the fixed equilibrium line, the initial point, axes and units.","Textually report whether the curve rises, falls or stays constant, and retain the selection when Chinese is expanded."],"a11y":{"en":"Initial masses below equilibrium rise, those above fall, and a start at equilibrium stays flat.","zh":"初始质量低于平衡值时上升，高于平衡值时下降，从平衡值出发则保持不变。"},"fallback":{"en":"Show the three representative initial masses 0, 200 and 300 with the same equilibrium line.","zh":"展示初始质量为 0、200、300 的三条曲线及同一平衡线。"}}
+-->
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**跟着推一遍**
+
+设 $V=100$ 升、$q=5$ 升每分钟、$c_{\mathrm{in}}=2$ 克每升。最初是纯水，因此 $S(0)=0$。溶质以 $10$ 克每分钟流入，故 $S'=10-S/20$。解为 $S(t)=200(1-e^{-t/20})$ 克。初始变化率为 $10$，长期趋近 $200$。若两侧流率不等，体积随时间变化，计算浓度时的分母必须随之改变。
+
+</details>
+
+<!-- site:block check -->
+
+#### Quick check
+
+In the same tank, suppose $S(0)=300$ grams. Is the initial derivative positive or negative? What is the limiting mass?
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**随读自检**
+
+同一个罐，若 $S(0)=300$ 克，初始导数为正还是为负？溶质质量趋向多少？
+
+</details>
+
+<details class="lesson-answer">
+<summary>Show solution / 查看解析</summary>
+
+Substituting gives $S'(0)=10-300/20=-5$, so the mass decreases. The exponential deviation vanishes as time grows, leaving $200$ grams.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+代入得 $S'(0)=10-300/20=-5$，所以质量下降。指数偏差随时间增长趋于零，质量趋于 $200$ 克。
+
+</details>
+
+</details>
+
+
+<a id="ode-oscillations"></a>
+
+### Free, damped, and forced oscillations / 自由振动、阻尼与强迫振动
+
+<!-- site:lesson {"id":"ode-oscillations","status":"deep","phase":4,"prerequisites":["ode-linear-models","ode-characteristic-roots","ode-undetermined-coefficients"]} -->
+
+<!-- site:block why -->
+
+#### Start here
+
+**You will be able to classify the free response of a spring and connect exact resonant forcing to the extra factor in a trial solution.**
+
+Pull a mass away from equilibrium and release it. Strong damping may bring it back without oscillation. With no damping, a periodic push at the natural frequency can make successive swings larger.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**先想一想**
+
+**学完后，你能给弹簧的自由响应分类，并说明精确共振为何会使试探解多一个因子。**
+
+将物体拉离平衡位置后释放。很强的阻尼可能使它不经振荡就回到平衡位置。若无阻尼，按固有频率周期施力可能使摆幅越来越大。
+
+</details>
+
+<!-- site:block rule -->
+
+#### Definition or rule
+
+For $mx''+cx'+kx=F(t)$ with $m,k>0$, the free equation sets $F=0$. For $c>0$, the sign of $c^2-4mk$ gives overdamping (positive), critical damping (zero), or underdamping (negative). For $c=0$, the natural angular frequency is $\omega_0=\sqrt{k/m}$. With no damping and exact forcing $F(t)=A\cos(\omega_0t)$,
+$$
+x_p(t)=\frac{A}{2m\omega_0}t\sin(\omega_0t).
+$$
+Since sine and cosine at $\omega_0$ already solve the free equation, start with a trial multiplied by $t$. Differentiating the displayed particular solution twice and adding $\omega_0^2 x_p$ leaves $A\cos(\omega_0t)/m$.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**定义与规则**
+
+对 $mx''+cx'+kx=F(t)$ 且 $m,k>0$，自由方程取 $F=0$。当 $c>0$ 时，$c^2-4mk$ 为正、零或负分别对应过阻尼、临界阻尼、欠阻尼。若 $c=0$，固有角频率为 $\omega_0=\sqrt{k/m}$。无阻尼且外力恰好为 $F(t)=A\cos(\omega_0t)$ 时，
+$$
+x_p(t)=\frac{A}{2m\omega_0}t\sin(\omega_0t).
+$$
+频率为 $\omega_0$ 的正弦和余弦已经是自由解，所以试探式多乘一个 $t$。对上面的特解求两次导数，再加 $\omega_0^2 x_p$，剩下 $A\cos(\omega_0t)/m$。
+
+</details>
+
+<!-- site:block steps -->
+
+#### Walkthrough
+
+Take $m=k=1$ and zero damping. With $F(t)=\cos t$ the equation is $x''+x=\cos t$. A particular solution is $x_p=t\sin t/2$. Its growth envelope is $t/2$ for positive time. Free terms $C_1\cos t+C_2\sin t$ stay bounded and cannot remove the long-term growth. If forcing is changed to $\cos(2t)$, the trial has no extra $t$ and gives the bounded particular solution $-\cos(2t)/3$.
+<!-- site:component
+{"id":"oscillation-resonant-response","kind":"interactive-plot","mount":"after-current-paragraph","data":{"timeDomain":[0,24],"m":1,"k":1,"c":0,"options":[{"frequency":1,"particular":"t*sin(t)/2","envelope":"t/2"},{"frequency":2,"particular":"-cos(2*t)/3","envelope":"1/3"}],"initialFrequency":1},"behavior":["Switch between the two forced particular solutions with fixed horizontal and vertical axes. Draw both positive and negative envelopes with dashed lines. Label curves as particular solutions rather than matched initial-value solutions.","Place a textual description next to the plot and make the frequency selector keyboard operable."],"a11y":{"en":"At natural frequency the envelope grows linearly; at frequency two the illustrated particular response stays bounded.","zh":"外力频率等于固有频率时包络线性增长；频率为二时，所示特解保持有界。"},"fallback":{"en":"Show two same-scale plots of the particular solutions with labeled envelopes.","zh":"用相同比例展示两个特解，并标出各自的包络。"}}
+-->
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**跟着推一遍**
+
+取 $m=k=1$ 且无阻尼。若 $F(t)=\cos t$，方程为 $x''+x=\cos t$。一个特解是 $x_p=t\sin t/2$，正时间的增长包络为 $t/2$。自由项 $C_1\cos t+C_2\sin t$ 保持有界，无法消除长期增长。若改用外力 $\cos(2t)$，试探式无需多乘 $t$，得到有界特解 $-\cos(2t)/3$。
+
+</details>
+
+<!-- site:block check -->
+
+#### Quick check
+
+For $m=1$, $k=4$, and $c=4$, classify the free response and give its repeated rate.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+**随读自检**
+
+取 $m=1$、$k=4$、$c=4$，判断自由响应的阻尼类型，并给出重根。
+
+</details>
+
+<details class="lesson-answer">
+<summary>Show solution / 查看解析</summary>
+
+The discriminant is $4^2-4(1)(4)=0$, so it is critically damped. The repeated root is $-2$ and the free solution has the form $(C_1+C_2t)e^{-2t}$.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+判别式为 $4^2-4(1)(4)=0$，所以是临界阻尼。重根为 $-2$，自由解形如 $(C_1+C_2t)e^{-2t}$。
+
+</details>
+
+</details>
+
