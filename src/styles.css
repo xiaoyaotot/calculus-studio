@@ -84,6 +84,7 @@ h1 .title-en {
   line-height: 1.2;
 }
 .brand-mark {
+  flex: none;
   display: grid;
   place-items: center;
   width: 2.38rem;
@@ -96,6 +97,8 @@ h1 .title-en {
   font-size: 1.62rem;
   line-height: 1;
 }
+.brand-copy { display: grid; gap: 0.22rem; }
+.brand-subtitle { color: var(--muted); font-size: 0.875rem; font-weight: 400; }
 .primary-nav { display: flex; gap: 0.3rem; align-items: center; }
 .primary-nav a {
   padding: 0.52rem 0.8rem;

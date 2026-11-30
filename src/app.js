@@ -23,6 +23,7 @@
   for (const task of course.tasks) tasksBySection.get(task.sectionNumber).push(task);
 
   const firstChapter = course.chapters[0];
+  // Keep the original key so the site rename can read existing study records.
   const storageKey = 'calculus-study-notebook/' + course.id + '/v1';
   const emptyRecord = { completed: false, needsReview: false, notes: '' };
   const validId = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/u;
