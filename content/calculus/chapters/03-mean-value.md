@@ -518,6 +518,8 @@ For $\ln(1+x)/x$ near zero, both pieces tend to zero and the denominator derivat
 
 At a finite approach point $a$, the proof assigns the common limiting value $0$ to each function at $a$. The extensions are continuous at that endpoint. Cauchy’s mean value theorem on the interval between $a$ and $x$ writes $f(x)/g(x)=f'(c)/g'(c)$ for some intermediate $c$. As $x$ approaches $a$, the point $c$ also approaches $a$. This is why the derivative comparison controls the result. A zero-over-zero limit at infinity can be reduced to a finite one-sided approach with the reciprocal input.
 
+What if the derivative quotient oscillates? Take $f(x)=x+x^2\sin(1/x)$ and $g(x)=x$ as $x\to0$. Then $f'(x)/g'(x)=1+2x\sin(1/x)-\cos(1/x)$. This equals $0$ for $1/x=2n\pi$ and $2$ for $1/x=(2n+1)\pi$. Both sequences of inputs approach zero. The original quotient simplifies to $1+x\sin(1/x)$. Its limit is $1$ because $|x\sin(1/x)|\le|x|$.
+
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
@@ -526,6 +528,8 @@ At a finite approach point $a$, the proof assigns the common limiting value $0$ 
 对零附近的 $\ln(1+x)/x$，两部分都趋于零，且分母导数为 $1$。导数的商为 $1/(1+x)$，趋于 $1$。核对这些条件后，得到原极限为 $1$。
 
 对有限趋近点 $a$，证明时给两函数在 $a$ 处都赋极限值 $0$，延拓后在端点连续。在 $a$ 与 $x$ 之间应用柯西中值定理，商恰能写成某一中间点 $c$ 的导数比 $f(x)/g(x)=f'(c)/g'(c)$。当 $x$ 靠近 $a$，$c$ 也靠近 $a$，导数的比较因而能决定结果。无穷远处的零比零型可通过输入取倒数，转为有限点的单侧趋近。
+
+导数之比振荡时怎么办？取 $f(x)=x+x^2\sin(1/x)$、$g(x)=x$，让 $x\to0$。此时 $f'(x)/g'(x)=1+2x\sin(1/x)-\cos(1/x)$。当 $1/x=2n\pi$ 时它等于 $0$，当 $1/x=(2n+1)\pi$ 时它等于 $2$，两列输入都趋于零。回到原来的商，$f(x)/g(x)=1+x\sin(1/x)$。由 $|x\sin(1/x)|\le |x|$，原商的极限仍是 $1$。
 
 </details>
 
@@ -1548,7 +1552,7 @@ No. The new endpoint gives $f(3)=18$, greater than the earlier peak value $2$. C
 
 **You will be able to distinguish bending from simply moving up or down.**
 
-A graph can be decreasing while its slope becomes less negative. Its direction of motion is downward, but its tangents are turning upward. Convexity records that bending rather than the sign of the first derivative.
+On the left half of $y=x^2$, move from $x=-2$ to $x=-1$. The height falls from $4$ to $1$. The slopes at the two points are $-4$ and $-2$. The curve is descending and getting less steep. Its convexity describes how the slope changes as you move right.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1557,7 +1561,7 @@ A graph can be decreasing while its slope becomes less negative. Its direction o
 
 **学完后，你能把曲线的弯曲方向与单纯的升降方向分开。**
 
-一条图线可以一直下降，斜率却越来越不负。它走向下方，切线方向却在向上转。凸性记录的是这种弯曲，而非一阶导数的符号。
+沿 $y=x^2$ 的左半边，从 $x=-2$ 走到 $x=-1$。高度由 $4$ 降到 $1$，两端的斜率分别是 $-4$ 和 $-2$。曲线向右走时一路下降，坡度却越来越平缓。观察斜率怎样变化，就能理解曲线朝哪个方向弯。
 
 </details>
 

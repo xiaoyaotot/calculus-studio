@@ -86,14 +86,26 @@ Over a short interval of duration $\Delta t$, approximate the rate by a sample $
 
 ##### Walkthrough
 
-Suppose $q(t)=2+t$ liters per minute for $0\le t\le2$. Two one-minute pieces with left readings give $2\cdot1+3\cdot1=5$ liters. Right readings give $3\cdot1+4\cdot1=7$ liters. Since the rate increases, these estimates bound the volume. Divide into $n$ equal pieces of width $2/n$. On each piece the right reading exceeds the left by $2/n$, so the two estimates differ by $n(2/n)^2=4/n$ liters. The gap shrinks as you refine the pieces.
+For $q(t)=2+t$ liters per minute on $0\le t\le2$, two one-minute pieces give a left estimate of $2+3=5$ liters and a right estimate of $3+4=7$ liters. The increasing rate puts the true volume between them.
+
+For $n$ equal pieces of width $2/n$, the left sample on piece $i$ occurs at $2(i-1)/n$. Using $0+1+\cdots+(n-1)=n(n-1)/2$ gives
+$$
+L_n=\frac{2}{n}\sum_{i=1}^{n}\left(2+\frac{2(i-1)}{n}\right)=6-\frac{2}{n}.
+$$
+Moving each sample to the right end raises its rate by $2/n$, so $R_n-L_n=n(2/n)^2=4/n$. Thus $R_n=6+2/n$. The two bounds squeeze the volume to $6$ liters.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **跟着推一遍**
 
-设 $0\le t\le2$ 时的流量为 $q(t)=2+t$ 升每分钟。分成两段，每段一分钟，取左端读数得 $2\cdot1+3\cdot1=5$ 升，取右端读数得 $3\cdot1+4\cdot1=7$ 升。速率递增，所以两种估计夹住实际体积。若等分成 $n$ 段，每段宽 $2/n$，每段右端读数比左端大 $2/n$，故两种估计相差 $n(2/n)^2=4/n$ 升。分得越细，差距就越小。
+在 $0\le t\le2$ 时，流量为 $q(t)=2+t$ 升每分钟。分成两个一分钟的时段，用左端读数估得 $2+3=5$ 升，用右端读数估得 $3+4=7$ 升。因为流量递增，真实体积被这两个数夹住。
+
+若分成 $n$ 个等长时段，每段宽 $2/n$，第 $i$ 段的左端时刻为 $2(i-1)/n$。用 $0+1+\cdots+(n-1)=n(n-1)/2$ 得
+$$
+L_n=\frac{2}{n}\sum_{i=1}^{n}\left(2+\frac{2(i-1)}{n}\right)=6-\frac{2}{n}.
+$$
+把取样点移到各段右端，流量读数都增加 $2/n$，所以 $R_n-L_n=n(2/n)^2=4/n$，即 $R_n=6+2/n$。左右两种估计都趋于 $6$，由夹逼可知实际流入了 $6$ 升。
 
 </details>
 
@@ -1823,7 +1835,7 @@ Two equally large strips at different depths feel different forces. A strip deep
 
 ##### Definition or rule
 
-For a liquid at rest with constant density $\rho$ and gravitational acceleration $g$, gauge pressure at depth $h$ below the surface is $p=\rho gh$. A horizontal strip at that depth has area $w(h)\,dh$. The fluid force due to gauge pressure on one side of the plate is
+For a liquid at rest with constant density $\rho$ and gravitational acceleration $g$, gauge pressure at depth $h$ below the surface is $p=\rho gh$. On a **vertical** plate, let $w(h)$ be its horizontal width at depth $h$. A narrow strip of thickness $dh$ then has area element $dA=w(h)\,dh$. Multiplying pressure by this area and adding the strips gives the fluid force due to gauge pressure on one side of the plate,
 $$
 F=\int_{h_1}^{h_2}\rho gh\,w(h)\,dh.
 $$
@@ -1834,7 +1846,7 @@ Depth is measured downward from the liquid surface. Pressure is force per area. 
 
 **定义与规则**
 
-若液体静止，密度 $\rho$ 与重力加速度 $g$ 恒定，从液面向下深度 $h$ 处的表压为 $p=\rho gh$。该深度的水平薄条面积是 $w(h)\,dh$。薄板一侧由液体表压产生的压力为
+若液体静止，密度 $\rho$ 与重力加速度 $g$ 恒定，液面下深度 $h$ 处的表压为 $p=\rho gh$。对一块**竖直**薄板，记 $w(h)$ 为板在深度 $h$ 处的水平宽度。取厚度 $dh$ 的水平薄条，面积微元为 $dA=w(h)\,dh$。将压强乘以薄条面积，再沿深度累加，得到液体表压在板一侧产生的总压力
 $$
 F=\int_{h_1}^{h_2}\rho gh\,w(h)\,dh.
 $$

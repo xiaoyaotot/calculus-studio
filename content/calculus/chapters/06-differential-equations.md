@@ -259,7 +259,7 @@ For $y'=g(x)h(y)$, test constant $y=c$ whenever $h(c)=0$. On a branch where $h(y
 $$
 \int\frac{dy}{h(y)}=\int g(x)\,dx+C.
 $$
-After solving, check the branch and the interval. Under a uniqueness hypothesis, a solution through an equilibrium stays there. Without uniqueness, nonconstant branches may need to be joined to equilibrium pieces and checked directly.
+Check each branch in the original equation on its stated interval. Where an initial-value problem has a unique solution, initial data on an equilibrium give the constant solution. Without uniqueness a solution can wait there and then leave. For example, $y'=2\sqrt{y}$, $y(0)=0$, admits $y\equiv0$. For any $a\ge0$ it also admits $y=0$ up to $x=a$ and $y=(x-a)^2$ thereafter. For $x>a$, both sides equal $2(x-a)$. At the join both one-sided derivatives and the right side equal zero. Separating by dividing by $\sqrt{y}$ is valid only along the positive portion.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -270,7 +270,7 @@ After solving, check the branch and the interval. Under a uniqueness hypothesis,
 $$
 \int\frac{dy}{h(y)}=\int g(x)\,dx+C.
 $$
-化出解后检查分支和区间。若满足唯一性条件，经过平衡值的解会一直停在那里。若没有唯一性，可能要把非常值分支和平衡段拼接后直接检验。
+求出分支后，在所取区间上代回原方程检验。若初值问题的解唯一，从平衡值出发便只能得到常值解。解不唯一时，也可能先停在平衡值，后来才离开。例如 $y'=2\sqrt{y}$、$y(0)=0$ 有恒零解。对任意 $a\ge0$，还可以在 $x\le a$ 时取 $y=0$，在 $x>a$ 时取 $y=(x-a)^2$。在后一段上，方程两边都等于 $2(x-a)$。拼接点两侧的导数以及方程右端都等于零。因此这一整条曲线也满足初值问题，而除以 $\sqrt{y}$ 的计算只适用于它取正值的部分。
 
 </details>
 
@@ -517,7 +517,7 @@ The equation is $u'=2+u$. The constant solution is $u=-2$, which gives $y=-2x-5$
 
 **You will be able to derive an integrating factor and use it to solve a first-order linear initial-value problem.**
 
-The sum of a derivative and a multiple of the original function resembles the derivative of a product. An integrating factor makes that resemblance exact.
+In $y'+2y$, try to recognize the two terms in a product derivative. Multiplying by $\mu(x)$ gives $\mu y'+2\mu y$. Compare this with $(\mu y)'=\mu y'+\mu' y$. Choosing $\mu'=2\mu$ makes the two expressions equal and allows one integration.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -526,7 +526,7 @@ The sum of a derivative and a multiple of the original function resembles the de
 
 **学完后，你能推出积分因子，并用它解一阶线性初值问题。**
 
-一个导数加上原函数的若干倍，看起来像乘积的导数。积分因子使这种相似成为精确的等式。
+看 $y'+2y$，能不能把这两项合成一个乘积的导数？同乘 $\mu(x)$ 后得到 $\mu y'+2\mu y$。展开乘积的导数，有 $(\mu y)'=\mu y'+\mu' y$。只要选取满足 $\mu'=2\mu$ 的非零函数 $\mu$，两式就逐项相等，下一步就能直接积分。
 
 </details>
 

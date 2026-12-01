@@ -53,7 +53,7 @@
 
 **You will be able to read an average rate and explain what changes when the time interval shrinks.**
 
-A position reading of $4$ meters at time $2$ seconds tells you where the object is, not how fast it is moving. To estimate speed there, take another reading nearby and divide the change in position by the elapsed time. The closer reading changes the measurement interval, not the time at which you want the answer.
+A position of $4$ meters at $t=2$ seconds locates the object. To estimate its velocity, take a second position reading and divide the signed displacement by the time interval. A negative result means motion in the direction of decreasing position. The magnitude of instantaneous velocity is the speed.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -62,7 +62,7 @@ A position reading of $4$ meters at time $2$ seconds tells you where the object 
 
 **学完后，你能读懂平均变化率，并解释缩短时间间隔后发生了什么。**
 
-在 $2$ 秒时读到位置为 $4$ 米，只告诉你物体在哪里。要估计它在那时的速度，再取一个附近时刻的读数，用位置变化除以时间变化。把读数取近些，改变的是测量间隔，目标仍是同一个时刻。
+在 $t=2$ 秒时读到位置为 $4$ 米，确定了物体此时的位置。要估计它的速度，再读一次附近时刻的位置，用带符号的位移除以时间间隔。所得速度为负时，表示物体向坐标减小的方向运动。瞬时速度的绝对值就是速率。
 
 </details>
 
@@ -782,7 +782,7 @@ If $g$ is differentiable at $x$ and $f$ is differentiable at $g(x)$, then
 $$
 (f\circ g)'(x)=f'(g(x))g'(x).
 $$
-Differentiate the outer rule at the current inner value. Then multiply by the rate of that inner value. If $g'(x)=0$, the result can be zero even when the outer slope is nonzero.
+Evaluate the outer derivative at the current inner value, then multiply by the inner derivative. If $g'(x)=0$ and $f$ is differentiable at $g(x)$, the product is zero for every possible outer slope.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -793,7 +793,7 @@ Differentiate the outer rule at the current inner value. Then multiply by the ra
 $$
 (f\circ g)'(x)=f'(g(x))g'(x).
 $$
-先在当前内层值处计算外层导数，再乘内层的变化率。若 $g'(x)=0$，即便外层斜率非零，复合导数也可能为零。
+先把当前内层值代入外层导函数，再乘内层导数。只要外层在该处可导，$g'(x)=0$ 就使这个乘积等于零。
 
 </details>
 
@@ -2369,12 +2369,16 @@ $$
 
 Use $f(x)=\sqrt x$, $a=4$ and $h=0.04$. Because $f'(4)=1/4$, the estimated change is $0.01$, giving $2.01$. To check the direction, square this positive estimate: $2.01^2=4.0401>4.04$, so it is an overestimate. Its absolute error equals $0.0001/(2.01+\sqrt{4.04})$, by the difference-of-squares identity.
 
+Since $\sqrt{4.04}>2$, the denominator in this error is greater than $4$. Thus $0<2.01-\sqrt{4.04}<0.000025$. This gives a numerical error bound using only the square of the estimate.
+
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **跟着推一遍**
 
 取 $f(x)=\sqrt x$、$a=4$、$h=0.04$。由 $f'(4)=1/4$，估计变化为 $0.01$，得到 $2.01$。判断方向时，把这个正估计值平方：$2.01^2=4.0401>4.04$，所以偏高。利用平方差恒等式，绝对误差等于 $0.0001/(2.01+\sqrt{4.04})$。
+
+因为 $\sqrt{4.04}>2$，上式的分母大于 $4$，所以 $0<2.01-\sqrt{4.04}<0.000025$。只给估计值做一次平方，就同时确定了误差方向和大小上界。
 
 </details>
 

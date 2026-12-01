@@ -191,10 +191,11 @@ function parseChapter(source, chapter, file) {
   return tasks;
 }
 
-const [metadata, outline, chapterFiles] = await Promise.all([
+const [metadata, outline, chapterFiles, resourceSource] = await Promise.all([
   readFile(new URL('course.json', content), 'utf8'),
   readFile(new URL('outline.md', content), 'utf8'),
   readdir(new URL('chapters/', content)),
+  readFile(new URL('resources.json', content), 'utf8'),
 ]);
 
 const chapters = parseOutline(outline);
@@ -221,7 +222,27 @@ for (const task of tasks) {
     }
   }
 }
-const course = { ...JSON.parse(metadata), chapters, tasks: tasks.map(({ lecture, ...task }) => task) };
+const resources = JSON.parse(resourceSource);
+const resourceScopes = new Set(['course', ...chapters.map((chapter) => chapter.number)]);
+const resourceUrls = new Set();
+for (const [scope, items] of Object.entries(resources)) {
+  if (!resourceScopes.has(scope) || !Array.isArray(items)) throw new Error('Invalid resource group: ' + scope);
+  for (const item of items) {
+    if (!['title', 'source', 'format', 'language', 'note', 'url'].every((key) => typeof item[key] === 'string' && item[key].trim())) {
+      throw new Error('Missing learning resource information in ' + scope);
+    }
+    const url = new URL(item.url);
+    if (url.protocol !== 'https:' || url.username || url.password || resourceUrls.has(url.href)) {
+      throw new Error('Invalid or duplicate learning resource URL: ' + item.url);
+    }
+    resourceUrls.add(url.href);
+    if (item.topics !== undefined && (!Array.isArray(item.topics) ||
+        item.topics.some((id) => tasksById.get(id)?.sectionNumber.split('.')[0] !== scope))) {
+      throw new Error('Invalid learning resource topic for ' + item.title);
+    }
+  }
+}
+const course = { ...JSON.parse(metadata), chapters, resources, tasks: tasks.map(({ lecture, ...task }) => task) };
 const serialize = (value) => JSON.stringify(value).replaceAll('\u2028', '\\u2028').replaceAll('\u2029', '\\u2029');
 await Promise.all(['math/', 'lectures/'].map((folder) => mkdir(new URL(folder, output), { recursive: true })));
 const katexDist = new URL('../node_modules/katex/dist/', import.meta.url);

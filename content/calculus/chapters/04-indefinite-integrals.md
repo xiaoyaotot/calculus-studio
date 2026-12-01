@@ -88,7 +88,7 @@ Why does one constant describe **every** answer? If $F$ and $G$ are antiderivati
 $$
 H(b)-H(a)=H'(c)(b-a)=0.
 $$
-So $H$ is constant on the interior, and continuity extends that value to any included endpoint. If the domain has disconnected intervals, this argument works on each interval separately. For $f(x)=1/x$, the constants can therefore be different on $x<0$ and $x>0$.
+Thus $H$ is constant on the interior. Continuity extends the same value to each included endpoint. To see why the interval matters, take $f(x)=1/x$ with $F(1)=0$. On $x>0$ we get $F(x)=\ln x$. On $x<0$, every $F(x)=\ln(-x)+K$ also has derivative $1/x$. The initial condition at $1$ leaves $K$ entirely free, since the domain has a gap at $0$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -99,7 +99,7 @@ So $H$ is constant on the interior, and continuity extends that value to any inc
 $$
 H(b)-H(a)=H'(c)(b-a)=0.
 $$
-因此 $H$ 在区间内部为常数，若区间包含端点，由连续性，端点处也取同一常值。如果定义域分成不相连的区间，这段推理要在每个区间分别使用。例如 $f(x)=1/x$ 在 $x<0$ 与 $x>0$ 上的原函数可以取不同的常数。
+因此 $H$ 在区间内部为常数，连续性把这个常值延伸到区间包含的端点。区间为什么重要？取 $f(x)=1/x$，并给定 $F(1)=0$。在 $x>0$ 上得到 $F(x)=\ln x$。在 $x<0$ 上，任意 $F(x)=\ln(-x)+K$ 的导数也都等于 $1/x$。定义域在 $0$ 处断开，因此给在 $1$ 处的初值无法确定负半轴上的常数 $K$。
 
 </details>
 
@@ -715,7 +715,7 @@ Take $a>0$ and use a branch on which the substitution is invertible.
 - For $\sqrt{a^2+x^2}$ on $\mathbb R$, use $x=a\tan t$ on that same open interval. The radical becomes $a\sec t$.
 - For $\sqrt{x^2-a^2}$ on $x>a$ or $x<-a$, use $x=a\sec t$ or $x=-a\sec t$, respectively, with $0<t<\pi/2$. The radical is $a\tan t$ on either branch.
 
-In every case $\sqrt{q^2}=|q|$. The branch choice supplies the sign needed to simplify that absolute value.
+In each case $\sqrt{q^2}=|q|$. For example, at $x=-2a$ use the negative branch $x=-a\sec t$, so $t=\pi/3$. The radical is $a\tan t=\sqrt{3}\,a>0$. The minus sign enters through the differential $dx=-a\sec t\tan t\,dt$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -728,7 +728,7 @@ In every case $\sqrt{q^2}=|q|$. The branch choice supplies the sign needed to si
 - 对 $\mathbb R$ 上的 $\sqrt{a^2+x^2}$，在同一个开区间上取 $x=a\tan t$。根式化为 $a\sec t$。
 - 对 $x>a$ 或 $x<-a$ 上的 $\sqrt{x^2-a^2}$，分别令 $x=a\sec t$ 或 $x=-a\sec t$，都取 $0<t<\pi/2$。两个分支上的根式都化为 $a\tan t$。
 
-三种情形都要用到 $\sqrt{q^2}=|q|$。选定分支之后，才能依该分支的符号化简绝对值。
+三种情形都用到了 $\sqrt{q^2}=|q|$。例如，当 $x=-2a$ 时，选负分支 $x=-a\sec t$，得到 $t=\pi/3$。根式取值 $a\tan t=\sqrt{3}\,a>0$。换元的负号出现在微分 $dx=-a\sec t\tan t\,dt$ 中。
 
 </details>
 

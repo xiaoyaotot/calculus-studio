@@ -1,0 +1,140 @@
+{
+  "course": [
+    {
+      "title": "微积分公开课",
+      "source": "臺大開放式課程",
+      "language": "中文",
+      "format": "课程视频",
+      "note": "按主题选看函数、极限、微分与积分的课堂录像。",
+      "url": "https://ocw.aca.ntu.edu.tw/courses/100S111"
+    },
+    {
+      "title": "单变量微积分 · 18.01SC",
+      "source": "MIT OpenCourseWare",
+      "language": "英文",
+      "format": "课程与习题",
+      "note": "按单元查课堂视频、例题和附解答的作业。",
+      "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/"
+    }
+  ],
+  "1": [
+    {
+      "title": "从左边和右边趋近",
+      "source": "臺大開放式課程",
+      "language": "中文",
+      "format": "课堂视频",
+      "note": "选看这一讲的左右极限部分，对照两种趋近方向。",
+      "url": "https://ocw.aca.ntu.edu.tw/courses/104S115/21",
+      "topics": ["limit-one-sided"]
+    },
+    {
+      "title": "用图像与数表判断极限",
+      "source": "OpenStax",
+      "language": "英文",
+      "format": "讲义与练习",
+      "note": "找到 One-Sided Limits，分别读出两侧极限，再判断双侧极限。",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-2-the-limit-of-a-function",
+      "topics": ["limit-one-sided", "limit-at-point-definition"]
+    }
+  ],
+  "2": [
+    {
+      "title": "导数的几何直觉",
+      "source": "3Blue1Brown",
+      "language": "英文",
+      "format": "动画讲解",
+      "note": "沿着割线到切线的变化，理解瞬时变化率。",
+      "url": "https://www.3blue1brown.com/lessons/derivatives/",
+      "topics": ["derivative-rate", "derivative-definition", "derivative-tangent"]
+    },
+    {
+      "title": "反函数与复合函数求导",
+      "source": "臺大開放式課程",
+      "language": "中文",
+      "format": "课堂视频",
+      "note": "跟着推导反函数求导公式和链式法则。",
+      "url": "https://ocw.aca.ntu.edu.tw/courses/104S115/27",
+      "topics": ["derivative-inverse", "derivative-chain-rule"]
+    }
+  ],
+  "3": [
+    {
+      "title": "罗尔定理与拉格朗日中值定理",
+      "source": "OpenStax",
+      "language": "英文",
+      "format": "讲义与练习",
+      "note": "对照两条定理的条件，在图上找与割线平行的切线。",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-4-the-mean-value-theorem",
+      "topics": ["mvt-rolle", "mvt-lagrange"]
+    },
+    {
+      "title": "泰勒多项式怎样逼近函数",
+      "source": "臺大開放式課程",
+      "language": "中文",
+      "format": "课堂视频",
+      "note": "观察多项式怎样在展开点逐阶匹配函数的导数。",
+      "url": "https://ocw.aca.ntu.edu.tw/courses/104S115/31",
+      "topics": ["taylor-peano", "taylor-common-expansions"]
+    }
+  ],
+  "4": [
+    {
+      "title": "原函数、分部积分与换元",
+      "source": "臺大開放式課程",
+      "language": "中文",
+      "format": "课堂视频",
+      "note": "从原函数的角度看两种常用积分方法。",
+      "url": "https://ocw.aca.ntu.edu.tw/courses/104S115/44",
+      "topics": ["integral-antiderivative", "integral-first-substitution", "integral-by-parts"]
+    },
+    {
+      "title": "分部积分练习",
+      "source": "Paul’s Online Math Notes",
+      "language": "英文",
+      "format": "习题与解析",
+      "note": "先自行选择分部积分的两个因子，再点开对应题目的 Solution 核对。",
+      "url": "https://tutorial.math.lamar.edu/Problems/CalcII/IntegrationByParts.aspx",
+      "topics": ["integral-by-parts"]
+    }
+  ],
+  "5": [
+    {
+      "title": "黎曼和与达布积分",
+      "source": "臺大開放式課程",
+      "language": "中文",
+      "format": "课堂视频",
+      "note": "进一步看区间分割怎样把黎曼和与达布积分联系起来。",
+      "url": "https://ocw.aca.ntu.edu.tw/courses/104S115/46",
+      "topics": ["definite-integral-riemann", "definite-integral-integrability"]
+    },
+    {
+      "title": "微积分基本定理的两部分",
+      "source": "OpenStax",
+      "language": "英文",
+      "format": "讲义与练习",
+      "note": "从累积函数的导数，读到用原函数计算定积分。",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus",
+      "topics": ["ftc-accumulation", "ftc-variable-endpoints", "ftc-evaluation"]
+    }
+  ],
+  "6": [
+    {
+      "title": "从摆的运动认识微分方程",
+      "source": "3Blue1Brown",
+      "language": "英文",
+      "format": "动画讲解",
+      "note": "通过单摆的运动，观察微分方程、初始状态与解轨迹的关系。",
+      "url": "https://www.3blue1brown.com/lessons/differential-equations/",
+      "topics": ["ode-model-introduction", "ode-oscillations"]
+    },
+    {
+      "title": "可分离变量方程",
+      "source": "OpenStax",
+      "language": "英文",
+      "format": "讲义与练习",
+      "note": "辨认可分离的方程，求出通解，再用初值确定常数。",
+      "url": "https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations",
+      "topics": ["ode-separation"]
+    }
+  ]
+}

@@ -1335,14 +1335,14 @@ The sine graph contains many pairs of equal values. One pair alone cannot tell y
 
 ##### Definition or rule
 
-For a function on $\mathbb R$, a positive number $T$ is a period if $f(x+T)=f(x)$ for every $x$. If the set of positive periods has a smallest element, it is the fundamental period. A constant function has every positive number as a period and therefore no fundamental period.
+For a function on $\mathbb R$, a positive number $T$ is a period if $f(x+T)=f(x)$ for every $x$. On a smaller domain $D$, the shift must preserve the domain as well, meaning $x\in D$ exactly when $x+T\in D$. For example, a shift by $\pi$ carries the excluded points of $\tan x$ onto the same set of excluded points and preserves every defined value. The smallest positive period, when it exists, is the fundamental period. Every positive shift is a period of a constant function on $\mathbb R$, so there is no smallest one.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **定义与规则**
 
-对定义在 $\mathbb R$ 上的函数，若对任意 $x$ 都有 $f(x+T)=f(x)$，正数 $T$ 就是一个周期。如果所有正周期中有最小的，它叫作最小正周期。常函数的任意正数都是周期，所以没有最小正周期。
+对定义在 $\mathbb R$ 上的函数，若对每个 $x$ 都有 $f(x+T)=f(x)$，则正数 $T$ 是一个周期。若定义域是较小的集合 $D$，平移还要使定义域与原来重合，即 $x\in D$ 当且仅当 $x+T\in D$。例如，平移 $\pi$ 后，$\tan x$ 无定义的点仍重合，有定义处的函数值也逐点重合。所有正周期中最小的叫作最小正周期。定义在 $\mathbb R$ 上的常函数以任意正数为周期，因此没有最小正周期。
 
 </details>
 
@@ -3219,6 +3219,8 @@ To make this less than $\varepsilon$, it is enough to require $|x-2|<\varepsilon
 
 **Then prove it going forward.** Given any $\varepsilon>0$, choose $\delta=\varepsilon/3$. Take an arbitrary $x$ satisfying $0<|x-2|<\delta$. Substituting the bound gives $|f(x)-7|=3|x-2|<3\delta=\varepsilon$. The argument did not depend on which allowed $x$ you picked, so it establishes the limit.
 
+**Try a radius when the slope varies.** To prove $x^2\to4$ as $x\to2$, factor the error as $|x-2||x+2|$. First ask for $|x-2|<1$. This puts $x$ between $1$ and $3$, so $|x+2|<5$. Now choose $\delta=\min\{1,\varepsilon/5\}$. Every $0<|x-2|<\delta$ satisfies both restrictions, giving $|x^2-4|<5\delta\le\varepsilon$.
+
 <!-- site:component
 {"id":"epsilon-delta-window","kind":"interactive-plot","mount":"after-current-paragraph","data":{"function":"y=3x+1","a":2,"L":7,"epsilonOptions":[0.3,0.6,1.2],"initialEpsilon":0.6,"delta":"epsilon/3"},"behavior":["Draw x=a±delta and y=L±epsilon using different labeled styles.","Mark x=a as excluded from the domain under test, without implying the original function is undefined there.","Read out epsilon and delta with the same precision in both languages."],"a11y":{"en":"The input strip of radius delta maps into the output band of radius epsilon. The center is excluded from the test.","zh":"半径为 delta 的输入带映入半径为 epsilon 的输出带。检验时排除中心点。"},"fallback":"A paired annotated graph, or three shared rows using (epsilon,delta)=(0.3,0.1),(0.6,0.2),(1.2,0.4)."}
 -->
@@ -3235,6 +3237,8 @@ $$
 为了使误差小于 $\varepsilon$，只需令 $|x-2|<\varepsilon/3$。取 $\varepsilon=0.3$ 时，这意味着 $\delta=0.1$。
 
 **再沿正方向证明。** 给定任意 $\varepsilon>0$，取 $\delta=\varepsilon/3$。任取满足 $0<|x-2|<\delta$ 的 $x$，代入这个界，就有 $|f(x)-7|=3|x-2|<3\delta=\varepsilon$。上述推理与选的是哪一个符合条件的 $x$ 无关，因此证明了极限。
+
+**斜率变化时，怎么选半径？** 要证明 $x\to2$ 时 $x^2\to4$，先把误差写成 $|x-2||x+2|$。先要求 $|x-2|<1$，就有 $1<x<3$，于是第二个因子 $|x+2|<5$。再取 $\delta=\min\{1,\varepsilon/5\}$。任意满足 $0<|x-2|<\delta$ 的输入都同时满足这两个限制，因此 $|x^2-4|<5\delta\le\varepsilon$。
 
 </details>
 

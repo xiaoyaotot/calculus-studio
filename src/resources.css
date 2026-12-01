@@ -1,0 +1,39 @@
+.learning-resources {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+}
+
+.learning-resources > summary {
+  padding: 0.8rem 1rem;
+  font-weight: 650;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.learning-resources > summary::marker { color: var(--accent); }
+.learning-resources[open] > summary { border-bottom: 1px solid var(--border); }
+.learning-resources .resource-count { margin-inline-start: 0.65rem; color: var(--muted); font-size: 0.84rem; font-weight: 400; }
+.learning-resources ul { list-style: none; margin: 0; padding: 0.15rem 1rem; }
+.learning-resources li + li { border-top: 1px solid var(--border); }
+.learning-resources li { margin: 0; }
+
+.learning-resources li > a {
+  position: relative;
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.65rem 1.4rem 0.65rem 0;
+  text-decoration: none;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+.learning-resources a:hover strong,
+.learning-resources a:focus-visible strong { text-decoration: underline; }
+.resource-meta { color: var(--muted); font-size: 0.84rem; }
+.resource-note { color: var(--text); font-size: 0.94rem; }
+.resource-external { position: absolute; top: 0.65rem; right: 0; }
+.resource-link-hint { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.outline-body .learning-resources { margin-block: 0.65rem; }
+.lecture .learning-resources { margin-block-start: 1rem; }
