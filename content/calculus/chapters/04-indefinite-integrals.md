@@ -7,20 +7,20 @@
 - **4.1 Concepts and Properties of Indefinite Integrals / 不定积分的概念与性质**
   - [Antiderivatives and the constant of integration / 原函数与积分常数](#integral-antiderivative)
   - [Basic power, exponential, and trigonometric integrals / 幂、指数与三角函数的基本积分](#integral-basic-formulas)
-  - [Inverse trigonometric integral forms / 反三角函数型积分](#integral-inverse-trig-forms)
+  - [Integrals involving inverse trigonometric functions as antiderivatives / 反三角函数型积分](#integral-inverse-trig-forms)
   - [Linearity of indefinite integration / 不定积分的线性](#integral-linearity)
 - **4.2 Integration by Substitution / 换元积分法**
-  - [Integration by the first substitution / 第一类换元法](#integral-first-substitution)
-  - [Integration by the second substitution / 第二类换元法](#integral-second-substitution)
+  - [Integration by substitution with $u=g(x)$ / 第一类换元法](#integral-first-substitution)
+  - [Integration by substitution with $x=\phi(t)$ / 第二类换元法](#integral-second-substitution)
   - [Trigonometric substitutions for radicals / 根式的三角换元](#integral-trigonometric-substitution)
 - **4.3 Integration by Parts / 分部积分法**
   - [Integration by parts / 分部积分法](#integral-by-parts)
   - [Repeated and cyclic integration by parts / 反复与循环分部积分](#integral-parts-recurrence)
 - **4.4 Integration of Rational Functions / 有理函数及其不定积分**
   - [Rational functions and partial fractions / 有理函数与部分分式](#rational-partial-fractions)
-  - [Integrating the partial fractions / 逐项积分部分分式](#rational-integrate-fractions)
-  - [Reduction for repeated quadratic denominators / 重二次分母的降幂公式](#rational-quadratic-reduction)
-  - [Rationalizing trigonometric integrands / 三角有理式的有理化](#rational-tangent-half-angle)
+  - [Term-by-term integration of partial fractions / 逐项积分部分分式](#rational-integrate-fractions)
+  - [A reduction formula for powers of a quadratic denominator / 重二次分母的降幂公式](#rational-quadratic-reduction)
+  - [The tangent half-angle substitution for rational trigonometric integrands / 三角有理式的有理化](#rational-tangent-half-angle)
   - [Antiderivatives beyond elementary functions / 不能用初等函数表示的原函数](#integral-nonelementary)
 
 <a id="section-4-1"></a>
@@ -30,7 +30,7 @@
 
 <a id="section-4-1-1"></a>
 
-### 4.1.1 Antiderivatives and Indefinite Integrals / 不定积分的定义
+### 4.1.1 Antiderivatives and the Indefinite Integral / 原函数与不定积分的定义
 
 <a id="integral-antiderivative"></a>
 
@@ -265,7 +265,7 @@ The exponent is $-2$, so raising it gives $-1$. The power rule gives $-x^{-1}+C$
 
 <a id="integral-inverse-trig-forms"></a>
 
-#### Inverse trigonometric integral forms / 反三角函数型积分
+#### Integrals involving inverse trigonometric functions as antiderivatives / 反三角函数型积分
 
 <!-- site:lesson {"id":"integral-inverse-trig-forms","status":"deep","phase":3,"prerequisites":["integral-basic-formulas","derivative-basic-formulas"]} -->
 
@@ -297,7 +297,7 @@ $$
 \int\frac{dx}{a^2+x^2}=\frac{1}{a}\arctan\!\left(\frac{x}{a}\right)+C,\qquad
 \int\frac{dx}{\sqrt{a^2-x^2}}=\arcsin\!\left(\frac{x}{a}\right)+C\quad (|x|<a).
 $$
-In the second derivative check, $\sqrt{1-(x/a)^2}=\sqrt{a^2-x^2}/a$ because $a>0$. The factor $1/a$ from the inner derivative cancels.
+When verifying the second antiderivative by differentiation, $\sqrt{1-(x/a)^2}=\sqrt{a^2-x^2}/a$ because $a>0$. The factor $1/a$ from the inner derivative cancels.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -360,7 +360,7 @@ The denominator has the square-root form with $a=3$. The result is $\arcsin(x/3)
 
 <a id="section-4-1-3"></a>
 
-### 4.1.3 Operation Rules of Indefinite Integrals / 不定积分的运算法则
+### 4.1.3 Linearity of the Indefinite Integral / 不定积分的运算法则
 
 <a id="integral-linearity"></a>
 
@@ -462,11 +462,11 @@ The result is $2e^x+3\cos x+C$. Since $(\cos x)'=-\sin x$, the positive coeffici
 
 <a id="section-4-2-1"></a>
 
-### 4.2.1 Integration by the First Substitution / 第一类换元法
+### 4.2.1 Integration by Substitution: $u=g(x)$ / 第一类换元法
 
 <a id="integral-first-substitution"></a>
 
-#### Integration by the first substitution / 第一类换元法
+#### Integration by substitution with $u=g(x)$ / 第一类换元法
 
 <!-- site:lesson {"id":"integral-first-substitution","status":"deep","phase":3,"prerequisites":["integral-linearity","derivative-chain-rule"]} -->
 
@@ -571,11 +571,11 @@ For $u=1+x^2$, we have $x\,dx=du/2$. Thus use $1/2$ outside the integral and obt
 
 <a id="section-4-2-2"></a>
 
-### 4.2.2 Integration by the Second Substitution / 第二类换元法
+### 4.2.2 Integration by Substitution: $x=\phi(t)$ / 第二类换元法
 
 <a id="integral-second-substitution"></a>
 
-#### Integration by the second substitution / 第二类换元法
+#### Integration by substitution with $x=\phi(t)$ / 第二类换元法
 
 <!-- site:lesson {"id":"integral-second-substitution","status":"deep","phase":3,"prerequisites":["integral-first-substitution","function-inverse"]} -->
 
@@ -654,7 +654,7 @@ $$
 
 ##### Quick check
 
-If you instead choose $x=t^2$ with $t<0$, what expressions replace $\sqrt{x}$ and $dx$? What is the inverse in that branch?
+If you instead choose $x=t^2$ with $t<0$, what expressions replace $\sqrt{x}$ and $dx$? What is the inverse substitution on that branch?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -968,7 +968,7 @@ $$
 
 #### Quick check
 
-Use the recurrence, with just two substitutions, to obtain an antiderivative of $x^2 e^x$.
+Apply the reduction formula twice to obtain an antiderivative of $x^2 e^x$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1001,7 +1001,7 @@ The base case gives $I_1=xe^x-e^x$. Then $I_2=x^2e^x-2I_1=e^x(x^2-2x+2)$. Add $C
 
 <a id="section-4-4-1"></a>
 
-### 4.4.1 Rational Functions and Partial Functions / 有理函数的预备知识
+### 4.4.1 Rational Functions and Partial Fractions / 有理函数与部分分式
 
 <a id="rational-partial-fractions"></a>
 
@@ -1032,14 +1032,14 @@ One large denominator can hide several simpler ones. If you can recombine fracti
 
 ##### Definition or rule
 
-For $P(x)/Q(x)$ with real polynomials, first use polynomial division when $\deg P\ge\deg Q$. The remainder is a proper rational fraction. Factor its denominator over the reals. For each linear factor $(x-r)^m$, include one term $A_k/(x-r)^k$ for every $k=1,\ldots,m$. For each irreducible quadratic factor $Q_2(x)^m$, include one term $(B_kx+C_k)/Q_2(x)^k$ for every $k=1,\ldots,m$. Multiply by the common denominator to get a polynomial identity. Solve by substituting special values and comparing coefficients. If you simplified by canceling a factor, keep any excluded points from the original domain.
+For a rational function $P(x)/Q(x)$ where $P$ and $Q$ are real polynomials and $Q$ is not identically zero, polynomial division gives a polynomial quotient and a remainder $R$, with $R=0$ or $\deg R<\deg Q$. If $R\ne0$, decompose the proper rational function $R/Q$ into partial fractions. Factor its denominator over the reals. For a linear factor $x-r$ of multiplicity $m$, include $A_k/(x-r)^k$ for each $k=1,\ldots,m$. For an irreducible quadratic factor $Q_2(x)$ of multiplicity $m$, include $(B_kx+C_k)/Q_2(x)^k$ for each $k=1,\ldots,m$. Multiply by the common denominator to get a polynomial identity. Solve by substituting special values and comparing coefficients. If you simplified by canceling a factor, keep any excluded points from the original domain.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **定义与规则**
 
-对于实系数多项式之比 $P(x)/Q(x)$，当 $\deg P\ge\deg Q$ 时，先做多项式除法。余式对应的是真分式。将其分母在实数范围内分解。对于每个一次因子 $(x-r)^m$，从 $k=1,\ldots,m$ 各写一项 $A_k/(x-r)^k$。对于每个不可约二次因子 $Q_2(x)^m$，从 $k=1,\ldots,m$ 各写一项 $(B_kx+C_k)/Q_2(x)^k$。乘以公分母，得到多项式恒等式，再用代入特殊值和比较系数求解。如果化简时约去了因子，要保留原定义域所排除的点。
+设 $P,Q$ 是实系数多项式且 $Q$ 不是零多项式。对有理函数 $P(x)/Q(x)$ 先做多项式除法，设所得余式为 $R$，则 $R=0$ 或 $\deg R<\deg Q$。若 $R\ne0$，对真分式 $R/Q$ 作部分分式分解，将分母在实数范围内因式分解。若一次因子 $x-r$ 的重数为 $m$，对每个 $k=1,\ldots,m$ 写一项 $A_k/(x-r)^k$。若不可约二次因子 $Q_2(x)$ 的重数为 $m$，对每个 $k=1,\ldots,m$ 写一项 $(B_kx+C_k)/Q_2(x)^k$。乘以公分母，得到多项式恒等式，再用代入特殊值和比较系数求解。如果化简时约去了因子，要保留原定义域所排除的点。
 
 </details>
 
@@ -1070,7 +1070,7 @@ $$
 
 ##### Quick check
 
-Write the full partial fraction form for $1/[x^2(x^2+1)]$. Which factor requires two powers in the list?
+Write the form of the partial fraction decomposition of $1/[x^2(x^2+1)]$ with undetermined coefficients. Which factor contributes terms with two different powers in their denominators?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1102,7 +1102,7 @@ The factor $x$ occurs with multiplicity two, while $x^2+1$ is irreducible over t
 
 <a id="rational-integrate-fractions"></a>
 
-#### Integrating the partial fractions / 逐项积分部分分式
+#### Term-by-term integration of partial fractions / 逐项积分部分分式
 
 <!-- site:lesson {"id":"rational-integrate-fractions","status":"deep","phase":3,"prerequisites":["rational-partial-fractions","integral-inverse-trig-forms","integral-first-substitution"]} -->
 
@@ -1129,11 +1129,11 @@ A term with denominator $x-r$ gives a logarithm. For a positive quadratic denomi
 
 ##### Definition or rule
 
-On any interval excluding $r$, the simple linear pole gives $\int dx/(x-r)=\ln|x-r|+C$. For an integer $k>1$, use the power form
+On any interval excluding $r$, a simple pole at $x=r$ gives $\int dx/(x-r)=\ln|x-r|+C$. For an integer $k>1$, use the power form
 $$
 \int\frac{dx}{(x-r)^k}=\frac{(x-r)^{1-k}}{1-k}+C.
 $$
-With a monic irreducible quadratic $Q(x)$ and linear numerator $Bx+C_0$, match the coefficient of $x$ to write $Bx+C_0=\lambda Q'(x)+\mu$. The first part integrates to $\lambda\ln Q(x)$. Complete the square in the second part to use the arctangent formula.
+With a monic irreducible quadratic $Q(x)$ and linear numerator $Bx+C_0$, match the coefficient of $x$ to write $Bx+C_0=\lambda Q'(x)+\mu$. The term $\lambda Q'(x)/Q(x)$ has the antiderivative $\lambda\ln Q(x)$, since a real monic irreducible quadratic is positive everywhere. Complete the square in the second part to use the arctangent formula.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1203,7 +1203,7 @@ The first term gives $\ln|x-1|$. The second gives $-1/(x-1)$ by the power rule. 
 
 <a id="rational-quadratic-reduction"></a>
 
-#### Reduction for repeated quadratic denominators / 重二次分母的降幂公式
+#### A reduction formula for powers of a quadratic denominator / 重二次分母的降幂公式
 
 <!-- site:lesson {"id":"rational-quadratic-reduction","status":"deep","phase":3,"prerequisites":["rational-integrate-fractions","derivative-arithmetic","derivative-chain-rule"]} -->
 
@@ -1329,7 +1329,7 @@ The coefficient is $(2\cdot3-3)/(2(3-1))=3/4$. Each step decreases the positive 
 
 <a id="rational-tangent-half-angle"></a>
 
-#### Rationalizing trigonometric integrands / 三角有理式的有理化
+#### The tangent half-angle substitution for rational trigonometric integrands / 三角有理式的有理化
 
 <!-- site:lesson {"id":"rational-tangent-half-angle","status":"deep","phase":3,"prerequisites":["integral-second-substitution","rational-integrate-fractions"]} -->
 
@@ -1362,7 +1362,7 @@ $$
 \cos x=\frac{1-t^2}{1+t^2},\qquad
 dx=\frac{2}{1+t^2}\,dt.
 $$
-For instance, the formula for $\cos x$ follows by dividing $\cos^2(x/2)-\sin^2(x/2)$ by $\cos^2(x/2)+\sin^2(x/2)$ and then dividing top and bottom by $\cos^2(x/2)$. A rational expression in $\sin x$ and $\cos x$ now becomes rational in $t$. Also retain any points excluded by the original integrand.
+For instance, the formula for $\cos x$ follows by dividing $\cos^2(x/2)-\sin^2(x/2)$ by $\cos^2(x/2)+\sin^2(x/2)$ and then dividing the numerator and denominator by $\cos^2(x/2)$. A rational expression in $\sin x$ and $\cos x$ now becomes rational in $t$. Also retain any points excluded by the original integrand.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1406,14 +1406,14 @@ $$
 
 ##### Quick check
 
-After the substitution, what does $dx/(1-\cos x)$ become? Which $t$ value must be excluded by the original denominator?
+Under the substitution $t=\tan(x/2)$, express $dx/(1-\cos x)$ in terms of $t$ and $dt$. Which value of $t$ must be excluded because the original denominator vanishes?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **随读自检**
 
-换元后 $dx/(1-\cos x)$ 变成什么？原分母还要求排除哪个 $t$ 值？
+作代换 $t=\tan(x/2)$ 后，用 $t$ 和 $dt$ 表示 $dx/(1-\cos x)$。为使原分母非零，须排除哪个 $t$ 值？
 
 </details>
 
@@ -1434,7 +1434,7 @@ Here $1-\cos x=2t^2/(1+t^2)$, so the expression becomes $dt/t^2$. The denominato
 
 <a id="section-4-4-3"></a>
 
-### 4.4.3 Antiderivatives Not Expressed by Elementary Functions / 不能表示为初等函数的不定积分
+### 4.4.3 Antiderivatives That Are Not Elementary Functions / 不能表示为初等函数的不定积分
 
 <a id="integral-nonelementary"></a>
 

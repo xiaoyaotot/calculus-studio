@@ -8,22 +8,22 @@
   - [Rolle’s theorem and its proof / 罗尔中值定理及证明](#mvt-rolle)
   - [Lagrange’s mean value theorem and its proof / 拉格朗日中值定理及证明](#mvt-lagrange)
   - [Cauchy’s mean value theorem and its proof / 柯西中值定理及证明](#mvt-cauchy)
-- **3.2 L’Hospital’s Rule / 洛必达法则**
-  - [L’Hospital’s rule for the zero-over-zero type / 洛必达法则的零比零型](#lhospital-zero-over-zero)
-  - [L’Hospital’s rule for the infinity-over-infinity type / 洛必达法则的无穷比无穷型](#lhospital-infinity-over-infinity)
+- **3.2 L’Hôpital’s Rule / 洛必达法则**
+  - [L’Hôpital’s rule for the $0/0$ indeterminate form / 洛必达法则的零比零型](#lhospital-zero-over-zero)
+  - [L’Hôpital’s rule for the $\infty/\infty$ indeterminate form / 洛必达法则的无穷比无穷型](#lhospital-infinity-over-infinity)
   - [Rewriting other indeterminate forms / 其他未定式的转化](#lhospital-rewrite)
-- **3.3 Taylor’s Theorem and Applications / 泰勒公式及其应用**
-  - [Taylor polynomial and Peano remainder / 泰勒多项式与佩亚诺余项](#taylor-peano)
-  - [Taylor’s theorem with Lagrange remainder / 带拉格朗日余项的泰勒定理](#taylor-lagrange-remainder)
+- **3.3 Taylor’s Theorem and Its Applications / 泰勒公式及其应用**
+  - [Taylor polynomials and the Peano form of the remainder / 泰勒多项式与佩亚诺余项](#taylor-peano)
+  - [Taylor’s theorem with the Lagrange form of the remainder / 带拉格朗日余项的泰勒定理](#taylor-lagrange-remainder)
   - [Maclaurin expansions and cancellation / 常用麦克劳林展开与消去](#taylor-common-expansions)
   - [Bounding the Taylor approximation error / 估计泰勒近似误差](#taylor-error-bound)
-- **3.4 Monotonicity, Extrema and Global Maxima/Minima of Functions / 函数的单调性、极值与最值**
+- **3.4 Monotonicity, Local Extrema, and Absolute Extrema / 函数的单调性、局部极值与最值**
   - [Monotonicity from the derivative / 用导数判断单调性](#derivative-monotonicity-test)
-  - [Stationary points and the first derivative test / 驻点与极值的第一判别法](#extrema-first-derivative)
+  - [Stationary points and the first derivative test for local extrema / 驻点与极值的第一判别法](#extrema-first-derivative)
   - [Second and higher derivative tests / 极值的二阶与高阶判别法](#extrema-higher-derivative)
   - [Global maxima and minima / 全局最大值与最小值](#extrema-global)
-- **3.5 Convexity of Functions, Inflections / 曲线的凹凸性与拐点**
-  - [Convexity and concavity / 函数的凹凸性](#curve-convexity)
+- **3.5 Concavity and Inflection Points / 曲线的凹凸性与拐点**
+  - [Convexity and concavity of a function / 函数的凹凸性](#curve-convexity)
   - [Inflection points / 拐点](#curve-inflection)
 - **3.6 Asymptotes and Graphing Functions / 曲线的渐近线与函数作图**
   - [Vertical, horizontal, and oblique asymptotes / 竖直、水平与斜渐近线](#curve-asymptotes)
@@ -48,22 +48,22 @@
 
 ##### Start here
 
-**You will be able to explain why a smooth return to the starting height forces a horizontal tangent, and recognize when the theorem applies.**
+**Explain why a continuous function with equal endpoint values and a derivative at every interior point must have a horizontal tangent somewhere in the interior.**
 
 Consider $f(x)=x(2-x)$ on $[0,2]$. The graph starts and ends at height $0$. It rises between the endpoints, then falls. What should its slope be at the top? Even before differentiating, imagine standing at that point and looking at nearby points on each side. Neither side is higher.
 
-The slope of a secant from $c$ to $c+h$ is $[f(c+h)-f(c)]/h$. The derivative is its common limit from both sides as $h\to0$. This is the only fact about derivatives needed in the proof.
+The slope of a secant from $c$ to $c+h$ is $[f(c+h)-f(c)]/h$. The derivative is its common limit from both sides as $h\to0$. The proof uses this definition of the derivative together with the extreme value theorem.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **先想一想**
 
-**学完后，你能解释为什么平滑地回到起始高度会迫使图形出现水平切线，并能判断何时可以使用这个定理。**
+**解释为什么在闭区间上连续、在开区间内处处可导且两端函数值相等的函数，必在某个内点有水平切线。**
 
 看 $[0,2]$ 上的 $f(x)=x(2-x)$。图形从高度 $0$ 出发，最后回到原来的高度。它先升后降。最高点的斜率应该是多少？先不求导，想象你站在最高点向两边看。附近两侧的点都不比你高。
 
-从 $c$ 到 $c+h$ 的割线斜率为 $[f(c+h)-f(c)]/h$。导数就是当 $h\to0$ 时该差商在两侧的共同极限。证明只需要用到导数的这个事实。
+从 $c$ 到 $c+h$ 的割线斜率为 $[f(c+h)-f(c)]/h$。导数就是当 $h\to0$ 时该差商在两侧的共同极限。下面的证明用到这个导数定义以及闭区间上的最值定理。
 
 </details>
 
@@ -75,7 +75,7 @@ The slope of a secant from $c$ to $c+h$ is $[f(c+h)-f(c)]/h$. The derivative is 
 $$
 \exists\,c\in(a,b)\quad\text{such that}\quad f'(c)=0.
 $$
-Continuity includes the endpoints. Differentiability is needed at the interior points, where the theorem looks for a horizontal tangent. It guarantees at least one point $c$. A constant function is one case where every interior point works.
+Continuity includes the endpoints. Differentiability is needed at the interior points, where the theorem looks for a horizontal tangent. Together these hypotheses guarantee at least one such point $c$. A constant function is one case where every interior point works.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -84,7 +84,7 @@ Continuity includes the endpoints. Differentiability is needed at the interior p
 
 **罗尔中值定理。** 设 $a<b$。若 $f$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，且 $f(a)=f(b)$，则
 $$
-\exists\,c\in(a,b)\quad\text{such that}\quad f'(c)=0.
+\exists\,c\in(a,b)\quad\text{使得}\quad f'(c)=0.
 $$
 连续性包括端点。可导性要求在内部各点成立，因为定理要在内部寻找水平切线。结论保证至少有一个 $c$。常函数就是每个内点都满足结论的情形。
 
@@ -183,7 +183,7 @@ No. If $f(0)=f(2)$, Rolle’s theorem would give an interior point with $f'(c)=0
 
 <a id="section-3-1-2"></a>
 
-### 3.1.2 Lagrange’s Theorem / 拉格朗日中值定理
+### 3.1.2 Lagrange’s Mean Value Theorem / 拉格朗日中值定理
 
 <a id="mvt-lagrange"></a>
 
@@ -222,7 +222,7 @@ A tangent slope comes from the derivative at one point. The secant slope comes f
 $$
 f'(c)=\frac{f(b)-f(a)}{b-a}.
 $$
-The right side is the slope of a single line joining the endpoints. The theorem says that some tangent is parallel to it. It does not specify that $c$ is the midpoint. When $f(a)=f(b)$, the right side is zero and you recover Rolle’s theorem.
+The right-hand side is the slope of the secant line through the two endpoints of the graph. The theorem says that some tangent is parallel to it. It does not specify that $c$ is the midpoint. When $f(a)=f(b)$, the right side is zero and you recover Rolle’s theorem.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -287,14 +287,14 @@ One consequence is that a differentiable function with $f'=0$ throughout an inte
 
 ##### Quick check
 
-This time take $f(x)=x^3$ on $[0,2]$. Compute the secant slope and check whether the midpoint $x=1$ is a point guaranteed by the theorem.
+Let $f(x)=x^3$ on $[0,2]$. Find the slope of the secant line through the endpoints. Does $x=1$ satisfy the conclusion of the mean value theorem?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **随读自检**
 
-这次改用 $[0,2]$ 上的 $f(x)=x^3$。求割线斜率，并判断中点 $x=1$ 是不是定理保证存在的那个点。
+设 $f(x)=x^3$，$x\in[0,2]$。求过两端点的割线斜率，并判断中点 $x=1$ 是否满足拉格朗日中值定理的结论。
 
 </details>
 
@@ -315,7 +315,7 @@ The secant slope is $(8-0)/(2-0)=4$. The midpoint has derivative $f'(1)=3$, so i
 
 <a id="section-3-1-3"></a>
 
-### 3.1.3 Cauchy’s Theorem / 柯西中值定理
+### 3.1.3 Cauchy’s Mean Value Theorem / 柯西中值定理
 
 <a id="mvt-cauchy"></a>
 
@@ -331,7 +331,7 @@ The secant slope is $(8-0)/(2-0)=4$. The midpoint has derivative $f'(1)=3$, so i
 
 Think of $x$ as a parameter that changes two readings, $g(x)$ and $f(x)$. Plot $(g(x),f(x))$, with $g$ on the horizontal axis and $f$ on the vertical axis. From one endpoint to the other, the average vertical change per unit of horizontal change is $\Delta f/\Delta g$ if $\Delta g\ne0$. At points where $g'(x)\ne0$, the instantaneous slope is $f'(x)/g'(x)$. Does some point have the average slope?
 
-When $g(x)=x$, this is exactly the question answered by Lagrange’s theorem. With a general $g$, horizontal speed can vary and can even vanish, so division needs attention.
+When $g(x)=x$, this is exactly the question answered by Lagrange’s mean value theorem. With a general $g$, horizontal speed can vary and can even vanish, so division needs attention.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -342,7 +342,7 @@ When $g(x)=x$, this is exactly the question answered by Lagrange’s theorem. Wi
 
 把 $x$ 看成使两个读数 $g(x)$、$f(x)$ 一起变化的参数。描出 $(g(x),f(x))$，以 $g$ 为横坐标，以 $f$ 为纵坐标。从一个端点走到另一个端点，若 $\Delta g\ne0$，每单位横向变化对应的平均纵向变化是 $\Delta f/\Delta g$。在 $g'(x)\ne0$ 的点，瞬时斜率为 $f'(x)/g'(x)$。会不会有一个点恰好具有这个平均斜率？
 
-当 $g(x)=x$，这正是拉格朗日定理回答的问题。换成一般的 $g$ 后，横向速度可能变化，甚至可能为零，所以要注意什么时候能除。
+当 $g(x)=x$，这正是拉格朗日中值定理回答的问题。换成一般的 $g$ 后，横向速度可能变化，甚至可能为零，所以要注意什么时候能除。
 
 </details>
 
@@ -386,7 +386,7 @@ Take $f(x)=x^2$ and $g(x)=x^3$ on $[0,2]$. The functions meet the continuity and
 The vertical displacement is $\Delta f=4$ and the horizontal displacement is $\Delta g=8$. Their ratio is $1/2$. The local slope is $2c/(3c^2)=2/(3c)$. Solving $2/(3c)=1/2$ gives $c=4/3$, which lies in $(0,2)$. On the plotted curve, the endpoints are $(0,0)$ and $(8,4)$. The number $4/3$ labels a **parameter**, so its point on that curve is $(64/27,16/9)$.
 
 <!-- site:component
-{"id":"cauchy-two-quantities","kind":"annotated-plot","mount":"after-current-paragraph","data":{"curve":"(x^3,x^2) for x in [0,2]","horizontal":"g(x)","vertical":"f(x)","endpoints":[[0,0],[8,4]],"parameterAtTangent":1.3333333333333333,"tangentCoordinates":["64/27","16/9"],"slope":0.5},"behavior":["Put g(x) on the horizontal axis, not the parameter x.","Draw a secant through the two endpoints and a parallel tangent at the indicated curve point.","Label 4/3 as the parameter of that point. Use the exact rational numbers in learner-facing labels."],"a11y":{"en":"The path (x cubed,x squared) has secant slope one half and a parallel tangent for parameter four thirds.","zh":"轨迹 (x 的三次方,x 的平方) 的割线斜率为二分之一，参数为三分之四时的切线与割线平行。"},"fallback":"A static labeled plot with endpoints (0,0), (8,4) and tangent point (64/27,16/9)."}
+{"id":"cauchy-two-quantities","kind":"annotated-plot","mount":"after-current-paragraph","data":{"curve":"(x^3,x^2) for x in [0,2]","horizontal":"g(x)","vertical":"f(x)","endpoints":[[0,0],[8,4]],"parameterAtTangent":1.3333333333333333,"tangentCoordinates":["64/27","16/9"],"slope":0.5},"behavior":["Put g(x) on the horizontal axis, not the parameter x.","Draw a secant through the two endpoints and a parallel tangent at the indicated curve point.","Label 4/3 as the parameter of that point. Use the exact rational numbers in learner-facing labels."],"a11y":{"en":"The parametric curve (x³, x²), for 0 ≤ x ≤ 2, has an endpoint secant of slope 1/2. Its tangent at parameter x = 4/3 is parallel to this secant.","zh":"参数曲线 (x³, x²) 在 0 ≤ x ≤ 2 上的两端点割线斜率为 1/2。在参数 x = 4/3 处，切线与这条割线平行。"},"fallback":"A static labeled plot with endpoints (0,0), (8,4) and tangent point (64/27,16/9)."}
 -->
 
 <details class="lesson-chinese">
@@ -404,7 +404,7 @@ The vertical displacement is $\Delta f=4$ and the horizontal displacement is $\D
 
 ##### Why it works
 
-With Lagrange’s theorem we removed the contribution of the horizontal input by subtracting a multiple of $x-a$. Here the horizontal coordinate is $g(x)$, so start with its change $g(x)-g(a)$ instead. We want an auxiliary function whose total change is zero. The two endpoint changes $\Delta f$ and $\Delta g$ cancel when you cross-multiply:
+With Lagrange’s mean value theorem we removed the contribution of the horizontal input by subtracting a multiple of $x-a$. Here the horizontal coordinate is $g(x)$, so start with its change $g(x)-g(a)$ instead. We want an auxiliary function whose total change is zero. The two endpoint changes $\Delta f$ and $\Delta g$ cancel when you cross-multiply:
 $$
 H(x)=\Delta g\,[f(x)-f(a)]-\Delta f\,[g(x)-g(a)].
 $$
@@ -415,7 +415,7 @@ At $a$ both bracketed changes vanish. At $b$ the two terms are equal, so $H(a)=H
 
 **为什么成立**
 
-证明拉格朗日定理时，我们减去 $x-a$ 的一个倍数，以消去横向变化对端点高度差的影响。这里的横坐标是 $g(x)$，所以从它的变化量 $g(x)-g(a)$ 出发。我们想让辅助函数的总变化量为零。用端点变化量 $\Delta f$ 和 $\Delta g$ 交叉相乘，就能让两项抵消：
+证明拉格朗日中值定理时，我们减去 $x-a$ 的一个倍数，以消去横向变化对端点高度差的影响。这里的横坐标是 $g(x)$，所以从它的变化量 $g(x)-g(a)$ 出发。我们想让辅助函数的总变化量为零。用端点变化量 $\Delta f$ 和 $\Delta g$ 交叉相乘，就能让两项抵消：
 $$
 H(x)=\Delta g\,[f(x)-f(a)]-\Delta f\,[g(x)-g(a)].
 $$
@@ -427,7 +427,7 @@ $$
 
 ##### Quick check
 
-Let $f(x)=x$ and $g(x)=(x-1)^2$ on $[0,2]$. Can you still use the cross-multiplied identity? Can you divide to get the ratio statement?
+Let $f(x)=x$ and $g(x)=(x-1)^2$ on $[0,2]$. Does the conclusion of Cauchy’s mean value theorem hold in product form? Can it also be written as an equality of quotients in this example?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -455,16 +455,16 @@ The identity applies because both functions are polynomials. Here $\Delta g=0$ a
 
 <a id="section-3-2"></a>
 
-## 3.2 L’Hospital’s Rule / 洛必达法则
+## 3.2 L’Hôpital’s Rule / 洛必达法则
 
 
 <a id="section-3-2-1"></a>
 
-### 3.2.1 L’Hospital’s Rule for $\frac{0}{0}$ Type / 洛必达法则 $\frac{0}{0}$ 型
+### 3.2.1 L’Hôpital’s Rule for the $0/0$ Indeterminate Form / 洛必达法则与 $0/0$ 型未定式
 
 <a id="lhospital-zero-over-zero"></a>
 
-#### L’Hospital’s rule for the zero-over-zero type / 洛必达法则的零比零型
+#### L’Hôpital’s rule for the $0/0$ indeterminate form / 洛必达法则的零比零型
 
 <!-- site:lesson {"id":"lhospital-zero-over-zero","status":"deep","phase":3,"prerequisites":["mvt-cauchy","limit-function-arithmetic"]} -->
 
@@ -491,20 +491,20 @@ For $\ln(1+x)/x$ near zero, the numerator and denominator both vanish. Their val
 
 ##### Definition or rule
 
-On the approach under consideration, suppose $f(x),g(x)\to0$, both are differentiable on the relevant nearby interval with its endpoint omitted, and $g'(x)\ne0$ there. If $f'(x)/g'(x)\to L$, where $L$ is finite or a signed infinity, then
+Let $x$ approach an endpoint $a$ from within an open interval $I$, allowing $a=+\infty$ or $a=-\infty$. Suppose $f$ and $g$ are differentiable there, $g'(x)\ne0$, and both $f(x)$ and $g(x)$ tend to zero. If $f'(x)/g'(x)$ tends to $L$, where $L$ is real, $+\infty$, or $-\infty$, then along the same approach
 $$
-\lim\frac{f(x)}{g(x)}=L.
+\lim_{\substack{x\to a\\x\in I}}\frac{f(x)}{g(x)}=L.
 $$
-For a two-sided limit, check the corresponding hypotheses and results on both sides. The rule compares the derivative quotient, not the derivative of the quotient.
+For a two-sided limit, check the corresponding hypotheses and results on both sides. In applying the rule, form the quotient of the two derivatives, $f'(x)/g'(x)$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **定义与规则**
 
-在所讨论的趋近方式下，设 $f(x),g(x)\to0$，两函数在相应去端点的附近区间可导，且 $g'(x)\ne0$。若 $f'(x)/g'(x)\to L$，其中 $L$ 有限或为带符号的无穷，则
+设 $x$ 从开区间 $I$ 内趋于其端点 $a$，其中允许 $a=+\infty$ 或 $a=-\infty$。设 $f,g$ 在该区间内可导，$g'(x)\ne0$，且 $f(x),g(x)$ 均趋于零。若 $f'(x)/g'(x)$ 趋于 $L$（$L$ 为实数、$+\infty$ 或 $-\infty$），则沿同一趋近方向有
 $$
-\lim\frac{f(x)}{g(x)}=L.
+\lim_{\substack{x\to a\\x\in I}}\frac{f(x)}{g(x)}=L.
 $$
 求双侧极限时，要分别核对两侧的条件和结果。这里比较的是导数的商，而非商的导数。
 
@@ -514,11 +514,11 @@ $$
 
 ##### Walkthrough
 
-For $\ln(1+x)/x$ near zero, both pieces tend to zero and the denominator derivative is $1$. The derivative quotient is $1/(1+x)$, which tends to $1$. These checks give the original limit $1$.
+For $\ln(1+x)/x$ near zero, both pieces tend to zero and the derivative of the denominator is $1$. The quotient of the derivatives is $1/(1+x)$, which tends to $1$. These checks give the original limit $1$.
 
 At a finite approach point $a$, the proof assigns the common limiting value $0$ to each function at $a$. The extensions are continuous at that endpoint. Cauchy’s mean value theorem on the interval between $a$ and $x$ writes $f(x)/g(x)=f'(c)/g'(c)$ for some intermediate $c$. As $x$ approaches $a$, the point $c$ also approaches $a$. This is why the derivative comparison controls the result. A zero-over-zero limit at infinity can be reduced to a finite one-sided approach with the reciprocal input.
 
-What if the derivative quotient oscillates? Take $f(x)=x+x^2\sin(1/x)$ and $g(x)=x$ as $x\to0$. Then $f'(x)/g'(x)=1+2x\sin(1/x)-\cos(1/x)$. This equals $0$ for $1/x=2n\pi$ and $2$ for $1/x=(2n+1)\pi$. Both sequences of inputs approach zero. The original quotient simplifies to $1+x\sin(1/x)$. Its limit is $1$ because $|x\sin(1/x)|\le|x|$.
+What if the quotient of the derivatives oscillates? Take $f(x)=x+x^2\sin(1/x)$ and $g(x)=x$ as $x\to0$. Then $f'(x)/g'(x)=1+2x\sin(1/x)-\cos(1/x)$. This equals $0$ for $1/x=2n\pi$ and $2$ for $1/x=(2n+1)\pi$. Both sequences of inputs approach zero. The original quotient simplifies to $f(x)/g(x)=1+x\sin(1/x)$. Its limit is $1$ because $|x\sin(1/x)|\le|x|$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -565,11 +565,11 @@ No. The denominator tends to $1$, so the quotient law already gives the limit $2
 
 <a id="section-3-2-2"></a>
 
-### 3.2.2 L’Hospital’s Rule for $\frac{\infty}{\infty}$ Type / 洛必达法则 $\frac{\infty}{\infty}$ 型
+### 3.2.2 L’Hôpital’s Rule for the $\infty/\infty$ Indeterminate Form / 洛必达法则与 $\infty/\infty$ 型未定式
 
 <a id="lhospital-infinity-over-infinity"></a>
 
-#### L’Hospital’s rule for the infinity-over-infinity type / 洛必达法则的无穷比无穷型
+#### L’Hôpital’s rule for the $\infty/\infty$ indeterminate form / 洛必达法则的无穷比无穷型
 
 <!-- site:lesson {"id":"lhospital-infinity-over-infinity","status":"deep","phase":3,"prerequisites":["mvt-cauchy","limit-infinite-quantity"]} -->
 
@@ -611,13 +611,13 @@ Suppose $|f|,|g|\to\infty$ along the given approach, both functions are differen
 
 ##### Walkthrough
 
-For $\ln x/x$ as $x\to+\infty$, both magnitudes grow without bound, the denominator derivative is $1$, and the derivative quotient $1/x$ tends to zero. Thus $\ln x/x\to0$.
+For $\ln x/x$ as $x\to+\infty$, both magnitudes grow without bound, the derivative of the denominator is $1$, and the quotient of the derivatives $1/x$ tends to zero. Thus $\ln x/x\to0$.
 
-For the reasoning, fix $x_0$ sufficiently far along the approach. Cauchy’s theorem writes $Q(x)=[f(x)-f(x_0)]/[g(x)-g(x_0)]$ as a derivative quotient somewhere between $x_0$ and $x$. All these derivative quotients are close to the target when the fixed point is far enough along. To recover the actual quotient, use
+For the reasoning, fix $x_0$ sufficiently far along the approach. Cauchy’s mean value theorem writes $Q(x)=[f(x)-f(x_0)]/[g(x)-g(x_0)]$ as a derivative quotient somewhere between $x_0$ and $x$. All these derivative quotients are close to the target when the fixed point is far enough along. To recover the actual quotient, use
 $$
 \frac{f(x)}{g(x)}=Q(x)\bigl(1-g(x_0)/g(x)\bigr)+f(x_0)/g(x).
 $$
-The multiplier tends to one and the last term to zero. If the derivative quotient diverges with a fixed sign, the same argument uses a signed threshold instead of a finite error band.
+The multiplier tends to one and the last term to zero. If the quotient of the derivatives diverges with a fixed sign, the same argument uses a signed threshold instead of a finite error band.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -652,7 +652,7 @@ For $x^2/e^x$ as $x\to+\infty$, after one application you see $2x/e^x$. What do 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
-The new numerator and denominator still grow without bound, both are differentiable, and the new denominator derivative is $e^x\ne0$. The next derivative quotient is $2/e^x\to0$, so the original limit is zero.
+The new numerator and denominator still tend to $+\infty$. Both are differentiable, and the derivative of the denominator is $e^x\ne0$. A second application gives $2/e^x\to0$, so the original limit is zero.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -666,7 +666,7 @@ The new numerator and denominator still grow without bound, both are differentia
 
 <a id="section-3-2-3"></a>
 
-### 3.2.3 Some Examples / 其他待定型
+### 3.2.3 Other Indeterminate Forms / 其他未定式
 
 <a id="lhospital-rewrite"></a>
 
@@ -697,7 +697,7 @@ A factor tending to zero can be written as the reciprocal of a large factor. A d
 
 ##### Definition or rule
 
-For $0\cdot\infty$, try moving a factor to the denominator as its reciprocal. For $\infty-\infty$, try combining fractions or rationalizing. For positive-base powers of type $0^0$, $1^\infty$, or $\infty^0$, write the logarithm as exponent times log of base, find its limit, and exponentiate if the log limit exists in the extended sense. Apply L’Hospital’s rule only after the transformed quotient meets its hypotheses.
+For $0\cdot\infty$, try moving a factor to the denominator as its reciprocal. For $\infty-\infty$, try combining fractions or rationalizing. For positive-base powers of type $0^0$, $1^\infty$, or $\infty^0$, write the logarithm as exponent times log of base, find its limit, and exponentiate if the log limit exists in the extended sense. Apply L’Hôpital’s rule only after the transformed quotient meets its hypotheses.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -712,7 +712,7 @@ For $0\cdot\infty$, try moving a factor to the denominator as its reciprocal. Fo
 
 ##### Walkthrough
 
-For $x\to0^+$, $x\ln x$ has the first form. Rewrite it as $\ln x/(1/x)$. The magnitudes of both pieces now tend to infinity. The derivative quotient is $(1/x)/(-1/x^2)=-x\to0$, so the product tends to zero. This also settles $x^x$ near the same endpoint, because $\ln(x^x)=x\ln x$ and hence $x^x\to e^0=1$.
+For $x\to0^+$, $x\ln x$ has the first form. Rewrite it as $\ln x/(1/x)$. The magnitudes of both pieces now tend to infinity. The quotient of the derivatives is $(1/x)/(-1/x^2)=-x\to0$, so the product tends to zero. This also settles $x^x$ near the same endpoint, because $\ln(x^x)=x\ln x$ and hence $x^x\to e^0=1$.
 
 For $x\to+\infty$, rationalizing $\sqrt{x^2+x}-x$ gives $1/(\sqrt{1+1/x}+1)$. Direct substitution in the simplified expression gives $1/2$. Rewriting can remove the need for the rule entirely.
 
@@ -759,7 +759,7 @@ Set $u=1/x$. The product becomes $\sin u/u$ with $u\to0^+$. The important sine r
 
 <a id="section-3-3"></a>
 
-## 3.3 Taylor’s Theorem and Applications / 泰勒公式及其应用
+## 3.3 Taylor’s Theorem and Its Applications / 泰勒公式及其应用
 
 
 <a id="section-3-3-1"></a>
@@ -768,7 +768,7 @@ Set $u=1/x$. The product becomes $\sin u/u$ with $u\to0^+$. The important sine r
 
 <a id="taylor-peano"></a>
 
-#### Taylor polynomial and Peano remainder / 泰勒多项式与佩亚诺余项
+#### Taylor polynomials and the Peano form of the remainder / 泰勒多项式与佩亚诺余项
 
 <!-- site:lesson {"id":"taylor-peano","status":"deep","phase":3,"prerequisites":["derivative-higher-order","differential-definition","limit-infinitesimal-order"]} -->
 
@@ -861,7 +861,7 @@ No. It only controls the remainder relative to $h$. The cubic expansion gives a 
 
 <a id="taylor-lagrange-remainder"></a>
 
-#### Taylor’s theorem with Lagrange remainder / 带拉格朗日余项的泰勒定理
+#### Taylor’s theorem with the Lagrange form of the remainder / 带拉格朗日余项的泰勒定理
 
 <!-- site:lesson {"id":"taylor-lagrange-remainder","status":"deep","phase":3,"prerequisites":["taylor-peano","mvt-rolle"]} -->
 
@@ -1142,12 +1142,12 @@ Why does replacing the unknown intermediate point by the center usually fail to 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
-The derivative can be larger elsewhere in the interval than at the center. The formula only places the intermediate point somewhere in that interval, so the bound must cover all its possible locations.
+The absolute value of the relevant derivative can be larger elsewhere in the interval than at the center. The formula only places the intermediate point somewhere in that interval, so the bound must cover all its possible locations.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-导数在区间其他地方可能比中心处大。余项公式只说明中间点在哪个区间，所以界必须覆盖它的所有可能位置。
+相关高阶导数的绝对值在区间其他位置可能比在展开中心处更大。余项公式只说明中间点在哪个区间，所以界必须覆盖它的所有可能位置。
 
 </details>
 
@@ -1156,7 +1156,7 @@ The derivative can be larger elsewhere in the interval than at the center. The f
 
 <a id="section-3-4"></a>
 
-## 3.4 Monotonicity, Extrema and Global Maxima/Minima of Functions / 函数的单调性、极值与最值
+## 3.4 Monotonicity, Local Extrema, and Absolute Extrema / 函数的单调性、局部极值与最值
 
 
 <a id="section-3-4-1"></a>
@@ -1258,11 +1258,11 @@ No. The derivative is positive on each open half, so the function strictly incre
 
 <a id="section-3-4-2"></a>
 
-### 3.4.2 Extreme Values / 函数的极值
+### 3.4.2 Local Extrema / 函数的极值
 
 <a id="extrema-first-derivative"></a>
 
-#### Stationary points and the first derivative test / 驻点与极值的第一判别法
+#### Stationary points and the first derivative test for local extrema / 驻点与极值的第一判别法
 
 <!-- site:lesson {"id":"extrema-first-derivative","status":"deep","phase":3,"prerequisites":["derivative-monotonicity-test","derivative-one-sided"]} -->
 
@@ -1272,7 +1272,7 @@ No. The derivative is positive on each open half, so the function strictly incre
 
 **You will be able to distinguish an extremum from a stationary point by inspecting both sides.**
 
-A derivative of zero is a candidate for a turning point. To decide whether the graph actually turns, ask how it moves toward the point and away from it. Moving upward on both sides is different from moving upward and then downward.
+An interior point where the derivative is zero is a candidate for a local extremum. To decide whether the graph actually turns, ask how it moves toward the point and away from it. Moving upward on both sides is different from moving upward and then downward.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1289,14 +1289,14 @@ A derivative of zero is a candidate for a turning point. To decide whether the g
 
 ##### Definition or rule
 
-At an interior local extremum where the function is differentiable, its derivative must be zero. A candidate can also lie in the domain where the derivative fails to exist. If $f$ is continuous at $c$, differentiable on both nearby sides, and $f'$ changes from positive to negative, there is a strict local maximum at $c$. A negative-to-positive change gives a strict local minimum. This conclusion follows from monotonicity on both sides.
+By Fermat’s theorem, a differentiable function has derivative zero at any interior point where it attains a local extremum. An interior critical point can be a stationary point or a point in the domain where the derivative does not exist. If $f$ is continuous at $c$, differentiable on both nearby sides, and $f'$ changes from positive to negative, there is a strict local maximum at $c$. A negative-to-positive change gives a strict local minimum. This conclusion follows from monotonicity on both sides.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **定义与规则**
 
-可导的内点极值必有导数为零。定义域内导数不存在的点也可能是候选。若 $f$ 在 $c$ 连续、在两侧邻近处可导，且 $f'$ 由正变负，则 $c$ 是严格局部极大值点。由负变正得到严格局部极小值点。结论来自两侧的单调性。
+由费马定理，若函数在内点取得局部极值且在该点可导，则该点的导数为零。内点处的临界点既包括驻点，也包括属于定义域但导数不存在的点。若 $f$ 在 $c$ 连续、在两侧邻近处可导，且 $f'$ 由正变负，则 $c$ 是严格局部极大值点。由负变正得到严格局部极小值点。结论来自两侧的单调性。
 
 </details>
 
@@ -1307,7 +1307,7 @@ At an interior local extremum where the function is differentiable, its derivati
 For $f(x)=x^3-3x$, factor $f'(x)=3(x-1)(x+1)$. The derivative is positive on $(-\infty,-1)$, negative on $(-1,1)$, and positive on $(1,+\infty)$. Thus the graph goes up, down, and up. At $x=-1$ it has a local maximum of $2$, and at $x=1$ a local minimum of $-2$. The change of sign makes the decision. The equation $f'=0$ only supplied the candidates.
 
 <!-- site:component
-{"id":"first-derivative-sign-line","kind":"annotated-plot","mount":"after-current-paragraph","data":{"function":"x^3-3*x","criticalInputs":[-1,1],"criticalValues":[2,-2],"derivativeSigns":["+","-","+"]},"behavior":["Place a derivative sign strip directly below the aligned x-axis. Pair sign symbols with arrows showing increase or decrease.","Label the two extremum values correctly, keeping the input and output distinct."],"a11y":{"en":"Signs plus, minus, plus give a local maximum at -1 and local minimum at 1.","zh":"导数正、负、正，在 -1 处产生局部极大值，在 1 处产生局部极小值。"},"fallback":"A shared sign table with the three intervals and two labeled critical points."}
+{"id":"first-derivative-sign-line","kind":"annotated-plot","mount":"after-current-paragraph","data":{"function":"x^3-3*x","criticalInputs":[-1,1],"criticalValues":[2,-2],"derivativeSigns":["+","-","+"]},"behavior":["Place a derivative sign strip directly below the aligned x-axis. Pair sign symbols with arrows showing increase or decrease.","Label the two extremum values correctly, keeping the input and output distinct."],"a11y":{"en":"The first derivative changes from positive to negative at x = −1 and from negative to positive at x = 1, giving a local maximum and a local minimum, respectively.","zh":"导数正、负、正，在 -1 处产生局部极大值，在 1 处产生局部极小值。"},"fallback":"A shared sign table with the three intervals and two labeled critical points."}
 -->
 
 <details class="lesson-chinese">
@@ -1378,7 +1378,7 @@ At a stationary point, the linear term disappears. The next surviving term tells
 
 ##### Definition or rule
 
-Suppose the Peano expansion applies through order $k$ at an interior point $c$, and the first nonzero derivative after the value is $f^{(k)}(c)$. Then
+Suppose the Peano expansion applies through order $k$ at an interior point $c$, and $f^{(k)}(c)$ is the first nonzero derivative of positive order at $c$. Then
 $$
 f(c+h)-f(c)=\frac{f^{(k)}(c)}{k!}h^k+o(h^k).
 $$
@@ -1389,7 +1389,7 @@ For even $k$, a positive coefficient gives a strict local minimum and a negative
 
 **定义与规则**
 
-设内点 $c$ 可用直到 $k$ 阶的佩亚诺展开，且函数值之后第一个非零导数为 $f^{(k)}(c)$。则
+设内点 $c$ 可用直到 $k$ 阶的佩亚诺展开，且各正阶导数中第一个非零的为 $f^{(k)}(c)$。则
 $$
 f(c+h)-f(c)=\frac{f^{(k)}(c)}{k!}h^k+o(h^k).
 $$
@@ -1444,7 +1444,7 @@ The second-derivative test is inconclusive. Look for a higher-order nonzero term
 
 <a id="section-3-4-3"></a>
 
-### 3.4.3 Global Maxima and Minima and Its Application / 函数的最值
+### 3.4.3 Absolute Maxima and Minima / 函数的最值
 
 <a id="extrema-global"></a>
 
@@ -1505,14 +1505,14 @@ Take $f(x)=x^3-3x$ on $[-2,2]$. The endpoints give $f(-2)=-2$ and $f(2)=2$. The 
 
 ##### Quick check
 
-If the interval is extended to $[-2,3]$, does the local peak at $x=-1$ remain a global maximum?
+For $f(x)=x^3-3x$, extend the interval from $[-2,2]$ to $[-2,3]$. Does $f$ still attain an absolute maximum at $x=-1$?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **随读自检**
 
-若区间延伸为 $[-2,3]$，$x=-1$ 处的局部峰顶还是全局最大值吗？
+将 $f(x)=x^3-3x$ 的考察区间由 $[-2,2]$ 延伸为 $[-2,3]$。函数还在 $x=-1$ 处取得全局最大值吗？
 
 </details>
 
@@ -1533,16 +1533,16 @@ No. The new endpoint gives $f(3)=18$, greater than the earlier peak value $2$. C
 
 <a id="section-3-5"></a>
 
-## 3.5 Convexity of Functions, Inflections / 曲线的凹凸性与拐点
+## 3.5 Concavity and Inflection Points / 曲线的凹凸性与拐点
 
 
 <a id="section-3-5-1"></a>
 
-### 3.5.1 Convexity of Functions / 函数的凹凸性
+### 3.5.1 Convexity and Concavity / 函数的凹凸性
 
 <a id="curve-convexity"></a>
 
-#### Convexity and concavity / 函数的凹凸性
+#### Convexity and concavity of a function / 函数的凹凸性
 
 <!-- site:lesson {"id":"curve-convexity","status":"deep","phase":3,"prerequisites":["derivative-monotonicity-test","derivative-higher-order"]} -->
 
@@ -1573,7 +1573,7 @@ A function is convex on an interval if for every $x_1,x_2$ in it and $0\le\lambd
 $$
 f(\lambda x_1+(1-\lambda)x_2)\le\lambda f(x_1)+(1-\lambda)f(x_2).
 $$
-Its graph lies on or below each chord. Reverse the inequality for concavity. Strict convexity uses strict inequality for distinct inputs and $0<\lambda<1$. For a continuous function twice differentiable on the interior, $f''\ge0$ implies convexity and $f''\le0$ implies concavity. Strict signs imply the corresponding strict shape.
+Its graph lies on or below every chord and is called **concave up**. Reversing the inequality defines a concave function, whose graph is **concave down**. Strict convexity uses strict inequality for distinct inputs and $0<\lambda<1$. For a continuous function twice differentiable on the interior, $f''\ge0$ implies convexity and $f''\le0$ implies concavity. Strict positivity of the second derivative implies strict convexity, and strict negativity implies strict concavity.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1584,7 +1584,7 @@ Its graph lies on or below each chord. Reverse the inequality for concavity. Str
 $$
 f(\lambda x_1+(1-\lambda)x_2)\le\lambda f(x_1)+(1-\lambda)f(x_2),
 $$
-函数就为凸函数（下凸），图形在弦上或弦下。反向不等号给出凹函数（上凸）。不同输入且 $0<\lambda<1$ 时若不等式严格，就是严格凸。对连续且在内部二阶可导的函数，$f''\ge0$ 推出凸性，$f''\le0$ 推出凹性。严格的符号推出相应的严格凹凸性。
+函数就为凸函数（下凸），两点之间的图像不高于连接它们的弦，英文称图像为 *concave up*。将不等号反向就得到凹函数（上凸），两点之间的图像不低于弦，英文称为 *concave down*。不同输入且 $0<\lambda<1$ 时若不等式严格，就是严格凸。对连续且在区间内部二阶可导的函数，$f''\ge0$ 推出凸性，$f''\le0$ 推出凹性。二阶导数处处为正推出严格凸，处处为负推出严格凹。
 
 </details>
 
@@ -1607,7 +1607,7 @@ For $f(x)=x^2$, $f''=2$ everywhere, so the graph is strictly convex, including o
 
 ##### Quick check
 
-If $f'(x)<0$ and $f''(x)>0$ on an interval, what happens to the height and to the slopes?
+Suppose $f'(x)<0$ and $f''(x)>0$ throughout an interval. As $x$ increases, how do the function values and the slopes of the tangents change?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1621,7 +1621,7 @@ If $f'(x)<0$ and $f''(x)>0$ on an interval, what happens to the height and to th
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
-The height decreases, but the slopes increase, becoming less negative. The graph is strictly convex.
+The function values decrease. The tangent slopes increase while remaining negative. The function is strictly convex and its graph is concave up.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1635,7 +1635,7 @@ The height decreases, but the slopes increase, becoming less negative. The graph
 
 <a id="section-3-5-2"></a>
 
-### 3.5.2 Inflections / 拐点
+### 3.5.2 Inflection Points / 拐点
 
 <a id="curve-inflection"></a>
 
@@ -1696,14 +1696,14 @@ For $x^3$, the second derivative $6x$ changes from negative to positive at zero.
 
 ##### Quick check
 
-If a graph is missing its value at the point separating opposite bending behaviors, can you use that missing point as an inflection point of the original graph?
+Suppose $f$ is undefined at $c$ and the graph has opposite concavities on the two sides of $c$. Can the original graph have an inflection point at $x=c$?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **随读自检**
 
-若一个图形在相反弯曲方向的分界处恰好缺少点值，能把这个缺口当成原图上的拐点吗？
+设 $f$ 在 $c$ 处没有定义，图像在 $c$ 的两侧凹凸性相反。原函数的图像能在 $x=c$ 处有拐点吗？
 
 </details>
 
@@ -1840,7 +1840,7 @@ A sketch is a record of where a graph can exist, how it moves, and how it bends.
 
 #### Definition or rule
 
-Find the domain and any symmetry first. Mark intercepts, limits and asymptotes. Use the signs of $f'$ for increase and decrease, then the signs of $f''$ for bending. Check candidate extrema and inflections individually. Connecting two parts across an excluded input is not justified by a sign change alone.
+Find the domain and any symmetry first. Mark intercepts, limits and asymptotes. Use the sign of $f'$ to determine intervals of increase and decrease, and the sign of $f''$ to determine concavity. Check each candidate for a local extremum or an inflection point. Connecting two parts across an excluded input is not justified by a sign change alone.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1855,7 +1855,7 @@ Find the domain and any symmetry first. Mark intercepts, limits and asymptotes. 
 
 #### Walkthrough
 
-For $f(x)=x+1/x$, exclude zero and use odd symmetry. There are no intercepts because $x+1/x=0$ would give $x^2+1=0$. The asymptotes are $x=0$ and $y=x$. The derivative $f'=1-1/x^2$ is positive for $|x|>1$ and negative for $0<|x|<1$. Hence $(-1,-2)$ is a local maximum and $(1,2)$ a local minimum. The second derivative $f''=2/x^3$ gives concavity on the negative branch and convexity on the positive branch. Draw them separately, with the left branch tending to negative infinity and the right branch tending to positive infinity near zero.
+For $f(x)=x+1/x$, exclude zero and use odd symmetry. There are no intercepts because $x+1/x=0$ would give $x^2+1=0$. The asymptotes are $x=0$ and $y=x$. The derivative $f'=1-1/x^2$ is positive for $|x|>1$ and negative for $0<|x|<1$. Thus the local maximum value is $f(-1)=-2$ and the local minimum value is $f(1)=2$. The second derivative $f''=2/x^3$ gives concavity on the negative branch and convexity on the positive branch. Draw them separately, with the left branch tending to negative infinity and the right branch tending to positive infinity near zero.
 
 <!-- site:component
 {"id":"sketch-domain-separated-branches","kind":"annotated-plot","mount":"after-current-paragraph","data":{"function":"x+1/x for x!=0","asymptotes":["x=0","y=x"],"extrema":[[-1,-2],[1,2]],"excluded":[0],"derivativeSigns":["+","-","-","+"]},"behavior":["Plot the branches separately across zero. Label the local extremum coordinates and both line styles for asymptotes.","Align the derivative sign strip with the split intervals. Mark no point at zero and do not infer an inflection there."],"a11y":{"en":"Two separate branches with asymptotes x=0 and y=x turn at (-1,-2) and (1,2).","zh":"两个分开的分支具有渐近线 x=0、y=x，并在 (-1,-2)、(1,2) 处转向。"},"fallback":"A shared static graph with the two separate branches and labeled turning points and asymptotes."}
@@ -1874,14 +1874,14 @@ For $f(x)=x+1/x$, exclude zero and use odd symmetry. There are no intercepts bec
 
 #### Quick check
 
-Since the graph bends differently on either side of zero, why is zero not an inflection point here?
+For $f(x)=x+1/x$, why does the change in concavity across $x=0$ fail to give an inflection point?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **随读自检**
 
-两侧的图形弯曲方向不同，为什么这里的零不是拐点？
+对 $f(x)=x+1/x$，为什么图像在 $x=0$ 的两侧凹凸性不同，仍不能得到一个拐点？
 
 </details>
 

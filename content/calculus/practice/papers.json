@@ -1,0 +1,282 @@
+[
+  {
+    "id": 1,
+    "title": "2025–2026 学年第一学期《数学分析（上）》期中考试试题",
+    "course": "数分",
+    "firstPage": 1,
+    "lastPage": 2
+  },
+  {
+    "id": 2,
+    "title": "2025–2026 学年第一学期《工科数学分析（上）》期中考试试题",
+    "course": "工科数分",
+    "firstPage": 3,
+    "lastPage": 5
+  },
+  {
+    "id": 3,
+    "title": "2024–2025 学年第一学期《数学分析（上）》期中考试试题",
+    "course": "数分",
+    "firstPage": 6,
+    "lastPage": 7
+  },
+  {
+    "id": 4,
+    "title": "2024–2025《工科数学分析（上）》期中考试试题",
+    "course": "工科数分",
+    "firstPage": 8,
+    "lastPage": 9
+  },
+  {
+    "id": 5,
+    "title": "2025–2026 学年第一学期《高等数学 A（上）》期中考试试题",
+    "course": "高数",
+    "firstPage": 10,
+    "lastPage": 12
+  },
+  {
+    "id": 6,
+    "title": "2025–2026 学年第一学期《高等数学 B（上）》期中考试试题",
+    "course": "高数",
+    "firstPage": 13,
+    "lastPage": 15
+  },
+  {
+    "id": 7,
+    "title": "2023–2024 学年第一学期《数学分析（上）》期中试题",
+    "course": "数分",
+    "firstPage": 16,
+    "lastPage": 18
+  },
+  {
+    "id": 8,
+    "title": "2023–2024 高数 A 上期中",
+    "course": "高数",
+    "firstPage": 19,
+    "lastPage": 20
+  },
+  {
+    "id": 9,
+    "title": "2021–2022 学年第一学期《数学分析》（上）期中试题",
+    "course": "数分",
+    "firstPage": 21,
+    "lastPage": 23
+  },
+  {
+    "id": 10,
+    "title": "2021–2022 学年第一学期高等数学 A（上）期中试卷",
+    "course": "高数",
+    "firstPage": 24,
+    "lastPage": 26
+  },
+  {
+    "id": 11,
+    "title": "2020–2021 学年数学分析（上）期中试题",
+    "course": "数分",
+    "firstPage": 27,
+    "lastPage": 28
+  },
+  {
+    "id": 12,
+    "title": "2020–2021 学年第一学期高等数学 A（上）期中试卷",
+    "course": "高数",
+    "firstPage": 29,
+    "lastPage": 31
+  },
+  {
+    "id": 13,
+    "title": "2020–2021 学年第一学期《高等数学》期中试题",
+    "course": "高数",
+    "firstPage": 32,
+    "lastPage": 33
+  },
+  {
+    "id": 14,
+    "title": "2019–2020 学年数学分析（上）期中试题",
+    "course": "数分",
+    "firstPage": 34,
+    "lastPage": 35
+  },
+  {
+    "id": 15,
+    "title": "2019–2020 学年第一学期高等数学 A（上）期中试卷",
+    "course": "高数",
+    "firstPage": 36,
+    "lastPage": 38
+  },
+  {
+    "id": 16,
+    "title": "2019–2020 学年第一学期《高等数学》期中试题",
+    "course": "高数",
+    "firstPage": 39,
+    "lastPage": 41
+  },
+  {
+    "id": 17,
+    "title": "2018–2019 第一学期高等数学（上）期中试卷",
+    "course": "高数",
+    "firstPage": 42,
+    "lastPage": 44
+  },
+  {
+    "id": 18,
+    "title": "2018–2019 学年第一学期《高等数学》物理班期中试题",
+    "course": "高数",
+    "firstPage": 45,
+    "lastPage": 46
+  },
+  {
+    "id": 19,
+    "title": "2017 高等数学（上）期中试卷",
+    "course": "高数",
+    "firstPage": 47,
+    "lastPage": 48
+  },
+  {
+    "id": 20,
+    "title": "2024–2025 学年第一学期《数学分析（上）》期末考试试题（A 卷）",
+    "course": "数分",
+    "firstPage": 49,
+    "lastPage": 50
+  },
+  {
+    "id": 21,
+    "title": "2024–2025 学年第一学期《工科数学分析（上）》期末考试试题（A 卷）",
+    "course": "工科数分",
+    "firstPage": 51,
+    "lastPage": 53
+  },
+  {
+    "id": 22,
+    "title": "2024–2025 学年第一学期《高等数学 A（上）》期末考试试题（A 卷）",
+    "course": "高数",
+    "firstPage": 54,
+    "lastPage": 55
+  },
+  {
+    "id": 23,
+    "title": "2023–2024 学年第一学期《数学分析（上）》期末考试（A 卷）",
+    "course": "数分",
+    "firstPage": 56,
+    "lastPage": 58
+  },
+  {
+    "id": 24,
+    "title": "2023–2024 学年第一学期《高等数学 A（上）》期末考试试题（A）",
+    "course": "高数",
+    "firstPage": 59,
+    "lastPage": 61
+  },
+  {
+    "id": 25,
+    "title": "2022–2023 学年第一学期《数学分析（上）》期末考试试题",
+    "course": "数分",
+    "firstPage": 62,
+    "lastPage": 63
+  },
+  {
+    "id": 26,
+    "title": "2020–2021 学年第一学期《数学分析（上）》期末考试试题（A）",
+    "course": "数分",
+    "firstPage": 64,
+    "lastPage": 66
+  },
+  {
+    "id": 27,
+    "title": "2020–2021 学年第一学期《高等数学 A》（上）期末考试试题（A1）",
+    "course": "高数",
+    "firstPage": 67,
+    "lastPage": 69
+  },
+  {
+    "id": 28,
+    "title": "2019–2020 学年第一学期《数学分析（上）》期末考试试题（A）",
+    "course": "数分",
+    "firstPage": 70,
+    "lastPage": 72
+  },
+  {
+    "id": 29,
+    "title": "2019–2020 学年第一学期《高等数学 A》（上）期末考试试题（A1）",
+    "course": "高数",
+    "firstPage": 73,
+    "lastPage": 75
+  },
+  {
+    "id": 30,
+    "title": "2019–2020 学年第一学期《高等数学 6 学时》（上）期末考试试题（B）",
+    "course": "高数",
+    "firstPage": 76,
+    "lastPage": 78
+  },
+  {
+    "id": 31,
+    "title": "2018–2019 学年第一学期《数学分析（上）》期末考试试题（A）",
+    "course": "数分",
+    "firstPage": 79,
+    "lastPage": 81
+  },
+  {
+    "id": 32,
+    "title": "2018–2019 学年第一学期《高等数学》（上）期末考试试题（1）",
+    "course": "高数",
+    "firstPage": 82,
+    "lastPage": 84
+  },
+  {
+    "id": 33,
+    "title": "2017–2018 学年第一学期《高等数学 A（上）》期末考试试题（A）",
+    "course": "高数",
+    "firstPage": 85,
+    "lastPage": 87
+  },
+  {
+    "id": 34,
+    "title": "高等数学期末试题 (A) 2004.1",
+    "course": "高数",
+    "firstPage": 88,
+    "lastPage": 89
+  },
+  {
+    "id": 35,
+    "title": "高等数学期末试题 (B) 2004.1",
+    "course": "高数",
+    "firstPage": 90,
+    "lastPage": 91
+  },
+  {
+    "id": 36,
+    "title": "高等数学期末试题 (A) 2003.1",
+    "course": "高数",
+    "firstPage": 92,
+    "lastPage": 93
+  },
+  {
+    "id": 37,
+    "title": "高等数学期末试题 (B) 2003.1",
+    "course": "高数",
+    "firstPage": 94,
+    "lastPage": 95
+  },
+  {
+    "id": 38,
+    "title": "高等数学期末试题 (A) 2002.1",
+    "course": "高数",
+    "firstPage": 96,
+    "lastPage": 98
+  },
+  {
+    "id": 39,
+    "title": "高等数学期末试题 (A) 2000.12",
+    "course": "高数",
+    "firstPage": 99,
+    "lastPage": 101
+  },
+  {
+    "id": 40,
+    "title": "高等数学试题 (A) 1999.1",
+    "course": "高数",
+    "firstPage": 102,
+    "lastPage": 103
+  }
+]

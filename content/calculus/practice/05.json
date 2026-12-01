@@ -1,0 +1,304 @@
+[
+  {
+    "paper": 23,
+    "number": "一（6）",
+    "page": 56,
+    "kind": "填空题",
+    "topics": [
+      "definite-integral-signed-area",
+      "area-between-curves"
+    ],
+    "title": "对数曲线跨过横轴的面积",
+    "prompt": "$y=\\ln x$、$x$ 轴和直线 $x=1/e$、$x=e$ 围成的总面积为 $\\underline{\\qquad}$。",
+    "promptEn": "The total area enclosed by $y=\\ln x$, the $x$-axis and the lines $x=1/e$ and $x=e$ is $\\underline{\\qquad}$.",
+    "answer": "面积为 $\\displaystyle-\\int_{1/e}^{1}\\ln x\\,dx+\\int_1^e\\ln x\\,dx=2-\\frac{2}{e}$。",
+    "answerEn": "Split at $x=1$, where the curve crosses the axis. The total area is $\\displaystyle-\\int_{1/e}^1\\ln x\\,dx+\\int_1^e\\ln x\\,dx=2-2/e$."
+  },
+  {
+    "paper": 26,
+    "number": "一（4）",
+    "page": 64,
+    "kind": "填空题",
+    "topics": [
+      "ftc-variable-endpoints"
+    ],
+    "title": "上下限同时变化",
+    "prompt": "连续函数 $g$ 满足 $g(0)=2$。若 $\\displaystyle G(x)=\\int_{\\sin x}^{x^2}g(t)\\,dt$，则 $G'(0)=\\underline{\\qquad}$。",
+    "promptEn": "Let $g$ be continuous with $g(0)=2$. If $\\displaystyle G(x)=\\int_{\\sin x}^{x^2}g(t)\\,dt$, then $G'(0)=\\underline{\\qquad}$.",
+    "answer": "由 $G'(x)=2xg(x^2)-\\cos x\\,g(\\sin x)$ 得 $G'(0)=-2$。",
+    "answerEn": "By the fundamental theorem of calculus and the chain rule, $G'(x)=2xg(x^2)-\\cos x\\,g(\\sin x)$. Substituting $x=0$ gives $G'(0)=-2$."
+  },
+  {
+    "paper": 23,
+    "number": "一（8）",
+    "page": 56,
+    "kind": "填空题",
+    "topics": [
+      "definite-integral-integrability",
+      "improper-integral-infinite-interval"
+    ],
+    "title": "取整函数在无穷区间上的积分",
+    "prompt": "记 $\\lfloor u\\rfloor$ 为不超过 $u$ 的最大整数。则 $\\displaystyle\\int_1^\\infty\\lfloor 3/x\\rfloor\\,dx=\\underline{\\qquad}$。",
+    "promptEn": "Let $\\lfloor u\\rfloor$ denote the greatest integer less than or equal to $u$. Then $\\displaystyle\\int_1^\\infty\\lfloor 3/x\\rfloor\\,dx=\\underline{\\qquad}$.",
+    "answer": "积分为 $2\\cdot(3/2-1)+1\\cdot(3-3/2)=5/2$。单个端点的取值不影响定积分。",
+    "answerEn": "The integrand equals $2$ on $(1,3/2)$, $1$ on $(3/2,3)$, and $0$ for $x>3$. Values at individual endpoints do not affect the integral, so its value is $2(3/2-1)+(3-3/2)=5/2$."
+  },
+  {
+    "paper": 35,
+    "number": "一（7）",
+    "page": 90,
+    "kind": "填空题",
+    "topics": [
+      "definite-integral-substitution",
+      "ftc-evaluation"
+    ],
+    "title": "换元时交换积分上下限",
+    "prompt": "定积分 $\\displaystyle\\int_{(\\ln 2)/2}^{\\ln 2}\\frac{dx}{e^x\\sqrt{1-e^{-2x}}}$ 的值为 $\\underline{\\qquad}$。",
+    "promptEn": "$\\displaystyle\\int_{(\\ln 2)/2}^{\\ln 2}\\frac{dx}{e^x\\sqrt{1-e^{-2x}}}=\\underline{\\qquad}$.",
+    "answer": "令 $u=e^{-x}$，可得 $\\displaystyle\\int_{1/2}^{1/\\sqrt2}\\frac{du}{\\sqrt{1-u^2}}=\\arcsin(1/\\sqrt2)-\\arcsin(1/2)=\\pi/12$。",
+    "answerEn": "Set $u=e^{-x}$ and reverse the limits. The result is $\\displaystyle\\int_{1/2}^{1/\\sqrt2}\\frac{du}{\\sqrt{1-u^2}}=\\frac\\pi4-\\frac\\pi6=\\frac\\pi{12}$."
+  },
+  {
+    "paper": 21,
+    "number": "一（9）",
+    "page": 51,
+    "kind": "填空题",
+    "topics": [
+      "improper-integral-infinite-interval",
+      "definite-integral-substitution"
+    ],
+    "title": "无穷上限与对数衰减",
+    "prompt": "$\\displaystyle\\int_{\\sqrt e}^{+\\infty}\\frac{dx}{x(\\ln x)^2}=\\underline{\\qquad}$。",
+    "promptEn": "$\\displaystyle\\int_{\\sqrt e}^{+\\infty}\\frac{dx}{x(\\ln x)^2}=\\underline{\\qquad}$.",
+    "answer": "令 $u=\\ln x$，得到 $\\displaystyle\\int_{1/2}^{+\\infty}u^{-2}\\,du=2$。",
+    "answerEn": "With $u=\\ln x$, the integral becomes $\\displaystyle\\int_{1/2}^\\infty u^{-2}\\,du=2$."
+  },
+  {
+    "paper": 23,
+    "number": "一（7）",
+    "page": 56,
+    "kind": "填空题",
+    "topics": [
+      "improper-integral-singularity"
+    ],
+    "title": "奇函数在内部奇点两侧的积分",
+    "prompt": "反常积分 $\\displaystyle\\int_{-1}^{1}\\frac{dx}{x\\cos x}$ 的敛散性为 $\\underline{\\qquad}$（填“收敛”或“发散”）。",
+    "promptEn": "The improper integral $\\displaystyle\\int_{-1}^{1}\\frac{dx}{x\\cos x}$ is $\\underline{\\qquad}$ (convergent or divergent).",
+    "answer": "发散。当 $x\\to0$ 时，被积函数与 $1/x$ 等价，内部奇点两侧的反常积分分别趋向负无穷和正无穷。",
+    "answerEn": "The improper integral diverges. As $x\\to0$, the integrand is asymptotic to $1/x$. The integral to the left of $0$ diverges to $-\\infty$, and the integral to the right diverges to $+\\infty$."
+  },
+  {
+    "paper": 22,
+    "number": "三",
+    "page": 54,
+    "kind": "计算题",
+    "topics": [
+      "definite-integral-riemann",
+      "ftc-evaluation"
+    ],
+    "title": "把有限和写成面积",
+    "prompt": "求 $\\displaystyle\\lim_{n\\to\\infty}\\sum_{k=1}^{n}\\frac{n}{n^2+k^2}$。",
+    "promptEn": "Find $\\displaystyle\\lim_{n\\to\\infty}\\sum_{k=1}^{n}\\frac{n}{n^2+k^2}$.",
+    "answer": "$\\displaystyle\\int_0^1\\frac{dt}{1+t^2}=\\frac{\\pi}{4}$。",
+    "answerEn": "Factor out $1/n$ and use the right endpoints $k/n$ on $[0,1]$. The resulting Riemann sum tends to $\\displaystyle\\int_0^1(1+t^2)^{-1}\\,dt=\\pi/4$."
+  },
+  {
+    "paper": 23,
+    "number": "六（2）",
+    "page": 57,
+    "kind": "计算题",
+    "topics": [
+      "ftc-accumulation",
+      "definite-integral-accumulation"
+    ],
+    "title": "跨过分段点后的累计量",
+    "prompt": "在 $0\\le t\\le1$ 时取 $f(t)=t^2$，在 $1<t\\le2$ 时取 $f(t)=2t-1$。写出 $\\displaystyle F(x)=\\int_0^x f(t)\\,dt$ 在 $[0,2]$ 上的表达式。",
+    "promptEn": "Let $f(t)=t^2$ on $[0,1]$ and $f(t)=2t-1$ on $(1,2]$. Give a piecewise formula for $\\displaystyle F(x)=\\int_0^x f(t)\\,dt$ on $[0,2]$.",
+    "answer": "$0\\le x\\le1$ 时 $F(x)=x^3/3$。$1<x\\le2$ 时 $F(x)=x^2-x+1/3$，两式在 $x=1$ 衔接。",
+    "answerEn": "On $[0,1]$, $F(x)=x^3/3$. For $1<x\\le2$, split at $1$ to obtain $F(x)=1/3+\\int_1^x(2t-1)\\,dt=x^2-x+1/3$."
+  },
+  {
+    "paper": 21,
+    "number": "三（1）",
+    "page": 51,
+    "kind": "计算题",
+    "topics": [
+      "ftc-variable-endpoints",
+      "ftc-accumulation"
+    ],
+    "title": "积分隐函数的二阶导数",
+    "prompt": "函数 $y=y(x)$ 由 $\\displaystyle\\int_{-1}^{y(x)} e^{-t^2}\\,dt=\\ln x$ 确定。求 $y''(1)$。",
+    "promptEn": "The equation $\\displaystyle\\int_{-1}^{y(x)}e^{-t^2}\\,dt=\\ln x$ implicitly defines $y$ near $x=1$. Find $y''(1)$.",
+    "answer": "从 $y(1)=-1$ 与 $y'=e^{y^2}/x$ 得 $y''(1)=-2e^2-e$。",
+    "answerEn": "At $x=1$, the integral vanishes, so $y(1)=-1$. Differentiate to get $y'=e^{y^2}/x$ and $y''=2y(y')^2-e^{y^2}/x^2$. Thus $y''(1)=-2e^2-e$."
+  },
+  {
+    "paper": 21,
+    "number": "一（8）",
+    "page": 51,
+    "kind": "计算题",
+    "topics": [
+      "definite-integral-laws",
+      "definite-integral-substitution"
+    ],
+    "title": "对称区间上的对数项",
+    "prompt": "计算 $\\displaystyle\\int_{-1}^{1}\\frac{|x|+\\ln(x+\\sqrt{1+x^2})}{1+x^2}\\,dx$。",
+    "promptEn": "Evaluate $\\displaystyle\\int_{-1}^{1}\\frac{|x|+\\ln(x+\\sqrt{1+x^2})}{1+x^2}\\,dx$.",
+    "answer": "对数项除以 $1+x^2$ 后是奇函数。余项积分为 $\\displaystyle 2\\int_0^1\\frac{x}{1+x^2}\\,dx=\\ln 2$。",
+    "answerEn": "The two logarithm arguments at $x$ and $-x$ multiply to $1$, so the logarithmic term is odd. What remains is $\\displaystyle2\\int_0^1\\frac{x}{1+x^2}\\,dx=\\ln 2$."
+  },
+  {
+    "paper": 20,
+    "number": "三（1）",
+    "page": 49,
+    "kind": "计算题",
+    "topics": [
+      "definite-integral-parts",
+      "ftc-evaluation"
+    ],
+    "title": "仅用端点信息计算积分",
+    "prompt": "设 $f$ 在 $[0,\\pi]$ 上二阶连续可导，$f(0)=0$，$f(\\pi)=2$。求 $\\displaystyle\\int_0^\\pi\\bigl(f(x)+f''(x)\\bigr)\\sin x\\,dx$。",
+    "promptEn": "A twice continuously differentiable function $f$ on $[0,\\pi]$ satisfies $f(0)=0$ and $f(\\pi)=2$. Evaluate $\\displaystyle\\int_0^\\pi(f(x)+f''(x))\\sin x\\,dx$.",
+    "answer": "被积式等于 $\\bigl(f'(x)\\sin x-f(x)\\cos x\\bigr)'$。代入两端，积分值为 $2$。",
+    "answerEn": "The integrand is the derivative of $f'(x)\\sin x-f(x)\\cos x$. Evaluation at $0$ and $\\pi$ gives $2$."
+  },
+  {
+    "paper": 21,
+    "number": "四（2）",
+    "page": 52,
+    "kind": "计算题",
+    "topics": [
+      "definite-integral-parts",
+      "ftc-variable-endpoints"
+    ],
+    "title": "嵌套积分中的分部积分",
+    "prompt": "定义 $\\displaystyle f(x)=\\int_2^{x^2}\\frac{t}{\\sqrt{1+t^3}}\\,dt$。计算 $\\displaystyle\\int_0^{\\sqrt2}x f(x)\\,dx$。",
+    "promptEn": "Define $\\displaystyle f(x)=\\int_2^{x^2}\\frac{t}{\\sqrt{1+t^3}}\\,dt$. Evaluate $\\displaystyle\\int_0^{\\sqrt2}x f(x)\\,dx$.",
+    "answer": "对外层积分分部积分，边界项为零。剩下 $\\displaystyle-\\int_0^{\\sqrt2}\\frac{x^5}{\\sqrt{1+x^6}}\\,dx=-\\frac23$。",
+    "answerEn": "Integrate by parts with $dv=x\\,dx$. The boundary term vanishes because $x=0$ at the lower limit and $f(\\sqrt2)=0$ at the upper limit. Using $f'(x)=2x^3/\\sqrt{1+x^6}$ leaves $\\displaystyle-\\int_0^{\\sqrt2}\\frac{x^5}{\\sqrt{1+x^6}}\\,dx=-\\frac23$."
+  },
+  {
+    "paper": 32,
+    "number": "六（1）",
+    "page": 83,
+    "kind": "计算题",
+    "topics": [
+      "definite-integral-average",
+      "ftc-accumulation"
+    ],
+    "title": "由卷积形式求函数平均值",
+    "prompt": "非负连续函数 $f$ 对 $0\\le x\\le 2$ 满足 $\\displaystyle f(x)\\int_0^x f(x-t)\\,dt=\\ln(1+x)$。求它在 $[0,2]$ 上的平均值。",
+    "promptEn": "A nonnegative continuous function $f$ satisfies $\\displaystyle f(x)\\int_0^x f(x-t)\\,dt=\\ln(1+x)$ for $0\\le x\\le2$. Find its average value on $[0,2]$.",
+    "answer": "设 $F(x)=\\int_0^xf(t)\\,dt$，则 $FF'=\\ln(1+x)$ 且 $F(0)=0$。平均值为 $F(2)/2=\\sqrt{\\tfrac32\\ln 3-1}$。",
+    "answerEn": "Set $F(x)=\\int_0^xf(t)\\,dt$. Substitution gives $FF'=\\ln(1+x)$ and $F(0)=0$. Hence $F(2)^2=6\\ln 3-4$. Since $F\\ge0$, the average is $F(2)/2=\\sqrt{\\tfrac32\\ln3-1}$."
+  },
+  {
+    "paper": 22,
+    "number": "六",
+    "page": 54,
+    "kind": "计算题",
+    "topics": [
+      "area-between-curves",
+      "volume-cross-sections",
+      "integral-element-method"
+    ],
+    "title": "同一平面区域的面积与绕轴体积",
+    "prompt": "曲线 $y=4x-x^2$ 和直线 $y=2x$ 围成封闭区域。先求该区域的面积，再求它绕 $y$ 轴旋转一周得到的体积。",
+    "promptEn": "Find the area of the region bounded by $y=4x-x^2$ and $y=2x$. Then find the volume of the solid obtained by revolving this region about the $y$-axis.",
+    "answer": "交点的横坐标是 $0,2$。面积为 $\\int_0^2(2x-x^2)\\,dx=4/3$，体积为 $\\displaystyle 2\\pi\\int_0^2x(2x-x^2)\\,dx=8\\pi/3$。",
+    "answerEn": "The curves intersect at $x=0$ and $x=2$. The area is $\\displaystyle\\int_0^2(2x-x^2)\\,dx=4/3$. Cylindrical shells give the volume $\\displaystyle2\\pi\\int_0^2 x(2x-x^2)\\,dx=8\\pi/3$."
+  },
+  {
+    "paper": 31,
+    "number": "三（2）",
+    "page": 80,
+    "kind": "计算题",
+    "topics": [
+      "area-polar",
+      "integral-element-method"
+    ],
+    "title": "心形线围成的面积",
+    "prompt": "设 $a>0$，用极坐标求心形线 $\\rho=a(1+\\cos\\theta)$ 所围的总面积。",
+    "promptEn": "For $a>0$, use polar coordinates to find the area enclosed by the cardioid $\\rho=a(1+\\cos\\theta)$.",
+    "answer": "$\\displaystyle S=\\frac{a^2}{2}\\int_0^{2\\pi}(1+\\cos\\theta)^2\\,d\\theta=\\frac{3\\pi a^2}{2}$。",
+    "answerEn": "One revolution traces the cardioid once. Thus $\\displaystyle S=\\frac{a^2}{2}\\int_0^{2\\pi}(1+\\cos\\theta)^2\\,d\\theta=3\\pi a^2/2$."
+  },
+  {
+    "paper": 38,
+    "number": "四",
+    "page": 96,
+    "kind": "计算题",
+    "topics": [
+      "arc-length",
+      "integral-element-method"
+    ],
+    "title": "对数曲线一段弧的长度",
+    "prompt": "取曲线 $y=\\ln(1-x^2)$ 从 $x=0$ 到 $x=1/2$ 的一段，求它的弧长。",
+    "promptEn": "Find the arc length of $y=\\ln(1-x^2)$ from $x=0$ to $x=1/2$.",
+    "answer": "该段上 $\\sqrt{1+(y')^2}=(1+x^2)/(1-x^2)$，故弧长为 $\\ln 3-\\tfrac12$。",
+    "answerEn": "The arc length integrand is $\\sqrt{1+(y')^2}=(1+x^2)/(1-x^2)$. Its integral from $0$ to $1/2$ is $\\ln 3-1/2$."
+  },
+  {
+    "paper": 20,
+    "number": "八",
+    "page": 50,
+    "kind": "综合解答题",
+    "topics": [
+      "definite-integral-bounds",
+      "definite-integral-average",
+      "curve-convexity"
+    ],
+    "title": "凸曲线的中点高度与平均高度",
+    "prompt": "设 $a<b$，$f$ 在 $[a,b]$ 上二阶可导且 $f''(x)>0$。证明 $\\displaystyle f\\bigl((a+b)/2\\bigr)\\le\\frac1{b-a}\\int_a^bf(x)\\,dx$。",
+    "promptEn": "Suppose $a<b$ and $f$ is twice differentiable on $[a,b]$ with $f''>0$. Prove $\\displaystyle f((a+b)/2)\\le\\frac1{b-a}\\int_a^b f(x)\\,dx$.",
+    "answer": "取 $m=(a+b)/2$。由凸性，$f(x)\\ge f(m)+f'(m)(x-m)$。将两边从 $a$ 积到 $b$，线性项的积分为零，即得结论。",
+    "answerEn": "Let $m=(a+b)/2$. Since $f''>0$, $f$ is convex, so its graph lies on or above the tangent line at $m$. Thus $f(x)\\ge f(m)+f'(m)(x-m)$. Integrate over $[a,b]$. The integral of the linear term is zero, so division by $b-a>0$ gives the desired inequality."
+  },
+  {
+    "paper": 23,
+    "number": "三",
+    "page": 56,
+    "kind": "综合解答题",
+    "topics": [
+      "definite-integral-substitution",
+      "definite-integral-laws"
+    ],
+    "title": "证明反射换元并计算加权积分",
+    "prompt": "设 $f$ 在 $[a,b]$ 上连续。先证明 $\\displaystyle\\int_a^b f(x)\\,dx=\\int_a^b f(a+b-x)\\,dx$，再计算 $\\displaystyle I=\\int_0^\\pi\\frac{x\\sin x}{1+\\cos^2 x}\\,dx$。",
+    "promptEn": "For continuous $f$ on $[a,b]$, prove $\\displaystyle\\int_a^b f(x)\\,dx=\\int_a^b f(a+b-x)\\,dx$. Use the identity to evaluate $\\displaystyle I=\\int_0^\\pi\\frac{x\\sin x}{1+\\cos^2x}\\,dx$.",
+    "answer": "令 $u=a+b-x$ 并调换上下限，即得等式。对第二问作区间反射，把两个积分表达式相加，得到 $2I=\\pi\\int_0^\\pi\\sin x/(1+\\cos^2x)\\,dx=\\pi^2/2$，故 $I=\\pi^2/4$。",
+    "answerEn": "Substitute $u=a+b-x$ and reverse the limits. Reflect the second integral about $\\pi/2$ and add the two expressions to obtain $2I=\\pi\\int_0^\\pi\\sin x/(1+\\cos^2x)\\,dx=\\pi^2/2$. Hence $I=\\pi^2/4$."
+  },
+  {
+    "paper": 25,
+    "number": "一（6）",
+    "page": 62,
+    "kind": "综合解答题",
+    "topics": [
+      "improper-integral-comparison",
+      "improper-integral-infinite-interval",
+      "improper-integral-singularity"
+    ],
+    "title": "分别检查端点与无穷远处",
+    "prompt": "对 $p>0$，判断 $\\displaystyle\\int_1^{+\\infty}\\bigl[x^{-p}-\\ln(1-x^{-p})\\bigr]\\,dx$ 随 $p$ 的收敛情况。",
+    "promptEn": "For which values of $p>0$ does the improper integral $\\displaystyle\\int_1^\\infty\\bigl[x^{-p}-\\ln(1-x^{-p})\\bigr]\\,dx$ converge?",
+    "answer": "当且仅当 $p>1$ 时收敛。在 $1$ 的右侧，被积函数为 $-\\ln(x-1)+O(1)$，这部分可积。在无穷远处它与 $2x^{-p}$ 等价。",
+    "answerEn": "As $x\\to1^+$, $1-x^{-p}\\sim p(x-1)$, so the integrand is $-\\ln(x-1)+O(1)$ and is integrable at the lower endpoint. As $x\\to+\\infty$, the integrand is asymptotic to $2x^{-p}$. By limit comparison with the $p$-integral, the given integral converges if and only if $p>1$."
+  },
+  {
+    "paper": 21,
+    "number": "六",
+    "page": 52,
+    "kind": "综合解答题",
+    "topics": [
+      "volume-cross-sections",
+      "area-between-curves",
+      "extrema-global"
+    ],
+    "title": "两块区域绕不同水平轴旋转",
+    "prompt": "在 $[0,1]^2$ 中，取 $0<a<1$，令 $A=\\{(x,y):0\\le y\\le1,\\ 0\\le x\\le a\\sqrt y\\}$，令 $B$ 为正方形的其余部分。① 求使两块面积的平方和最小的 $a$。② $A$ 绕 $y=1$、$B$ 绕 $x$ 轴各旋转一周，求两体积相等时的 $a$。",
+    "promptEn": "Let $0<a<1$. In the unit square $[0,1]^2$, let $A=\\{(x,y):0\\le y\\le1,\\ 0\\le x\\le a\\sqrt y\\}$ and let $B$ be the remainder of the square. (i) Find the value of $a$ that minimizes the sum of the squares of the two areas. (ii) Find the value of $a$ for which the solid obtained by revolving $A$ about $y=1$ has the same volume as the solid obtained by revolving $B$ about the $x$-axis.",
+    "answer": "两问均得 $a=3/4$。$S_A=2a/3$，总面积固定时两块等面积使平方和最小。按竖截面计算，$V_A=8\\pi a/15$，$V_B=\\pi(1-4a/5)$。",
+    "answerEn": "Since $S_A=2a/3$ and $S_B=1-S_A$, their squared areas have minimum sum when $a=3/4$. For the rotations, vertical slices give $V_A=\\pi\\int_0^a(1-x^2/a^2)^2\\,dx=8\\pi a/15$ and $V_B=\\pi\\int_0^ax^4/a^4\\,dx+\\pi(1-a)=\\pi(1-4a/5)$. Equality again gives $a=3/4$."
+  }
+]

@@ -1,4 +1,4 @@
-# Chapter 1 Fundamental Knowledge of Calculus / 微积分基础知识
+# Chapter 1 Foundations of Calculus / 微积分基础知识
 
 [Course index / 课程总目录](../outline.md)
 
@@ -28,47 +28,47 @@
 - **1.2 Limits of Sequences / 数列的极限**
   - [Intuition for sequence limits / 数列极限的直观判断](#sequence-limit-intuition)
   - [Terms of a sequence / 数列的项](#sequence-read-terms)
-  - [The epsilon–N definition / 数列极限的 $\varepsilon$–$N$ 定义](#sequence-limit-definition)
-  - [Uniqueness of the sequence limit / 数列极限的唯一性](#sequence-limit-uniqueness)
+  - [The $\varepsilon$–$N$ definition of a sequence limit / 数列极限的 $\varepsilon$–$N$ 定义](#sequence-limit-definition)
+  - [Uniqueness of the limit of a sequence / 数列极限的唯一性](#sequence-limit-uniqueness)
   - [Boundedness of convergent sequences / 收敛数列的有界性](#sequence-limit-boundedness)
-  - [Eventual sign and order / 数列极限的保号性与保序性](#sequence-limit-order)
+  - [Preservation of sign and order for convergent sequences / 数列极限的保号性与保序性](#sequence-limit-order)
   - [Subsequences and divergence / 子列与发散判别](#sequence-subsequence)
   - [Arithmetic of sequence limits / 数列极限的四则运算](#sequence-limit-arithmetic)
   - [Squeeze theorem for sequences / 数列的夹逼准则](#sequence-squeeze)
-  - [Monotone convergence of sequences / 数列的单调有界收敛准则](#sequence-monotone-convergence)
+  - [The monotone convergence theorem for sequences / 数列的单调有界收敛准则](#sequence-monotone-convergence)
   - [Cauchy convergence criterion / 柯西收敛准则](#sequence-cauchy)
-- **1.3 Limit of a Function / 函数的极限**
+- **1.3 Limits of Functions / 函数的极限**
   - [Finite limits at infinity / 无穷远处的有限极限](#limit-at-infinity)
-  - [The epsilon–delta definition / 函数在一点的 $\varepsilon$–$\delta$ 定义](#limit-at-point-definition)
+  - [The $\varepsilon$–$\delta$ definition of a limit at a point / 函数在一点的 $\varepsilon$–$\delta$ 定义](#limit-at-point-definition)
   - [One-sided limits / 单侧极限](#limit-one-sided)
   - [Local consequences of a finite function limit / 有限函数极限的局部性质](#limit-function-local)
   - [Squeeze theorem for functions / 函数极限的夹逼准则](#limit-function-squeeze)
-  - [Monotone criterion for one-sided limits / 单侧函数极限的单调有界准则](#limit-function-monotone)
+  - [One-sided limits of bounded monotone functions / 单侧函数极限的单调有界准则](#limit-function-monotone)
   - [Sequential criterion for function limits / 函数极限的海涅定理](#limit-sequential-criterion)
   - [Arithmetic of function limits / 函数极限的四则运算](#limit-function-arithmetic)
-  - [Limits by substitution / 复合函数的极限与换元](#limit-composition)
+  - [Limits of composite functions and change of variable / 复合函数的极限与换元](#limit-composition)
   - [Sine and tangent inequalities / 正弦与正切的不等式](#limit-trig-inequalities)
-  - [The sine ratio limit / 正弦比值的重要极限](#limit-sine-ratio)
+  - [The limit of $\sin t/t$ as $t$ tends to zero / 正弦比值的重要极限](#limit-sine-ratio)
   - [The exponential limit defining $e$ / 定义 $e$ 的指数型极限](#limit-exponential-e)
-- **1.4 Infinitesimal and Infinite Quantities / 无穷小量与无穷大量**
+- **1.4 Infinitesimals and Quantities of Infinite Magnitude / 无穷小量与无穷大量**
   - [Infinitesimals and limit errors / 无穷小量与极限误差](#limit-infinitesimal)
   - [Infinite limits / 无穷极限](#limit-infinite-quantity)
   - [Reciprocals of infinitesimals and infinite quantities / 无穷小量与无穷大量的倒数关系](#limit-infinite-reciprocal)
   - [Arithmetic with infinite quantities / 无穷大量的运算](#limit-infinite-arithmetic)
   - [Orders of infinitesimals / 无穷小量的阶](#limit-infinitesimal-order)
-  - [Equivalent infinitesimal substitution / 等价无穷小量替换](#limit-equivalent-substitution)
-  - [Comparing growth of infinite quantities / 无穷大量的增长阶比较](#limit-infinite-order)
+  - [Substitution of asymptotically equivalent infinitesimals / 等价无穷小量替换](#limit-equivalent-substitution)
+  - [Relative rates of growth at infinity / 无穷大量的增长阶比较](#limit-infinite-order)
 - **1.5 Continuous Functions / 连续函数**
   - [Continuity at a point / 函数在一点的连续性](#continuity-at-point)
   - [One-sided continuity and continuity on intervals / 单侧连续与区间上的连续性](#continuity-on-interval)
   - [Arithmetic of continuous functions / 连续函数的四则运算](#continuity-arithmetic)
   - [Continuity of inverse functions / 反函数的连续性](#continuity-inverse)
   - [Continuity of composite functions / 复合函数的连续性](#continuity-composition)
-  - [Continuity and direct substitution / 初等函数的连续性与直接代入](#continuity-elementary)
+  - [Continuity of elementary functions and direct substitution / 初等函数的连续性与直接代入](#continuity-elementary)
   - [Types of discontinuity / 间断点分类](#continuity-discontinuity-types)
   - [Continuous extension at a removable discontinuity / 可去间断点的连续延拓](#continuity-removable-extension)
-  - [Boundedness and the extreme value theorem / 闭区间上的有界性与最值性](#continuity-extreme-value)
-  - [Intermediate value and zero existence theorems / 介值定理与零点存在定理](#continuity-intermediate-value)
+  - [Boundedness and the extreme value theorem on a closed, bounded interval / 闭区间上的有界性与最值性](#continuity-extreme-value)
+  - [The intermediate value theorem and the existence of zeros / 介值定理与零点存在定理](#continuity-intermediate-value)
 
 <a id="section-1-1"></a>
 
@@ -108,7 +108,7 @@ Suppose a locker accepts an integer code only if its square is less than $5$. Yo
 
 ##### Definition or rule
 
-A **set** is a collection of distinct elements. $x\in A$ means that $x$ belongs to $A$ and $x\notin A$ means it does not. Roster notation lists members in braces. Set-builder notation gives an ambient set and a condition, as in $\{x\in\mathbb Z:x^2<5\}$. Read $\mathbb Z$ as “the integers” and the colon inside the braces as “such that”. Reordering or repeating members does not change the set.
+A **set** is a collection of distinct elements. $x\in A$ means that $x$ is an element of $A$, and $x\notin A$ means it is not an element of $A$. Roster notation lists members in braces. Set-builder notation gives an ambient set and a condition, as in $\{x\in\mathbb Z:x^2<5\}$. Read $\mathbb Z$ as “the integers” and the colon inside the braces as “such that”. Reordering or repeating members does not change the set.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -146,14 +146,14 @@ For $A=\{x\in\mathbb Z:x^2<5\}$, keep both tests in view.
 
 ##### Quick check
 
-If you change only $\mathbb Z$ to $\mathbb R$, does $1.5$ now belong? Is the new set still a finite list?
+If the ambient set in $\{x\in\mathbb Z:x^2<5\}$ is changed to $\mathbb R$, does $1.5$ belong to the resulting set? Is that set finite?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **随读自检**
 
-若只把 $\mathbb Z$ 改成 $\mathbb R$，$1.5$ 现在属于这个集合吗？新集合还能列成有限清单吗？
+将 $\{x\in\mathbb Z:x^2<5\}$ 的取值范围从 $\mathbb Z$ 改为 $\mathbb R$ 后，$1.5$ 是否属于新集合？新集合是有限集吗？
 
 </details>
 
@@ -201,14 +201,14 @@ Take $A=\{1,2\}$ and $B=\{1,2,3\}$. Imagine going through $A$ one item at a time
 
 ##### Definition or rule
 
-$A\subseteq B$ means every element of $A$ also belongs to $B$. To disprove it, find one element that is in $A$ but outside $B$. The sets are equal precisely when $A\subseteq B$ and $B\subseteq A$. If $A\subseteq B$ and $A\ne B$, then $A$ is a **proper subset**. The empty set is a subset of every set because there is no element in it that can fail the membership check.
+$A\subseteq B$ means every element of $A$ also belongs to $B$. To disprove it, find one element that is in $A$ but outside $B$. The sets are equal precisely when $A\subseteq B$ and $B\subseteq A$. If $A\subseteq B$ and $A\ne B$, then $A$ is a **proper subset of $B$**. The empty set is a subset of every set because there is no element in it that can fail the membership check.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **定义与规则**
 
-$A\subseteq B$ 表示 $A$ 的每个元素也属于 $B$。要否定它，只需找出一个属于 $A$ 却不属于 $B$ 的元素。两个集合相等当且仅当 $A\subseteq B$ 且 $B\subseteq A$。若 $A\subseteq B$ 且 $A\ne B$，则 $A$ 是**真子集**。空集是任意集合的子集，因为它没有任何元素可以成为检查不通过的反例。
+$A\subseteq B$ 表示 $A$ 的每个元素也属于 $B$。要否定它，只需找出一个属于 $A$ 却不属于 $B$ 的元素。两个集合相等当且仅当 $A\subseteq B$ 且 $B\subseteq A$。若 $A\subseteq B$ 且 $A\ne B$，则 $A$ 是 **$B$ 的真子集**。空集是任意集合的子集，因为它没有任何元素可以成为检查不通过的反例。
 
 </details>
 
@@ -724,7 +724,7 @@ The center is $3$ and the radius is reduced to $0.5$. Is $2.5$ still in the punc
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
-Neither point qualifies. The distance of $2.5$ is exactly $0.5$, which fails the strict outside bound. The distance of $3$ is zero, so it remains excluded by puncturing. The punctured neighborhood is $(2.5,3)\cup(3,3.5)$.
+Neither point qualifies. The distance from $2.5$ to the center is exactly $0.5$. Membership requires a distance strictly less than the radius. The distance of $3$ is zero, so it remains excluded by puncturing. The punctured neighborhood is $(2.5,3)\cup(3,3.5)$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -738,7 +738,7 @@ Neither point qualifies. The distance of $2.5$ is exactly $0.5$, which fails the
 
 <a id="section-1-1-2"></a>
 
-### 1.1.2 Functions / 函数的定义
+### 1.1.2 Definition of a Function / 函数的定义
 
 <a id="function-domain-range"></a>
 
@@ -769,14 +769,14 @@ Think of $f(x)=\sqrt{x-1}$ as two instructions: subtract $1$, then take the nonn
 
 ##### Definition or rule
 
-A function assigns exactly one value $f(x)$ to each input $x$ in its domain $D$. Its range is $\{f(x):x\in D\}$. The range can be smaller than a declared target set. If only a real formula is given, its natural domain consists of the inputs for which every operation makes sense. A problem can also specify a smaller domain, which then controls the range.
+A function assigns exactly one value $f(x)$ to each input $x$ in its domain $D$. Its range is $\{f(x):x\in D\}$. The range can be a proper subset of the specified codomain. If only a real formula is given, its natural domain consists of the inputs for which every operation makes sense. A problem can also specify a smaller domain, which then controls the range.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **定义与规则**
 
-函数为定义域 $D$ 中每个输入 $x$ 指定唯一的值 $f(x)$。值域是 $\{f(x):x\in D\}$，它可以小于题目声明的目标集合。若只给出一个实数公式，自然定义域包括所有运算都有意义的输入。题目也可以指定一个更小的定义域，此时应从这个指定范围求值域。
+函数为定义域 $D$ 中每个输入 $x$ 指定唯一的值 $f(x)$。值域是 $\{f(x):x\in D\}$，它可以是指定陪域（目标集合）的真子集。若只给出一个实数公式，自然定义域包括所有运算都有意义的输入。题目也可以指定一个更小的定义域，此时应从这个指定范围求值域。
 
 </details>
 
@@ -807,7 +807,7 @@ For a new formula, check restrictions together before computing the range. A den
 
 ##### Quick check
 
-If the given domain of $f(x)=\sqrt{x-1}$ is restricted to $[1,5]$, what is the range? Can it still output $3$?
+If the given domain of $f(x)=\sqrt{x-1}$ is restricted to $[1,5]$, what is the range? Does the range contain $3$?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -821,7 +821,7 @@ If the given domain of $f(x)=\sqrt{x-1}$ is restricted to $[1,5]$, what is the r
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
-The range is $[0,2]$. For every $y$ there, $x=y^2+1$ belongs to $[1,5]$. The output $3$ would require $x=10$, which is outside the assigned domain.
+The range is $[0,2]$. For each $y$ in this interval, $x=y^2+1$ belongs to $[1,5]$. The output $3$ would require $x=10$, which is outside the assigned domain.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -983,7 +983,7 @@ For $x=0$, the left condition wins and gives $f(0)=1$. For $x=1$, only $x\ge1$ a
 To sketch it, restrict each line to its own half of the axis. Both line formulas would give $2$ at $1$, so the left arc reaches toward $(1,2)$ without including it, and the right arc includes exactly that location. Draw a filled dot there in the final graph. To see the distinction more clearly, replace the right formula by $4-x$. Then the left arc has an open dot at $(1,2)$, while the actual point is the filled dot $(1,3)$.
 
 <!-- site:component
-{"id":"piecewise-breakpoint-ownership","kind":"interactive-plot","mount":"after-current-paragraph","data":{"breakpoint":1,"left":"x+1 for x<1","rightOptions":["3-x","4-x"],"initialRight":"3-x","rightDomain":"x>=1","samples":[0,1,2]},"behavior":["Switch only the right formula. Fixed x and y scales preserve the comparison.","When the two endpoint coordinates coincide, render the actual filled point in front. When they differ, show the open left point and filled right point separately.","Read out the formula chosen at x=1 and its output, in either language."],"a11y":{"en":"The inequality with equality owns x=1. Changing only the right branch moves the actual value at the breakpoint.","zh":"带等号的分支拥有 x=1。只改变右分支时，分界点的实际函数值随右分支移动。"},"fallback":"Two shared static plots for right branches 3-x and 4-x, with the open and filled endpoints labeled."}
+{"id":"piecewise-breakpoint-ownership","kind":"interactive-plot","mount":"after-current-paragraph","data":{"breakpoint":1,"left":"x+1 for x<1","rightOptions":["3-x","4-x"],"initialRight":"3-x","rightDomain":"x>=1","samples":[0,1,2]},"behavior":["Switch only the right formula. Fixed x and y scales preserve the comparison.","When the two endpoint coordinates coincide, render the actual filled point in front. When they differ, show the open left point and filled right point separately.","Read out the formula chosen at x=1 and its output, in either language."],"a11y":{"en":"The condition x ≥ 1 includes the breakpoint. Changing the formula for the right-hand branch changes f(1).","zh":"右分支的条件 x ≥ 1 包含分界点。改变右分支的表达式，会改变函数值 f(1)。"},"fallback":"Two shared static plots for right branches 3-x and 4-x, with the open and filled endpoints labeled."}
 -->
 
 <details class="lesson-chinese">
@@ -1009,7 +1009,7 @@ $$
 
 ##### Quick check
 
-For the modified graph with right formula $4-x$, someone reports $f(1)=2$ by extending the left line. Which branch condition did they miss?
+The right-hand branch is changed to $4-x$. Someone extends the left-hand line to $x=1$ and reports $f(1)=2$. Which condition on the domain of that branch has been overlooked?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1037,7 +1037,7 @@ The left formula requires $x<1$ and cannot be used at the breakpoint. The right 
 
 <a id="section-1-1-3"></a>
 
-### 1.1.3 Properties of Elementary Functions / 函数的初等性质
+### 1.1.3 Basic Properties of Functions / 函数的初等性质
 
 <a id="function-boundedness"></a>
 
@@ -1157,7 +1157,7 @@ For $f(x)=x^2$, moving from $0$ to $2$ increases the height. Moving from $-2$ to
 
 ##### Definition or rule
 
-On an interval $I$, a function is nondecreasing if $x_1<x_2$ in $I$ always implies $f(x_1)\le f(x_2)$. Strict increase uses $f(x_1)<f(x_2)$. For nonincrease or strict decrease, reverse the corresponding output inequality. Comparing just a few points can suggest the direction. A proof must handle an arbitrary pair.
+On an interval $I$, a function is nondecreasing if $x_1<x_2$ in $I$ always implies $f(x_1)\le f(x_2)$. Strict increase uses $f(x_1)<f(x_2)$. Reverse the respective inequalities to define a nonincreasing or a strictly decreasing function. Comparing just a few points can suggest the direction. A proof must handle an arbitrary pair.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1195,7 +1195,7 @@ $$
 
 ##### Quick check
 
-Can $f(x)=x^2$ be nondecreasing on $[-1,2]$ just because $f(-1)<f(2)$? Find a pair that settles it.
+Can $f(x)=x^2$ be nondecreasing on $[-1,2]$ just because $f(-1)<f(2)$? Give a pair of inputs that justifies your conclusion.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1393,7 +1393,7 @@ No. At $x=\pi/4$ the output is $1$, while adding the proposed shift gives $f(3\p
 
 <a id="section-1-1-4"></a>
 
-### 1.1.4 Composite Functions and Inverse Functions / 复合函数与反函数
+### 1.1.4 Composite and Inverse Functions / 复合函数与反函数
 
 <a id="function-composition"></a>
 
@@ -1437,7 +1437,7 @@ The original input must belong to $D_g$, and the intermediate value must belong 
 
 对于 $(f\circ g)(x)=f(g(x))$，先用 $g$。它的定义域是
 $$
-\{x:x\in D_g\ \text{and}\ g(x)\in D_f\}.
+\{x:x\in D_g\ \text{且}\ g(x)\in D_f\}.
 $$
 也就是既要求输入属于 $D_g$，又要求中间值属于 $D_f$。交换运算顺序，就会改变第二步检验的值，因此两个复合的公式和定义域都可能不同。
 
@@ -1525,7 +1525,7 @@ If a machine squares every real input, an output of $9$ could have come from $3$
 
 ##### Definition or rule
 
-A function has an inverse from its range back to its domain when it is one-to-one. That means different inputs never share an output. Strict monotonicity is one way to ensure this on an interval. Writing the inverse as $f^{-1}$, the two undoing identities are
+A function has an inverse from its range back to its domain when it is one-to-one. That means different inputs never share an output. Strict monotonicity is one way to ensure this on an interval. Writing the inverse as $f^{-1}$, the defining identities are
 $$
 f^{-1}(f(x))=x,\qquad f(f^{-1}(y))=y.
 $$
@@ -1662,7 +1662,7 @@ Compare $\sqrt x=x^{1/2}$, $2^x$, and $\log_2 x$. For the first, the exponent is
 
 ##### Quick check
 
-Which of $\arcsin x$ and $\log_2 x$ can accept $x=0$? Which can accept $x=2$?
+Which of $\arcsin x$ and $\log_2 x$ is defined at $x=0$? Which is defined at $x=2$?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1676,7 +1676,7 @@ $\arcsin x$ 与 $\log_2 x$ 中，哪个能接受 $x=0$？哪个能接受 $x=2$�
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
-At $x=0$, only $\arcsin x$ is defined. At $x=2$, only $\log_2 x$ is defined. Their allowable ranges for the input come from different inverse relationships.
+At $x=0$, only $\arcsin x$ is defined. At $x=2$, only $\log_2 x$ is defined. Their domains are determined by the ranges of the corresponding one-to-one functions.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1994,7 +1994,7 @@ $\cosh$ 的每个实数输出都满足 $\cosh y\ge1$，所以找不到映到 $1/
 
 <a id="section-1-2-1"></a>
 
-### 1.2.1 Limit Thought / 极限思想
+### 1.2.1 The Idea of a Limit / 极限思想
 
 <a id="sequence-limit-intuition"></a>
 
@@ -2091,7 +2091,7 @@ No. The later terms could all be $4$, in which case the limit is $4$. To prove a
 
 <a id="section-1-2-2"></a>
 
-### 1.2.2 The Definition of Limit of a Sequence / 数列极限的定义
+### 1.2.2 Definition of the Limit of a Sequence / 数列极限的定义
 
 <a id="sequence-read-terms"></a>
 
@@ -2180,7 +2180,7 @@ The terms are $2,5,8$. From index $1$ to index $n$ there are $n-1$ moves, so $b_
 
 <a id="sequence-limit-definition"></a>
 
-#### The epsilon–N definition / 数列极限的 $\varepsilon$–$N$ 定义
+#### The $\varepsilon$–$N$ definition of a sequence limit / 数列极限的 $\varepsilon$–$N$ 定义
 
 <!-- site:lesson {"id":"sequence-limit-definition","status":"deep","phase":2,"prerequisites":["sequence-limit-intuition","sequence-read-terms"]} -->
 
@@ -2209,7 +2209,7 @@ For $a_n=1/n$, seeing that $a_{100}=0.01$ suggests closeness to $0$. Now suppose
 
 The statement $\lim_{n\to\infty}a_n=L$ means
 $$
-\forall\varepsilon>0,\quad \exists N\in\mathbb N,\quad
+\forall\varepsilon>0,\quad \exists N\in\mathbb N,\quad \forall n\in\mathbb N,\quad
 n>N\ \Longrightarrow\ |a_n-L|<\varepsilon.
 $$
 The tolerance $\varepsilon$ is given first. You then pick a cutoff $N$ that may depend on it. Every index beyond your cutoff must pass the same test. The first $N$ terms are irrelevant to this particular test.
@@ -2221,7 +2221,7 @@ The tolerance $\varepsilon$ is given first. You then pick a cutoff $N$ that may 
 
 $\lim_{n\to\infty}a_n=L$ 的含义是
 $$
-\forall\varepsilon>0,\quad \exists N\in\mathbb N,\quad
+\forall\varepsilon>0,\quad \exists N\in\mathbb N,\quad \forall n\in\mathbb N,\quad
 n>N\ \Longrightarrow\ |a_n-L|<\varepsilon.
 $$
 先给出误差要求 $\varepsilon$，再选一个可以依赖它的阈值 $N$。超过阈值的每个下标都要通过同一个检验。前 $N$ 项不在这次检验范围内。
@@ -2275,11 +2275,11 @@ Yes. The distance is $1/(n+1)$, which is smaller than $1/n$. For $n>N$, the old 
 
 <a id="section-1-2-3"></a>
 
-### 1.2.3 Properties of Limits of Sequences / 数列极限的性质
+### 1.2.3 Properties of Convergent Sequences / 数列极限的性质
 
 <a id="sequence-limit-uniqueness"></a>
 
-#### Uniqueness of the sequence limit / 数列极限的唯一性
+#### Uniqueness of the limit of a sequence / 数列极限的唯一性
 
 <!-- site:lesson {"id":"sequence-limit-uniqueness","status":"deep","phase":2,"prerequisites":["sequence-limit-definition"]} -->
 
@@ -2465,7 +2465,7 @@ Use $K=100$. The bound $1$ describes the tail but misses the first term. Changin
 
 <a id="sequence-limit-order"></a>
 
-#### Eventual sign and order / 数列极限的保号性与保序性
+#### Preservation of sign and order for convergent sequences / 数列极限的保号性与保序性
 
 <!-- site:lesson {"id":"sequence-limit-order","status":"deep","phase":2,"prerequisites":["sequence-limit-definition"]} -->
 
@@ -2530,14 +2530,14 @@ $$
 
 ##### Quick check
 
-If $a_n<b_n$ for every $n$, must $A<B$? Try $a_n=0$ and $b_n=1/n$.
+Suppose $a_n\to A$ and $b_n\to B$. If $a_n<b_n$ for every $n$, must $A<B$? Try $a_n=0$ and $b_n=1/n$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **随读自检**
 
-若每个 $n$ 都有 $a_n<b_n$，一定有 $A<B$ 吗？试试 $a_n=0$、$b_n=1/n$。
+设 $a_n\to A$ 且 $b_n\to B$。若对每个 $n$ 都有 $a_n<b_n$，一定有 $A<B$ 吗？试试 $a_n=0$、$b_n=1/n$。
 
 </details>
 
@@ -2615,7 +2615,7 @@ For $a_n=(-1)^n+1/n$, use indices that keep the alternating sign fixed. With $n=
 
 ##### Quick check
 
-A learner shows that the even subsequence tends to $1$ and stops. Why does this alone neither prove convergence nor prove divergence of the whole sequence?
+A learner shows that the subsequence of even-indexed terms tends to $1$ and stops. Why does this alone neither prove convergence nor prove divergence of the whole sequence?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -2643,7 +2643,7 @@ The remaining terms could also tend to $1$, or could follow a different pattern.
 
 <a id="section-1-2-4"></a>
 
-### 1.2.4 Arithmetic Operation Rules for Limits of Sequences / 数列极限的四则运算
+### 1.2.4 Limit Laws for Sequences / 数列极限的四则运算
 
 <a id="sequence-limit-arithmetic"></a>
 
@@ -2740,7 +2740,7 @@ The quotient is $n$, which grows without bound. A zero denominator limit does no
 
 <a id="section-1-2-5"></a>
 
-### 1.2.5 Convergence Criterion for Sequences / 数列极限存在准则
+### 1.2.5 Convergence Criteria for Sequences / 数列极限存在准则
 
 <a id="sequence-squeeze"></a>
 
@@ -2837,7 +2837,7 @@ No. These bounds tend to $-1$ and $1$, which are different. For instance the con
 
 <a id="sequence-monotone-convergence"></a>
 
-#### Monotone convergence of sequences / 数列的单调有界收敛准则
+#### The monotone convergence theorem for sequences / 数列的单调有界收敛准则
 
 <!-- site:lesson {"id":"sequence-monotone-convergence","status":"deep","phase":2,"prerequisites":["function-monotonicity","sequence-limit-boundedness","sequence-limit-arithmetic"]} -->
 
@@ -2906,14 +2906,14 @@ $$
 
 ##### Quick check
 
-What changes if $a_1=3$ and the rule is unchanged? Find the direction, a bound, and the limit.
+Let $a_1=3$ and $a_{n+1}=(a_n+2)/2$. Determine whether the sequence is increasing or decreasing, give a bound, and find its limit.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **随读自检**
 
-如果 $a_1=3$ 且递推规则不变，会有何变化？判断单调方向、给出一个界并求极限。
+设 $a_1=3$ 且 $a_{n+1}=(a_n+2)/2$。判断数列的单调方向，给出一个界，并求其极限。
 
 </details>
 
@@ -2965,7 +2965,7 @@ A real sequence converges if and only if for every $\varepsilon>0$ there is an i
 $$
 m,n>N\ \Longrightarrow\ |a_m-a_n|<\varepsilon.
 $$
-Both indices can be any indices beyond the same cutoff. Checking just consecutive terms allows small changes to accumulate and does not establish the Cauchy property.
+The same threshold $N$ must work for every pair of indices $m,n>N$. Checking just consecutive terms allows small changes to accumulate and does not establish the Cauchy property.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -2976,7 +2976,7 @@ Both indices can be any indices beyond the same cutoff. Checking just consecutiv
 $$
 m,n>N\ \Longrightarrow\ |a_m-a_n|<\varepsilon.
 $$
-两个下标可以在同一个阈值之后任取。若只检查相邻两项，小变化仍可能不断累积，无法得出柯西条件。
+同一个阈值 $N$ 必须适用于所有满足 $m,n>N$ 的下标对。若只检查相邻两项，小变化仍可能不断累积，无法得出柯西条件。
 
 </details>
 
@@ -3003,14 +3003,14 @@ For each tail, take its infimum $s_N$ and supremum $t_N$. When the cutoff grows,
 
 ##### Quick check
 
-Let $a_n=1+1/2+\cdots+1/n$. The adjacent difference is $1/(n+1)\to0$. Check $a_{2n}-a_n$ to decide if the sequence is Cauchy.
+Let $a_n=1+1/2+\cdots+1/n$. The difference between consecutive terms is $a_{n+1}-a_n=1/(n+1)\to0$. Check $a_{2n}-a_n$ to decide if the sequence is Cauchy.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **随读自检**
 
-设 $a_n=1+1/2+\cdots+1/n$。相邻两项之差为 $1/(n+1)\to0$。检查 $a_{2n}-a_n$，判断它是否是柯西数列。
+设 $a_n=1+1/2+\cdots+1/n$。相邻两项之差为 $a_{n+1}-a_n=1/(n+1)\to0$。检查 $a_{2n}-a_n$，判断它是否是柯西数列。
 
 </details>
 
@@ -3031,7 +3031,7 @@ The difference contains $n$ summands, each at least $1/(2n)$, so $a_{2n}-a_n\ge1
 
 <a id="section-1-3"></a>
 
-## 1.3 Limit of a Function / 函数的极限
+## 1.3 Limits of Functions / 函数的极限
 
 
 <a id="section-1-3-1"></a>
@@ -3157,7 +3157,7 @@ Use $M=100$. Then $|x|>100$ guarantees $1/|x|<0.01$. The previous choice $M=10$ 
 
 <a id="limit-at-point-definition"></a>
 
-#### The epsilon–delta definition / 函数在一点的 $\varepsilon$–$\delta$ 定义
+#### The $\varepsilon$–$\delta$ definition of a limit at a point / 函数在一点的 $\varepsilon$–$\delta$ 定义
 
 <!-- site:lesson {"id":"limit-at-point-definition","status":"deep","phase":1,"prerequisites":["real-neighborhoods","limit-at-infinity"]} -->
 
@@ -3261,14 +3261,14 @@ Now keep $f(x)=3x+1$ for $x\ne2$, but redefine $f(2)=100$. The proof concerns $0
 
 ##### Quick check
 
-For $g(x)=5x-1$ near $a=2$, the expected limit is $9$. What radius would you choose for an arbitrary $\varepsilon>0$, and what single inequality verifies your choice?
+For $g(x)=5x-1$, prove that $\lim_{x\to2}g(x)=9$. Given $\varepsilon>0$, choose a radius $\delta$ and give an inequality that verifies the definition.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **随读自检**
 
-对 $a=2$ 附近的 $g(x)=5x-1$，预期极限是 $9$。给定任意 $\varepsilon>0$，你会选什么半径？哪一个不等式能验证这个选择？
+对 $g(x)=5x-1$，证明 $\lim_{x\to2}g(x)=9$。给定 $\varepsilon>0$，选择半径 $\delta$，并写出验证极限定义所需的不等式。
 
 </details>
 
@@ -3297,7 +3297,7 @@ Take $\delta=\varepsilon/5$. For $0<|x-2|<\delta$, the inequality $|g(x)-9|=5|x-
 
 ##### Start here
 
-**You will be able to choose the correct branch on each side of a breakpoint, compute both side limits, and decide whether a finite two-sided limit exists.**
+**You will be able to choose the correct branch on each side of a breakpoint, compute both one-sided limits, and decide whether a finite two-sided limit exists.**
 
 **Original example.** For the function below, evaluate both one-sided limits at $3$ and determine whether the two-sided limit exists. As you move along the input axis toward $3$, the formula you use depends on the side you start from.
 $$
@@ -3342,11 +3342,11 @@ If $f$ is defined on a left-hand interval ending at $a$, then $\lim_{x\to a^-}f(
 $$
 a-\delta<x<a\ \Longrightarrow\ |f(x)-L_-|<\varepsilon.
 $$
-If $f$ is defined on a right-hand interval starting at $a$, the right-limit definition instead uses
+If $f$ is defined on a right-hand interval starting at $a$, the definition of the right-hand limit uses
 $$
 a<x<a+\delta\ \Longrightarrow\ |f(x)-L_+|<\varepsilon.
 $$
-Choose $\delta$ small enough to stay within the relevant interval. When both approaches are available, a finite two-sided limit equals $L$ exactly when both side limits equal $L$. A two-sided guarantee automatically covers each side. Conversely, with separate left and right radii, take their minimum so the same radius works on both sides.
+Choose $\delta$ small enough to stay within the relevant interval. When both approaches are available, a finite two-sided limit equals $L$ exactly when both one-sided limits equal $L$. A two-sided guarantee automatically covers each side. Conversely, with separate left and right radii, take their minimum so the same radius works on both sides.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -3369,15 +3369,15 @@ $$
 
 ##### Walkthrough
 
-1. **Use only the left branch for the left limit.** The denominator vanishes at $3$, so substituting $3$ into the original fraction gives no value. For $x<3$, however, $x-3\ne0$, and
+1. **Use only the left branch for the left-hand limit.** The denominator vanishes at $3$, so substituting $3$ into the original fraction gives no value. For $x<3$, however, $x-3\ne0$, and
    $$
    \frac{x^2-x-6}{x-3}=\frac{(x-3)(x+2)}{x-3}=x+2.
    $$
    The simplified expression tends to $5$ from the left. The cancellation is valid at every input used in this limit.
-2. **Use only the right branch for the right limit.** From the right the formula is $x+1$. It tends to $4$.
+2. **Use only the right branch for the right-hand limit.** From the right the formula is $x+1$. It tends to $4$.
 3. **Compare the two results.** Since $5\ne4$, there is no finite two-sided limit. The separate value $f(3)=8$ belongs to neither approach.
 
-If you need to justify the side limits with the definition, note that the left error is $|(x+2)-5|=|x-3|$ and the right error is $|(x+1)-4|=|x-3|$. Thus $\delta=\varepsilon$ works for both of these **separate** targets. It gives no common target when the two numbers differ.
+If you need to justify the one-sided limits with the definition, note that the left error is $|(x+2)-5|=|x-3|$ and the right error is $|(x+1)-4|=|x-3|$. Thus $\delta=\varepsilon$ works for both of these **separate** targets. It gives no common target when the two numbers differ.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -3400,21 +3400,21 @@ If you need to justify the side limits with the definition, note that the left e
 
 ##### Quick check
 
-**Original quick check.** Keep the left branch, change the right branch to $x+2$, and set $f(3)=0$. Determine which side limit changes and evaluate the new two-sided limit.
+**Original quick check.** Keep the left-hand branch. Replace the right-hand branch $x+1$ with $x+2$, and set $f(3)=0$. Which one-sided limit at $3$ changes? Evaluate the new two-sided limit.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **随读自检**
 
-**自拟自检。** 保留左分支，把右分支改成 $x+2$，并令 $f(3)=0$。判断哪个单侧极限改变，并求新的双侧极限。
+**自拟自检。** 保留左分支，把右分支由 $x+1$ 改为 $x+2$，并令 $f(3)=0$。判断 $3$ 处哪个单侧极限发生改变，并求新的双侧极限。
 
 </details>
 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
-The right limit changes from $4$ to $5$. The left limit remains $5$, so the two-sided limit now equals $5$. The value $f(3)=0$ does not enter either side calculation.
+The right-hand limit changes from $4$ to $5$. The left-hand limit remains $5$, so the two-sided limit equals $5$. Neither one-sided limit uses the assigned value $f(3)=0$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -3428,7 +3428,7 @@ The right limit changes from $4$ to $5$. The left limit remains $5$, so the two-
 
 <a id="section-1-3-2"></a>
 
-### 1.3.2 Properties, Existence Criterion and Operations of Limits for Functions / 函数极限的性质、存在准则和运算法则
+### 1.3.2 Properties of Function Limits, Existence Criteria, and Limit Laws / 函数极限的性质、存在准则和运算法则
 
 <a id="limit-function-local"></a>
 
@@ -3548,7 +3548,7 @@ In $x\sin(1/x)$, points closer to $0$ can make the sine oscillate more rapidly. 
 
 ##### Definition or rule
 
-If $g(x)\le f(x)\le h(x)$ sufficiently close to the approach point and both bounds tend to the same finite $L$, then $f(x)\to L$ along that approach. For a given tolerance, choose a common input neighborhood in which both bounds are inside the prescribed output band. The middle follows them into that band.
+If $g(x)\le f(x)\le h(x)$ sufficiently close to the approach point and both bounds tend to the same finite $L$, then $f(x)\to L$ along that approach. For a given tolerance, choose a common input neighborhood in which both bounds are inside the prescribed output band. The inequalities then place $f(x)$ within the same band.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -3618,7 +3618,7 @@ Yes. Its error from $4$ equals $|x\sin(1/x)|\le|x|$, which tends to $0$. Thus th
 
 <a id="limit-function-monotone"></a>
 
-#### Monotone criterion for one-sided limits / 单侧函数极限的单调有界准则
+#### One-sided limits of bounded monotone functions / 单侧函数极限的单调有界准则
 
 <!-- site:lesson {"id":"limit-function-monotone","status":"deep","phase":2,"prerequisites":["limit-one-sided","function-monotonicity","function-boundedness","sequence-monotone-convergence"]} -->
 
@@ -3903,7 +3903,7 @@ For $x\ne2$, the first reduces to $x-2$ and tends to $0$. The second reduces to 
 
 <a id="limit-composition"></a>
 
-#### Limits by substitution / 复合函数的极限与换元
+#### Limits of composite functions and change of variable / 复合函数的极限与换元
 
 <!-- site:lesson {"id":"limit-composition","status":"deep","phase":2,"prerequisites":["function-composition","limit-at-point-definition"]} -->
 
@@ -3988,7 +3988,7 @@ No. The composite constantly reads $f(0)=1$, while the outer limit is $0$. The i
 
 <a id="section-1-3-3"></a>
 
-### 1.3.3 Two Important Limits of Functions / 两个常用不等式和两个重要极限
+### 1.3.3 Two Trigonometric Inequalities and Two Fundamental Limits / 两个常用不等式和两个重要极限
 
 <a id="limit-trig-inequalities"></a>
 
@@ -4097,7 +4097,7 @@ No. Convert it first to $t\pi/180$ radians. The area formula uses the radian num
 
 <a id="limit-sine-ratio"></a>
 
-#### The sine ratio limit / 正弦比值的重要极限
+#### The limit of $\sin t/t$ as $t$ tends to zero / 正弦比值的重要极限
 
 <!-- site:lesson {"id":"limit-sine-ratio","status":"deep","phase":2,"prerequisites":["limit-trig-inequalities","limit-function-squeeze","limit-composition"]} -->
 
@@ -4166,14 +4166,14 @@ For a new expression, match the denominator to the entire angle. In $\sin(3x)/x$
 
 ##### Quick check
 
-What if the angle in the numerator is $5x$ but the denominator is $2x$?
+Evaluate $\lim_{x\to0}\sin(5x)/(2x)$ with angles measured in radians.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **随读自检**
 
-若分子正弦里的角为 $5x$，但分母为 $2x$，该怎样处理？
+用弧度度量角，求 $\lim_{x\to0}\sin(5x)/(2x)$。
 
 </details>
 
@@ -4328,7 +4328,7 @@ Use $u=-2x$, so $1/x=-2/u$. Near zero the base is positive and the expression eq
 
 <a id="section-1-4"></a>
 
-## 1.4 Infinitesimal and Infinite Quantities / 无穷小量与无穷大量
+## 1.4 Infinitesimals and Quantities of Infinite Magnitude / 无穷小量与无穷大量
 
 
 <a id="section-1-4-1"></a>
@@ -4430,7 +4430,7 @@ No. The error form $f(x)=3+[f(x)-3]$ gives the limit $3$ from the nearby values.
 
 <a id="section-1-4-2"></a>
 
-### 1.4.2 Infinite Quantities / 无穷大量
+### 1.4.2 Quantities of Infinite Magnitude / 无穷大量
 
 <a id="limit-infinite-quantity"></a>
 
@@ -4461,14 +4461,14 @@ Near zero, $1/x^2$ rises on both sides. The graph of $1/x$ instead rises on one 
 
 ##### Definition or rule
 
-For a prescribed approach, $f\to+\infty$ means that for every $M>0$, eventually $f>M$. The definition of $f\to-\infty$ uses $f<-M$, and $|f|\to+\infty$ uses $|f|>M$. The cutoff or neighborhood must work for all subsequent inputs in the specified approach. Mere unboundedness means values can get arbitrarily large somewhere, which does not guarantee they stay above every threshold.
+For a prescribed approach, $f\to+\infty$ means that for every $M>0$, eventually $f>M$. The definition of $f\to-\infty$ uses $f<-M$, and $|f|\to+\infty$ uses $|f|>M$. The cutoff or neighborhood must work for all subsequent inputs in the specified approach. An unbounded function takes values of arbitrarily large absolute value. This property alone does not imply divergence to positive or negative infinity along the specified approach.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **定义与规则**
 
-对指定的趋近方式，$f\to+\infty$ 指任给 $M>0$，足够靠近后恒有 $f>M$。$f\to-\infty$ 改用 $f<-M$，而 $|f|\to+\infty$ 改用 $|f|>M$。所选阈值或邻域必须管住这种趋近方式下以后的所有输入。仅有无界性表示某些地方能取到任意大的值，无法保证之后始终超过每个阈值。
+对指定的趋近方式，$f\to+\infty$ 指任给 $M>0$，足够靠近后恒有 $f>M$。$f\to-\infty$ 改用 $f<-M$，而 $|f|\to+\infty$ 改用 $|f|>M$。所选阈值或邻域必须管住这种趋近方式下以后的所有输入。无界性表示函数值的绝对值可以任意大。仅凭这个性质，无法断定函数沿指定方式趋于正无穷或负无穷。
 
 </details>
 
@@ -4481,7 +4481,7 @@ For $f(x)=1/x^2$, start with a target $M>0$. The requirement $1/x^2>M$ is equiva
 For $1/x$, use $0<|x|<1/M$ to control its magnitude. On the right the value is positive and tends to $+\infty$, whereas on the left it is negative and tends to $-\infty$. The two-sided magnitude statement holds, but neither signed two-sided limit holds.
 
 <!-- site:component
-{"id":"signed-infinite-thresholds","kind":"interactive-plot","mount":"after-current-paragraph","data":{"functions":["1/x","1/x^2"],"initialFunction":"1/x","thresholds":[2,4,9],"initialThreshold":4,"center":0},"behavior":["Show y=M and y=-M with separately drawn branches. The input radius is 1/M for 1/x and 1/sqrt(M) for 1/x^2.","Label the sign on each side and never connect the graph across zero.","If values exceed the plotting window, indicate continuation and keep threshold readouts visible."],"a11y":{"en":"For the reciprocal the tails near zero have opposite signs. For the squared reciprocal both are above the positive threshold.","zh":"在零附近，倒数函数两侧异号，平方倒数的两侧都超过正阈值。"},"fallback":"A shared sign-and-threshold table for the two functions at M=4."}
+{"id":"signed-infinite-thresholds","kind":"interactive-plot","mount":"after-current-paragraph","data":{"functions":["1/x","1/x^2"],"initialFunction":"1/x","thresholds":[2,4,9],"initialThreshold":4,"center":0},"behavior":["Show y=M and y=-M with separately drawn branches. The input radius is 1/M for 1/x and 1/sqrt(M) for 1/x^2.","Label the sign on each side and never connect the graph across zero.","If values exceed the plotting window, indicate continuation and keep threshold readouts visible."],"a11y":{"en":"Near zero, 1/x is negative on the left and positive on the right. On both sides, 1/x² exceeds the selected positive threshold sufficiently close to zero.","zh":"在零附近，1/x 左侧为负、右侧为正。对 1/x²，只要充分靠近零，两侧的函数值都超过所选正阈值。"},"fallback":"A shared sign-and-threshold table for the two functions at M=4."}
 -->
 
 <details class="lesson-chinese">
@@ -4705,7 +4705,7 @@ The product simplifies to $\sin x$, which keeps oscillating. The separate behavi
 
 <a id="section-1-4-3"></a>
 
-### 1.4.3 The Order of Infinitesimals and Infinite Quantities / 无穷小量和无穷大量的阶
+### 1.4.3 Orders of Vanishing and Growth / 无穷小量和无穷大量的阶
 
 <a id="limit-infinitesimal-order"></a>
 
@@ -4736,14 +4736,14 @@ Both $x^2$ and $x^3$ tend to zero as $x\to0$. Compare them by expressing one as 
 
 ##### Definition or rule
 
-For infinitesimals $\alpha,\beta$ under the same approach, compare $\alpha/\beta$ on a region where $\beta\ne0$. The notation $\alpha=o(\beta)$ means the ratio tends to zero. A finite nonzero ratio means the quantities are of the same order. The special case $\alpha\sim\beta$ means the ratio tends to one. A ratio whose magnitude grows without bound makes $\alpha$ the lower-order infinitesimal.
+For infinitesimals $\alpha,\beta$ under the same approach, compare $\alpha/\beta$ on a region where $\beta\ne0$. The notation $\alpha=o(\beta)$ means the ratio tends to zero. If the ratio tends to a finite nonzero limit, the infinitesimals are of the same order. The special case $\alpha\sim\beta$ means the ratio tends to one. If $|\alpha/\beta|\to\infty$, then $\alpha$ tends to zero more slowly than $\beta$ and is an infinitesimal of lower order.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **定义与规则**
 
-对同一种趋近下的无穷小 $\alpha,\beta$，在 $\beta\ne0$ 的范围比较 $\alpha/\beta$。$\alpha=o(\beta)$ 表示比值趋于零。比值趋于有限非零数表示同阶。其中 $\alpha\sim\beta$ 特指比值趋于一。若比值的绝对值无界增大，则 $\alpha$ 是低阶无穷小。
+对同一种趋近下的无穷小 $\alpha,\beta$，在 $\beta\ne0$ 的范围比较 $\alpha/\beta$。$\alpha=o(\beta)$ 表示比值趋于零。比值趋于有限非零数表示同阶。其中 $\alpha\sim\beta$ 特指比值趋于一。若 $|\alpha/\beta|\to\infty$，则 $\alpha$ 比 $\beta$ 趋于零更慢，是较低阶的无穷小。
 
 </details>
 
@@ -4770,7 +4770,7 @@ The identity $1-\cos x=2\sin^2(x/2)$ gives another comparison. Since $\sin(x/2)/
 
 ##### Quick check
 
-At zero, are $1-\cos x$ and $x^2$ equivalent? Are they of the same order?
+As $x\to0$, are $1-\cos x$ and $x^2$ asymptotically equivalent? Are they of the same order?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -4798,7 +4798,7 @@ Their ratio tends to $1/2$. They are of the same order, but equivalence would re
 
 <a id="limit-equivalent-substitution"></a>
 
-#### Equivalent infinitesimal substitution / 等价无穷小量替换
+#### Substitution of asymptotically equivalent infinitesimals / 等价无穷小量替换
 
 <!-- site:lesson {"id":"limit-equivalent-substitution","status":"deep","phase":2,"prerequisites":["limit-infinitesimal-order","limit-sine-ratio"]} -->
 
@@ -4887,7 +4887,7 @@ Yes. The established equivalences compare each whole factor of the quotient. No 
 
 <a id="limit-infinite-order"></a>
 
-#### Comparing growth of infinite quantities / 无穷大量的增长阶比较
+#### Relative rates of growth at infinity / 无穷大量的增长阶比较
 
 <!-- site:lesson {"id":"limit-infinite-order","status":"deep","phase":2,"prerequisites":["limit-infinite-quantity","limit-function-arithmetic"]} -->
 
@@ -4914,7 +4914,7 @@ Both $x$ and $\sqrt{x^2+x}$ grow for large positive $x$. Their quotient tends to
 
 ##### Definition or rule
 
-For quantities with magnitudes tending to infinity along the same approach, $|f/g|\to0$ means the magnitude of $f$ grows more slowly than that of $g$. A finite nonzero ratio indicates the same order, and $f/g\to1$ indicates equivalence. The sign of a ratio matters for equivalence, even if the magnitudes match.
+For quantities with magnitudes tending to infinity along the same approach, $|f/g|\to0$ means the magnitude of $f$ grows more slowly than that of $g$. If $f/g$ tends to a finite nonzero limit, the functions have the same order of growth. If $f/g\to1$, they are asymptotically equivalent. The sign of a ratio matters for equivalence, even if the magnitudes match.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -4954,7 +4954,7 @@ $$
 
 ##### Quick check
 
-For $x\to+\infty$, compare the orders of $x^2+1$ and $2x^2$. Are they equivalent?
+As $x\to+\infty$, compare the growth rates of $x^2+1$ and $2x^2$. Are the two functions asymptotically equivalent?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -4987,7 +4987,7 @@ The ratio tends to $1/2$ after dividing numerator and denominator by $x^2$. The 
 
 <a id="section-1-5-1"></a>
 
-### 1.5.1 Continuity of Functions / 连续函数的定义
+### 1.5.1 Definition of Continuity / 连续函数的定义
 
 <a id="continuity-at-point"></a>
 
@@ -5056,7 +5056,7 @@ Suppose $f(x)=x+1$ for $x\ne1$ and $f(1)=0$. The point value exists. Along eithe
 
 ##### Quick check
 
-If the left and right limits at a point are $2$ and $4$, can you make the function continuous by setting its value to $3$?
+If the left-hand and right-hand limits at a point are $2$ and $4$, can you make the function continuous by setting its value to $3$?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -5070,7 +5070,7 @@ If the left and right limits at a point are $2$ and $4$, can you make the functi
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
-No. Different side limits mean there is no two-sided limit at that point. Any change at the point leaves the side limits unchanged.
+No. Different one-sided limits mean there is no two-sided limit at that point. Any change at the point leaves the one-sided limits unchanged.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -5126,7 +5126,7 @@ Continuity on an interval means continuity at every interior point and the corre
 
 ##### Walkthrough
 
-Use $f(x)=\sqrt x$ on $[0,1]$. At $0$, the right-hand error is $\sqrt x$ and choosing $\delta=\varepsilon^2$ makes it less than $\varepsilon$ whenever $0<x<\delta$. Thus the right limit equals $f(0)=0$. At a positive input $a$, rationalizing gives
+Use $f(x)=\sqrt x$ on $[0,1]$. At $0$, the right-hand error is $\sqrt x$ and choosing $\delta=\varepsilon^2$ makes it less than $\varepsilon$ whenever $0<x<\delta$. Thus the right-hand limit equals $f(0)=0$. At a positive input $a$, rationalizing gives
 $$
 |\sqrt x-\sqrt a|=\frac{|x-a|}{\sqrt x+\sqrt a}\le\frac{|x-a|}{\sqrt a}.
 $$
@@ -5181,7 +5181,7 @@ No. The point $0$ is excluded. Continuity on this interval concerns its interior
 
 <a id="section-1-5-2"></a>
 
-### 1.5.2 Properties and Operations of Continuous Functions / 连续函数的性质和运算
+### 1.5.2 Properties of Continuous Functions and Operations That Preserve Continuity / 连续函数的性质和运算
 
 <a id="continuity-arithmetic"></a>
 
@@ -5456,7 +5456,7 @@ The inner value is $0$ at the proposed point, but the logarithm accepts only pos
 
 <a id="continuity-elementary"></a>
 
-#### Continuity and direct substitution / 初等函数的连续性与直接代入
+#### Continuity of elementary functions and direct substitution / 初等函数的连续性与直接代入
 
 <!-- site:lesson {"id":"continuity-elementary","status":"deep","phase":2,"prerequisites":["continuity-arithmetic","continuity-composition","function-elementary-construction"]} -->
 
@@ -5553,7 +5553,7 @@ $x=0$ 时对数收到 $1$，直接代入得 $\ln1=0$。$x=1$ 时它会收到 $0$
 
 <a id="section-1-5-4"></a>
 
-### 1.5.4 Discontinuous Points and Their Classification / 间断点及其类型
+### 1.5.4 Discontinuities and Their Classification / 间断点及其类型
 
 <a id="continuity-discontinuity-types"></a>
 
@@ -5584,7 +5584,7 @@ A missing point, a jump, and a graph that shoots upward can all look like breaks
 
 ##### Definition or rule
 
-At a point with a punctured neighborhood of allowed inputs, a **first-kind** discontinuity has two finite side limits. If they agree but the point value is missing or different, it is removable. If they disagree, it is a jump. When at least one side fails to have a finite limit, the discontinuity is **second-kind**. Infinite divergence and persistent oscillation are two common mechanisms in that category.
+Suppose a function is defined on a punctured neighborhood of a point. A **discontinuity of the first kind** has two finite one-sided limits. If they agree and the function is undefined at the point or has a different value there, the discontinuity is **removable**. If they differ, it is a **jump discontinuity**. At a **discontinuity of the second kind**, at least one finite one-sided limit fails to exist, for example because of divergence to infinity or persistent oscillation.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -5601,13 +5601,13 @@ At a point with a punctured neighborhood of allowed inputs, a **first-kind** dis
 
 Classify four examples at $0$ by asking the same question each time.
 
-- For $f(x)=x+1$ when $x\ne0$ and $f(0)=5$, both sides tend to $1$, while the point is $5$. The break is removable.
-- For $f(x)=0$ when $x<0$ and $f(x)=1$ when $x\ge0$, the side limits are $0$ and $1$. It is a jump.
-- For $f(x)=1/x$, the two sides diverge with opposite signs. There is no finite side limit, so it is an infinite discontinuity.
+- For $f(x)=x+1$ when $x\ne0$ and $f(0)=5$, both sides tend to $1$, while the function value at $0$ is $5$. The discontinuity is removable.
+- For $f(x)=0$ when $x<0$ and $f(x)=1$ when $x\ge0$, the one-sided limits are $0$ and $1$. It is a jump.
+- For $f(x)=1/x$, the two sides diverge with opposite signs. There is no finite one-sided limit, so it is an infinite discontinuity.
 - For $f(x)=\sin(1/x)$, even inputs on one side can be chosen to give constant outputs $1$ or $-1$. This is an oscillatory discontinuity.
 
 <!-- site:component
-{"id":"discontinuity-examples-compare","kind":"annotated-plot","mount":"after-current-paragraph","data":{"center":0,"cases":[{"kind":"removable","sides":"x+1","point":5},{"kind":"jump","left":0,"right":1,"point":1},{"kind":"infinite","sides":"1/x","point":null},{"kind":"oscillatory","sides":"sin(1/x)","point":null}]},"behavior":["Match each case to the stated one-sided behavior. Show points as open, filled or absent as specified.","Do not join separate branches across zero. If oscillations become too fine to plot, show their range or selected interleaved samples and describe the resolution limit.","At small screen widths show one selected case and preserve bilingual case labels."],"a11y":{"en":"Four examples classify a missing or changed value, a jump, infinite divergence and oscillation at zero.","zh":"四个例子分别展示零处的可去间断、跳跃间断、无穷间断和振荡间断。"},"fallback":"A shared bilingual comparison table of side behavior, value at zero and classification, using exactly the four stated examples."}
+{"id":"discontinuity-examples-compare","kind":"annotated-plot","mount":"after-current-paragraph","data":{"center":0,"cases":[{"kind":"removable","sides":"x+1","point":5},{"kind":"jump","left":0,"right":1,"point":1},{"kind":"infinite","sides":"1/x","point":null},{"kind":"oscillatory","sides":"sin(1/x)","point":null}]},"behavior":["Match each case to the stated one-sided behavior. Show points as open, filled or absent as specified.","Do not join separate branches across zero. If oscillations become too fine to plot, show their range or selected interleaved samples and describe the resolution limit.","At small screen widths show one selected case and preserve bilingual case labels."],"a11y":{"en":"The four graphs illustrate removable, jump, infinite, and oscillatory discontinuities at zero.","zh":"四个例子分别展示零处的可去间断、跳跃间断、无穷间断和振荡间断。"},"fallback":"A shared bilingual comparison table of side behavior, value at zero and classification, using exactly the four stated examples."}
 -->
 
 <details class="lesson-chinese">
@@ -5628,7 +5628,7 @@ Classify four examples at $0$ by asking the same question each time.
 
 ##### Quick check
 
-A graph has both side limits equal to $6$ and is undefined at the point. Is the missing point a jump?
+A function is undefined at a point, but both one-sided limits there equal $6$. Is this a jump discontinuity? Classify the discontinuity.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -5642,7 +5642,7 @@ A graph has both side limits equal to $6$ and is undefined at the point. Is the 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
-No. The common finite side limit makes it removable. A jump requires different finite side limits.
+No. The equal finite one-sided limits make the discontinuity removable. A jump discontinuity has unequal finite one-sided limits.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -5741,11 +5741,11 @@ The ratio tends to $1$, so the whole function tends to $2+1=3$. Fill it with $g(
 
 <a id="section-1-5-5"></a>
 
-### 1.5.5 Properties of Continuous Functions on Closed Intervals / 闭区间上连续函数的性质
+### 1.5.5 Continuous Functions on Closed, Bounded Intervals / 闭有界区间上连续函数的性质
 
 <a id="continuity-extreme-value"></a>
 
-#### Boundedness and the extreme value theorem / 闭区间上的有界性与最值性
+#### Boundedness and the extreme value theorem on a closed, bounded interval / 闭区间上的有界性与最值性
 
 <!-- site:lesson {"id":"continuity-extreme-value","status":"deep","phase":2,"prerequisites":["continuity-on-interval","function-boundedness","sequence-subsequence"]} -->
 
@@ -5849,7 +5849,7 @@ No. The function is not left-continuous at $1$. Its outputs have supremum $1$ an
 
 <a id="continuity-intermediate-value"></a>
 
-#### Intermediate value and zero existence theorems / 介值定理与零点存在定理
+#### The intermediate value theorem and the existence of zeros / 介值定理与零点存在定理
 
 <!-- site:lesson {"id":"continuity-intermediate-value","status":"deep","phase":2,"prerequisites":["continuity-on-interval"]} -->
 
@@ -5939,12 +5939,12 @@ If two endpoint values are both positive, can you conclude that there is no zero
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
-No. That example is positive at both endpoints and zero at $x=1/2$. Opposite signs are a sufficient condition for finding a root, so failure of that check does not rule a root out.
+No. That example is positive at both endpoints and zero at $x=1/2$. For a continuous function on a closed interval, opposite signs at the endpoints are sufficient for an interior zero, but are not necessary.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-不能。这个例子在两个端点都为正，却在 $x=1/2$ 处等于零。端点异号是保证有根的充分条件，检查未通过并不能排除根。
+不能。这个例子在两个端点都为正，却在 $x=1/2$ 处等于零。对闭区间上的连续函数，两端函数值异号是区间内有零点的充分条件，并非必要条件。
 
 </details>
 

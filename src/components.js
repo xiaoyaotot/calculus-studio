@@ -286,8 +286,8 @@
         const point = sample(side, distance);
         plot.line([point[0], 3.3], point, 'sample-line');
         plot.mark(point, 'sample');
-        plot.mark([a, a + 2], 'open', 'Left limit / 左极限 5', -16, -10, 'end');
-        plot.mark([a, a + 1], 'open', 'Right limit / 右极限 4', 16, 21, 'start');
+        plot.mark([a, a + 2], 'open', 'Left-hand limit / 左极限 5', -16, -10, 'end');
+        plot.mark([a, a + 1], 'open', 'Right-hand limit / 右极限 4', 16, 21, 'start');
         plot.mark([a, d.pointValue], 'square', 'f(3) = ' + d.pointValue, 12, 4, 'start');
         return chart(plot, sides[side] + ' · |x − 3| = ' + fmt(distance) + ' · x = ' +
           fmt(point[0]) + ' · f(x) = ' + fmt(point[1]));
@@ -337,7 +337,7 @@
         ' < tan(t)/2 = ' + fmt(areas[2]) + ' · Triangle / 三角形 → Sector / 扇形 → Outer triangle / 外三角形');
     }
     return {
-      controls: [choice('angle', 'Angle / 弧度 t', d.angleOptions, d.initialAngle)],
+      controls: [choice('angle', 'Angle t (rad) / 角 t（弧度）', d.angleOptions, d.initialAngle)],
       draw, fallback: () => combinedView(draw({ angle: d.initialAngle })),
     };
   };
@@ -386,13 +386,13 @@
 
   plots['discontinuity-examples-compare'] = (d) => {
     const rows = [
-      ['Removable / 可去', '1', '1', '5', 'Side limits agree / 两侧相等'],
-      ['Jump / 跳跃', '0', '1', '1', 'Side limits differ / 两侧不等'],
+      ['Removable / 可去', '1', '1', '5', 'Equal one-sided limits / 左右极限相等'],
+      ['Jump / 跳跃', '0', '1', '1', 'Unequal one-sided limits / 左右极限不等'],
       ['Infinite / 无穷', '−∞', '+∞', 'Undefined / 无定义', 'Opposite signs / 两侧异号'],
       ['Oscillatory / 振荡', 'No limit / 无极限', 'No limit / 无极限', 'Undefined / 无定义', 'Range / 范围 [−1, 1]'],
     ];
     return {
-      controls: [choice('example', 'Example / 例型', d.cases.map((item) => item.kind), d.cases[0].kind,
+      controls: [choice('example', 'Type of discontinuity / 间断点类型', d.cases.map((item) => item.kind), d.cases[0].kind,
         { labels: rows.map((row) => row[0]) })],
       draw({ example }) {
         const index = d.cases.findIndex((item) => item.kind === example);
@@ -413,7 +413,7 @@
         if (selected.point !== null) plot.mark([a, selected.point], 'filled', 'f(0) = ' + selected.point, 9, -10, 'start');
         return chart(plot, rows[index].join(' · ') + (index === 3 ? ' · Inner oscillations omitted / 省略近零处过密振荡' : ''));
       },
-      fallback: () => table(['Type / 类型', 'Left / 左极限', 'Right / 右极限', 'f(0)', 'Behavior / 特征'], rows),
+      fallback: () => table(['Type / 类型', 'Left-hand limit / 左极限', 'Right-hand limit / 右极限', 'f(0)', 'Behavior / 特征'], rows),
     };
   };
 
@@ -473,7 +473,7 @@
         plot.mark(anchor, 'filled', '(2, 4)', -12, -11, 'end');
         plot.mark(point, 'sample');
         return chart(plot, 'Δt = ' + signed(h) + ' · Δs = ' + signed(f(x) - f(base)) +
-          ' · Secant / 割线 ' + fmt(d.limitSlope + h) + ' · Tangent / 切线 ' + d.limitSlope);
+          ' · Secant slope / 割线斜率 ' + fmt(d.limitSlope + h) + ' · Tangent slope / 切线斜率 ' + d.limitSlope);
       },
       fallback: () => table(['h', 'Side / 侧', 'Secant slope 4 + h / 割线斜率'],
         d.hOptions.map((h) => [signed(h), h < 0 ? sides.left : sides.right, fmt(d.limitSlope + h)])),
@@ -489,7 +489,7 @@
       d.testInputs.forEach((x) => plot.mark([x, Math.abs(x)], 'sample', fmt(x), x < 0 ? -11 : 11, -12, x < 0 ? 'end' : 'start'));
       plot.text([-0.71, 0.71], 'Left / 左 −1', -6, 20, 'end');
       plot.text([0.71, 0.71], 'Right / 右 +1', 7, 20, 'start');
-      return chart(plot, 'Left slope / 左斜率 −1 · Right slope / 右斜率 +1 · Two-sided derivative does not exist / 双侧导数不存在');
+      return chart(plot, 'Left-hand derivative / 左导数 −1 · Right-hand derivative / 右导数 +1 · Two-sided derivative does not exist / 双侧导数不存在');
     },
     fallback: () => table(['Side / 侧', 'x', 'Secant slope / 割线斜率'],
       d.testInputs.map((x, i) => [x < 0 ? sides.left : sides.right, x, signed(d.slopes[i])])),
@@ -535,7 +535,7 @@
     draw() {
       return view(table(['h', 'Δx', 'Δ slope / 斜率增量', 'Δ slope / Δx'],
         d.h.map((h) => [signed(h), signed(4 * h + h ** 2), signed(1.5 * h), (1.5 / (4 + h)).toFixed(4)])),
-      'Target / 极限 3/8 = ' + d.target);
+      'Limit / 极限 3/8 = ' + d.target);
     },
   });
 
@@ -543,7 +543,7 @@
     const angles = [0, Math.PI / 4, Math.PI / 2], labels = ['0', 'π/4', 'π/2'];
     const points = ['(2, 0)', '(√2, √2)', '(0, 2)'];
     return {
-      controls: [choice('angle', 'Angle / 弧度 θ', d.anglePresets, d.initial, { labels })],
+      controls: [choice('angle', 'Angle θ (rad) / 角 θ（弧度）', d.anglePresets, d.initial, { labels })],
       draw({ angle }) {
         const index = d.anglePresets.indexOf(angle), t = angles[index], r = d.radius;
         const point = [r * Math.cos(t), r * Math.sin(t)];
@@ -611,12 +611,12 @@
       for (const x of d.domain) plot.mark([x, f(x)], 'filled', pair([x, f(x)]), 0, x === a ? -12 : 18);
       plot.mark([position, f(position)], 'square');
       const viewName = flattened ? 'h(x) = x² − 2x' : 'f(x) = x²';
-      return chart(plot, viewName + ' · x = ' + fmt(position) + ' · Secant / 割线 ' + (2 - shift) +
-        ' · Tangent / 切线 ' + fmt(slope) + (position === 1 ? ' · Equal slopes / 斜率相等' : ''));
+      return chart(plot, viewName + ' · x = ' + fmt(position) + ' · Secant slope / 割线斜率 ' + (2 - shift) +
+        ' · Tangent slope / 切线斜率 ' + fmt(slope) + (position === 1 ? ' · Equal slopes / 斜率相等' : ''));
     }
     return {
       controls: [choice('flattened', 'Curve view / 曲线视图', [false, true], false,
-        { labels: ['Original / 原函数', 'Subtract secant / 减去割线'] }),
+        { labels: ['Original curve / 原曲线', 'Subtract the secant line / 减去割线对应的一次函数'] }),
       range('position', 'Tangency point / 切点 x', pos.min, pos.max, pos.step, pos.initial)],
       draw,
       fallback: () => [false, true].map((flattened) => combinedView(draw({ position: 1, flattened }))).join(''),
@@ -690,9 +690,9 @@
       plot.line([x, 0], [x, y], 'guide');
       plot.mark([x, y], 'square');
       return chart(plot, '−π/2 < t = ' + fmt(angle) + ' < π/2 · x = a sin t = ' + signed(x) +
-        ' · Vertical / 高度 a cos t = ' + fmt(y) + ' > 0 · a = ' + a);
+        ' · Vertical projection / 竖直投影 a cos t = ' + fmt(y) + ' > 0 · a = ' + a);
     }
-    return { controls: [range('angle', 'Angle / 弧度 t', -max, max, 0.01, d.initialAngle)], draw,
+    return { controls: [range('angle', 'Angle t (rad) / 角 t（弧度）', -max, max, 0.01, d.initialAngle)], draw,
       fallback: () => [-d.initialAngle, 0, d.initialAngle].map((angle) => combinedView(draw({ angle }))).join('') };
   };
 
@@ -700,8 +700,8 @@
     const offsets = { left: 0, midpoint: 0.5, right: 1 };
     const estimate = (n, sample) => 0.5 + (offsets[sample] - 0.5) / n;
     return {
-      controls: [choice('n', 'Partition count / 分段数', d.partitionCounts, d.initialN),
-        choice('sample', 'Sample / 取样点', d.sample, d.initialSample, { labels: d.sample.map((side) => sides[side]) })],
+      controls: [choice('n', 'Number of subintervals / 子区间个数', d.partitionCounts, d.initialN),
+        choice('sample', 'Sample point / 取样点', d.sample, d.initialSample, { labels: d.sample.map((side) => sides[side]) })],
       draw({ n, sample }) {
         const plot = graph([-0.07, 1.09], [-0.06, 1.14], { xTicks: [0, 0.5, 1], yTicks: [0, 0.5, 1] });
         for (let i = 0; i < n; i++) {
@@ -714,7 +714,7 @@
         return chart(plot, sides[sample] + ' · n = ' + n + ' · Estimate / 估计值 ' + fmt(total) +
           ' · Estimate − 0.5 / 有符号误差 ' + signed(total - d.limit));
       },
-      fallback: () => table(['n', 'Left / 左端', 'Midpoint / 中点', 'Right / 右端'],
+      fallback: () => table(['n', 'Left-endpoint sum / 左端点和', 'Midpoint sum / 中点和', 'Right-endpoint sum / 右端点和'],
         d.partitionCounts.slice(0, 3).map((n) => [n, fmt(estimate(n,'left')), fmt(estimate(n,'midpoint')), fmt(estimate(n,'right'))])),
     };
   };
@@ -831,10 +831,10 @@
       plot.curve((t) => -envelope(t), a, b, 'secondary');
       plot.curve(f, a, b, 'curve', 480);
       const descriptor = resonant ? 't sin(t)/2 · Envelopes / 包络 ±t/2' : '−cos(2t)/3 · Envelopes / 包络 ±1/3';
-      return chart(plot, 'ω = ' + frequency + ' · Forced particular solution / 受迫特解 ' + descriptor);
+      return chart(plot, 'ω = ' + frequency + ' · Particular solution / 非齐次方程的一个特解 ' + descriptor);
     }
     return {
-      controls: [choice('frequency', 'Forcing frequency / 外力频率 ω', frequencies, d.initialFrequency)],
+      controls: [choice('frequency', 'Forcing angular frequency / 外力角频率 ω', frequencies, d.initialFrequency)],
       draw, fallback: () => frequencies.map((frequency) => combinedView(draw({ frequency }))).join(''),
     };
   };

@@ -1,34 +1,34 @@
-# Chapter 6 Differential Equations / 常微分方程
+# Chapter 6 Ordinary Differential Equations / 常微分方程
 
 [Course index / 课程总目录](../outline.md)
 
 ## Topics / 本章知识点
 
-- **6.1 Basic Concepts of Differential Equations / 常微分方程举例及基本概念**
+- **6.1 Ordinary Differential Equations: Examples and Basic Concepts / 常微分方程举例及基本概念**
   - [From a rate law to a differential equation / 从变化率规律到微分方程](#ode-model-introduction)
   - [Order, solutions, and initial conditions / 阶、解与初始条件](#ode-order-and-solution)
 - **6.2 First-Order Differential Equations / 一阶常微分方程**
   - [Separation of variables and equilibrium solutions / 分离变量与平衡解](#ode-separation)
-  - [First-order homogeneous equations of ratio type / 比值型一阶齐次方程](#ode-homogeneous-ratio)
+  - [First-order homogeneous equations of the form $y'=F(y/x)$ / 比值型一阶齐次方程](#ode-homogeneous-ratio)
   - [Reducing affine expressions to separable form / 将含一次式的方程化为可分离形式](#ode-affine-substitutions)
   - [First-order linear equations and integrating factors / 一阶线性方程与积分因子](#ode-integrating-factor)
-  - [Bernoulli’s equation / 伯努利方程](#ode-bernoulli)
+  - [The Bernoulli differential equation / 伯努利方程](#ode-bernoulli)
   - [Recognizing a hidden linear equation / 识别可线性化的组合](#ode-other-linearizing-substitutions)
-- **6.3 Reducible Higher-Order Differential Equations / 可降阶的高阶微分方程**
+- **6.3 Reduction of Order for Higher-Order Differential Equations / 可降阶的高阶微分方程**
   - [Order reduction by repeated integration / 用逐次积分降阶](#ode-repeated-integration)
   - [Reducing order when the dependent variable is absent / 方程不显含因变量时的降阶](#ode-missing-dependent-variable)
   - [Reducing order when the independent variable is absent / 方程不显含自变量时的降阶](#ode-missing-independent-variable)
 - **6.4 Higher-Order Linear Differential Equations / 高阶线性微分方程**
   - [Second-order linear models / 二阶线性微分方程的模型](#ode-linear-models)
-  - [Linear equations and homogeneous superposition / 线性方程与齐次解叠加](#ode-linear-superposition)
-  - [Fundamental solution sets and the Wronskian / 基本解组与朗斯基行列式](#ode-fundamental-solutions)
-  - [Structure of the nonhomogeneous solution / 非齐次方程的解的结构](#ode-particular-plus-homogeneous)
-- **6.5 Linear Equations with Constant Coefficients / 常系数线性微分方程**
+  - [Linear differential equations and the superposition principle / 线性方程与齐次解叠加](#ode-linear-superposition)
+  - [Fundamental sets of solutions and the Wronskian / 基本解组与朗斯基行列式](#ode-fundamental-solutions)
+  - [The general solution of a nonhomogeneous linear equation / 非齐次方程的解的结构](#ode-particular-plus-homogeneous)
+- **6.5 Linear Differential Equations with Constant Coefficients / 常系数线性微分方程**
   - [Characteristic roots and homogeneous solutions / 特征根与齐次解](#ode-characteristic-roots)
-  - [Higher-order characteristic roots / 高阶常系数方程的重根](#ode-multiple-root-bases)
+  - [Repeated characteristic roots of higher-order linear equations / 高阶常系数方程的重根](#ode-multiple-root-bases)
   - [Undetermined coefficients and resonance / 待定系数法与共振修正](#ode-undetermined-coefficients)
-- **6.6 Euler’s Differential Equation / 欧拉方程**
-  - [Euler’s differential equation / 欧拉微分方程](#ode-euler-equation)
+- **6.6 The Cauchy–Euler Equation / 欧拉方程（柯西–欧拉方程）**
+  - [The Cauchy–Euler differential equation / 欧拉微分方程](#ode-euler-equation)
 - **6.7 Applications of Differential Equations / 微分方程的应用**
   - [Modeling geometric conditions / 从几何条件建立方程](#ode-curve-models)
   - [First-order balance models / 一阶收支平衡模型](#ode-balance-models)
@@ -36,7 +36,7 @@
 
 <a id="section-6-1"></a>
 
-## 6.1 Basic Concepts of Differential Equations / 常微分方程举例及基本概念
+## 6.1 Ordinary Differential Equations: Examples and Basic Concepts / 常微分方程举例及基本概念
 
 
 <a id="section-6-1-1"></a>
@@ -161,7 +161,7 @@ An algebraic equation asks for numbers. A differential equation usually asks for
 
 ##### Definition or rule
 
-The order is the highest derivative present in the equation. For example, $(y'')^3+y'=0$ is second order because the highest derivative is $y''$ even though it is cubed. A solution has the needed derivatives and satisfies the equation on its interval, where all terms are defined. A regular $n$th-order initial-value problem typically specifies $y,y',\ldots,y^{(n-1)}$ at one point. Solvability and uniqueness depend on the hypotheses of the particular equation.
+The order of a differential equation is the order of the highest derivative that occurs in it. For example, $(y'')^3+y'=0$ is second order because the highest derivative is $y''$ even though it is cubed. A solution has the needed derivatives and satisfies the equation on its interval, where all terms are defined. A regular $n$th-order initial-value problem typically specifies $y,y',\ldots,y^{(n-1)}$ at one point. Existence and uniqueness of a solution depend on the hypotheses satisfied by the equation.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -259,7 +259,7 @@ For $y'=g(x)h(y)$, test constant $y=c$ whenever $h(c)=0$. On a branch where $h(y
 $$
 \int\frac{dy}{h(y)}=\int g(x)\,dx+C.
 $$
-Check each branch in the original equation on its stated interval. Where an initial-value problem has a unique solution, initial data on an equilibrium give the constant solution. Without uniqueness a solution can wait there and then leave. For example, $y'=2\sqrt{y}$, $y(0)=0$, admits $y\equiv0$. For any $a\ge0$ it also admits $y=0$ up to $x=a$ and $y=(x-a)^2$ thereafter. For $x>a$, both sides equal $2(x-a)$. At the join both one-sided derivatives and the right side equal zero. Separating by dividing by $\sqrt{y}$ is valid only along the positive portion.
+Check each branch in the original equation on its stated interval. When the initial value problem has a unique solution, an initial value at equilibrium yields the constant solution. If uniqueness fails, a solution may remain at equilibrium for a time and then depart. For example, $y'=2\sqrt{y}$, $y(0)=0$, admits $y\equiv0$. For every $a\ge0$ it also admits the solution $y=0$ for $x\le a$ and $y=(x-a)^2$ for $x>a$. For $x>a$, both sides equal $2(x-a)$. At the join both one-sided derivatives and the right side equal zero. Separating by dividing by $\sqrt{y}$ is valid only along the positive portion.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -321,11 +321,11 @@ The constants are $y=0$ and $y=1$. Both make the right side zero and have deriva
 
 <a id="section-6-2-2"></a>
 
-### 6.2.2 Differential Equations that Can Be Reduced to Variables Separable Forms / 可化为一阶可分离变量的微分方程
+### 6.2.2 Equations Reducible to Separable Form / 可化为一阶可分离变量的微分方程
 
 <a id="ode-homogeneous-ratio"></a>
 
-#### First-order homogeneous equations of ratio type / 比值型一阶齐次方程
+#### First-order homogeneous equations of the form $y'=F(y/x)$ / 比值型一阶齐次方程
 
 <!-- site:lesson {"id":"ode-homogeneous-ratio","status":"deep","phase":4,"prerequisites":["ode-separation","derivative-arithmetic"]} -->
 
@@ -352,7 +352,7 @@ At points on the same ray from the origin, the ratio $y/x$ stays fixed. If the s
 
 ##### Definition or rule
 
-For $y'=F(y/x)$ on an interval excluding $x=0$, set $u=y/x$, so $y=xu$ and $y'=u+xu'$. The resulting equation $xu'=F(u)-u$ separates. Before dividing by $F(u)-u$, test its zeros, since a constant ratio gives a straight-line solution $y=ux$. Here homogeneous refers to the ratio form, a different use of the term from zero forcing in linear equations.
+For $y'=F(y/x)$ on an interval excluding $x=0$, set $u=y/x$, so $y=xu$ and $y'=u+xu'$. The resulting equation $xu'=F(u)-u$ separates. Before dividing by $F(u)-u$, test its zeros, since a constant ratio gives a straight-line solution $y=ux$. In this first-order equation, “homogeneous” refers to the dependence on the ratio $y/x$. For a linear differential equation, “homogeneous” means that the forcing term is identically zero.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -445,7 +445,7 @@ When $x$ and $y$ repeatedly occur together as one expression, name the expressio
 
 ##### Definition or rule
 
-For $y'=F(ax+by+c)$ with $b\ne0$, set $u=ax+by+c$ and derive $u'=a+bF(u)$. For a ratio of two affine expressions, independent linear parts mean the two zero lines intersect. Shift that intersection to the origin and use the homogeneous ratio method on appropriate intervals. If the linear parts are proportional, use their common linear combination as the substitution. Always exclude points where the original denominator is zero.
+For $y'=F(ax+by+c)$ with $b\ne0$, set $u=ax+by+c$ and derive $u'=a+bF(u)$. For a ratio of two affine expressions, linearly independent coefficient vectors imply that the two lines defined by setting the affine expressions equal to zero intersect at a unique point. Shift that intersection to the origin and use the homogeneous ratio method on appropriate intervals. If the linear parts are proportional, use their common linear combination as the substitution. Always exclude points where the original denominator is zero.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -586,7 +586,7 @@ For $xy'+2y=x$ on $x>0$, find an integrating factor after normalizing.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
-Divide by $x$ to get $y'+(2/x)y=1$. One factor is $e^{2\ln x}=x^2$. It turns the left side into $(x^2y)'$ after multiplication.
+Divide by $x$ to get $y'+(2/x)y=1$. An integrating factor is $e^{2\ln x}=x^2$. It turns the left side into $(x^2y)'$ after multiplication.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -600,11 +600,11 @@ Divide by $x$ to get $y'+(2/x)y=1$. One factor is $e^{2\ln x}=x^2$. It turns the
 
 <a id="section-6-2-4"></a>
 
-### 6.2.4 Bernoulli’s Equation / 伯努利方程
+### 6.2.4 The Bernoulli Differential Equation / 伯努利方程
 
 <a id="ode-bernoulli"></a>
 
-#### Bernoulli’s equation / 伯努利方程
+#### The Bernoulli differential equation / 伯努利方程
 
 <!-- site:lesson {"id":"ode-bernoulli","status":"deep","phase":4,"prerequisites":["ode-integrating-factor","derivative-chain-rule"]} -->
 
@@ -697,7 +697,7 @@ Use $u=y^{-2}=1/y^2$ and recover $y=1/\sqrt u$ where $u>0$. The positive branch 
 
 <a id="section-6-2-5"></a>
 
-### 6.2.5 Some Examples that Can Be Reduced to First-Order Linear Equations / 其他可化为一阶线性微分方程的例子
+### 6.2.5 Other Equations Reducible to First-Order Linear Form / 其他可化为一阶线性微分方程的例子
 
 <a id="ode-other-linearizing-substitutions"></a>
 
@@ -786,7 +786,7 @@ Use $u=y^3$, giving $u'+u=x$. At a zero of $u$, differentiability of the recover
 
 <a id="section-6-3"></a>
 
-## 6.3 Reducible Higher-Order Differential Equations / 可降阶的高阶微分方程
+## 6.3 Reduction of Order for Higher-Order Differential Equations / 可降阶的高阶微分方程
 
 <a id="ode-repeated-integration"></a>
 
@@ -902,7 +902,7 @@ If shifting a solution vertically leaves the equation unchanged, solve first for
 
 #### Definition or rule
 
-For $y''=F(x,y')$, set $p(x)=y'(x)$ so $p'=F(x,p)$ is first order. Solve for $p$, including any constant slope solutions, then integrate $y'=p$ to recover $y$. The integration adds a constant that determines the vertical shift.
+For $y''=F(x,y')$, set $p(x)=y'(x)$ so $p'=F(x,p)$ is first order. Solve for $p$, including any constant solutions for $p$, then integrate $y'=p$ to recover $y$. The integration adds a constant that determines the vertical shift.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1050,7 +1050,7 @@ With $y=\cos x$, the slope at zero is zero but $y''(0)=-1$. The only constant so
 
 <a id="section-6-4-1"></a>
 
-### 6.4.1 Examples of Linear Differential Equation of Higher-Order / 高阶线性微分方程举例
+### 6.4.1 Examples of Higher-Order Linear Differential Equations / 高阶线性微分方程举例
 
 <a id="ode-linear-models"></a>
 
@@ -1119,7 +1119,7 @@ For $m=2$, $c=3$, $k=8$ and forcing $F(t)=4\cos t$, the equation is $2x''+3x'+8x
 
 ##### Quick check
 
-Classify $y''+t y'+(1+t^2)y=\sin t$ by order, linearity, and whether it has forcing.
+Classify $y''+t y'+(1+t^2)y=\sin t$ by order, linearity, and homogeneity.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1133,7 +1133,7 @@ Classify $y''+t y'+(1+t^2)y=\sin t$ by order, linearity, and whether it has forc
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
-It is second-order and linear, with variable coefficients and nonzero forcing $\sin t$. The coefficients depend on the independent variable only.
+It is a second-order, nonhomogeneous linear differential equation with variable coefficients and forcing term $\sin t$. The coefficients depend on the independent variable only.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1151,7 +1151,7 @@ It is second-order and linear, with variable coefficients and nonzero forcing $\
 
 <a id="ode-linear-superposition"></a>
 
-#### Linear equations and homogeneous superposition / 线性方程与齐次解叠加
+#### Linear differential equations and the superposition principle / 线性方程与齐次解叠加
 
 <!-- site:lesson {"id":"ode-linear-superposition","status":"deep","phase":4,"prerequisites":["ode-linear-models","derivative-arithmetic"]} -->
 
@@ -1182,7 +1182,7 @@ For a normalized linear equation, write
 $$
 L[y]=y^{(n)}+a_{n-1}(x)y^{(n-1)}+\cdots+a_0(x)y=r(x).
 $$
-By derivative linearity, $L[\alpha y_1+\beta y_2]=\alpha L[y_1]+\beta L[y_2]$ for constants $\alpha,\beta$. If both right sides vanish, every such combination still solves the homogeneous equation. For nonzero forcing, the right side also combines with those coefficients.
+By linearity of differentiation, $L[\alpha y_1+\beta y_2]=\alpha L[y_1]+\beta L[y_2]$ for constants $\alpha,\beta$. If both right sides vanish, every such combination still solves the homogeneous equation. For nonzero forcing, the right side also combines with those coefficients.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1244,7 +1244,7 @@ They are $2r-r=r$ and $r+r=2r$, respectively. The first combination preserves th
 
 <a id="ode-fundamental-solutions"></a>
 
-#### Fundamental solution sets and the Wronskian / 基本解组与朗斯基行列式
+#### Fundamental sets of solutions and the Wronskian / 基本解组与朗斯基行列式
 
 <!-- site:lesson {"id":"ode-fundamental-solutions","status":"deep","phase":4,"prerequisites":["ode-linear-superposition","ode-order-and-solution"]} -->
 
@@ -1271,7 +1271,7 @@ Two solutions related by a constant multiple only let you vary one direction of 
 
 ##### Definition or rule
 
-For a normalized $n$th-order homogeneous linear equation with continuous coefficients on an interval, a fundamental set consists of $n$ linearly independent solutions. Its Wronskian is the determinant whose row $i$, column $j$ entry is $y_j^{(i-1)}$. For the second-order case:
+For an $n$th-order homogeneous linear differential equation in standard form with continuous coefficients on an interval, a **fundamental set of solutions** consists of $n$ solutions that are linearly independent on that interval. Its Wronskian is the determinant whose row $i$, column $j$ entry is $y_j^{(i-1)}$. For the second-order case:
 $$
 W(y_1,y_2)(x)=
 \begin{vmatrix}y_1(x)&y_2(x)\\y_1'(x)&y_2'(x)\end{vmatrix}
@@ -1313,26 +1313,26 @@ For $y''+y=0$, both $\cos x$ and $\sin x$ solve the equation. At $x=0$ their ini
 
 ##### Quick check
 
-Are $\cos x$ and $2\cos x$ a fundamental set for the same equation? Which initial data cannot be matched?
+Do $\cos x$ and $2\cos x$ form a fundamental set of solutions of $y''+y=0$? Which initial data at $x=0$ cannot be attained by their linear combinations?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **随读自检**
 
-$\cos x$ 与 $2\cos x$ 是否构成同一方程的基本解组？哪类初值不能由它们凑出？
+$\cos x$ 与 $2\cos x$ 是否构成 $y''+y=0$ 的基本解组？它们的线性组合无法满足 $x=0$ 处的哪类初值？
 
 </details>
 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
-The two functions are multiples. Every combination has $y'(0)=0$, so a nonzero initial slope is impossible.
+The two functions are linearly dependent. Every combination has $y'(0)=0$, so a nonzero initial slope is impossible.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-两者成倍数关系。任意组合都满足 $y'(0)=0$，因此无法得到非零初始斜率。
+两个解成倍数关系，因而线性相关。任意线性组合都满足 $y'(0)=0$，因此无法得到非零初始斜率。
 
 </details>
 
@@ -1341,7 +1341,7 @@ The two functions are multiples. Every combination has $y'(0)=0$, so a nonzero i
 
 <a id="ode-particular-plus-homogeneous"></a>
 
-#### Structure of the nonhomogeneous solution / 非齐次方程的解的结构
+#### The general solution of a nonhomogeneous linear equation / 非齐次方程的解的结构
 
 <!-- site:lesson {"id":"ode-particular-plus-homogeneous","status":"deep","phase":4,"prerequisites":["ode-linear-superposition","ode-fundamental-solutions"]} -->
 
@@ -1368,11 +1368,11 @@ A forced solution responds to a specified input. Any two responses to that same 
 
 ##### Definition or rule
 
-For a linear operator $L$, suppose $L[y_p]=r$ on an interval. Then the entire solution family of $L[y]=r$ has the form
+For a linear operator $L$, suppose $L[y_p]=r$ on an interval. Then the general solution of $L[y]=r$ is the sum of this particular solution and the general solution of the associated homogeneous equation:
 $$
 y=y_p+y_h,\qquad L[y_h]=0.
 $$
-Subtract to get $L[y-y_p]=r-r=0$ for any forced solution. Conversely adding a homogeneous solution preserves the forcing. Apply the initial conditions after adding both pieces.
+Subtract to get $L[y-y_p]=r-r=0$ for any solution of the nonhomogeneous equation. Conversely adding a homogeneous solution preserves the forcing. Apply the initial conditions after adding both pieces.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1406,26 +1406,26 @@ Solve $y''+y=1$ with $y(0)=0$ and $y'(0)=2$. The constant $y_p=1$ solves the for
 
 ##### Quick check
 
-If $u,v$ solve the same nonhomogeneous equation, which of $u-v$ and $(u+v)/2$ is a homogeneous solution?
+Suppose $u$ and $v$ solve the same nonhomogeneous linear equation. Which of $u-v$ and $(u+v)/2$ solves the associated homogeneous equation?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **随读自检**
 
-若 $u,v$ 解同一个非齐次方程，$u-v$ 和 $(u+v)/2$ 中哪个是齐次解？
+若 $u,v$ 解同一个非齐次线性方程，$u-v$ 和 $(u+v)/2$ 中哪个是齐次解？
 
 </details>
 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
-The difference gives zero forcing. The average still gives the original forcing since the two coefficients add to $1$.
+By linearity, $L[u-v]=r-r=0$, so $u-v$ solves the homogeneous equation. The average satisfies $L[(u+v)/2]=(r+r)/2=r$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-相减得到零右端。平均值仍给出原右端，因为两个系数相加为 $1$。
+由线性性，$L[u-v]=r-r=0$，因此 $u-v$ 解对应的齐次方程。平均值满足 $L[(u+v)/2]=(r+r)/2=r$。
 
 </details>
 
@@ -1434,12 +1434,12 @@ The difference gives zero forcing. The average still gives the original forcing 
 
 <a id="section-6-5"></a>
 
-## 6.5 Linear Equations with Constant Coefficients / 常系数线性微分方程
+## 6.5 Linear Differential Equations with Constant Coefficients / 常系数线性微分方程
 
 
 <a id="section-6-5-1"></a>
 
-### 6.5.1 Linear Homogeneous Equations with Constant Coefficients / 常系数线性齐次微分方程
+### 6.5.1 Homogeneous Linear Equations with Constant Coefficients / 常系数线性齐次微分方程
 
 <a id="ode-characteristic-roots"></a>
 
@@ -1470,20 +1470,20 @@ For an exponential, each differentiation only multiplies by a constant. This is 
 
 ##### Definition or rule
 
-For $y''+py'+qy=0$, substituting $e^{rx}$ yields the characteristic equation $r^2+pr+q=0$. Use the root type to obtain two independent solutions:
+For $y''+py'+qy=0$ with real constants $p$ and $q$, substituting $y=e^{rx}$ yields the characteristic equation $r^2+pr+q=0$. Use the root type to obtain two independent solutions:
 
 - Distinct real roots $r_1,r_2$: $e^{r_1x}$ and $e^{r_2x}$.
 - Double real root $r$: $e^{rx}$ and $xe^{rx}$.
 - Complex roots $\alpha\pm i\beta$, $\beta>0$: $e^{\alpha x}\cos(\beta x)$ and $e^{\alpha x}\sin(\beta x)$.
 
-The complex case follows by taking the real and imaginary parts of a complex exponential. For a double root, writing $y=e^{rx}v$ reduces the equation to $v''=0$. For each listed pair the Wronskian at zero is nonzero, so every solution is a linear combination.
+The complex case follows by taking the real and imaginary parts of a complex exponential. For a double root, writing $y=e^{rx}v$ reduces the equation to $v''=0$. For each pair, the Wronskian at zero is nonzero. The pair therefore forms a fundamental set of solutions, and every solution is a linear combination of its two members.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **定义与规则**
 
-对 $y''+py'+qy=0$，代入 $e^{rx}$ 得特征方程 $r^2+pr+q=0$。按根的情形选两个线性无关解：
+对实常数 $p,q$，在 $y''+py'+qy=0$ 中代入 $y=e^{rx}$，得特征方程 $r^2+pr+q=0$。按根的情形选两个线性无关解：
 
 - 两个不同实根 $r_1,r_2$：$e^{r_1x}$ 和 $e^{r_2x}$。
 - 一个二重实根 $r$：$e^{rx}$ 和 $xe^{rx}$。
@@ -1540,7 +1540,7 @@ The polynomial is $(r-3)^2$, so $y=(C_1+C_2x)e^{3x}$. The independent second fun
 
 <a id="ode-multiple-root-bases"></a>
 
-#### Higher-order characteristic roots / 高阶常系数方程的重根
+#### Repeated characteristic roots of higher-order linear equations / 高阶常系数方程的重根
 
 <!-- site:lesson {"id":"ode-multiple-root-bases","status":"deep","phase":4,"prerequisites":["ode-characteristic-roots","ode-fundamental-solutions"]} -->
 
@@ -1571,7 +1571,7 @@ Let $D=d/dx$ and let $P$ be the characteristic polynomial of the operator $P(D)$
 $$
 (D-r)(e^{rx}v)=e^{rx}v',
 $$
-so $(D-r)^m$ kills the product when $v$ has degree less than $m$. For a repeated conjugate pair, take real and imaginary parts for each power. To see independence across distinct roots, isolate one root by applying all factors belonging to the other roots. They kill those other groups. On the chosen group each such factor acts on its polynomial by differentiation plus multiplication by a nonzero constant, an invertible operation on polynomials of bounded degree.
+so $(D-r)^m$ annihilates the product when $v$ has degree less than $m$. For a repeated conjugate pair, take real and imaginary parts for each power. To see independence across distinct roots, isolate one root by applying all factors belonging to the other roots. These factors annihilate the terms associated with the other roots. On the chosen group each such factor acts on its polynomial by differentiation plus multiplication by a nonzero constant, an invertible operation on polynomials of bounded degree.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1633,7 +1633,7 @@ The conjugate roots are double. The functions are $\cos x$, $\sin x$, $x\cos x$,
 
 <a id="section-6-5-2"></a>
 
-### 6.5.2 Linear Nonhomogeneous Equations with Constant Coefficients / 常系数线性非齐次方程
+### 6.5.2 Nonhomogeneous Linear Equations with Constant Coefficients / 常系数线性非齐次方程
 
 <a id="ode-undetermined-coefficients"></a>
 
@@ -1730,11 +1730,11 @@ Try $A\cos(2x)+B\sin(2x)$. The roots are $\pm i$, so $2i$ is not a root and no f
 
 <a id="section-6-6"></a>
 
-## 6.6 Euler’s Differential Equation / 欧拉方程
+## 6.6 The Cauchy–Euler Equation / 欧拉方程（柯西–欧拉方程）
 
 <a id="ode-euler-equation"></a>
 
-### Euler’s differential equation / 欧拉微分方程
+### The Cauchy–Euler differential equation / 欧拉微分方程
 
 <!-- site:lesson {"id":"ode-euler-equation","status":"deep","phase":4,"prerequisites":["ode-characteristic-roots","derivative-chain-rule"]} -->
 
@@ -1761,7 +1761,7 @@ In an Euler equation each derivative is paired with the corresponding power of t
 
 #### Definition or rule
 
-On either side of zero set $t=\ln|x|$ and write $y(x)=Y(t)$. Since $dt/dx=1/x$, the chain and product rules give $xy'=Y'$ and $x^2y''=Y''-Y'$, with derivatives of $Y$ taken in $t$. Thus
+On either side of zero set $t=\ln|x|$ and write $y(x)=Y(t)$. Since $dt/dx=1/x$, the chain and product rules give $xy'=Y'$ and $x^2y''=Y''-Y'$, where the primes on $Y$ denote differentiation with respect to $t$. Thus
 $$
 x^2y''+axy'+by=0 \quad\Longrightarrow\quad Y''+(a-1)Y'+bY=0.
 $$
@@ -2066,7 +2066,7 @@ $$
 
 Take $m=k=1$ and zero damping. With $F(t)=\cos t$ the equation is $x''+x=\cos t$. A particular solution is $x_p=t\sin t/2$. Its growth envelope is $t/2$ for positive time. Free terms $C_1\cos t+C_2\sin t$ stay bounded and cannot remove the long-term growth. If forcing is changed to $\cos(2t)$, the trial has no extra $t$ and gives the bounded particular solution $-\cos(2t)/3$.
 <!-- site:component
-{"id":"oscillation-resonant-response","kind":"interactive-plot","mount":"after-current-paragraph","data":{"timeDomain":[0,24],"m":1,"k":1,"c":0,"options":[{"frequency":1,"particular":"t*sin(t)/2","envelope":"t/2"},{"frequency":2,"particular":"-cos(2*t)/3","envelope":"1/3"}],"initialFrequency":1},"behavior":["Switch between the two forced particular solutions with fixed horizontal and vertical axes. Draw both positive and negative envelopes with dashed lines. Label curves as particular solutions rather than matched initial-value solutions.","Place a textual description next to the plot and make the frequency selector keyboard operable."],"a11y":{"en":"At natural frequency the envelope grows linearly; at frequency two the illustrated particular response stays bounded.","zh":"外力频率等于固有频率时包络线性增长；频率为二时，所示特解保持有界。"},"fallback":{"en":"Show two same-scale plots of the particular solutions with labeled envelopes.","zh":"用相同比例展示两个特解，并标出各自的包络。"}}
+{"id":"oscillation-resonant-response","kind":"interactive-plot","mount":"after-current-paragraph","data":{"timeDomain":[0,24],"m":1,"k":1,"c":0,"options":[{"frequency":1,"particular":"t*sin(t)/2","envelope":"t/2"},{"frequency":2,"particular":"-cos(2*t)/3","envelope":"1/3"}],"initialFrequency":1},"behavior":["Switch between the two forced particular solutions with fixed horizontal and vertical axes. Draw both positive and negative envelopes with dashed lines. Label curves as particular solutions rather than matched initial-value solutions.","Place a textual description next to the plot and make the frequency selector keyboard operable."],"a11y":{"en":"When the forcing angular frequency equals the natural angular frequency, the amplitude envelope grows linearly with time. At angular frequency 2, the illustrated particular solution remains bounded.","zh":"外力角频率等于固有角频率时，振幅包络随时间线性增长。外力角频率为 2 时，所示特解有界。"},"fallback":{"en":"Show two same-scale plots of the particular solutions with labeled envelopes.","zh":"用相同比例展示两个特解，并标出各自的包络。"}}
 -->
 
 <details class="lesson-chinese">
@@ -2082,7 +2082,7 @@ Take $m=k=1$ and zero damping. With $F(t)=\cos t$ the equation is $x''+x=\cos t$
 
 #### Quick check
 
-For $m=1$, $k=4$, and $c=4$, classify the free response and give its repeated rate.
+For $m=1$, $k=4$, and $c=4$, classify the damping of the free oscillation and find the repeated root of the characteristic equation.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>

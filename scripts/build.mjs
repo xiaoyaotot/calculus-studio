@@ -2,6 +2,7 @@ import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { micromark } from 'micromark';
 import { math, mathHtml } from 'micromark-extension-math';
 import '../src/components.js';
+import { buildPractice } from './practice.mjs';
 
 const content = new URL('../content/calculus/', import.meta.url);
 const output = new URL('../dist/', import.meta.url);
@@ -191,11 +192,12 @@ function parseChapter(source, chapter, file) {
   return tasks;
 }
 
-const [metadata, outline, chapterFiles, resourceSource] = await Promise.all([
+const [metadata, outline, chapterFiles, resourceSource, aliasSource] = await Promise.all([
   readFile(new URL('course.json', content), 'utf8'),
   readFile(new URL('outline.md', content), 'utf8'),
   readdir(new URL('chapters/', content)),
   readFile(new URL('resources.json', content), 'utf8'),
+  readFile(new URL('title-aliases.json', content), 'utf8'),
 ]);
 
 const chapters = parseOutline(outline);
@@ -242,7 +244,22 @@ for (const [scope, items] of Object.entries(resources)) {
     }
   }
 }
-const course = { ...JSON.parse(metadata), chapters, resources, tasks: tasks.map(({ lecture, ...task }) => task) };
+const practice = await buildPractice(chapters, tasksById, bilingualPanels, output);
+const titleAliases = JSON.parse(aliasSource);
+const searchableIds = new Set(tasksById.keys());
+for (const chapter of chapters) {
+  searchableIds.add(chapter.number);
+  for (const section of chapter.sections) {
+    searchableIds.add(section.number);
+    for (const subsection of section.subsections) searchableIds.add(subsection.number);
+  }
+}
+for (const [id, original] of Object.entries(titleAliases)) {
+  if (!searchableIds.has(id) || typeof original !== 'string' || !original.trim()) {
+    throw new Error('Invalid original English title for ' + id);
+  }
+}
+const course = { ...JSON.parse(metadata), chapters, resources, practice, titleAliases, tasks: tasks.map(({ lecture, ...task }) => task) };
 const serialize = (value) => JSON.stringify(value).replaceAll('\u2028', '\\u2028').replaceAll('\u2029', '\\u2029');
 await Promise.all(['math/', 'lectures/'].map((folder) => mkdir(new URL(folder, output), { recursive: true })));
 const katexDist = new URL('../node_modules/katex/dist/', import.meta.url);

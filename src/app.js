@@ -96,33 +96,39 @@
   }
 
   function searchKey(value) {
-    return value.normalize('NFKC').toLowerCase().replace(/[\s§'’‐‑–-]+/gu, '');
+    return value.normalize('NFKD').toLowerCase().replace(/\p{M}+/gu, '')
+      .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/gu, '$1/$2').replaceAll('\\infty', '∞')
+      .replace(/[\s$§'’‐‑–-]+/gu, '');
   }
 
   function titleText(markup) {
     const template = document.createElement('template');
     template.innerHTML = markup;
-    for (const visual of template.content.querySelectorAll('.katex-html')) visual.remove();
+    for (const formula of template.content.querySelectorAll('.katex')) {
+      formula.replaceWith(formula.querySelector('annotation')?.textContent ?? formula.textContent);
+    }
     return template.content.textContent;
   }
 
-  function searchItem(title, href, description, aliases) {
-    return { title, href, description, keys: [titleText(title.zh), titleText(title.en), ...aliases].map(searchKey) };
+  function searchItem(id, title, href, description, aliases = []) {
+    const keys = [id, titleText(title.zh), titleText(title.en), ...aliases];
+    if (course.titleAliases?.[id]) keys.push(course.titleAliases[id]);
+    return { title, href, description, keys: keys.map(searchKey) };
   }
 
   const searchItems = [];
   for (const chapter of course.chapters) {
     const { number, title } = chapter;
-    searchItems.push(searchItem(title, chapterUrl(chapter), `第 ${number} 章`, [number, `第 ${number} 章`, 'Chapter ' + number]));
+    searchItems.push(searchItem(number, title, chapterUrl(chapter), `第 ${number} 章`, [`第 ${number} 章`, 'Chapter ' + number]));
     for (const section of chapter.sections) {
       for (const entry of [section, ...section.subsections]) {
         const kind = entry === section ? '课程小节' : '细分主题';
-        searchItems.push(searchItem(entry.title, sectionUrl(section, entry.number), kind + ' · ' + entry.number, [entry.number]));
+        searchItems.push(searchItem(entry.number, entry.title, sectionUrl(section, entry.number), kind + ' · ' + entry.number));
       }
     }
   }
   for (const task of course.tasks) {
-    searchItems.push(searchItem(task.title, taskUrl(task), '学习任务 · ' + task.outlineNumber, [task.id, task.outlineNumber]));
+    searchItems.push(searchItem(task.id, task.title, taskUrl(task), '学习任务 · ' + task.outlineNumber, [task.outlineNumber]));
   }
 
   function showSearchResults(value) {
@@ -304,9 +310,9 @@
             <div class="outline-body">
               ${resourceList('本章学习资源', course.resources[chapter.number])}
               <ol>${chapter.sections.map(outlineSection).join('')}</ol>
-              <details class="chapter-practice">
-                <summary>章节练习</summary>
-                <p>习题待补充。</p>
+              <details class="chapter-practice" data-exercises="${chapter.number}">
+                <summary>章节练习<span class="exercise-count">${course.practice[chapter.number].length} 道</span></summary>
+                <div class="exercise-body"><p class="lecture-loading" role="status">正在加载本章习题…</p></div>
               </details>
             </div>
           </details>`;
@@ -372,23 +378,25 @@
     </div>`;
   }
 
-  function loadChapter(number) {
-    if (!chapterLoads.has(number)) {
+  function loadChapter(number, folder = 'lectures') {
+    const key = folder + '/' + number;
+    if (!chapterLoads.has(key)) {
       const request = new Promise((resolve, reject) => {
         const script = document.createElement('script');
-        script.src = './lectures/' + number + '.js';
+        script.src = './' + key + '.js';
         script.addEventListener('load', () => {
-          const lectures = globalThis.calculusLectures?.[number];
+          const collection = folder === 'lectures' ? globalThis.calculusLectures : globalThis.calculusPractice;
+          const lectures = collection?.[number];
           if (lectures) resolve(lectures);
           else reject(new Error('Missing chapter content'));
         }, { once: true });
         script.addEventListener('error', () => reject(new Error('Unable to load chapter')), { once: true });
         document.head.append(script);
       });
-      chapterLoads.set(number, request);
-      request.catch(() => chapterLoads.delete(number));
+      chapterLoads.set(key, request);
+      request.catch(() => chapterLoads.delete(key));
     }
-    return chapterLoads.get(number);
+    return chapterLoads.get(key);
   }
 
   function rememberTask(id) {
@@ -477,7 +485,19 @@
 
   function render({ moveFocus = false, rememberVisit = true } = {}) {
     syncState();
-    const [page, id, entryId] = location.hash.slice(1).split('/').filter(Boolean);
+    const [path, query] = location.hash.slice(1).split('?');
+    const [page, id, entryId] = path.split('/').filter(Boolean);
+    // Older saved links now open the exercises at their place in the outline.
+    if (page === 'practice' || page === 'question') {
+      const chapter = page === 'question'
+        ? Object.keys(course.practice).find((number) => course.practice[number].includes(id))
+        : new URLSearchParams(query).get('chapter');
+      const knownChapter = Object.hasOwn(course.practice, chapter);
+      location.replace(knownChapter
+        ? '#/outline/' + chapter + '/' + (page === 'question' ? id : 'exercises')
+        : '#/outline');
+      return;
+    }
     let html;
     let activeNav = 'study';
     let activeChapter = firstChapter.number;
@@ -538,6 +558,20 @@
       populateLecture(main.querySelector('[data-lecture-id]'));
     }
     renderSidebar(activeChapter);
+    if (page === 'outline' && activeChapter && (entryId === 'exercises' || course.practice[activeChapter].includes(entryId))) {
+      const panel = main.querySelector('[data-exercises="' + activeChapter + '"]');
+      panel.open = true;
+      const summary = panel.querySelector('summary');
+      summary.focus({ preventScroll: true });
+      summary.scrollIntoView({ block: 'start' });
+      populateExercises(panel, loadChapter).then(() => {
+        const item = panel.isConnected && document.getElementById(entryId);
+        if (!item) return;
+        item.querySelector('[data-question-number]').focus({ preventScroll: true });
+        item.scrollIntoView({ block: 'start' });
+      });
+      return;
+    }
     const target = page === 'outline' && entryId ? document.getElementById('outline-' + entryId) : null;
     if (target?.closest('details').open) {
       target.focus({ preventScroll: true });
@@ -603,6 +637,11 @@
   });
 
   main.addEventListener('click', (event) => {
+    const retryExercises = event.target.closest('[data-retry-exercises]');
+    if (retryExercises) {
+      populateExercises(retryExercises.closest('[data-exercises]'), loadChapter);
+      return;
+    }
     const language = event.target.closest('[data-toggle-lesson-language]');
     if (language) {
       const panel = document.getElementById(language.getAttribute('aria-controls'));
@@ -632,7 +671,12 @@
 
   main.addEventListener('toggle', (event) => {
     const preview = event.target;
-    if (!preview.open || !preview.classList.contains('lesson-preview')) return;
+    if (!preview.open) return;
+    if (preview.matches('[data-exercises]')) {
+      populateExercises(preview, loadChapter);
+      return;
+    }
+    if (!preview.classList.contains('lesson-preview')) return;
     const container = preview.querySelector('[data-lecture-id]');
     syncState();
     rememberTask(container.dataset.lectureId);

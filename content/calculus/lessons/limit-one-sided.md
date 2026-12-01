@@ -102,7 +102,7 @@ $$
 
 ## Solution (en)
 
-**1. Evaluate the left-hand limit.** For $x<3$, the factor $x-3$ is nonzero. Factoring and cancelling gives
+**1. Evaluate the left-hand limit.** For $x<3$, the factor $x-3$ is nonzero. Factoring the numerator and canceling the common nonzero factor gives
 
 $$
 \frac{x^2-x-6}{x-3}=\frac{(x-3)(x+2)}{x-3}=x+2.
@@ -114,7 +114,7 @@ As $x\to3^-$, $x+2\to5$. Thus $\displaystyle\lim_{x\to3^-}f(x)=5$.
 
 **3. Apply the two-sided limit test.** Both one-sided limits exist, and $5\ne4$. Therefore $\displaystyle\lim_{x\to3}f(x)$ does not exist.
 
-**4. Check the role of $f(3)$.** Both one-sided limits use only $x\ne3$. If $f(3)=7$ is assigned a different value, the one-sided limits are still $5$ and $4$, so the two-sided limit remains nonexistent.
+**4. Check the role of $f(3)$.** Both one-sided limits use only $x\ne3$. Changing the assigned value $f(3)=7$ leaves the one-sided limits equal to $5$ and $4$, respectively. The two-sided limit therefore still does not exist.
 
 ## Solution (zh)
 

@@ -1,0 +1,306 @@
+[
+  {
+    "paper": 22,
+    "number": "一（10）",
+    "page": 54,
+    "kind": "填空题",
+    "topics": [
+      "ode-separation",
+      "ode-order-and-solution"
+    ],
+    "title": "在初始点选择反正弦分支",
+    "prompt": "$y'\\cos y=xe^x$ 且 $y(1)=0$，则 $x=1$ 附近的解为 $y=\\underline{\\qquad}$。",
+    "promptEn": "If $y'\\cos y=xe^x$ and $y(1)=0$, then near $x=1$ the solution is $y=\\underline{\\qquad}$.",
+    "answer": "积分给出 $\\sin y=(x-1)e^x$，初始点附近取 $y=\\arcsin((x-1)e^x)$。",
+    "answerEn": "Integration and the initial condition give $\\sin y=(x-1)e^x$. The branch through $y=0$ is $y=\\arcsin((x-1)e^x)$."
+  },
+  {
+    "paper": 20,
+    "number": "一（10）",
+    "page": 49,
+    "kind": "填空题",
+    "topics": [
+      "ode-affine-substitutions",
+      "ode-separation"
+    ],
+    "title": "只以自变量与因变量之和为参数",
+    "prompt": "方程 $\\displaystyle y'=\\frac1{(x+y)^2}$ 在 $x+y\\ne0$ 处的通解为 $\\underline{\\qquad}$（可用隐式表示）。",
+    "promptEn": "Where $x+y\\ne0$, the general solution of $\\displaystyle y'=\\frac1{(x+y)^2}$ is $\\underline{\\qquad}$. An implicit equation is acceptable.",
+    "answer": "通解可写作 $\\arctan(x+y)-y=C$。令 $u=x+y$ 后，$\\displaystyle dx/du=u^2/(1+u^2)$。",
+    "answerEn": "With $u=x+y$, we have $dx/du=u^2/(1+u^2)$. Integrating gives $\\arctan(x+y)-y=C$."
+  },
+  {
+    "paper": 21,
+    "number": "一（10）",
+    "page": 51,
+    "kind": "填空题",
+    "topics": [
+      "ode-homogeneous-ratio",
+      "ode-other-linearizing-substitutions"
+    ],
+    "title": "初始横坐标为零的齐次型方程",
+    "prompt": "$\\displaystyle y'=\\frac{y}{x+y}$ 经过 $(0,1)$ 的局部解满足 $x=\\underline{\\qquad}$（用 $y$ 表示）。",
+    "promptEn": "The solution curve of $\\displaystyle y'=\\frac{y}{x+y}$ through $(0,1)$ can be written locally as $x=\\underline{\\qquad}$ in terms of $y$.",
+    "answer": "所求解满足 $x=y\\ln y$，取通过 $y=1$ 的局部分支。由 $\\displaystyle dx/dy-x/y=1$ 可得 $(x/y)'_y=1/y$。",
+    "answerEn": "At $(0,1)$, $dy/dx=1$, so locally $x$ can be treated as a function of $y$. The resulting equation $dx/dy-x/y=1$ gives $d(x/y)/dy=1/y$. Using $x(1)=0$ yields $x=y\\ln y$ on the branch near $y=1$."
+  },
+  {
+    "paper": 39,
+    "number": "一（9）",
+    "page": 99,
+    "kind": "填空题",
+    "topics": [
+      "ode-integrating-factor"
+    ],
+    "title": "识别商的导数",
+    "prompt": "在不含 $0$ 的区间上，$xy'-y=x^2\\cos x$ 的通解为 $y=\\underline{\\qquad}$。",
+    "promptEn": "On any interval that does not contain $0$, the general solution of $xy'-y=x^2\\cos x$ is $y=\\underline{\\qquad}$.",
+    "answer": "$\\displaystyle y=x(\\sin x+C)$，其中 $C$ 为任意常数。",
+    "answerEn": "Division by $x^2$ gives $(y/x)'=\\cos x$. Thus $y=x(\\sin x+C)$."
+  },
+  {
+    "paper": 38,
+    "number": "一（9）",
+    "page": 96,
+    "kind": "填空题",
+    "topics": [
+      "ode-bernoulli",
+      "ode-integrating-factor"
+    ],
+    "title": "非线性二次项与倒数代换",
+    "prompt": "设 $y'-2xy=2x^3y^2$ 且 $y(0)=1/2$。在 $0$ 的邻域内，$y=\\underline{\\qquad}$。",
+    "promptEn": "If $y'-2xy=2x^3y^2$ and $y(0)=1/2$, then near $0$ the solution is $y=\\underline{\\qquad}$.",
+    "answer": "取 $v=1/y$ 得 $v'+2xv=-2x^3$，$v(0)=2$。解为 $\\displaystyle y=\\frac1{1-x^2+e^{-x^2}}$，取包含零且分母非零的区间。",
+    "answerEn": "Set $v=1/y$. Then $v'+2xv=-2x^3$ and $v(0)=2$. The integrating factor $e^{x^2}$ gives $v=1-x^2+e^{-x^2}$. Hence $y=1/(1-x^2+e^{-x^2})$ on the interval containing $0$ where the denominator is nonzero."
+  },
+  {
+    "paper": 29,
+    "number": "一（10）",
+    "page": 73,
+    "kind": "填空题",
+    "topics": [
+      "ode-missing-dependent-variable",
+      "ode-euler-equation"
+    ],
+    "title": "方程中缺少因变量",
+    "prompt": "在不含 $0$ 的区间上，$xy''+3y'=0$ 的通解为 $y=\\underline{\\qquad}$。",
+    "promptEn": "On any interval that does not contain $0$, the general solution of $xy''+3y'=0$ is $y=\\underline{\\qquad}$.",
+    "answer": "令 $p=y'$ 后有 $(x^3p)'=0$，故 $\\displaystyle y=C_1+C_2/x^2$。",
+    "answerEn": "Set $p=y'$ to get $(x^3p)'=0$. Integrate twice to obtain $y=C_1+C_2/x^2$."
+  },
+  {
+    "paper": 26,
+    "number": "二（2）",
+    "page": 64,
+    "kind": "计算题",
+    "topics": [
+      "ode-order-and-solution",
+      "taylor-peano"
+    ],
+    "title": "初值直接给出的二阶信息",
+    "prompt": "设常数 $p,q$ 给定，$y$ 满足 $y''+py'+qy=e^{3x}$，且 $y(0)=y'(0)=0$。求 $\\displaystyle\\lim_{x\\to0}\\frac{\\ln(1+x^2)}{y(x)}$。",
+    "promptEn": "Let $p$ and $q$ be constants. Suppose $y$ satisfies $y''+py'+qy=e^{3x}$ with $y(0)=y'(0)=0$. Evaluate $\\displaystyle\\lim_{x\\to0}\\frac{\\ln(1+x^2)}{y(x)}$.",
+    "answer": "原方程给出 $y''(0)=1$，于是 $y(x)=x^2/2+o(x^2)$。极限为 $2$。",
+    "answerEn": "At $x=0$ the equation gives $y''(0)=1$, hence $y(x)=x^2/2+o(x^2)$. Since $\\ln(1+x^2)\\sim x^2$, the limit is $2$."
+  },
+  {
+    "paper": 40,
+    "number": "六",
+    "page": 102,
+    "kind": "计算题",
+    "topics": [
+      "ode-separation"
+    ],
+    "title": "含两个对数的可分离方程",
+    "prompt": "在 $(1,e)$ 附近，求 $y\\ln x\\,dx+x\\ln y\\,dy=0$ 的解，初值为 $y(1)=e$。",
+    "promptEn": "Solve $y\\ln x\\,dx+x\\ln y\\,dy=0$ near $(1,e)$, with $y(1)=e$.",
+    "answer": "初值确定 $(\\ln x)^2+(\\ln y)^2=1$；相应局部分支为 $y=\\exp\\!\\sqrt{1-(\\ln x)^2}$。",
+    "answerEn": "Divide by $xy$ and integrate to get $(\\ln x)^2+(\\ln y)^2=1$. At $x=1$ the positive square root applies, so $y=\\exp\\!\\bigl(\\sqrt{1-(\\ln x)^2}\\bigr)$."
+  },
+  {
+    "paper": 26,
+    "number": "一（10）",
+    "page": 64,
+    "kind": "计算题",
+    "topics": [
+      "ode-other-linearizing-substitutions",
+      "ode-integrating-factor"
+    ],
+    "title": "把横坐标视作纵坐标的函数",
+    "prompt": "设 $\\displaystyle\\frac{dy}{dx}=\\frac{y}{y^3+x}$，$y(0)=1$。写出 $x$ 关于 $y$ 的微分方程，再求通过初始点的解，可用隐式表示。",
+    "promptEn": "Suppose $\\displaystyle\\frac{dy}{dx}=\\frac{y}{y^3+x}$ and $y(0)=1$. Express the differential equation in terms of $x(y)$, then find the solution through the initial point. You may give it implicitly.",
+    "answer": "解为 $\\displaystyle x=\\frac12y(y^2-1)$ 中通过 $(0,1)$ 的分支。倒写之后有 $dx/dy-x/y=y^2$，故 $(x/y)'_y=y$。",
+    "answerEn": "Near $(0,1)$ the inverse satisfies $dx/dy-x/y=y^2$. Thus $d(x/y)/dy=y$. With $x(1)=0$, the local solution is $x=y(y^2-1)/2$, using the branch through $y=1$."
+  },
+  {
+    "paper": 25,
+    "number": "一（5）",
+    "page": 62,
+    "kind": "计算题",
+    "topics": [
+      "ode-integrating-factor",
+      "ftc-variable-endpoints"
+    ],
+    "title": "从变上限积分方程恢复函数",
+    "prompt": "连续函数 $f$ 对每个 $x$ 满足 $\\displaystyle f(x)=\\int_0^{3x}f(t/3)\\,dt+e^{2x}$。从积分等式导出初值问题，并求 $f(x)$。",
+    "promptEn": "A continuous function $f$ satisfies $\\displaystyle f(x)=\\int_0^{3x}f(t/3)\\,dt+e^{2x}$ for every $x$. Derive an initial value problem and solve for $f$.",
+    "answer": "求导得到 $f'-3f=2e^{2x}$，原式给出 $f(0)=1$，解得 $f(x)=3e^{3x}-2e^{2x}$。",
+    "answerEn": "Differentiation gives $f'-3f=2e^{2x}$ and evaluation at zero gives $f(0)=1$. Multiplying by $e^{-3x}$ and integrating gives $f(x)=3e^{3x}-2e^{2x}$."
+  },
+  {
+    "paper": 36,
+    "number": "六",
+    "page": 92,
+    "kind": "计算题",
+    "topics": [
+      "ode-missing-independent-variable"
+    ],
+    "title": "将斜率写成纵坐标的函数",
+    "prompt": "求 $yy''-(y')^2+y'=0$ 满足 $y(0)=1,\\ y'(0)=2$ 的解。",
+    "promptEn": "Solve $yy''-(y')^2+y'=0$ with $y(0)=1$ and $y'(0)=2$.",
+    "answer": "令 $p(y)=y'$，初始点附近有 $y\\,dp/dy-p+1=0$。由 $p(1)=2$ 得 $p=y+1$，再解得 $y=2e^x-1$。",
+    "answerEn": "Near the initial point, let $p(y)=y'$. Substituting $y''=p\\,dp/dy$ gives $y\\,dp/dy-p+1=0$. Since $p(1)=2$, we obtain $p=y+1$. Solving $y'=y+1$ yields $y=2e^x-1$."
+  },
+  {
+    "paper": 37,
+    "number": "六",
+    "page": 94,
+    "kind": "计算题",
+    "topics": [
+      "ode-missing-dependent-variable",
+      "ode-bernoulli"
+    ],
+    "title": "降阶后再做一次倒数代换",
+    "prompt": "设 $y(2)=2,\\ y'(2)=1$，求方程 $xy''+x(y')^2-y'=0$ 的解。",
+    "promptEn": "Solve $xy''+x(y')^2-y'=0$, subject to $y(2)=2$ and $y'(2)=1$.",
+    "answer": "令 $p=y'$，再写 $v=1/p$，得 $v'+v/x=1$。由 $v(2)=1$ 得 $v=x/2$，于是 $y=2+2\\ln(x/2)$，$x>0$。",
+    "answerEn": "Put $p=y'$ and $v=1/p$. Then $v'+v/x=1$, with $v(2)=1$, so $v=x/2$. Integrating $y'=2/x$ gives $y=2+2\\ln(x/2)$ for $x>0$."
+  },
+  {
+    "paper": 26,
+    "number": "六",
+    "page": 65,
+    "kind": "计算题",
+    "topics": [
+      "ode-characteristic-roots",
+      "ode-particular-plus-homogeneous"
+    ],
+    "title": "三阶方程中的零特征根",
+    "prompt": "对常数 $a>0$，求 $y'''+6y''+(9+a^2)y'=1$ 的通解。",
+    "promptEn": "For a constant $a>0$, find the general solution to $y'''+6y''+(9+a^2)y'=1$.",
+    "answer": "$\\displaystyle y=C_1+e^{-3x}\\bigl(C_2\\cos(ax)+C_3\\sin(ax)\\bigr)+\\frac{x}{9+a^2}$。特征根为 $0,-3\\pm ai$。",
+    "answerEn": "The characteristic roots are $0,-3\\pm ai$, and $x/(9+a^2)$ is a particular solution. Thus $y=C_1+e^{-3x}(C_2\\cos(ax)+C_3\\sin(ax))+x/(9+a^2)$."
+  },
+  {
+    "paper": 22,
+    "number": "七",
+    "page": 55,
+    "kind": "计算题",
+    "topics": [
+      "ode-undetermined-coefficients",
+      "ode-multiple-root-bases",
+      "ode-characteristic-roots"
+    ],
+    "title": "指数驱动遇上二重特征根",
+    "prompt": "求 $y''-2y'+y=6xe^x$ 的通解。",
+    "promptEn": "Find the general solution to $y''-2y'+y=6xe^x$.",
+    "answer": "$\\displaystyle y=e^x(C_1+C_2x+x^3)$。写成 $y=e^xu$ 后，左侧化为 $e^xu''$。",
+    "answerEn": "Set $y=e^xu$. The left side becomes $e^xu''$, so $u''=6x$. Integrate twice to obtain $y=e^x(C_1+C_2x+x^3)$."
+  },
+  {
+    "paper": 21,
+    "number": "七",
+    "page": 52,
+    "kind": "计算题",
+    "topics": [
+      "ode-linear-superposition",
+      "ode-undetermined-coefficients",
+      "ode-oscillations"
+    ],
+    "title": "多项式与三角函数同时驱动",
+    "prompt": "求 $y''+y=x^2+\\cos x$ 的通解。",
+    "promptEn": "Find the general solution to $y''+y=x^2+\\cos x$.",
+    "answer": "$\\displaystyle y=C_1\\cos x+C_2\\sin x+x^2-2+\\tfrac12x\\sin x$。其中 $x^2-2$ 和 $\\tfrac12x\\sin x$ 分别产生右端的两项。",
+    "answerEn": "The functions $\\cos x$ and $\\sin x$ form a fundamental set of solutions of the homogeneous equation. Particular solutions for the forcing terms $x^2$ and $\\cos x$ are $x^2-2$ and $x\\sin x/2$, respectively. Thus the general solution is $y=C_1\\cos x+C_2\\sin x+x^2-2+x\\sin x/2$."
+  },
+  {
+    "paper": 20,
+    "number": "七",
+    "page": 50,
+    "kind": "计算题",
+    "topics": [
+      "ode-undetermined-coefficients",
+      "ode-characteristic-roots",
+      "ode-particular-plus-homogeneous"
+    ],
+    "title": "零特征根与多项式特解",
+    "prompt": "求 $y''-y'=x+\\sin x$ 的通解，写出对应的齐次解和一个特解。",
+    "promptEn": "Find the general solution of $y''-y'=x+\\sin x$. Give the general solution of the associated homogeneous equation and one particular solution of the nonhomogeneous equation.",
+    "answer": "由 $r(r-1)=0$ 得齐次解 $C_1+C_2e^x$。比较系数得到多项式特解 $-x^2/2-x$ 与三角特解 $(\\cos x-\\sin x)/2$。通解是这三项之和。",
+    "answerEn": "The characteristic roots are $0$ and $1$, so the general homogeneous solution is $y_h=C_1+C_2e^x$. Matching coefficients for $x$ and $\\sin x$ gives the particular solution $y_p=-x^2/2-x+(\\cos x-\\sin x)/2$. The general solution is $y=y_h+y_p$."
+  },
+  {
+    "paper": 27,
+    "number": "七",
+    "page": 68,
+    "kind": "综合解答题",
+    "topics": [
+      "ode-linear-models",
+      "ode-undetermined-coefficients",
+      "ftc-accumulation"
+    ],
+    "title": "由两个函数的积分关系得到二阶方程",
+    "prompt": "可导函数 $f,g$ 满足 $f'=g$、$f(0)=1$，并且 $\\displaystyle g(x)=1+\\int_0^x(6\\sin^2t-f(t))\\,dt$。求 $f$ 和 $g$。",
+    "promptEn": "Differentiable functions $f,g$ satisfy $f'=g$, $f(0)=1$ and $\\displaystyle g(x)=1+\\int_0^x(6\\sin^2t-f(t))\\,dt$. Determine $f$ and $g$.",
+    "answer": "$\\displaystyle f(x)=\\sin x-3\\cos x+\\cos(2x)+3$，$\\displaystyle g(x)=\\cos x+3\\sin x-2\\sin(2x)$。它们满足 $f''+f=3-3\\cos(2x)$ 和初值 $f(0)=f'(0)=1$。",
+    "answerEn": "The integral gives $f'(0)=g(0)=1$ and $f''+f=3-3\\cos(2x)$. Solving with the two initial values yields $f(x)=\\sin x-3\\cos x+\\cos(2x)+3$ and $g(x)=\\cos x+3\\sin x-2\\sin(2x)$."
+  },
+  {
+    "paper": 23,
+    "number": "七",
+    "page": 57,
+    "kind": "综合解答题",
+    "topics": [
+      "ode-particular-plus-homogeneous",
+      "ode-multiple-root-bases",
+      "improper-integral-infinite-interval"
+    ],
+    "title": "从方程同时读出局部极限与总积分",
+    "prompt": "给定 $a>0$ 且 $a\\ne1$。函数 $f$ 满足 $f''+2af'+a^2f=e^{-x}$，$f(0)=f'(0)=0$。分别求 $\\displaystyle\\lim_{x\\to0}\\frac{\\ln(1-x^2)}{f(\\sin x)}$ 和 $\\displaystyle\\int_0^\\infty f(x)\\,dx$。",
+    "promptEn": "Fix $a>0$, $a\\ne1$. Suppose $f''+2af'+a^2f=e^{-x}$ with $f(0)=f'(0)=0$. Find both $\\displaystyle\\lim_{x\\to0}\\frac{\\ln(1-x^2)}{f(\\sin x)}$ and $\\displaystyle\\int_0^\\infty f(x)\\,dx$.",
+    "answer": "第一问为 $-2$，因为 $f''(0)=1$。第二问为 $1/a^2$。齐次解是 $(C_1+C_2x)e^{-ax}$，可取特解 $e^{-x}/(a-1)^2$，故 $f,f'$ 在无穷远处均趋于零。对原方程从零积分到无穷即得结果。",
+    "answerEn": "The equation gives $f''(0)=1$, so $f(\\sin x)\\sim x^2/2$ and the limit is $-2$. The general homogeneous solution is $(C_1+C_2x)e^{-ax}$, and $e^{-x}/(a-1)^2$ is a particular solution. Thus both $f(x)$ and $f'(x)$ tend to zero as $x\\to+\\infty$. Integrating the equation on $[0,R]$, using the initial conditions, and letting $R\\to\\infty$ gives $a^2\\int_0^\\infty f(x)\\,dx=1$. Hence the integral is $1/a^2$."
+  },
+  {
+    "paper": 20,
+    "number": "六",
+    "page": 50,
+    "kind": "综合解答题",
+    "topics": [
+      "ode-curve-models",
+      "area-between-curves",
+      "ode-integrating-factor"
+    ],
+    "title": "从弦与曲线之间的面积恢复曲线",
+    "prompt": "连续曲线弧 $y=f(x)$ 自 $(0,0)$ 通往 $(1,1)$。对每个 $0<x\\le1$，原点到 $P=(x,f(x))$ 的曲线段位于弦 $OP$ 上方，两者围成的面积恰为 $x^2$。求这段曲线的方程。",
+    "promptEn": "A continuous arc $y=f(x)$ joins $(0,0)$ to $(1,1)$. For each $0<x\\le1$, the arc from the origin to $(x,f(x))$ lies above its chord and the enclosed area is $x^2$. Find the curve.",
+    "answer": "$\\displaystyle f(x)=x(1-4\\ln x)$（$0<x\\le1$），且 $f(0)=0$。面积条件为 $\\int_0^xf(t)\\,dt-xf(x)/2=x^2$。对 $x>0$ 求导后有 $(f/x)'=-4/x$，由 $f(1)=1$ 定常数。",
+    "answerEn": "The area condition is $\\int_0^xf(t)\\,dt-xf(x)/2=x^2$. For $x>0$ this expresses $f$ in terms of a differentiable integral. Differentiation gives $(f/x)'=-4/x$. Using $f(1)=1$ yields $f(x)=x(1-4\\ln x)$ for $0<x\\le1$, extending continuously with $f(0)=0$."
+  },
+  {
+    "paper": 38,
+    "number": "六",
+    "page": 97,
+    "kind": "综合解答题",
+    "topics": [
+      "ode-euler-equation",
+      "ode-curve-models",
+      "definite-integral-average"
+    ],
+    "title": "切线截距等于区间平均值",
+    "prompt": "设曲线 $y=f(x)$ 在 $x>0$ 二阶可导，经过 $(1,0)$，且此处切线平行于 $y=x$。对每个 $x>0$，切线在纵轴上的截距都等于 $\\displaystyle\\frac1x\\int_0^x f(t)\\,dt$。求曲线。",
+    "promptEn": "Let $f$ be twice differentiable for $x>0$. Its graph passes through $(1,0)$, where the tangent is parallel to $y=x$. For every $x>0$, the $y$-intercept of the tangent at $(x,f(x))$ equals $\\displaystyle\\frac1x\\int_0^x f(t)\\,dt$. Find $f$.",
+    "answer": "$\\displaystyle f(x)=\\ln x$。将 $x(f-xf')=\\int_0^x f(t)\\,dt$ 求导，得 $x^2f''+xf'=0$。由 $f(1)=0$ 与 $f'(1)=1$ 确定该解。由于 $\\lim_{t\\to0^+}t\\ln t=0$，反常积分 $\\int_0^x\\ln t\\,dt=x\\ln x-x$，除以 $x$ 恰为切线截距 $\\ln x-1$。",
+    "answerEn": "Differentiate $x(f-xf')=\\int_0^x f(t)\\,dt$ to obtain $x^2f''+xf'=0$. Thus $xf'$ is constant. The conditions $f(1)=0$ and $f'(1)=1$ give $f(x)=\\ln x$. To verify the original condition, use $\\lim_{t\\to0^+}t\\ln t=0$ to evaluate the improper integral $\\int_0^x\\ln t\\,dt=x\\ln x-x$. Dividing by $x$ gives $\\ln x-1$, the $y$-intercept of the tangent."
+  }
+]

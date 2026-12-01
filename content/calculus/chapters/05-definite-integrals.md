@@ -4,43 +4,43 @@
 
 ## Topics / 本章知识点
 
-- **5.1 Concepts and Properties of Definite Integrals / 定积分的概念和性质**
+- **5.1 The Definite Integral and Its Properties / 定积分的概念和性质**
   - [From local contributions to an integral / 从局部贡献到定积分](#definite-integral-accumulation)
   - [Riemann sums and the definite integral / 黎曼和与定积分的定义](#definite-integral-riemann)
   - [Geometric interpretation as signed area / 定积分的几何意义是带符号面积](#definite-integral-signed-area)
   - [Sufficient conditions for Riemann integrability / 黎曼可积的充分条件](#definite-integral-integrability)
   - [Linearity, interval additivity, and orientation / 线性、区间可加性与积分方向](#definite-integral-laws)
   - [Comparison and bounds for integrals / 定积分的比较与估计](#definite-integral-bounds)
-  - [Mean value theorem for integrals / 积分中值定理与平均值](#definite-integral-average)
-- **5.2 Fundamental Theorems of Calculus / 微积分基本定理**
+  - [The mean value theorem for integrals and the average value of a function / 积分中值定理与平均值](#definite-integral-average)
+- **5.2 The Fundamental Theorem of Calculus / 微积分基本定理**
   - [Fundamental Theorem of Calculus, Part I / 微积分第一基本定理](#ftc-accumulation)
   - [Differentiating integrals with variable endpoints / 变限积分求导](#ftc-variable-endpoints)
   - [Fundamental Theorem of Calculus, Part II / 微积分第二基本定理](#ftc-evaluation)
-- **5.3 Integration by Substitution and by Parts in Definite Integrals / 定积分的换元法与分部积分法**
+- **5.3 Substitution and Integration by Parts for Definite Integrals / 定积分的换元法与分部积分法**
   - [Substitution with transformed limits / 定积分换元与换上下限](#definite-integral-substitution)
   - [Integration by parts with endpoint terms / 定积分分部积分与边界项](#definite-integral-parts)
 - **5.4 Applications of Definite Integrals / 定积分的应用**
-  - [Setting up an element of integration / 用微元建立积分](#integral-element-method)
+  - [Setting up a definite integral using a differential element / 用微元建立积分](#integral-element-method)
   - [Area between Cartesian curves / 直角坐标下的曲线间面积](#area-between-curves)
   - [Area in polar coordinates / 极坐标下的面积](#area-polar)
   - [Arc length in Cartesian, parametric, and polar forms / 直角坐标、参数方程与极坐标的弧长](#arc-length)
-  - [Volumes by sections, washers, and shells / 截面法、圆环法与壳层法求体积](#volume-cross-sections)
+  - [Volumes by cross-sections, washers, and cylindrical shells / 截面法、圆环法与壳层法求体积](#volume-cross-sections)
   - [Work done by a variable force / 变力做功](#integral-work)
   - [Hydrostatic pressure and force / 静水压强与压力](#integral-hydrostatic-force)
-- **5.5 Improper Integral / 反常积分**
+- **5.5 Improper Integrals / 反常积分**
   - [Improper integrals on infinite intervals / 无穷区间上的反常积分](#improper-integral-infinite-interval)
   - [Improper integrals at infinite discontinuities / 无穷间断点处的反常积分](#improper-integral-singularity)
-  - [Comparison for nonnegative improper integrals / 非负反常积分的比较判别](#improper-integral-comparison)
+  - [Comparison tests for nonnegative improper integrals / 非负反常积分的比较判别](#improper-integral-comparison)
   - [The Gamma function and its recurrence / 伽马函数及递推公式](#gamma-function)
 
 <a id="section-5-1"></a>
 
-## 5.1 Concepts and Properties of Definite Integrals / 定积分的概念和性质
+## 5.1 The Definite Integral and Its Properties / 定积分的概念和性质
 
 
 <a id="section-5-1-1"></a>
 
-### 5.1.1 The Problem and Introductory Considerations / 引例
+### 5.1.1 An Introductory Example / 引例
 
 <a id="definite-integral-accumulation"></a>
 
@@ -141,7 +141,7 @@ The rates are constant within the two pieces. The exact total is $3\cdot2+5\cdot
 
 <a id="section-5-1-2"></a>
 
-### 5.1.2 Definition of Definite Integrals / 定积分的定义
+### 5.1.2 Definition of the Definite Integral / 定积分的定义
 
 <a id="definite-integral-riemann"></a>
 
@@ -172,7 +172,7 @@ Equal widths are convenient when computing. A definition also needs to handle un
 
 ##### Definition or rule
 
-Let $a=x_0<x_1<\cdots<x_n=b$, let $\Delta x_i=x_i-x_{i-1}$, and take $\xi_i\in[x_{i-1},x_i]$. For bounded $f$, the Riemann integral exists if the same finite number is approached for all such partitions and tags as the mesh $\max_i\Delta x_i$ tends to zero:
+Let $a=x_0<x_1<\cdots<x_n=b$, let $\Delta x_i=x_i-x_{i-1}$, and take $\xi_i\in[x_{i-1},x_i]$. A bounded function $f$ is Riemann integrable on $[a,b]$ if the Riemann sums tend to the same finite limit for every choice of partitions and sample points (tags) as the mesh $\max_i\Delta x_i$ tends to zero. This limit defines the definite integral:
 $$
 \int_a^b f(x)\,dx=\lim_{\max_i\Delta x_i\to0}\sum_{i=1}^n f(\xi_i)\Delta x_i.
 $$
@@ -199,9 +199,9 @@ For $f(x)=x$ on $[0,1]$, choose right ends $i/n$, widths $1/n$, and use $1+2+\cd
 $$
 S_n=\frac{1}{n^2}\sum_{i=1}^n i=\frac{n+1}{2n}\longrightarrow\frac12.
 $$
-For any partition, every tagged sum is bracketed by the left and right sums. The difference of those sums is $\sum_i(\Delta x_i)^2\le\max_i\Delta x_i$ because the widths total $1$. The midpoint sum is always the area of the triangle, $1/2$, since each midpoint height is the average of the endpoint heights. Thus every tagged sum tends to $1/2$.
+For any partition, every tagged sum is bracketed by the left- and right-endpoint sums. The difference of those sums is $\sum_i(\Delta x_i)^2\le\max_i\Delta x_i$ because the widths total $1$. The midpoint sum is always the area of the triangle, $1/2$, since each midpoint height is the average of the endpoint heights. Thus every tagged sum tends to $1/2$.
 <!-- site:component
-{"id":"riemann-partition-lab","kind":"interactive-plot","mount":"after-current-paragraph","data":{"function":"f(x)=x","xDomain":[0,1],"partitionCounts":[2,4,8,16,32],"initialN":4,"sample":["left","midpoint","right"],"initialSample":"right","limit":0.5},"behavior":["Provide keyboard-operable controls and draw each rectangle at the chosen sample.","Read out the estimate and the signed estimate minus 0.5, including zero. Keep axis units and scales fixed."],"a11y":{"en":"The right sum starts above one half, the left sum below it, and midpoint rectangles give one half exactly.","zh":"右端和从二分之一上方逼近，左端和从下方逼近，中点矩形的和恰为二分之一。"},"fallback":{"en":"Show left and right estimates for 2, 4, and 8 pieces and the midpoint value one half.","zh":"列出分成 2、4、8 段时的左右端估计，以及中点值二分之一。"}}
+{"id":"riemann-partition-lab","kind":"interactive-plot","mount":"after-current-paragraph","data":{"function":"f(x)=x","xDomain":[0,1],"partitionCounts":[2,4,8,16,32],"initialN":4,"sample":["left","midpoint","right"],"initialSample":"right","limit":0.5},"behavior":["Provide keyboard-operable controls and draw each rectangle at the chosen sample.","Read out the estimate and the signed estimate minus 0.5, including zero. Keep axis units and scales fixed."],"a11y":{"en":"As the uniform partition is refined, the right-endpoint sums decrease to 1/2 and the left-endpoint sums increase to 1/2. Each midpoint sum equals 1/2.","zh":"右端和从二分之一上方逼近，左端和从下方逼近，中点矩形的和恰为二分之一。"},"fallback":{"en":"Show left and right estimates for 2, 4, and 8 pieces and the midpoint value one half.","zh":"列出分成 2、4、8 段时的左右端估计，以及中点值二分之一。"}}
 -->
 
 <details class="lesson-chinese">
@@ -221,7 +221,7 @@ $$
 
 ##### Quick check
 
-For $f(x)=x$ on $[0,1]$, split at $1/4$. Give the two widths and the right-end sum.
+For $f(x)=x$ on $[0,1]$, use the partition with interior point $1/4$. Give the two subinterval widths and compute the right-endpoint Riemann sum.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -235,7 +235,7 @@ For $f(x)=x$ on $[0,1]$, split at $1/4$. Give the two widths and the right-end s
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
-The widths are $1/4$ and $3/4$, so the right sum is $(1/4)(1/4)+1(3/4)=13/16$. It is a finite approximation.
+The subinterval widths are $1/4$ and $3/4$, so the right-endpoint sum is $(1/4)(1/4)+1(3/4)=13/16$. It is a finite approximation.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -338,7 +338,7 @@ The rectangle has width $3$ and height $2$, so the integral is $-6$ and the geom
 
 <a id="section-5-1-4"></a>
 
-### 5.1.4 Conditions for Riemann Integrability / 可积的条件
+### 5.1.4 Conditions for Riemann Integrability / 黎曼可积的条件
 
 <a id="definite-integral-integrability"></a>
 
@@ -369,14 +369,14 @@ A signal may change abruptly at noon, yet its total over the day can be well def
 
 ##### Definition or rule
 
-A continuous function on a closed bounded interval is Riemann integrable. A bounded monotone function, or a bounded function continuous except at finitely many points, is also integrable. For a bounded function, compare the upper sum (supremum on each piece times width) and the lower sum (infimum times width). Integrability is equivalent to making their difference arbitrarily small by selecting partitions.
+A continuous function on a closed bounded interval is Riemann integrable. A bounded monotone function, or a bounded function continuous except at finitely many points, is also integrable. For a bounded function, the upper Darboux sum uses the supremum on each subinterval and the lower Darboux sum uses the infimum, each multiplied by the width of that subinterval. The function is Riemann integrable if and only if, for every $\varepsilon>0$, there is a partition for which the upper sum minus the lower sum is less than $\varepsilon$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **定义与规则**
 
-闭有界区间上的连续函数黎曼可积。有界单调函数，以及仅在有限个点不连续的有界函数，也都可积。对有界函数，上和是每段上确界乘宽再相加，下和用每段下确界。可积等价于能通过选择分割，把两种和的差压得任意小。
+闭有界区间上的连续函数黎曼可积。有界单调函数，以及仅在有限个点不连续的有界函数，也都可积。对有界函数，达布上和取每个子区间上的上确界乘该段的宽度，再求和；达布下和用下确界。函数黎曼可积当且仅当对任意 $\varepsilon>0$，都存在一个分割使上和减下和小于 $\varepsilon$。
 
 </details>
 
@@ -399,26 +399,26 @@ Take $f(x)=0$ for $x<1/2$ and $f(x)=1$ for $x\ge1/2$ on $[0,1]$. Put the jump in
 
 ##### Quick check
 
-If the step function is changed only at $x=1/2$ to have value $100$, does its integral change? Explain via the exceptional interval.
+If the value of the step function at $x=1/2$ is changed to $100$, does its integral change? Justify your answer by bounding the contribution of the affected subintervals.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **随读自检**
 
-若只把阶跃函数在 $x=1/2$ 处的值改成 $100$，积分会变吗？用包含特例点的小区间解释。
+若只把阶跃函数在 $x=1/2$ 处的值改成 $100$，积分会变吗？估计受影响的子区间对黎曼和的贡献，说明理由。
 
 </details>
 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
-The largest possible change of a tagged sum is bounded by $100\delta$ when the exceptional point is inside a piece of width $\delta$. Taking $\delta\to0$ leaves the integral $1/2$.
+Let $\delta$ be the mesh of the partition. Changing the value at $1/2$ affects at most two terms of a tagged Riemann sum, even if $1/2$ is a shared endpoint. Each affected term changes by at most $100\delta$. The total change is at most $200\delta\to0$, so the integral remains $1/2$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-若特例点在宽为 $\delta$ 的小段内部，取样和的变化量至多为 $100\delta$。令 $\delta\to0$，积分仍为 $1/2$。
+设分割的网格宽度为 $\delta$。改变 $1/2$ 处的函数值，黎曼和中至多有两项受影响，包括 $1/2$ 恰好为两段公共端点的情形。每项的变化量至多为 $100\delta$，总变化量至多为 $200\delta\to0$，所以积分仍为 $1/2$。
 
 </details>
 
@@ -593,14 +593,14 @@ For $\int_0^2 1/(1+x^2)\,dx$, the denominator is between $1$ and $5$, so the int
 
 ##### Quick check
 
-Given $2\le f(x)\le3$ on $[1,5]$, bound $\int_5^1 f(x)\,dx$.
+Suppose $f$ is integrable on $[1,5]$ and $2\le f(x)\le3$ throughout that interval. Give lower and upper bounds for $\int_5^1 f(x)\,dx$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **随读自检**
 
-已知在 $[1,5]$ 上 $2\le f(x)\le3$，估计 $\int_5^1 f(x)\,dx$ 的范围。
+设 $f$ 在 $[1,5]$ 上可积，且对该区间上的每个 $x$ 都有 $2\le f(x)\le3$。给出 $\int_5^1 f(x)\,dx$ 的下界与上界。
 
 </details>
 
@@ -621,7 +621,7 @@ For the forward integral the bounds are $8$ and $12$. Reversing the limits negat
 
 <a id="definite-integral-average"></a>
 
-#### Mean value theorem for integrals / 积分中值定理与平均值
+#### The mean value theorem for integrals and the average value of a function / 积分中值定理与平均值
 
 <!-- site:lesson {"id":"definite-integral-average","status":"deep","phase":4,"prerequisites":["definite-integral-bounds","continuity-intermediate-value"]} -->
 
@@ -629,7 +629,7 @@ For the forward integral the bounds are $8$ and $12$. Reversing the limits negat
 
 ##### Start here
 
-**You will be able to compute the average value of a function and use the integral mean value theorem to locate a matching height.**
+**You will be able to compute the average value of a function and use the mean value theorem for integrals to locate a matching height.**
 
 If you flattened a varying graph to a constant height while preserving its signed integral, the resulting height would be its average.
 
@@ -648,7 +648,7 @@ If you flattened a varying graph to a constant height while preserving its signe
 
 ##### Definition or rule
 
-For $a<b$ and integrable $f$, define $f_{\mathrm{avg}}=\frac1{b-a}\int_a^b f(x)\,dx$. If $f$ is continuous on $[a,b]$, the integral mean value theorem gives a point $c\in[a,b]$ such that
+For $a<b$ and integrable $f$, define $f_{\mathrm{avg}}=\frac1{b-a}\int_a^b f(x)\,dx$. If $f$ is continuous on $[a,b]$, the mean value theorem for integrals gives a point $c\in[a,b]$ such that
 $$
 \int_a^b f(x)\,dx=f(c)(b-a).
 $$
@@ -700,7 +700,7 @@ A continuous temperature ranges from $10$ to $18$ degrees. Could its average be 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
-The average cannot exceed $18$. If it equals $14$, the integral mean value theorem guarantees a time with temperature $14$.
+The average cannot exceed $18$. If it equals $14$, the mean value theorem for integrals guarantees a time with temperature $14$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -714,7 +714,7 @@ The average cannot exceed $18$. If it equals $14$, the integral mean value theor
 
 <a id="section-5-2"></a>
 
-## 5.2 Fundamental Theorems of Calculus / 微积分基本定理
+## 5.2 The Fundamental Theorem of Calculus / 微积分基本定理
 
 
 <a id="section-5-2-1"></a>
@@ -861,7 +861,7 @@ As the right edge moves right, it adds a strip. As the left edge moves right, it
 
 ##### Definition or rule
 
-If $f$ is continuous on an interval containing both endpoints and $u,v$ are differentiable, use a fixed anchor and write the integral as $A(v(x))-A(u(x))$. The first fundamental theorem and chain rule give
+If $f$ is continuous on an interval containing both endpoints and $u,v$ are differentiable, use a fixed anchor and write the integral as $A(v(x))-A(u(x))$. Part I of the fundamental theorem of calculus and the chain rule give
 $$
 \frac{d}{dx}\int_{u(x)}^{v(x)}f(t)\,dt
 =f(v(x))v'(x)-f(u(x))u'(x).
@@ -901,7 +901,7 @@ Differentiate $\int_x^{x^2}(1+t)\,dt$. The upper height is $1+x^2$ and the upper
 
 ##### Quick check
 
-Differentiate $\int_{\sin x}^{2}e^t\,dt$. Which term vanishes?
+Differentiate $\int_{\sin x}^{2}e^t\,dt$. Which endpoint contributes zero to the derivative?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1026,7 +1026,7 @@ An antiderivative is $x^3$, so $1^3-2^3=-7$. The original integrand is positive 
 
 <a id="section-5-3"></a>
 
-## 5.3 Integration by Substitution and by Parts in Definite Integrals / 定积分的换元法与分部积分法
+## 5.3 Substitution and Integration by Parts for Definite Integrals / 定积分的换元法与分部积分法
 
 
 <a id="section-5-3-1"></a>
@@ -1066,7 +1066,7 @@ Let $g$ be continuously differentiable on $[a,b]$ and $f$ continuous on an inter
 $$
 \int_a^b f(g(x))g'(x)\,dx=\int_{g(a)}^{g(b)} f(u)\,du.
 $$
-The antiderivative $F(g(x))$ gives the endpoint difference on both sides. This version does not require $g$ to be one-to-one. If you instead use an inverse to make the substitution, check the chosen branch.
+If $F$ is an antiderivative of $f$, both sides equal $F(g(b))-F(g(a))$. This version does not require $g$ to be one-to-one. If you instead use an inverse to make the substitution, check the chosen branch.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1077,7 +1077,7 @@ The antiderivative $F(g(x))$ gives the endpoint difference on both sides. This v
 $$
 \int_a^b f(g(x))g'(x)\,dx=\int_{g(a)}^{g(b)} f(u)\,du.
 $$
-两边都由原函数 $F(g(x))$ 的端点差给出。这一形式不要求 $g$ 一一对应。若改用反函数换元，则要核对所选分支。
+若 $F$ 为 $f$ 的一个原函数，两边都等于 $F(g(b))-F(g(a))$。这一形式不要求 $g$ 一一对应。若改用反函数换元，则要核对所选分支。
 
 </details>
 
@@ -1108,7 +1108,7 @@ $$
 
 ##### Quick check
 
-Evaluate $\int_0^2 2x e^{x^2}\,dx$ with $u=x^2$. What are the new endpoints?
+Evaluate $\int_0^2 2x e^{x^2}\,dx$ with $u=x^2$. What are the transformed limits of integration?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1238,11 +1238,11 @@ Take $u=\ln x$ and $v'=1$. Then $vu'=1$, and the result is $[x\ln x]_1^e-\int_1^
 
 <a id="section-5-4-1"></a>
 
-### 5.4.1 Method of Setting up Elements of Integration / 建立积分表达式的微元法
+### 5.4.1 Setting Up Definite Integrals Using Differential Elements / 建立积分表达式的微元法
 
 <a id="integral-element-method"></a>
 
-#### Setting up an element of integration / 用微元建立积分
+#### Setting up a definite integral using a differential element / 用微元建立积分
 
 <!-- site:lesson {"id":"integral-element-method","status":"deep","phase":4,"prerequisites":["definite-integral-accumulation","definite-integral-riemann"]} -->
 
@@ -1365,7 +1365,7 @@ At each $x$, vertical strips give $\int_a^b(\text{top}-\text{bottom})\,dx$. Hori
 
 **定义与规则**
 
-对每个 $x$ 取竖直薄条，面积为 $\int_a^b(\text{top}-\text{bottom})\,dx$，即上减下。若取水平薄条，面积为 $\int_c^d(\text{right}-\text{left})\,dy$，即右减左。求交点确定边界或发现哪里可能换边，并在每段核对次序后再写被积函数。
+对每个 $x$ 取竖直薄条，面积为 $\int_a^b(\text{上边界}-\text{下边界})\,dx$，即上减下。若取水平薄条，面积为 $\int_c^d(\text{右边界}-\text{左边界})\,dy$，即右减左。求交点确定边界或发现哪里可能换边，并在每段核对次序后再写被积函数。
 
 </details>
 
@@ -1399,7 +1399,7 @@ $$
 
 ##### Quick check
 
-For the vertical area between $y=x$ and $y=0$ on $[-1,2]$, write the integral as two pieces. Why split?
+Use vertical strips to express the area between $y=x$ and the $x$-axis on $[-1,2]$ as the sum of two integrals. Why is the split necessary?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1506,7 +1506,7 @@ Find the area between $r=0$ and $r=3$ over an angular span $\pi/3$.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
-Use outer square $9$ and inner square $0$. The result is $\frac12\cdot9\cdot\pi/3=3\pi/2$.
+The squared outer and inner radii are $9$ and $0$, respectively. The result is $\frac12\cdot9\cdot\pi/3=3\pi/2$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1520,7 +1520,7 @@ Use outer square $9$ and inner square $0$. The result is $\frac12\cdot9\cdot\pi/
 
 <a id="section-5-4-3"></a>
 
-### 5.4.3 Arc Length of Plane Curves / 曲线的弧长
+### 5.4.3 Arc Length of a Plane Curve / 曲线的弧长
 
 <a id="arc-length"></a>
 
@@ -1551,7 +1551,7 @@ Approximate a curve by straight chords. The Pythagorean theorem gives each chord
 
 ##### Definition or rule
 
-For a continuously differentiable parametrization $(x(t),y(t))$, add its speed $\sqrt{x'(t)^2+y'(t)^2}$ over an increasing parameter interval. For $y=f(x)$ take $x$ itself as parameter. For polar $r=r(\theta)$ differentiate $x=r\cos\theta$ and $y=r\sin\theta$. On adding the two squares, cross terms cancel. The length elements are
+For a continuously differentiable parametrization $(x(t),y(t))$, integrate its speed $\sqrt{x'(t)^2+y'(t)^2}$ over an increasing parameter interval. For $y=f(x)$ take $x$ itself as parameter. For polar $r=r(\theta)$ differentiate $x=r\cos\theta$ and $y=r\sin\theta$. On adding the two squares, cross terms cancel. The length elements are
 $$
 ds=\sqrt{1+f'(x)^2}\,dx,\qquad ds=\sqrt{x'(t)^2+y'(t)^2}\,dt,\qquad
 ds=\sqrt{r^2+r'^2}\,d\theta .
@@ -1623,7 +1623,7 @@ The element is $\sqrt{1+2^2}\,dx=\sqrt5\,dx$, giving $3\sqrt5$. The straight-lin
 
 <a id="volume-cross-sections"></a>
 
-#### Volumes by sections, washers, and shells / 截面法、圆环法与壳层法求体积
+#### Volumes by cross-sections, washers, and cylindrical shells / 截面法、圆环法与壳层法求体积
 
 <!-- site:lesson {"id":"volume-cross-sections","status":"deep","phase":4,"prerequisites":["integral-element-method","area-between-curves"]} -->
 
@@ -1691,7 +1691,7 @@ $$
 
 ##### Quick check
 
-Rotate $1\le y\le2$ for $0\le x\le3$ about the $x$-axis. Give the washer area and volume.
+Revolve the rectangular region $0\le x\le3$, $1\le y\le2$ about the $x$-axis. Find the cross-sectional area of a washer and the volume of the solid.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1719,7 +1719,7 @@ The washer area is $\pi(2^2-1^2)=3\pi$ at every $x$. Multiplying by length $3$ g
 
 <a id="section-5-4-5"></a>
 
-### 5.4.5 Applications of Definite Integral in Physics / 定积分在物理中的应用
+### 5.4.5 Applications of Definite Integrals in Physics / 定积分在物理中的应用
 
 <a id="integral-work"></a>
 
@@ -1750,7 +1750,7 @@ A stretched spring pulls harder as you move it farther. Multiplying the final fo
 
 ##### Definition or rule
 
-For motion from $a$ to $b$ along a coordinate axis, let $F(x)$ be the signed component of force in the positive coordinate direction. Then the work is $W=\int_a^b F(x)\,dx$. For pumping, index water slices by height and multiply each slice's weight by its own vertical lifting distance before integrating. Force times distance has units of joules in SI.
+For motion from $a$ to $b$ along a coordinate axis, let $F(x)$ be the signed component of force in the positive coordinate direction. Then the work is $W=\int_a^b F(x)\,dx$. For pumping, index water slices by height and multiply each slice's weight by its own vertical lifting distance before integrating. In SI units, one newton-meter of work is one joule.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1873,14 +1873,14 @@ For a rectangle $2$ meters wide with top at depth $1$ meter and bottom at depth 
 
 ##### Quick check
 
-A triangular plate has its tip at the surface and a horizontal base of width $2$ at depth $4$. Write the force integral.
+A vertical triangular plate has one vertex at the liquid surface and a horizontal base of width $2$ at depth $4$. Set up the integral for the hydrostatic force on one side of the plate due to gauge pressure.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **随读自检**
 
-一块三角形板的尖端在液面，水平底边在深度 $4$ 处，宽为 $2$。写出压力积分。
+一块竖直的三角形板有一个顶点在液面，水平底边在深度 $4$ 处，宽为 $2$。列出按表压计算的板单侧所受静水压力的积分。
 
 </details>
 
@@ -1901,12 +1901,12 @@ By similar triangles, $w(h)=h/2$ for $0\le h\le4$. Thus $F=\rho g\int_0^4 h^2/2\
 
 <a id="section-5-5"></a>
 
-## 5.5 Improper Integral / 反常积分
+## 5.5 Improper Integrals / 反常积分
 
 
 <a id="section-5-5-1"></a>
 
-### 5.5.1 Infinite Limits of Integration / 无穷区间上的积分
+### 5.5.1 Improper Integrals over Infinite Intervals / 无穷区间上的积分
 
 <a id="improper-integral-infinite-interval"></a>
 
@@ -1967,7 +1967,7 @@ If $p>1$, the power tends to zero, giving $1/(p-1)$. If $p<1$, the power grows w
 $$
 \int_1^R x^{-p}\,dx=\frac{R^{1-p}-1}{1-p}.
 $$
-若 $p>1$，幂项趋于零，积分值为 $1/(p-1)$。若 $p<1$，幂项无限增长。在 $p=1$ 时，截断积分为 $\ln R$，也发散。例如奇函数 $f(x)=x$ 在每个 $[-R,R]$ 上积分为零，但两端都不收敛。对称截断另有名称，叫主值。
+若 $p>1$，幂项趋于零，积分值为 $1/(p-1)$。若 $p<1$，幂项无限增长。在 $p=1$ 时，截断积分为 $\ln R$，也发散。例如奇函数 $f(x)=x$ 在每个 $[-R,R]$ 上积分为零，但两端都不收敛。对称截断所得的这个极限称为柯西主值。
 
 </details>
 
@@ -1975,7 +1975,7 @@ $$
 
 ##### Quick check
 
-Does $\int_2^\infty x^{-2}\,dx$ converge? Give its value from a finite cutoff.
+Does $\int_2^\infty x^{-2}\,dx$ converge? Evaluate it by first integrating over a finite interval and then taking the limit.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -2003,7 +2003,7 @@ The cutoff integral is $1/2-1/R$. As $R\to\infty$ this tends to $1/2$, so it con
 
 <a id="section-5-5-2"></a>
 
-### 5.5.2 Integrals with Infinite Discontinuities / 无界函数的反常积分
+### 5.5.2 Improper Integrals of Unbounded Functions / 无界函数的反常积分
 
 <a id="improper-integral-singularity"></a>
 
@@ -2038,7 +2038,7 @@ For a left endpoint singularity at $a$, use
 $$
 \int_a^b f(x)\,dx=\lim_{\epsilon\downarrow0}\int_{a+\epsilon}^{b}f(x)\,dx
 $$
-when the limit is finite. For a right endpoint use an upper cutoff just below it. If the singularity is interior, split at it and require both limits to exist finitely. Apply the same rule at every singularity. The integral over each truncated piece must be proper.
+when the limit is finite. For a right endpoint use an upper cutoff just below it. If the singularity is interior, split at it and require each of the two one-sided improper integrals to converge to a finite value. Apply the same rule at every singularity. The integral over each truncated piece must be proper.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -2086,12 +2086,12 @@ Can $\int_{-1}^1 1/x\,dx$ be assigned zero as an improper integral because the f
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
-Split at $0$. The right limit tends to positive infinity and the left to negative infinity. Neither is finite, so the improper integral diverges. Equal symmetric cutoffs would give a principal value of zero.
+Split at $0$. The integral on the right diverges to $+\infty$, and the integral on the left diverges to $-\infty$. The improper integral therefore diverges. Taking symmetric cutoffs instead gives a Cauchy principal value of zero.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-在 $0$ 处分开。右侧趋于正无穷，左侧趋于负无穷。两侧均不有限，所以反常积分发散。若用等长的对称截断，得到零的是主值。
+在 $0$ 处分开，右侧反常积分发散到 $+\infty$，左侧反常积分发散到 $-\infty$。因此反常积分发散。若改取对称截断，所得的零是柯西主值。
 
 </details>
 
@@ -2100,7 +2100,7 @@ Split at $0$. The right limit tends to positive infinity and the left to negativ
 
 <a id="improper-integral-comparison"></a>
 
-#### Comparison for nonnegative improper integrals / 非负反常积分的比较判别
+#### Comparison tests for nonnegative improper integrals / 非负反常积分的比较判别
 
 <!-- site:lesson {"id":"improper-integral-comparison","status":"deep","phase":4,"prerequisites":["improper-integral-infinite-interval","improper-integral-singularity","definite-integral-bounds"]} -->
 
@@ -2157,7 +2157,7 @@ On $x\ge1$, we have $0<1/(x^2+1)\le1/x^2$. The benchmark on top converges, so $\
 
 ##### Quick check
 
-For $x\ge1$, a nonnegative $f(x)$ is at most $1/x$. Can this upper comparison alone settle convergence? Give two compatible examples.
+For $x\ge1$, a nonnegative $f(x)$ is at most $1/x$. Does this upper bound determine whether $\int_1^\infty f(x)\,dx$ converges? Give two examples that justify your answer.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -2171,7 +2171,7 @@ For $x\ge1$, a nonnegative $f(x)$ is at most $1/x$. Can this upper comparison al
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
-The benchmark $\int_1^\infty dx/x$ diverges. The same comparison permits $f(x)=1/x$, which diverges, and $f(x)=1/x^2$, which converges.
+The benchmark $\int_1^\infty dx/x$ diverges. Both $f(x)=1/x$ and $f(x)=1/x^2$ satisfy the bound. The improper integral of the first function diverges, whereas that of the second converges.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -2185,7 +2185,7 @@ The benchmark $\int_1^\infty dx/x$ diverges. The same comparison permits $f(x)=1
 
 <a id="section-5-5-3"></a>
 
-### 5.5.3 $\Gamma$ function / $\Gamma$ 函数
+### 5.5.3 The Gamma Function / $\Gamma$ 函数
 
 <a id="gamma-function"></a>
 

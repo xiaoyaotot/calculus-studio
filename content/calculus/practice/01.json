@@ -1,0 +1,301 @@
+[
+  {
+    "paper": 6,
+    "number": "一（1）",
+    "page": 13,
+    "kind": "填空题",
+    "topics": [
+      "function-domain-range",
+      "set-operations"
+    ],
+    "title": "根式与反正弦共同限定的区间",
+    "prompt": "实函数 $f(x)=\\sqrt{x^2-1}+\\arcsin(x-1)$ 的定义域为 $\\underline{\\qquad}$。",
+    "promptEn": "The domain of the real-valued function $f(x)=\\sqrt{x^2-1}+\\arcsin(x-1)$ is $\\underline{\\qquad}$.",
+    "answer": "$[1,2]$。根式要求 $|x|\\ge1$，反正弦要求 $0\\le x\\le2$，两者取交集。",
+    "answerEn": "$[1,2]$. The square root requires $|x|\\ge1$, and the inverse sine requires $-1\\le x-1\\le1$, or $0\\le x\\le2$. The domain is the intersection of these two sets."
+  },
+  {
+    "paper": 7,
+    "number": "一（1）",
+    "page": 16,
+    "kind": "填空题",
+    "topics": [
+      "function-composition",
+      "function-inverse"
+    ],
+    "title": "从复合函数恢复内层函数",
+    "prompt": "设 $f(t)=e^{t^2}$，$f(\\varphi(x))=1-x$ 且 $\\varphi(x)\\ge0$。则 $\\varphi(x)=\\underline{\\qquad}$，自然定义域为 $\\underline{\\qquad}$。",
+    "promptEn": "Suppose $f(t)=e^{t^2}$, $f(\\varphi(x))=1-x$, and $\\varphi(x)\\ge0$. Then $\\varphi(x)=\\underline{\\qquad}$ and its natural domain is $\\underline{\\qquad}$.",
+    "answer": "$\\varphi(x)=\\sqrt{\\ln(1-x)}$，定义域为 $(-\\infty,0]$。",
+    "answerEn": "$\\varphi(x)=\\sqrt{\\ln(1-x)}$, with domain $(-\\infty,0]$, since $\\ln(1-x)\\ge0$."
+  },
+  {
+    "paper": 14,
+    "number": "一（1）",
+    "page": 34,
+    "kind": "填空题",
+    "topics": [
+      "sequence-limit-arithmetic",
+      "limit-infinite-order"
+    ],
+    "title": "不同底数指数项的比值",
+    "prompt": "若 $b>a>0$，则 $\\displaystyle\\lim_{n\\to\\infty}\\frac{3a^n+4b^n}{5a^n-7b^n}=\\underline{\\qquad}$。",
+    "promptEn": "For $b>a>0$, $\\displaystyle\\lim_{n\\to\\infty}\\frac{3a^n+4b^n}{5a^n-7b^n}=\\underline{\\qquad}$.",
+    "answer": "$-\\frac47$。同除以 $b^n$ 后，$(a/b)^n\\to0$。",
+    "answerEn": "$-\\frac47$. Divide the numerator and denominator by $b^n$ and use $(a/b)^n\\to0$."
+  },
+  {
+    "paper": 9,
+    "number": "一（5）",
+    "page": 21,
+    "kind": "填空题",
+    "topics": [
+      "sequence-squeeze",
+      "sequence-limit-arithmetic"
+    ],
+    "title": "用最大底数夹住根式数列",
+    "prompt": "$\\displaystyle\\lim_{n\\to\\infty}(2^n+3^n+4^n)^{1/n}=\\underline{\\qquad}$。",
+    "promptEn": "$\\displaystyle\\lim_{n\\to\\infty}(2^n+3^n+4^n)^{1/n}=\\underline{\\qquad}$.",
+    "answer": "$4$。原数列介于 $4$ 与 $4\\sqrt[n]{3}$ 之间。",
+    "answerEn": "$4$. Each term of the sequence lies between $4$ and $4\\sqrt[n]{3}$. Both bounds tend to $4$, so the squeeze theorem applies."
+  },
+  {
+    "paper": 5,
+    "number": "一（3）",
+    "page": 10,
+    "kind": "填空题",
+    "topics": [
+      "limit-infinitesimal-order",
+      "limit-equivalent-substitution"
+    ],
+    "title": "正弦与正切之差剩下几阶",
+    "prompt": "当 $x\\to0$ 时，$\\sin x-\\tan x$ 与 $x^n$ 同阶，则 $n=\\underline{\\qquad}$。",
+    "promptEn": "As $x\\to0$, $\\sin x-\\tan x$ is of the same order as $x^n$. Then $n=\\underline{\\qquad}$.",
+    "answer": "$n=3$，因为 $\\sin x-\\tan x=\\sin x(\\cos x-1)/\\cos x\\sim-x^3/2$。",
+    "answerEn": "$n=3$, since $\\sin x-\\tan x=\\sin x(\\cos x-1)/\\cos x\\sim-x^3/2$."
+  },
+  {
+    "paper": 4,
+    "number": "一（2）",
+    "page": 8,
+    "kind": "填空题",
+    "topics": [
+      "limit-equivalent-substitution",
+      "limit-infinitesimal-order"
+    ],
+    "title": "由等价无穷小确定参数",
+    "prompt": "当 $x\\to0$ 时，$(1-ax^2)^{1/5}-1$ 与 $x(e^{x\\cos x}-1)$ 等价，则 $a=\\underline{\\qquad}$。",
+    "promptEn": "As $x\\to0$, $(1-ax^2)^{1/5}-1\\sim x(e^{x\\cos x}-1)$. Then $a=\\underline{\\qquad}$.",
+    "answer": "$a=-5$。前式的二阶项是 $-ax^2/5$，后式等价于 $x^2$。",
+    "answerEn": "$a=-5$. Dividing each expression by $x^2$ gives limits $-a/5$ and $1$."
+  },
+  {
+    "paper": 10,
+    "number": "一（1）",
+    "page": 24,
+    "kind": "计算题",
+    "topics": [
+      "function-inverse",
+      "function-piecewise"
+    ],
+    "title": "用值域划分反函数的两支",
+    "prompt": "函数在 $-2\\le x\\le0$ 时取 $f(x)=-x^2$，在 $0<x\\le2$ 时取 $f(x)=x^3$。写出反函数，注明两支对应的区间。",
+    "promptEn": "Let $f(x)=-x^2$ for $-2\\le x\\le0$ and $f(x)=x^3$ for $0<x\\le2$. Find the inverse function and specify the domain of each branch.",
+    "answer": "$-4\\le y\\le0$ 时 $f^{-1}(y)=-\\sqrt{-y}$，$0<y\\le8$ 时 $f^{-1}(y)=\\sqrt[3]{y}$。",
+    "answerEn": "$f^{-1}(y)=-\\sqrt{-y}$ for $-4\\le y\\le0$ and $f^{-1}(y)=\\sqrt[3]{y}$ for $0<y\\le8$. The two domains are the ranges of the original branches."
+  },
+  {
+    "paper": 9,
+    "number": "一（1）",
+    "page": 21,
+    "kind": "计算题",
+    "topics": [
+      "function-composition",
+      "function-domain-range"
+    ],
+    "title": "由内层函数还原有理式",
+    "prompt": "对任意非零实数 $x$，有 $f(x-1/x)=(x^3-x)/(x^4+1)$。求函数 $f(t)$ 在实数集上的表达式。",
+    "promptEn": "For every nonzero real number $x$, $f(x-1/x)=(x^3-x)/(x^4+1)$. Find an expression for $f(t)$ valid for every $t\\in\\mathbb R$.",
+    "answer": "$f(t)=t/(t^2+2)$。分子分母同除以 $x^2$，分子为 $t=x-1/x$，分母为 $x^2+x^{-2}=t^2+2$。每个实数 $t$ 都可取到，例如选 $x=(t+\\sqrt{t^2+4})/2$。",
+    "answerEn": "Divide the numerator and denominator by $x^2$. With $t=x-1/x$, the numerator becomes $t$ and the denominator becomes $x^2+x^{-2}=t^2+2$. Thus $f(t)=t/(t^2+2)$. Every real $t$ is attained, for instance by $x=(t+\\sqrt{t^2+4})/2$."
+  },
+  {
+    "paper": 1,
+    "number": "一（2）",
+    "page": 1,
+    "kind": "计算题",
+    "topics": [
+      "sequence-limit-arithmetic"
+    ],
+    "title": "相近根式的数列极限",
+    "prompt": "求 $\\lim_{n\\to\\infty}\\bigl(\\sqrt{n+\\sqrt n}-\\sqrt{n-\\sqrt n}\\bigr)$。",
+    "promptEn": "Evaluate $\\displaystyle\\lim_{n\\to\\infty}\\bigl(\\sqrt{n+\\sqrt n}-\\sqrt{n-\\sqrt n}\\bigr)$.",
+    "answer": "$1$。有理化后为 $\\frac{2}{\\sqrt{1+1/\\sqrt n}+\\sqrt{1-1/\\sqrt n}}$。",
+    "answerEn": "$1$. Rationalizing gives $2/(\\sqrt{1+1/\\sqrt n}+\\sqrt{1-1/\\sqrt n})$."
+  },
+  {
+    "paper": 22,
+    "number": "一（1）",
+    "page": 54,
+    "kind": "计算题",
+    "topics": [
+      "sequence-squeeze",
+      "sequence-limit-arithmetic"
+    ],
+    "title": "指数和阶乘的增长比较",
+    "prompt": "计算 $\\lim_{n\\to\\infty} e^n/n!$，用相邻两项的比值说明极限。",
+    "promptEn": "Evaluate $\\displaystyle\\lim_{n\\to\\infty}e^n/n!$. Justify your answer using the ratio of consecutive terms.",
+    "answer": "极限为 $0$。设 $u_n=e^n/n!$，当 $n\\ge5$ 时 $u_{n+1}/u_n=e/(n+1)<1/2$，故 $0<u_n\\le u_5(1/2)^{n-5}\\to0$。",
+    "answerEn": "Let $u_n=e^n/n!$. For $n\\ge5$, $u_{n+1}/u_n=e/(n+1)<1/2$. Hence $0<u_n\\le u_5(1/2)^{n-5}\\to0$, so the limit is $0$."
+  },
+  {
+    "paper": 7,
+    "number": "一（2）",
+    "page": 16,
+    "kind": "计算题",
+    "topics": [
+      "limit-exponential-e",
+      "sequence-limit-arithmetic"
+    ],
+    "title": "含两个参数的幂型极限",
+    "prompt": "设 $a,b$ 为非零实常数。求 $\\lim_{n\\to\\infty}\\left[\\frac{n^2}{(n-a)(n+b)}\\right]^n$。",
+    "promptEn": "For nonzero real constants $a,b$, find $\\displaystyle\\lim_{n\\to\\infty}\\left[\\frac{n^2}{(n-a)(n+b)}\\right]^n$.",
+    "answer": "$e^{a-b}$。把底数拆成 $(1-a/n)^{-1}(1+b/n)^{-1}$ 后分别取极限。",
+    "answerEn": "$e^{a-b}$. The two factors $(1-a/n)^{-n}$ and $(1+b/n)^{-n}$ tend to $e^a$ and $e^{-b}$."
+  },
+  {
+    "paper": 10,
+    "number": "一（2）",
+    "page": 24,
+    "kind": "计算题",
+    "topics": [
+      "limit-one-sided",
+      "limit-sine-ratio"
+    ],
+    "title": "两侧同时换号的乘积",
+    "prompt": "求 $\\lim_{x\\to0}\\frac{\\sin x}{|x|}\\arctan\\frac1x$。",
+    "promptEn": "Evaluate $\\displaystyle\\lim_{x\\to0}\\frac{\\sin x}{\\lvert x\\rvert}\\arctan(1/x)$.",
+    "answer": "$\\frac{\\pi}{2}$。右侧两个因子分别趋于 $1,\\pi/2$，左侧分别趋于 $-1,-\\pi/2$。",
+    "answerEn": "As $x\\to0^+$, the factors tend to $1$ and $\\pi/2$. As $x\\to0^-$, they tend to $-1$ and $-\\pi/2$. Both one-sided limits of the product equal $\\pi/2$."
+  },
+  {
+    "paper": 4,
+    "number": "一（3）",
+    "page": 8,
+    "kind": "计算题",
+    "topics": [
+      "limit-at-infinity",
+      "limit-function-arithmetic"
+    ],
+    "title": "无穷远处两个近似量相减",
+    "prompt": "求 $\\lim_{x\\to+\\infty}x(\\sqrt{x^2-1000}-x)$。",
+    "promptEn": "Evaluate $\\displaystyle\\lim_{x\\to+\\infty}x(\\sqrt{x^2-1000}-x)$.",
+    "answer": "$-500$。有理化得到 $-1000/(\\sqrt{1-1000/x^2}+1)$。",
+    "answerEn": "$-500$. Multiplying by the conjugate gives $-1000/(\\sqrt{1-1000/x^2}+1)$."
+  },
+  {
+    "paper": 3,
+    "number": "一（1）",
+    "page": 6,
+    "kind": "计算题",
+    "topics": [
+      "limit-equivalent-substitution",
+      "limit-sine-ratio"
+    ],
+    "title": "根式增量与余弦增量之比",
+    "prompt": "求 $\\lim_{x\\to0}\\frac{\\sqrt{1+2x^2}-1}{1-\\cos x}$。",
+    "promptEn": "Calculate $\\displaystyle\\lim_{x\\to0}\\frac{\\sqrt{1+2x^2}-1}{1-\\cos x}$.",
+    "answer": "$2$。分子有理化后等价于 $x^2$，分母等价于 $x^2/2$。",
+    "answerEn": "As $x\\to0$, rationalizing the numerator shows that it is asymptotic to $x^2$. The denominator is asymptotic to $x^2/2$, so the limit is $2$."
+  },
+  {
+    "paper": 2,
+    "number": "二（3）",
+    "page": 4,
+    "kind": "计算题",
+    "topics": [
+      "limit-sine-ratio",
+      "continuity-inverse"
+    ],
+    "title": "反正弦在端点附近的极限",
+    "prompt": "求左极限 $\\lim_{x\\to1^-}\\frac{\\pi/2-\\arcsin x}{\\sqrt{1-x}}$。",
+    "promptEn": "Evaluate the left-hand limit $\\displaystyle\\lim_{x\\to1^-}\\frac{\\pi/2-\\arcsin x}{\\sqrt{1-x}}$.",
+    "answer": "$\\sqrt2$。记 $t=\\arccos x$，原式变为 $\\frac{t}{\\sqrt2\\sin(t/2)}$，其中 $t\\to0^+$。",
+    "answerEn": "$\\sqrt2$. Set $t=\\arccos x$. The quotient becomes $t/(\\sqrt2\\sin(t/2))$ as $t\\to0^+$."
+  },
+  {
+    "paper": 4,
+    "number": "四（1）",
+    "page": 9,
+    "kind": "计算题",
+    "topics": [
+      "continuity-removable-extension",
+      "limit-equivalent-substitution"
+    ],
+    "title": "给商函数在原点补值",
+    "prompt": "设 $x\\ne0$ 时 $f(x)=(e^x-\\cos x)/x$，$f(0)=a$。求使 $f$ 在 $0$ 处连续的 $a$。",
+    "promptEn": "Set $f(x)=(e^x-\\cos x)/x$ for $x\\ne0$ and $f(0)=a$. Find $a$ so that $f$ is continuous at zero.",
+    "answer": "$a=1$。将分子写作 $(e^x-1)+(1-\\cos x)$，分别除以 $x$ 后，极限为 $1$ 与 $0$。",
+    "answerEn": "$a=1$. Split the numerator as $(e^x-1)+(1-\\cos x)$. After division by $x$ these terms tend to $1$ and $0$."
+  },
+  {
+    "paper": 1,
+    "number": "四",
+    "page": 2,
+    "kind": "综合解答题",
+    "topics": [
+      "limit-at-infinity",
+      "limit-equivalent-substitution"
+    ],
+    "title": "用有限极限确定两个参数",
+    "prompt": "设 $\\lim_{x\\to+\\infty}\\bigl((x^5+2x^4)^a-x\\bigr)=b$，且 $b\\ne0$。求 $a,b$，并说明为什么必须先匹配两项的增长阶。",
+    "promptEn": "Suppose $\\displaystyle\\lim_{x\\to+\\infty}\\bigl((x^5+2x^4)^a-x\\bigr)=b$ with $b\\ne0$. Determine $a$ and $b$, explaining why the leading powers must agree.",
+    "answer": "差趋于有限值，两项同除以 $x$ 后必有 $x^{5a-1}(1+2/x)^a\\to1$，故 $a=1/5$。再令 $t=2/x$，原差为 $2((1+t)^{1/5}-1)/t$，趋于 $2/5$，所以 $b=2/5$。",
+    "answerEn": "Since the difference has a finite limit, $(x^5+2x^4)^a/x\\to1$. Writing this ratio as $x^{5a-1}(1+2/x)^a$ gives $5a-1=0$, so $a=1/5$. With $t=2/x$, the original difference becomes $2((1+t)^{1/5}-1)/t\\to2/5$. Thus $b=2/5$."
+  },
+  {
+    "paper": 18,
+    "number": "一（8）",
+    "page": 45,
+    "kind": "综合解答题",
+    "topics": [
+      "continuity-discontinuity-types",
+      "function-piecewise",
+      "limit-one-sided"
+    ],
+    "title": "先写出极限函数再判别间断点",
+    "prompt": "设 $f(x)=\\lim_{n\\to\\infty}(1-x^{2n})/(1+x^{2n})$。写出分段表达式，再求全部间断点并分类。",
+    "promptEn": "Let $f(x)=\\displaystyle\\lim_{n\\to\\infty}(1-x^{2n})/(1+x^{2n})$. Derive a piecewise expression for $f$ and classify every discontinuity.",
+    "answer": "$\\lvert x\\rvert<1$ 时 $x^{2n}\\to0$，故 $f(x)=1$。$\\lvert x\\rvert=1$ 时 $f(x)=0$。$\\lvert x\\rvert>1$ 时同除以 $x^{2n}$ 得 $f(x)=-1$。因此 $-1$ 和 $1$ 两处的左右极限分别不相等，均为跳跃间断点。",
+    "answerEn": "For $|x|<1$, $x^{2n}\\to0$ and $f(x)=1$. For $|x|=1$, $f(x)=0$. For $|x|>1$, divide the numerator and denominator by $x^{2n}$ to obtain $f(x)=-1$. At each of $x=-1$ and $x=1$ the one-sided limits are finite and unequal, so both points are jump discontinuities."
+  },
+  {
+    "paper": 1,
+    "number": "三",
+    "page": 2,
+    "kind": "综合解答题",
+    "topics": [
+      "continuity-discontinuity-types",
+      "limit-one-sided"
+    ],
+    "title": "同一函数的两种间断点",
+    "prompt": "找出 $f(x)=\\frac{\\ln|x|\\sin x}{|x-1|}$ 的全部间断点，并区分其类型。",
+    "promptEn": "Find and classify all discontinuities of $\\displaystyle f(x)=\\frac{\\ln\\lvert x\\rvert\\sin x}{\\lvert x-1\\rvert}$.",
+    "answer": "$x=0$ 为可去间断点，极限为 $0$。$x=1$ 为跳跃间断点，左、右极限分别为 $-\\sin1$ 与 $\\sin1$。",
+    "answerEn": "At $0$, the limit is $0$ because $x\\ln|x|\\to0$ and $\\sin x/x\\to1$. Thus the discontinuity at $0$ is removable. At $1$, use $\\ln x/(x-1)\\to1$. The left-hand and right-hand limits are $-\\sin 1$ and $\\sin 1$, respectively, so $1$ is a jump discontinuity."
+  },
+  {
+    "paper": 7,
+    "number": "五（1）",
+    "page": 17,
+    "kind": "综合解答题",
+    "topics": [
+      "continuity-intermediate-value"
+    ],
+    "title": "用端点符号找到图像与对角线的交点",
+    "prompt": "设 $f$ 在 $[0,1]$ 连续，在 $(0,1)$ 可导，且 $f(0)=f(1)=0$、$f(1/2)=1$。证明存在 $\\eta\\in(1/2,1)$ 满足 $f(\\eta)=\\eta$。",
+    "promptEn": "Suppose $f$ is continuous on $[0,1]$, differentiable on $(0,1)$, and satisfies $f(0)=f(1)=0$ and $f(1/2)=1$. Prove that $f(\\eta)=\\eta$ for some $\\eta\\in(1/2,1)$.",
+    "answer": "令 $g(x)=f(x)-x$，则 $g(1/2)=1/2>0$ 而 $g(1)=-1<0$。由介值定理，$g$ 在二者之间有零点。",
+    "answerEn": "Let $g(x)=f(x)-x$. It is continuous on $[1/2,1]$, with $g(1/2)=1/2>0$ and $g(1)=-1<0$. By the intermediate value theorem there is some $\\eta\\in(1/2,1)$ with $g(\\eta)=0$, that is, $f(\\eta)=\\eta$."
+  }
+]

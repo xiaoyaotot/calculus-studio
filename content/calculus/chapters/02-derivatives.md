@@ -4,37 +4,37 @@
 
 ## Topics / 本章知识点
 
-- **2.1 Concept of Derivatives / 导数的概念**
-  - [From average to instantaneous rate / 从平均变化率到瞬时变化率](#derivative-rate)
+- **2.1 The Derivative / 导数的概念**
+  - [From average to instantaneous rate of change / 从平均变化率到瞬时变化率](#derivative-rate)
   - [Definition of the derivative / 导数的定义](#derivative-definition)
   - [One-sided derivatives / 单侧导数](#derivative-one-sided)
   - [Tangent and normal lines / 切线与法线](#derivative-tangent)
   - [Differentiability implies continuity / 可导必连续](#derivative-implies-continuity)
-- **2.2 Rules for Finding Derivatives / 函数的求导法则**
-  - [Derivative rules of arithmetic operations / 导数的四则运算](#derivative-arithmetic)
+- **2.2 Differentiation Rules / 函数的求导法则**
+  - [Sum, difference, product, and quotient rules / 导数的四则运算](#derivative-arithmetic)
   - [Derivative of an inverse function / 反函数的导数](#derivative-inverse)
   - [The chain rule / 链式法则](#derivative-chain-rule)
-  - [Basic elementary derivative formulas / 基本初等函数的导数公式](#derivative-basic-formulas)
-- **2.3 Higher-order Derivatives / 高阶导数**
+  - [Derivatives of elementary functions / 基本初等函数的导数公式](#derivative-basic-formulas)
+- **2.3 Higher-Order Derivatives / 高阶导数**
   - [Higher-order derivatives / 高阶导数](#derivative-higher-order)
   - [Patterns for repeated differentiation / 反复求导的规律](#derivative-higher-patterns)
-  - [Leibniz rule for higher derivatives of a product / 乘积的高阶导数与莱布尼茨公式](#derivative-leibniz)
-- **2.4 Derivation of Implicit Functions and Parametric Equations, Related Rates / 隐函数及由参数方程确定函数的求导法**
+  - [The general Leibniz rule for the derivative of a product / 乘积的高阶导数与莱布尼茨公式](#derivative-leibniz)
+- **2.4 Implicit Differentiation, Parametric Differentiation, and Related Rates / 隐函数求导、参数方程求导与相关变化率**
   - [Implicit differentiation / 隐函数求导](#derivative-implicit)
   - [Second derivatives of implicit functions / 隐函数的二阶导数](#derivative-implicit-second)
   - [First derivatives of parametric curves / 参数方程的一阶导数](#derivative-parametric)
   - [Second derivatives of parametric curves / 参数方程的二阶导数](#derivative-parametric-second)
   - [Derivatives of polar curves / 极坐标曲线的导数](#derivative-polar)
   - [Related rates / 相关变化率](#derivative-related-rates)
-- **2.5 Differential of a Function / 函数的微分**
-  - [The differential as the linear part / 微分是增量的线性部分](#differential-definition)
+- **2.5 The Differential of a Function / 函数的微分**
+  - [The differential as the linear part of an increment / 微分是增量的线性部分](#differential-definition)
   - [Geometric meaning of the differential / 微分的几何意义](#differential-geometry)
   - [Rules for differentials / 微分运算法则](#differential-rules)
   - [Linear approximation and error / 线性近似与误差](#differential-linear-approximation)
 
 <a id="section-2-1"></a>
 
-## 2.1 Concept of Derivatives / 导数的概念
+## 2.1 The Derivative / 导数的概念
 
 
 <a id="section-2-1-1"></a>
@@ -43,7 +43,7 @@
 
 <a id="derivative-rate"></a>
 
-#### From average to instantaneous rate / 从平均变化率到瞬时变化率
+#### From average to instantaneous rate of change / 从平均变化率到瞬时变化率
 
 <!-- site:lesson {"id":"derivative-rate","status":"deep","phase":3,"prerequisites":["function-domain-range","limit-at-point-definition"]} -->
 
@@ -74,7 +74,7 @@ For position $s(t)$, the average velocity from $t_0$ to $t_0+h$ with $h\ne0$ is
 $$
 \frac{s(t_0+h)-s(t_0)}h.
 $$
-On the time-position graph it is the secant slope between the readings. If these slopes approach a finite common value as $h\to0$, that value is the instantaneous velocity at $t_0$. Negative $h$ compares with an earlier reading and reverses both changes together.
+On the graph of position against time, it is the slope of the secant line through the two data points. If these slopes approach a finite common value as $h\to0$, that value is the instantaneous velocity at $t_0$. Negative $h$ compares with an earlier reading and reverses both changes together.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -140,7 +140,7 @@ The average still uses a nonzero interval, $h=0.1$. For this motion the quotient
 
 <a id="section-2-1-2"></a>
 
-### 2.1.2 Definition of Derivatives / 导数的定义
+### 2.1.2 Definition of the Derivative / 导数的定义
 
 <a id="derivative-definition"></a>
 
@@ -231,12 +231,12 @@ For $f(x)=x^3$, the difference quotient at $a=0$ is $h^3/h$. What is the derivat
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
-For nonzero $h$ the quotient equals $h^2$, which tends to $0$. The function rule also gives $f'(0)=0$.
+For nonzero $h$ the quotient equals $h^2$, which tends to $0$. The power rule gives $f'(x)=3x^2$, which likewise yields $f'(0)=0$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-对非零 $h$，差商等于 $h^2$，趋于 $0$。导函数公式也给出 $f'(0)=0$。
+对非零 $h$，差商等于 $h^2$，趋于 $0$。由幂函数求导法则，$f'(x)=3x^2$，也得到 $f'(0)=0$。
 
 </details>
 
@@ -290,7 +290,7 @@ Compute the same difference quotient with $h\to0^-$ and $h\to0^+$. At an interio
 For $f(x)=|x|$ at $0$, $f(0)=0$, so the quotient is $|h|/h$. For $h<0$ this is $-1$, and for $h>0$ it is $1$. Each side settles, but the targets differ. Therefore no derivative exists at the corner. Restricting the domain to $[0,+\infty)$ leaves the right derivative $1$ at the endpoint.
 
 <!-- site:component
-{"id":"corner-one-sided-secants","kind":"annotated-plot","mount":"after-current-paragraph","data":{"curve":"abs(x)","base":[0,0],"testInputs":[-1,-0.1,0.1,1],"slopes":[-1,-1,1,1]},"behavior":["Keep the base point fixed and mark samples from both sides. Identify sides and slopes using text in addition to line color.","Never report a two-sided derivative by averaging the two slopes."],"a11y":{"en":"The left-hand branch of absolute value has slope -1 and the right-hand branch has slope 1 at the corner.","zh":"绝对值函数尖角的左侧斜率为 -1，右侧斜率为 1。"},"fallback":"A shared V-shaped graph or a two-row side-to-slope table."}
+{"id":"corner-one-sided-secants","kind":"annotated-plot","mount":"after-current-paragraph","data":{"curve":"abs(x)","base":[0,0],"testInputs":[-1,-0.1,0.1,1],"slopes":[-1,-1,1,1]},"behavior":["Keep the base point fixed and mark samples from both sides. Identify sides and slopes using text in addition to line color.","Never report a two-sided derivative by averaging the two slopes."],"a11y":{"en":"At the origin the absolute value function has left-hand derivative −1 and right-hand derivative 1.","zh":"绝对值函数尖角的左侧斜率为 -1，右侧斜率为 1。"},"fallback":"A shared V-shaped graph or a two-row side-to-slope table."}
 -->
 
 <details class="lesson-chinese">
@@ -306,14 +306,14 @@ For $f(x)=|x|$ at $0$, $f(0)=0$, so the quotient is $|h|/h$. For $h<0$ this is $
 
 ##### Quick check
 
-For $g(x)=|x|^2$, must the same corner cause a failure at $0$? Compute its two side readings instead of guessing from the notation.
+Is $g(x)=|x|^2$ differentiable at $0$? Compute the left-hand and right-hand derivatives to justify your answer.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **随读自检**
 
-对 $g(x)=|x|^2$，同样的绝对值符号一定会使 $0$ 处不可导吗？分别计算两侧，而不是凭符号猜测。
+$g(x)=|x|^2$ 在 $0$ 处是否可导？分别计算左导数和右导数，说明理由。
 
 </details>
 
@@ -334,7 +334,7 @@ $h\ne0$ 时差商为 $|h|^2/h=h$。两侧都趋于 $0$，所以 $g'(0)=0$。平�
 
 <a id="section-2-1-3"></a>
 
-### 2.1.3 Geometric Interpretation of Derivative / 导数的几何意义
+### 2.1.3 Geometric Interpretation of the Derivative / 导数的几何意义
 
 <a id="derivative-tangent"></a>
 
@@ -407,14 +407,14 @@ At $a=0$, the derivative is $0$. Write the tangent as $y=0$ and the normal as $x
 
 ##### Quick check
 
-For the same parabola at $a=-1$, what are the slope of the tangent and the slope of the normal?
+For the parabola $y=x^2$ at $x=-1$, find the slopes of the tangent and normal lines.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **随读自检**
 
-同一抛物线在 $a=-1$ 处，切线和法线的斜率分别是多少？
+求抛物线 $y=x^2$ 在 $x=-1$ 处的切线斜率和法线斜率。
 
 </details>
 
@@ -435,7 +435,7 @@ The tangent slope is $2a=-2$. The perpendicular normal slope is $1/2$. Both line
 
 <a id="section-2-1-4"></a>
 
-### 2.1.4 Relationship between Derivability and Continuity / 函数可导性与连续性的关系
+### 2.1.4 Differentiability and Continuity / 函数可导性与连续性的关系
 
 <a id="derivative-implies-continuity"></a>
 
@@ -532,16 +532,16 @@ No. A finite derivative would imply continuity at $a$, contradicting the jump. S
 
 <a id="section-2-2"></a>
 
-## 2.2 Rules for Finding Derivatives / 函数的求导法则
+## 2.2 Differentiation Rules / 函数的求导法则
 
 
 <a id="section-2-2-1"></a>
 
-### 2.2.1 Derivation Rules of Rational Operations / 导数的四则运算法则
+### 2.2.1 Sum, Difference, Product, and Quotient Rules / 导数的四则运算法则
 
 <a id="derivative-arithmetic"></a>
 
-#### Derivative rules of arithmetic operations / 导数的四则运算
+#### Sum, difference, product, and quotient rules / 导数的四则运算
 
 <!-- site:lesson {"id":"derivative-arithmetic","status":"deep","phase":3,"prerequisites":["derivative-definition","derivative-implies-continuity"]} -->
 
@@ -573,7 +573,7 @@ $$
 (cu)'=cu',\quad (u\pm v)'=u'\pm v',\quad
 (uv)'=u'v+uv',\quad (u/v)'=\frac{u'v-uv'}{v^2}\quad(v\ne0).
 $$
-In the quotient, the denominator condition concerns the point being differentiated. The numerator keeps the order “derivative of the top times bottom, minus top times derivative of the bottom”.
+In the quotient, the denominator must be nonzero at the point of differentiation. The numerator is the derivative of the numerator times the denominator, minus the numerator times the derivative of the denominator.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -646,7 +646,7 @@ Each factor changes while the other keeps its current value, giving $1\cdot x+x\
 
 <a id="section-2-2-2"></a>
 
-### 2.2.2 Derivative of Inverse Functions / 反函数的求导法则
+### 2.2.2 Derivatives of Inverse Functions / 反函数的求导法则
 
 <a id="derivative-inverse"></a>
 
@@ -719,14 +719,14 @@ For $f(x)=x^3$ at $a=2$, we have $b=8$ and $f'(2)=12$. Hence the cube root has d
 
 ##### Quick check
 
-For the inverse of $f(x)=x^2$ on the positive branch, at inverse input $9$ should you use $f'(9)$ or $f'(3)$?
+Let $f(x)=x^2$ for $x>0$. To find $(f^{-1})'(9)$, should you use $f'(9)$ or $f'(3)$?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **随读自检**
 
-对 $f(x)=x^2$ 的正分支求反函数，在反函数输入 $9$ 处，应当用 $f'(9)$ 还是 $f'(3)$？
+设 $f(x)=x^2$，取 $x>0$。求 $(f^{-1})'(9)$ 时应使用 $f'(9)$ 还是 $f'(3)$？
 
 </details>
 
@@ -747,7 +747,7 @@ Use $f'(3)$ because $f(3)=9$. The inverse derivative at $9$ is $1/6$.
 
 <a id="section-2-2-3"></a>
 
-### 2.2.3 Derivation Rules for Composite Functions / 复合函数的求导法则
+### 2.2.3 The Chain Rule / 复合函数的求导法则
 
 <a id="derivative-chain-rule"></a>
 
@@ -820,7 +820,7 @@ For the underlying argument, an inner increment $k=g(x+h)-g(x)$ changes the oute
 
 ##### Quick check
 
-In $(1+x^2)^3$, what is the outer derivative evaluated at the inner value, and what factor still has to be attached?
+For $(1+x^2)^3$, evaluate the derivative of the outer function at $1+x^2$. By the chain rule, what other factor is required?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -848,11 +848,11 @@ The outer factor is $3(1+x^2)^2$, and the inner factor is $2x$. The derivative i
 
 <a id="section-2-2-4"></a>
 
-### 2.2.4 Derivation formulas of Fundamental Elementary Functions / 基本求导法则与导数公式
+### 2.2.4 Basic Differentiation Rules and Derivatives of Elementary Functions / 基本求导法则与导数公式
 
 <a id="derivative-basic-formulas"></a>
 
-#### Basic elementary derivative formulas / 基本初等函数的导数公式
+#### Derivatives of elementary functions / 基本初等函数的导数公式
 
 <!-- site:lesson {"id":"derivative-basic-formulas","status":"deep","phase":3,"prerequisites":["derivative-chain-rule","derivative-inverse","function-basic-elementary"]} -->
 
@@ -879,7 +879,7 @@ $x^3$、$3^x$ 和 $x^x$ 看起来都像幂。第一式变的是底数，第二�
 
 ##### Definition or rule
 
-On the respective differentiability domains, use
+At points where the respective functions are differentiable, use
 $$
 \begin{gathered}
 (c)'=0,\quad (x^\alpha)'=\alpha x^{\alpha-1}\ (x>0,\ \alpha\in\mathbb R),\\
@@ -945,7 +945,7 @@ $$
 
 ##### Quick check
 
-For $\arcsin x$, is a defined endpoint value at $x=1$ enough to use the displayed derivative formula there?
+The value $\arcsin 1$ exists. Does the derivative formula for $\arcsin x$ also apply at $x=1$?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -973,12 +973,12 @@ No. The formula requires $|x|<1$. As $x\to1^-$, the derivative in the interior g
 
 <a id="section-2-3"></a>
 
-## 2.3 Higher-order Derivatives / 高阶导数
+## 2.3 Higher-Order Derivatives / 高阶导数
 
 
 <a id="section-2-3-1"></a>
 
-### 2.3.1 Definition of higher-order derivatives / 高阶导数的定义
+### 2.3.1 Definition of Higher-Order Derivatives / 高阶导数的定义
 
 <a id="derivative-higher-order"></a>
 
@@ -1055,7 +1055,7 @@ In [implicit differentiation](#derivative-implicit-second), the slope may depend
 
 ##### Quick check
 
-A learner substitutes $t=2$ into $v(t)$, obtaining $12$, then differentiates that constant and says the acceleration is zero. Which step needs to move?
+A learner substitutes $t=2$ into $v(t)$, obtaining $12$, then differentiates that constant and says the acceleration is zero. Should the velocity be differentiated before or after evaluating it at $t=2$? Explain.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1083,7 +1083,7 @@ Differentiate the function $v(t)=3t^2$ before substituting. Its derivative is $6
 
 <a id="section-2-3-2"></a>
 
-### 2.3.2 Calculation of higher-order derivatives / 高阶导数的计算
+### 2.3.2 Computing Higher-Order Derivatives / 高阶导数的计算
 
 <a id="derivative-higher-patterns"></a>
 
@@ -1162,7 +1162,7 @@ $$
 
 ##### Quick check
 
-How can you read the fifth derivative of $e^{-2x}$ without expanding five separate lines?
+Find the fifth derivative of $e^{-2x}$ using the formula for repeated differentiation.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1190,7 +1190,7 @@ Each step multiplies by $-2$, so the fifth derivative is $(-2)^5e^{-2x}=-32e^{-2
 
 <a id="derivative-leibniz"></a>
 
-#### Leibniz rule for higher derivatives of a product / 乘积的高阶导数与莱布尼茨公式
+#### The general Leibniz rule for the derivative of a product / 乘积的高阶导数与莱布尼茨公式
 
 <!-- site:lesson {"id":"derivative-leibniz","status":"deep","phase":3,"prerequisites":["derivative-arithmetic","derivative-higher-order"]} -->
 
@@ -1277,7 +1277,7 @@ For $(xe^x)^{(4)}$, how many nonzero terms do you need from the general formula?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
-Only two, since $x$ and its first derivative can survive while the others vanish. The result is $e^x(x+4)$.
+Only two. The function $x$ and its first derivative can contribute, since every derivative of $x$ of order two or higher is zero. The result is $e^x(x+4)$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1291,12 +1291,12 @@ Only two, since $x$ and its first derivative can survive while the others vanish
 
 <a id="section-2-4"></a>
 
-## 2.4 Derivation of Implicit Functions and Parametric Equations, Related Rates / 隐函数及由参数方程确定函数的求导法
+## 2.4 Implicit Differentiation, Parametric Differentiation, and Related Rates / 隐函数求导、参数方程求导与相关变化率
 
 
 <a id="section-2-4-1"></a>
 
-### 2.4.1 Derivation of Implicit Functions / 隐函数的求导法则
+### 2.4.1 Implicit Differentiation / 隐函数的求导法则
 
 <a id="derivative-implicit"></a>
 
@@ -1331,7 +1331,7 @@ When a relation determines a differentiable local branch $y=y(x)$, differentiate
 $$
 \frac{d}{dx}\bigl(y(x)^2\bigr)=2y(x)y'(x).
 $$
-The factor $y'(x)$ carries the change of the inside quantity $y(x)$. After differentiating, collect the terms containing $y'$ and divide only if their total coefficient is nonzero at the point.
+The factor $y'(x)$ is the derivative of the inner function $y(x)$ with respect to $x$. After differentiating, collect the terms containing $y'$ and divide only if their total coefficient is nonzero at the point.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1357,7 +1357,7 @@ $$
 With $x=3/5$ and $y=4/5$, the slope is $-3/4$. It is negative, as expected for the upper-right arc. On the lower branch at $x=3/5$, the other height is $y=-4/5$ and the slope is $3/4$. This shows why you should identify the branch before inserting a point.
 
 <!-- site:component
-{"id":"implicit-circle-branches","kind":"annotated-plot","mount":"after-current-paragraph","data":{"equation":"x^2+y^2=1","points":[[0.6,0.8],[0.6,-0.8]],"slopes":[-0.75,0.75],"edge":[1,0]},"behavior":["Use equal axis units so the circle is geometrically round.","Use labeled distinct marks at the two points with the same x and draw the corresponding tangent segments.","Label slopes as exact fractions -3/4 and 3/4. The edge point has a separate vertical tangent and no finite dy/dx."],"a11y":{"en":"At the same x, the upper circle branch slopes down and the lower branch slopes up. At the right edge the tangent is vertical.","zh":"在同一横坐标处，上半圆的斜率为负，下半圆的斜率为正。圆的最右端有竖直切线。"},"fallback":"An equally scaled circle with both tangent segments labeled and an optional vertical tangent at the right endpoint."}
+{"id":"implicit-circle-branches","kind":"annotated-plot","mount":"after-current-paragraph","data":{"equation":"x^2+y^2=1","points":[[0.6,0.8],[0.6,-0.8]],"slopes":[-0.75,0.75],"edge":[1,0]},"behavior":["Use equal axis units so the circle is geometrically round.","Use labeled distinct marks at the two points with the same x and draw the corresponding tangent segments.","Label slopes as exact fractions -3/4 and 3/4. The edge point has a separate vertical tangent and no finite dy/dx."],"a11y":{"en":"At x = 0.6, the upper semicircle has negative slope and the lower semicircle has positive slope. At (1, 0) the tangent is vertical.","zh":"在 x = 0.6 处，上半圆的斜率为负，下半圆的斜率为正。在 (1, 0) 处切线竖直。"},"fallback":"An equally scaled circle with both tangent segments labeled and an optional vertical tangent at the right endpoint."}
 -->
 
 <details class="lesson-chinese">
@@ -1529,7 +1529,7 @@ The first slope and the product-rule step stay the same because the right side i
 
 <a id="section-2-4-2"></a>
 
-### 2.4.2 Derivation of Parametric Equations / 由参数方程确定函数的求导法
+### 2.4.2 Differentiation of Parametric Equations / 由参数方程确定函数的求导法
 
 <a id="derivative-parametric"></a>
 
@@ -1564,7 +1564,7 @@ Suppose $x(t),y(t)$ are continuously differentiable near $t_0$ and $x'(t_0)\ne0$
 $$
 \left.\frac{dy}{dx}\right|_{t=t_0}=\frac{y'(t_0)}{x'(t_0)}.
 $$
-The two primes on the right are derivatives with respect to $t$. Their ratio converts a vertical rate per unit of $t$ into a vertical rate per unit of $x$.
+The primes in the numerator and denominator denote derivatives with respect to $t$. Their ratio converts a vertical rate per unit of $t$ into a vertical rate per unit of $x$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1655,12 +1655,12 @@ For $x=2t+1$ and $y=t^2$, at $t=2$ is the slope $4$, $2$, or $1/2$? Explain the 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
-The slope is $2$. At $t=2$, per unit of $t$ the vertical coordinate changes by $4$ units and the horizontal coordinate by $2$ units. Dividing gives $4/2=2$ vertical units per horizontal unit.
+The slope is $2$. At $t=2$, the instantaneous vertical rate is $dy/dt=4$ and the instantaneous horizontal rate is $dx/dt=2$. Dividing gives $4/2=2$ vertical units per horizontal unit.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-斜率是 $2$。当 $t=2$ 时，每单位 $t$ 对应竖向变化率 $4$ 和横向变化率 $2$。相除得到 $4/2=2$，也就是每单位横向变化对应两个单位的竖向变化。
+斜率是 $2$。当 $t=2$ 时，瞬时竖向变化率为 $dy/dt=4$，横向变化率为 $dx/dt=2$。相除得到 $4/2=2$，也就是每单位横向变化对应两个单位的竖向变化。
 
 </details>
 
@@ -1785,7 +1785,7 @@ $$
 
 ##### Quick check
 
-Take $x=3t$, $y=t^3$. At $t=1$, the parameter derivative of the first slope is $2$. What is the second derivative with respect to $x$, and why?
+Take $x=3t$, $y=t^3$. At $t=1$, the parameter derivative of the first slope is $2$. Find $d^2y/dx^2$ at this point and justify the conversion from $t$ to $x$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -1991,14 +1991,14 @@ $$
 
 ##### Quick check
 
-If the radius is still increasing at the same speed but is $4\,\mathrm{cm}$, by what factor is the volume rate larger?
+If the radius of the sphere increases from $2\,\mathrm{cm}$ to $4\,\mathrm{cm}$ while $dr/dt$ stays the same, by what factor does $dV/dt$ increase?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **随读自检**
 
-若半径仍以相同速度增加，但此时为 $4\,\mathrm{cm}$，体积变化率是原来的几倍？
+若球的半径从 $2\,\mathrm{cm}$ 增到 $4\,\mathrm{cm}$，而 $dr/dt$ 保持不变，$dV/dt$ 增为原来的几倍？
 
 </details>
 
@@ -2019,16 +2019,16 @@ It is four times as large, since $dr/dt$ stays the same and the area factor vari
 
 <a id="section-2-5"></a>
 
-## 2.5 Differential of a Function / 函数的微分
+## 2.5 The Differential of a Function / 函数的微分
 
 
 <a id="section-2-5-1"></a>
 
-### 2.5.1 Concept of Differentials / 微分的定义
+### 2.5.1 Definition of the Differential / 微分的定义
 
 <a id="differential-definition"></a>
 
-#### The differential as the linear part / 微分是增量的线性部分
+#### The differential as the linear part of an increment / 微分是增量的线性部分
 
 <!-- site:lesson {"id":"differential-definition","status":"deep","phase":3,"prerequisites":["derivative-definition","limit-infinitesimal-order"]} -->
 
@@ -2093,7 +2093,7 @@ For $f(x)=x^2$ at $a=2$, the exact increment is $(2+h)^2-4=4h+h^2$. The part pro
 
 ##### Quick check
 
-Would $A=3$ also give a valid linear part for the same example if the leftover still tended to zero?
+In this example, could $3h$ be the linear part of the increment merely because the remainder tends to zero?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
@@ -2121,7 +2121,7 @@ No. Subtracting $3h$ leaves $h+h^2$. Dividing that by $h$ gives $1+h$, whose lim
 
 <a id="section-2-5-2"></a>
 
-### 2.5.2 Geometric Meaning of Differentials / 微分的几何意义
+### 2.5.2 Geometric Interpretation of the Differential / 微分的几何意义
 
 <a id="differential-geometry"></a>
 
@@ -2214,7 +2214,7 @@ No. The differential is zero because the tangent is horizontal, but the actual i
 
 <a id="section-2-5-3"></a>
 
-### 2.5.3 Differential Rules of Elementary Functions / 微分公式与微分运算法则
+### 2.5.3 Differential Formulas and Rules / 微分公式与微分运算法则
 
 <a id="differential-rules"></a>
 
@@ -2313,7 +2313,7 @@ Since $d(\ln u)=du/u$ and $du=2x\,dx$, the result is $2x\,dx/(1+x^2)$. The denom
 
 <a id="section-2-5-4"></a>
 
-### 2.5.4 Differential in Linear Approximate Computation / 微分在近似计算中的应用
+### 2.5.4 Linear Approximation Using Differentials / 微分在近似计算中的应用
 
 <a id="differential-linear-approximation"></a>
 

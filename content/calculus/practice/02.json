@@ -1,0 +1,303 @@
+[
+  {
+    "paper": 10,
+    "number": "一（13）",
+    "page": 24,
+    "kind": "填空题",
+    "topics": [
+      "derivative-one-sided",
+      "derivative-definition"
+    ],
+    "title": "绝对值的折点何时消失",
+    "prompt": "若 $g$ 在 $0$ 处连续，则 $f(x)=|\\sin x|g(x)$ 在 $0$ 处可导的充要条件为 $\\underline{\\qquad}$。",
+    "promptEn": "Suppose $g$ is continuous at $0$. The necessary and sufficient condition for $f(x)=\\lvert\\sin x\\rvert g(x)$ to be differentiable at $0$ is $\\underline{\\qquad}$.",
+    "answer": "$g(0)=0$。右、左导数分别为 $g(0)$ 和 $-g(0)$，两者相等恰好等价于此条件。",
+    "answerEn": "$g(0)=0$. The right-hand derivative is $g(0)$ and the left-hand derivative is $-g(0)$. They agree if and only if $g(0)=0$."
+  },
+  {
+    "paper": 20,
+    "number": "一（2）",
+    "page": 49,
+    "kind": "填空题",
+    "topics": [
+      "derivative-definition"
+    ],
+    "title": "从一列增量恢复导数",
+    "prompt": "设 $f$ 在 $x_0$ 可导，且 $n\\to\\infty$ 时 $f(x_0-1/n)-f(x_0)+2/n=o(1/n)$。则 $f'(x_0)=\\underline{\\qquad}$。",
+    "promptEn": "Suppose $f$ is differentiable at $x_0$ and $f(x_0-1/n)-f(x_0)+2/n=o(1/n)$ as $n\\to\\infty$. Then $f'(x_0)=\\underline{\\qquad}$.",
+    "answer": "$2$。将增量 $-2/n+o(1/n)$ 除以自变量增量 $-1/n$，由导数定义可得。",
+    "answerEn": "$2$. Divide the increment $f(x_0-1/n)-f(x_0)=-2/n+o(1/n)$ by $-1/n$."
+  },
+  {
+    "paper": 11,
+    "number": "一（7）",
+    "page": 27,
+    "kind": "填空题",
+    "topics": [
+      "derivative-inverse",
+      "derivative-basic-formulas"
+    ],
+    "title": "先找原像再求反函数的斜率",
+    "prompt": "设 $\\varphi$ 是 $y=\\ln(1+x)+e^{2x}$ 的反函数，则 $\\varphi'(1)=\\underline{\\qquad}$。",
+    "promptEn": "Let $\\varphi$ be the inverse of $x\\mapsto\\ln(1+x)+e^{2x}$. Then $\\varphi'(1)=\\underline{\\qquad}$.",
+    "answer": "$\\frac13$。原函数在 $x=0$ 取值 $1$，在该处的导数是 $3$。",
+    "answerEn": "$1/3$. The original function takes the value $1$ at $x=0$, where its derivative is $3$."
+  },
+  {
+    "paper": 3,
+    "number": "一（3）",
+    "page": 6,
+    "kind": "填空题",
+    "topics": [
+      "derivative-leibniz",
+      "derivative-higher-patterns"
+    ],
+    "title": "乘积的第 2024 阶导数",
+    "prompt": "若 $y=xe^{2x}$，则 $y^{(2024)}(x)=\\underline{\\qquad}$。",
+    "promptEn": "If $y=xe^{2x}$, then $y^{(2024)}(x)=\\underline{\\qquad}$.",
+    "answer": "$2^{2024}e^{2x}(x+1012)$。乘积求高阶导时只有 $x$ 不求导与求一次导两项。",
+    "answerEn": "$2^{2024}e^{2x}(x+1012)$. In the general Leibniz rule for a product, the only nonzero terms are those in which $x$ is differentiated zero times or once."
+  },
+  {
+    "paper": 14,
+    "number": "一（12）",
+    "page": 34,
+    "kind": "填空题",
+    "topics": [
+      "derivative-parametric-second",
+      "derivative-parametric"
+    ],
+    "title": "用参数计算指定横坐标处的二阶导数",
+    "prompt": "设 $x=\\arctan t,\\ y=\\ln(1+t^2)$。在 $x=\\pi/4$ 处，$d^2y/dx^2=\\underline{\\qquad}$。",
+    "promptEn": "A curve is given by $x=\\arctan t$, $y=\\ln(1+t^2)$. At $x=\\pi/4$, $d^2y/dx^2=\\underline{\\qquad}$.",
+    "answer": "$4$。先得 $dy/dx=2t$，再对 $x$ 求导得 $2(1+t^2)$。横坐标给出 $t=1$。",
+    "answerEn": "$4$. Here $t=1$, $dy/dx=2t$, and $d^2y/dx^2=2(1+t^2)$."
+  },
+  {
+    "paper": 6,
+    "number": "一（5）",
+    "page": 13,
+    "kind": "填空题",
+    "topics": [
+      "differential-rules",
+      "derivative-chain-rule"
+    ],
+    "title": "把复合函数的变化写成微分",
+    "prompt": "已知 $f$ 可导，$y=f(x^2+e^x)$，则 $dy=\\underline{\\qquad}$。",
+    "promptEn": "If $f$ is differentiable and $y=f(x^2+e^x)$, then $dy=\\underline{\\qquad}$.",
+    "answer": "$dy=f'(x^2+e^x)(2x+e^x)\\,dx$。",
+    "answerEn": "By the chain rule, $dy=f'(x^2+e^x)(2x+e^x)\\,dx$."
+  },
+  {
+    "paper": 18,
+    "number": "一（12）",
+    "page": 45,
+    "kind": "计算题",
+    "topics": [
+      "derivative-tangent",
+      "derivative-definition"
+    ],
+    "title": "把相切条件换成导数",
+    "prompt": "已知 $y=f(x)$ 与 $y=\\sin x$ 在原点相切。求 $\\lim_{n\\to\\infty}\\sqrt{n f(2/n)}$。",
+    "promptEn": "At the origin the graphs of $y=f(x)$ and $y=\\sin x$ share a tangent. Evaluate $\\displaystyle\\lim_{n\\to\\infty}\\sqrt{n f(2/n)}$.",
+    "answer": "$\\sqrt2$。相切给出 $f(0)=0$ 和 $f'(0)=1$，于是 $n f(2/n)=2 f(2/n)/(2/n)\\to2$，再利用平方根的连续性。",
+    "answerEn": "The graphs share the point $(0,0)$ and have the same tangent slope there. Thus $f(0)=0$ and $f'(0)=1$. Since $nf(2/n)=2f(2/n)/(2/n)\\to2$, continuity of the square root gives the limit $\\sqrt2$."
+  },
+  {
+    "paper": 18,
+    "number": "一（9）",
+    "page": 45,
+    "kind": "计算题",
+    "topics": [
+      "derivative-definition",
+      "derivative-arithmetic"
+    ],
+    "title": "由一点导数计算两个平方之差",
+    "prompt": "已知 $f(a)=2,\\ f'(a)=3$。计算 $\\lim_{x\\to0}\\frac{[f(a+2x)]^2-[f(a+x)]^2}{x}$。",
+    "promptEn": "Given $f(a)=2$ and $f'(a)=3$, evaluate $\\displaystyle\\lim_{x\\to0}\\frac{[f(a+2x)]^2-[f(a+x)]^2}{x}$.",
+    "answer": "设 $g=f^2$，有 $g'(a)=2f(a)f'(a)=12$。分别减去 $g(a)$，两个增量除以 $x$ 的极限为 $2g'(a)$ 和 $g'(a)$，相减为 $12$。",
+    "answerEn": "Let $g(x)=[f(x)]^2$. Then $g'(a)=2f(a)f'(a)=12$. Write the numerator as $[g(a+2x)-g(a)]-[g(a+x)-g(a)]$. After division by $x$, these two increments tend to $2g'(a)$ and $g'(a)$, respectively. Their difference tends to $12$."
+  },
+  {
+    "paper": 5,
+    "number": "一（5）",
+    "page": 10,
+    "kind": "计算题",
+    "topics": [
+      "derivative-chain-rule",
+      "derivative-arithmetic"
+    ],
+    "title": "给变量同时出现在底和指数的幂求导",
+    "prompt": "$x>0$，$y=x^{\\sin x}$。求 $dy/dx$。",
+    "promptEn": "For $x>0$, differentiate $y=x^{\\sin x}$.",
+    "answer": "$y'=x^{\\sin x}\\left(\\cos x\\ln x+\\frac{\\sin x}{x}\\right)$。",
+    "answerEn": "Taking logarithms gives $\\ln y=\\sin x\\ln x$. Differentiating with respect to $x$ gives $y'/y=\\cos x\\ln x+\\sin x/x$. Hence $y'=x^{\\sin x}(\\cos x\\ln x+\\sin x/x)$."
+  },
+  {
+    "paper": 14,
+    "number": "一（7）",
+    "page": 34,
+    "kind": "计算题",
+    "topics": [
+      "derivative-inverse",
+      "derivative-higher-order"
+    ],
+    "title": "由一点的导数数据求反函数二阶导数",
+    "prompt": "严格单调且二阶可导的 $f$ 满足 $f(1)=3,\\ f'(1)=4,\\ f''(1)=1$，记其反函数为 $\\varphi$。求 $\\varphi''(3)$。",
+    "promptEn": "A strictly monotone, twice differentiable function $f$ satisfies $f(1)=3$, $f'(1)=4$, and $f''(1)=1$. For its inverse $\\varphi$, find $\\varphi''(3)$.",
+    "answer": "$-\\frac1{64}$。将 $f(\\varphi(y))=y$ 求两次导，得 $\\varphi''(3)=-f''(1)/(f'(1))^3$。",
+    "answerEn": "$-1/64$. Differentiate $f(\\varphi(y))=y$ twice to get $\\varphi''(3)=-f''(1)/[f'(1)]^3$."
+  },
+  {
+    "paper": 1,
+    "number": "一（5）",
+    "page": 1,
+    "kind": "计算题",
+    "topics": [
+      "derivative-higher-patterns",
+      "derivative-higher-order"
+    ],
+    "title": "先化简三角函数再求高阶导",
+    "prompt": "设 $f(x)=\\cos^4x-\\sin^4x$，求其 $n$ 阶导数，$n$ 为正整数。",
+    "promptEn": "For a positive integer $n$, find the $n$th derivative of $f(x)=\\cos^4x-\\sin^4x$.",
+    "answer": "$f(x)=(\\cos^2x+\\sin^2x)(\\cos^2x-\\sin^2x)=\\cos(2x)$。因此 $f^{(n)}(x)=2^n\\cos(2x+n\\pi/2)$。",
+    "answerEn": "$2^n\\cos(2x+n\\pi/2)$. Factoring the difference gives $f(x)=(\\cos^2x+\\sin^2x)(\\cos^2x-\\sin^2x)=\\cos(2x)$."
+  },
+  {
+    "paper": 6,
+    "number": "三（3）",
+    "page": 14,
+    "kind": "计算题",
+    "topics": [
+      "derivative-implicit",
+      "derivative-chain-rule"
+    ],
+    "title": "显式复合与隐式依赖同时求导",
+    "prompt": "设 $u=f(\\varphi(x)+y^2)$，其中 $f,\\varphi$ 可导，$y$ 由 $y+e^y=x$ 确定。求 $du/dx$。",
+    "promptEn": "Let $u=f(\\varphi(x)+y^2)$, where $f$ and $\\varphi$ are differentiable and $y$ satisfies $y+e^y=x$. Find $du/dx$.",
+    "answer": "$\\frac{du}{dx}=f'(\\varphi(x)+y^2)\\left(\\varphi'(x)+\\frac{2y}{1+e^y}\\right)$。",
+    "answerEn": "Implicit differentiation gives $y'=1/(1+e^y)$. Thus $du/dx=f'(\\varphi(x)+y^2)(\\varphi'(x)+2y/(1+e^y))$."
+  },
+  {
+    "paper": 18,
+    "number": "一（11）",
+    "page": 45,
+    "kind": "计算题",
+    "topics": [
+      "derivative-parametric-second",
+      "derivative-arithmetic"
+    ],
+    "title": "含未知函数的参数曲线",
+    "prompt": "已知 $f''(t)$ 存在且非零。曲线参数式为 $x=f'(t),\\ y=tf'(t)-f(t)$。用 $f$ 的导数表示 $d^2y/dx^2$。",
+    "promptEn": "Suppose $f''(t)$ exists and is nonzero. A curve is parametrized by $x=f'(t)$ and $y=tf'(t)-f(t)$. Express $d^2y/dx^2$ in terms of derivatives of $f$.",
+    "answer": "$1/f''(t)$。因 $dy/dt=tf''(t)$，第一次求导得 $dy/dx=t$，再对 $x$ 求导即得结果。",
+    "answerEn": "Since $dy/dt=tf''(t)$ and $dx/dt=f''(t)\\ne0$, we have $dy/dx=t$. Differentiating once more with respect to $x$ gives $d^2y/dx^2=dt/dx=1/f''(t)$."
+  },
+  {
+    "paper": 4,
+    "number": "一（5）",
+    "page": 8,
+    "kind": "计算题",
+    "topics": [
+      "derivative-polar",
+      "derivative-tangent"
+    ],
+    "title": "对数螺线的切线",
+    "prompt": "极坐标曲线 $r=e^\\theta$ 在 $\\theta=\\pi/2$ 处的切线是什么？用直角坐标写出方程。",
+    "promptEn": "Find the Cartesian equation of the tangent to the polar curve $r=e^\\theta$ at $\\theta=\\pi/2$.",
+    "answer": "$x+y=e^{\\pi/2}$。该点为 $(0,e^{\\pi/2})$，以 $\\theta$ 为参数求得切线斜率为 $-1$。",
+    "answerEn": "$x+y=e^{\\pi/2}$. Writing $x=r\\cos\\theta$, $y=r\\sin\\theta$ gives slope $-1$ at $(0,e^{\\pi/2})$."
+  },
+  {
+    "paper": 22,
+    "number": "一（4）",
+    "page": 54,
+    "kind": "计算题",
+    "topics": [
+      "derivative-implicit",
+      "differential-rules"
+    ],
+    "title": "由隐函数方程求一点的微分",
+    "prompt": "设 $y=y(x)$ 由 $x^3+y^3-\\sin(3x)+6y=0$ 确定。求 $x=0$ 处的微分 $dy$。",
+    "promptEn": "Suppose $x^3+y^3-\\sin(3x)+6y=0$ defines $y$ implicitly. Find the differential $dy$ at $x=0$.",
+    "answer": "$x=0$ 时 $y^3+6y=0$，所以 $y=0$。两边求导得 $(3y^2+6)y'=3\\cos(3x)-3x^2$，故此处 $dy=\\tfrac12\\,dx$。",
+    "answerEn": "$dy=\\tfrac12 dx$. At $x=0$, $y^3+6y=0$ forces $y=0$. Differentiation gives $(3y^2+6)y'=3\\cos(3x)-3x^2$."
+  },
+  {
+    "paper": 15,
+    "number": "一（15）",
+    "page": 36,
+    "kind": "计算题",
+    "topics": [
+      "differential-definition",
+      "differential-linear-approximation",
+      "derivative-definition"
+    ],
+    "title": "从对称增量读出微分",
+    "prompt": "可微函数满足 $f(x+h)-f(x-h)=\\dfrac{x}{\\sqrt{1+x^2}}\\sin h+o(h)$，其中 $h\\to0$。求 $y=f(x)$ 在 $x=1$ 时的微分。",
+    "promptEn": "A differentiable function satisfies $f(x+h)-f(x-h)=\\dfrac{x}{\\sqrt{1+x^2}}\\sin h+o(h)$ as $h\\to0$. Compute $dy$ at $x=1$ for $y=f(x)$.",
+    "answer": "等式同除以 $h$。左侧在中间加减 $f(x)$，极限为 $2f'(x)$；右侧极限为 $x/\\sqrt{1+x^2}$。因此所求为 $dy=dx/(2\\sqrt2)$。",
+    "answerEn": "$dy=dx/(2\\sqrt2)$. The symmetric difference divided by $h$ tends to $2f'(x)$, while the right-hand side divided by $h$ tends to $x/\\sqrt{1+x^2}$."
+  },
+  {
+    "paper": 6,
+    "number": "三（2）",
+    "page": 14,
+    "kind": "综合解答题",
+    "topics": [
+      "derivative-one-sided",
+      "derivative-implies-continuity"
+    ],
+    "title": "在拼接点同时匹配函数值与斜率",
+    "prompt": "设 $x>0$ 时 $f(x)=a+be^x$，$x\\le0$ 时 $f(x)=1+\\ln(1-2x)$。确定使 $f$ 在 $0$ 可导的 $a,b$，并写出导函数。",
+    "promptEn": "Let $f(x)=a+be^x$ for $x>0$ and $f(x)=1+\\ln(1-2x)$ for $x\\le0$. Find $a,b$ so that $f$ is differentiable at $0$, then find $f'$ everywhere.",
+    "answer": "$a=3,\\ b=-2$。$x>0$ 时 $f'(x)=-2e^x$，$x\\le0$ 时 $f'(x)=-2/(1-2x)$。原点的导数为 $-2$。",
+    "answerEn": "Continuity at $0$ gives $a+b=1$. The one-sided derivatives at $0$ agree precisely when $b=-2$, so $a=3$. The derivative is $f'(x)=-2e^x$ for $x>0$ and $f'(x)=-2/(1-2x)$ for $x\\le0$. In particular, $f'(0)=-2$."
+  },
+  {
+    "paper": 2,
+    "number": "三（1–2）",
+    "page": 4,
+    "kind": "综合解答题",
+    "topics": [
+      "derivative-implicit-second",
+      "derivative-implicit",
+      "derivative-tangent"
+    ],
+    "title": "隐函数的二阶导数、切线与法线",
+    "prompt": "设 $\\ln(x^2+y^2)=2\\arctan(x/y)$ 在所考察的区间确定隐函数 $y=y(x)$。（1）求一阶与二阶导数。（2）写出曲线在 $(0,1)$ 处的切线和法线。",
+    "promptEn": "Suppose $\\ln(x^2+y^2)=2\\arctan(x/y)$ defines $y$ implicitly as a function of $x$ on the interval under consideration. (i) Find $dy/dx$ and $d^2y/dx^2$. (ii) Give equations of the tangent and normal lines at $(0,1)$.",
+    "answer": "在导数公式分母非零处，$y'=\\frac{y-x}{x+y}$，$y''=-\\frac{2(x^2+y^2)}{(x+y)^3}$。在 $(0,1)$ 斜率为 $1$，切线为 $y=x+1$，法线为 $y=1-x$。",
+    "answerEn": "Differentiation gives $(x+y)y'=y-x$. Where $x+y\\ne0$, $y'=(y-x)/(x+y)$ and $y''=-2(x^2+y^2)/(x+y)^3$. At $(0,1)$ the slope is $1$, so the tangent is $y=x+1$ and the normal is $y=1-x$."
+  },
+  {
+    "paper": 16,
+    "number": "一（18）",
+    "page": 40,
+    "kind": "综合解答题",
+    "topics": [
+      "derivative-related-rates",
+      "derivative-rate"
+    ],
+    "title": "倒圆锥水箱中的水位上升速度",
+    "prompt": "一个顶点朝下的圆锥容器深 $8\\,\\mathrm{m}$，上口直径 $8\\,\\mathrm{m}$。水以 $4\\,\\mathrm{m^3/min}$ 的速度流入。当水深达到 $5\\,\\mathrm{m}$ 时，水面每分钟上升多少米？",
+    "promptEn": "A conical tank with its vertex at the bottom is $8\\,\\mathrm m$ deep and has a top diameter of $8\\,\\mathrm m$. Water flows into it at $4\\,\\mathrm{m^3/min}$. At what rate, in meters per minute, is the water level rising when the water is $5\\,\\mathrm m$ deep?",
+    "answer": "$\\frac{16}{25\\pi}\\,\\mathrm{m/min}$。由相似关系 $r=h/2$，有 $V=\\pi h^3/12$，从而 $dV/dt=(\\pi h^2/4)\\,dh/dt$。",
+    "answerEn": "Similar triangles give $r=h/2$, so $V=\\pi h^3/12$. Thus $4=(\\pi h^2/4)\\,dh/dt$ and $dh/dt=16/(25\\pi)\\,\\mathrm{m/min}$ at $h=5$."
+  },
+  {
+    "paper": 2,
+    "number": "六（1）",
+    "page": 4,
+    "kind": "综合解答题",
+    "topics": [
+      "derivative-one-sided",
+      "derivative-definition"
+    ],
+    "title": "用端点的单侧导数证明中间有零点",
+    "prompt": "设 $a<b$，$f$ 在 $[a,b]$ 上二阶可导，$f(a)=f(b)=0$，且 $f'_+(a)f'_-(b)>0$。证明开区间 $(a,b)$ 内有 $f$ 的零点。",
+    "promptEn": "Let $a<b$. Suppose $f$ is twice differentiable on $[a,b]$, with derivatives at the endpoints interpreted one-sidedly. If $f(a)=f(b)=0$ and $f'_+(a)f'_-(b)>0$, prove that $f$ has a zero in $(a,b)$.",
+    "answer": "端点处的单侧导数同号且均非零。在 $a$ 右侧充分靠近 $a$ 时，$f(x)/(x-a)$ 与 $f'_+(a)$ 同号。在 $b$ 左侧充分靠近 $b$ 时，$f(x)/(x-b)$ 与 $f'_-(b)$ 同号。因 $x-a>0$ 而 $x-b<0$，两端附近可各取一个区间内的点，使函数值异号。由连续性和介值定理，这两点之间存在零点。",
+    "answerEn": "The endpoint derivatives have the same nonzero sign. For $x$ sufficiently close to $a$ from the right, $f(x)/(x-a)$ has that sign. For $x$ sufficiently close to $b$ from the left, $f(x)/(x-b)$ has the same sign. The denominators have opposite signs, so there are two interior points at which the values of $f$ have opposite signs. The intermediate value theorem gives a zero between them."
+  }
+]
