@@ -1,0 +1,15 @@
+{
+  "id": "linear-algebra",
+  "title": {
+    "en": "Linear Algebra",
+    "zh": "线性代数"
+  },
+  "volume": {
+    "en": "Chapters 1–7",
+    "zh": "全七章"
+  },
+  "textbook": {
+    "en": "Linear Algebra. Chapter titles, numbering and starting pages transcribed from three supplied contents photographs.",
+    "zh": "《Linear Algebra》。章、节、子目及起始页据所给三张目录照片整理。教材版次与作者未见于这些目录页。"
+  }
+}

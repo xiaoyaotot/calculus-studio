@@ -1,0 +1,164 @@
+[
+  {
+    "paper": 2,
+    "number": "二（4）",
+    "page": 4,
+    "kind": "填空题",
+    "topics": [
+      "differential-rules",
+      "derivative-chain-rule"
+    ],
+    "title": "把两项的导数合并为一点的微分",
+    "prompt": "设 $y=e^x\\sin(2x)+\\ln(1+x-x^2)$，则 $\\left.\\mathrm dy\\right|_{x=0}=$ $\\underline{\\qquad}$。",
+    "promptEn": "For $y=e^x\\sin(2x)+\\ln(1+x-x^2)$, the differential $\\left.\\mathrm dy\\right|_{x=0}$ is $\\underline{\\qquad}$.",
+    "answer": "$3\\,\\mathrm dx$。乘积项的导数在零点为 $\\sin 0+2\\cos 0=2$，对数项的导数在零点为 $1$；最后乘上 $\\mathrm dx$。",
+    "answerEn": "$3\\,\\mathrm dx$. At zero the derivative of the product is $\\sin 0+2\\cos 0=2$, and that of the logarithm is $1$. Multiply the total by $\\mathrm dx$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 11,
+    "number": "一（9）",
+    "page": 27,
+    "kind": "填空题",
+    "topics": [
+      "differential-geometry",
+      "differential-definition"
+    ],
+    "title": "微分的公式与几何含义",
+    "prompt": "设 $f$ 在 $x_0$ 处可导。当横坐标增加 $\\mathrm dx$ 时，$y=f(x)$ 在该点的微分为 $\\underline{\\qquad}$，它的几何意义是 $\\underline{\\qquad}$。",
+    "promptEn": "Let $f$ be differentiable at $x_0$. When the horizontal coordinate changes by $\\mathrm dx$, the differential of $y=f(x)$ there is $\\underline{\\qquad}$. Its geometric meaning is $\\underline{\\qquad}$.",
+    "answer": "$\\mathrm dy=f'(x_0)\\,\\mathrm dx$；它是切线上对应的纵坐标改变量。切线方程为 $Y=f(x_0)+f'(x_0)(X-x_0)$，故 $X$ 从 $x_0$ 变到 $x_0+\\mathrm dx$ 时，$Y$ 恰好变化 $\\mathrm dy$。",
+    "answerEn": "$\\mathrm dy=f'(x_0)\\,\\mathrm dx$; it is the vertical change along the tangent line. On that line, $Y=f(x_0)+f'(x_0)(X-x_0)$, so a horizontal change of $\\mathrm dx$ changes $Y$ by exactly $\\mathrm dy$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 12,
+    "number": "一（15）",
+    "page": 29,
+    "kind": "填空题",
+    "topics": [
+      "derivative-one-sided",
+      "derivative-higher-order"
+    ],
+    "title": "在拼接点匹配二阶导数",
+    "prompt": "设 $f(x)=\\cos x$（$x\\ge0$），$f(x)=e^{ax^2}$（$x<0$）。若 $f''(0)$ 存在，则 $a=$ $\\underline{\\qquad}$。",
+    "promptEn": "Let $f(x)=\\cos x$ for $x\\ge0$ and $f(x)=e^{ax^2}$ for $x<0$. If $f''(0)$ exists, then $a=$ $\\underline{\\qquad}$.",
+    "answer": "$-\\tfrac12$。两支在零点的函数值均趋于 $1$，一阶导数均趋于 $0$，且 $f'(0)=0$。右侧差商 $-\\sin x/x\\to-1$，左侧差商 $2ax e^{ax^2}/x\\to2a$，所以 $2a=-1$。",
+    "answerEn": "$-\\tfrac12$. The branches agree in value and slope at zero, with $f'(0)=0$. The right difference quotient of $f'$ is $-\\sin x/x\\to-1$, whereas the left quotient is $2ax e^{ax^2}/x\\to 2a$. Equating them gives $a=-1/2$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 3,
+    "number": "二（5）",
+    "page": 6,
+    "kind": "计算题",
+    "topics": [
+      "derivative-arithmetic",
+      "derivative-chain-rule"
+    ],
+    "title": "一项为零的长乘积求导",
+    "prompt": "设 $\\displaystyle y=\\prod_{k=1}^{2024}\\left(\\tan\\frac{\\pi x^k}{4}-k\\right)$，求 $y'(1)$。",
+    "promptEn": "For $\\displaystyle y=\\prod_{k=1}^{2024}\\left(\\tan\\frac{\\pi x^k}{4}-k\\right)$, find $y'(1)$.",
+    "answer": "在 $x=1$ 处，第一个因子为 $0$，其余因子的值为 $1-k$。按乘积法则，只有对第一个因子求导的那一项能留下。于是 $y'(1)=(\\pi/2)\\prod_{k=2}^{2024}(1-k)=-\\tfrac{\\pi}{2}\\,2023!$。",
+    "answerEn": "At $x=1$ only the first factor vanishes. In the product rule the only surviving term therefore differentiates this factor, whose derivative is $\\pi/2$ there. The result is $(\\pi/2)\\prod_{k=2}^{2024}(1-k)=-(\\pi/2)\\,2023!$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 8,
+    "number": "三（1）",
+    "page": 20,
+    "kind": "计算题",
+    "topics": [
+      "derivative-higher-patterns",
+      "derivative-higher-order"
+    ],
+    "title": "由部分分式得到任意阶导数",
+    "prompt": "函数 $f(x)=x/(x^2-3x+2)$ 在零点的 $n$ 阶导数是多少？其中 $n$ 为正整数。",
+    "promptEn": "For a positive integer $n$, find the $n$th derivative at zero of $f(x)=x/(x^2-3x+2)$.",
+    "answer": "部分分式给出 $f(x)=(1-x)^{-1}-(1-x/2)^{-1}$。对任意常数 $c$，$(1-cx)^{-1}$ 的 $n$ 阶导数为 $n!c^n(1-cx)^{-n-1}$。分别取 $c=1,1/2$ 后代入 $x=0$，得到 $f^{(n)}(0)=n!(1-2^{-n})$。",
+    "answerEn": "Write $f(x)=(1-x)^{-1}-(1-x/2)^{-1}$. The $n$th derivative of $(1-cx)^{-1}$ is $n!c^n(1-cx)^{-n-1}$. Using $c=1$ and $c=1/2$ at zero gives $f^{(n)}(0)=n!(1-2^{-n})$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 4,
+    "number": "三",
+    "page": 8,
+    "kind": "计算题",
+    "topics": [
+      "derivative-implicit-second",
+      "derivative-implicit"
+    ],
+    "title": "在原点两次求导",
+    "prompt": "隐函数 $y=y(x)$ 由 $x^3+y^3-\\sin(3x)+4y=0$ 确定。求 $y'(0)$ 和 $y''(0)$。",
+    "promptEn": "The equation $x^3+y^3-\\sin(3x)+4y=0$ defines $y$ near zero. Find its first and second derivatives at $x=0$.",
+    "answer": "由 $y(0)^3+4y(0)=0$ 得 $y(0)=0$。求导有 $(3y^2+4)y'=3\\cos(3x)-3x^2$，代入得 $y'(0)=3/4$。再求导有 $(3y^2+4)y''+6y(y')^2=-9\\sin(3x)-6x$，故 $y''(0)=0$。",
+    "answerEn": "At $x=0$ the only real root is $y=0$. Differentiation gives $(3y^2+4)y'=3\\cos(3x)-3x^2$, hence $y'(0)=3/4$. Differentiating again gives $(3y^2+4)y^{\\prime\\prime}+6y(y')^2=-9\\sin(3x)-6x$, so $y^{\\prime\\prime}(0)=0$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 10,
+    "number": "一（18）",
+    "page": 25,
+    "kind": "计算题",
+    "topics": [
+      "derivative-definition",
+      "limit-equivalent-substitution"
+    ],
+    "title": "由立方根极限恢复差商",
+    "prompt": "已知 $f$ 在零点连续，$f(0)=0$，且 $\\displaystyle\\lim_{x\\to0}\\frac{\\sqrt[3]{1-f(x)+\\sin x}-1}{\\ln(1-x)}=1$。求 $f'(0)$。",
+    "promptEn": "Suppose $f$ is continuous at zero, $f(0)=0$, and $\\displaystyle\\lim_{x\\to0}\\frac{\\sqrt[3]{1-f(x)+\\sin x}-1}{\\ln(1-x)}=1$. Find the derivative at zero.",
+    "answer": "记 $u=\\sqrt[3]{1-f(x)+\\sin x}$，则 $u\\to1$，$(u-1)/x\\to-1$。由 $\\sin x-f(x)=(u-1)(u^2+u+1)$，两边除以 $x$ 得 $1-\\lim f(x)/x=-3$，即 $f'(0)=4$。",
+    "answerEn": "Put $u=(1-f(x)+\\sin x)^{1/3}$. Then $u\\to1$ and $(u-1)/x\\to-1$, since $\\ln(1-x)/x\\to-1$. The identity $f(x)=\\sin x-(u-1)(u^2+u+1)$ gives $f(x)/x\\to1-(-1)\\cdot3=4$. This is the derivative at zero.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 16,
+    "number": "一（14）",
+    "page": 39,
+    "kind": "计算题",
+    "topics": [
+      "derivative-parametric-second",
+      "derivative-parametric"
+    ],
+    "title": "参数恰好等于切线斜率",
+    "prompt": "设 $x=f'(t)$，$y=t f'(t)-f(t)$，其中 $f''(t)$ 存在且非零。用 $f$ 的导数求 $\\mathrm d^2y/\\mathrm dx^2$。",
+    "promptEn": "Let $x=f'(t)$ and $y=t f'(t)-f(t)$, where $f^{\\prime\\prime}(t)$ exists and is nonzero. Express $\\mathrm d^2y/\\mathrm dx^2$ in terms of the derivatives of $f$.",
+    "answer": "参数导数为 $\\mathrm dx/\\mathrm dt=f''(t)$，$\\mathrm dy/\\mathrm dt=t f''(t)$，所以 $\\mathrm dy/\\mathrm dx=t$。再对 $x$ 求导，得 $\\mathrm d^2y/\\mathrm dx^2=1/f''(t)$。",
+    "answerEn": "The parameter derivatives are $\\mathrm dx/\\mathrm dt=f^{\\prime\\prime}(t)$ and $\\mathrm dy/\\mathrm dt=t f^{\\prime\\prime}(t)$. Their quotient is $t$, so differentiating once more with respect to $x$ gives $1/f^{\\prime\\prime}(t)$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 5,
+    "number": "四（1–2）",
+    "page": 11,
+    "kind": "综合解答题",
+    "topics": [
+      "derivative-parametric",
+      "derivative-tangent",
+      "derivative-parametric-second"
+    ],
+    "title": "参数由另一个隐式关系确定",
+    "prompt": "设 $x=e^t+t$，$e^t+e^y=2$。（1）求 $x=1$ 处的切线与法线方程。（2）求该点的 $\\mathrm d^2y/\\mathrm dx^2$。",
+    "promptEn": "A curve is given by $x=e^t+t$ and $e^t+e^y=2$. (1) Find its tangent and normal at $x=1$. (2) Evaluate $\\mathrm d^2y/\\mathrm dx^2$ there.",
+    "answer": "$x(t)$ 严格递增，$x=1$ 对应 $t=0$，此时 $y=0$。由 $y=\\ln(2-e^t)$ 得 $y_t(0)=-1$、$y_{tt}(0)=-2$，且 $x_t(0)=2$、$x_{tt}(0)=1$。斜率为 $-1/2$，故切线 $y=-(x-1)/2$，法线 $y=2(x-1)$。二阶导数为 $(y_{tt}x_t-y_t x_{tt})/x_t^3=(-4+1)/8=-3/8$。",
+    "answerEn": "Since $x(t)$ is strictly increasing, $x=1$ gives $t=0$, hence $y=0$. From $y=\\ln(2-e^t)$ obtain $y_t(0)=-1$ and $y_{tt}(0)=-2$. Also $x_t(0)=2$, $x_{tt}(0)=1$. The slope is $-1/2$, so the tangent is $y=-(x-1)/2$ and the normal is $y=2(x-1)$. The second derivative is $(y_{tt}x_t-y_t x_{tt})/x_t^3=(-4+1)/8=-3/8$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 21,
+    "number": "三（2）",
+    "page": 51,
+    "kind": "综合解答题",
+    "topics": [
+      "derivative-higher-order",
+      "derivative-definition",
+      "derivative-leibniz"
+    ],
+    "title": "仅有两阶光滑性时求三阶导数",
+    "prompt": "设 $f(x)=(x-a)^3\\varphi(x)$，其中 $\\varphi$ 在 $a$ 的邻域内有二阶连续导数。求 $f^{\\prime\\prime\\prime}(a)$，并在给定的光滑性条件下说明它为何存在。",
+    "promptEn": "Let $f(x)=(x-a)^3\\varphi(x)$, where $\\varphi$ has two continuous derivatives near $a$. Find the third derivative of $f$ at $a$ and justify its existence under the given assumptions.",
+    "answer": "令 $h=x-a$。两次求导得 $f''(x)=6h\\varphi(x)+6h^2\\varphi'(x)+h^3\\varphi''(x)$，特别地 $f''(a)=0$。用定义求第三阶导数：$[f''(a+h)-f''(a)]/h=6\\varphi(a+h)+6h\\varphi'(a+h)+h^2\\varphi''(a+h)\\to6\\varphi(a)$。这一步只用到了 $\\varphi,\\varphi',\\varphi''$ 在 $a$ 处的连续性。",
+    "answerEn": "Write $h=x-a$. Twice differentiating gives $f^{\\prime\\prime}(x)=6h\\varphi(x)+6h^2\\varphi^{\\prime}(x)+h^3\\varphi^{\\prime\\prime}(x)$, so $f^{\\prime\\prime}(a)=0$. Divide the expression at $a+h$ by $h$ and take the limit. Continuity of $\\varphi$ and its first two derivatives gives $f^{\\prime\\prime\\prime}(a)=6\\varphi(a)$, without needing a third derivative of $\\varphi$.",
+    "solutionOrigin": "本站编写"
+  }
+]

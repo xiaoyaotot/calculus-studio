@@ -1,0 +1,482 @@
+{
+  "1": {
+    "page": 1,
+    "originalEn": "Equation Systems and Matrices"
+  },
+  "2": {
+    "page": 30,
+    "originalEn": "Matrix Algebra"
+  },
+  "3": {
+    "page": 89,
+    "originalEn": "Vector Spaces"
+  },
+  "4": {
+    "page": 131,
+    "originalEn": "Analytic Geometry"
+  },
+  "5": {
+    "page": 180,
+    "originalEn": "Linear Transformation"
+  },
+  "6": {
+    "page": 198,
+    "originalEn": "Matrix Diagonalization"
+  },
+  "7": {
+    "page": 226,
+    "originalEn": "Quadratic Form and Its Applications"
+  },
+  "1.1": {
+    "page": 1,
+    "originalEn": "Systems of Linear Equations"
+  },
+  "1.1.1": {
+    "page": 1,
+    "originalEn": "Brief History of Algebra and Linear Algebra"
+  },
+  "1.1.2": {
+    "page": 2,
+    "originalEn": "Systems of Linear Equations"
+  },
+  "1.1.3": {
+    "page": 7,
+    "originalEn": "Strict Triangular Form of Linear Systems"
+  },
+  "1.2": {
+    "page": 10,
+    "originalEn": "Linear System in Matrix"
+  },
+  "1.2.1": {
+    "page": 10,
+    "originalEn": "Matrix Notations"
+  },
+  "1.2.2": {
+    "page": 11,
+    "originalEn": "Solving Linear Systems"
+  },
+  "1.3": {
+    "page": 15,
+    "originalEn": "Reduced Row Echelon Form"
+  },
+  "1.3.1": {
+    "page": 15,
+    "originalEn": "Row Echelon Form"
+  },
+  "1.3.2": {
+    "page": 18,
+    "originalEn": "Gauss Elimination"
+  },
+  "1.3.3": {
+    "page": 21,
+    "originalEn": "Reduced Row Echelon"
+  },
+  "1.4": {
+    "page": 23,
+    "originalEn": "Consistency of Linear Systems"
+  },
+  "1.4.1": {
+    "page": 23,
+    "originalEn": "Overdetermined Systems"
+  },
+  "1.4.2": {
+    "page": 27,
+    "originalEn": "Underdetermined Systems"
+  },
+  "1.4.3": {
+    "page": 28,
+    "originalEn": "Homogeneous Systems"
+  },
+  "2.1": {
+    "page": 30,
+    "originalEn": "Notations and Operations"
+  },
+  "2.1.1": {
+    "page": 30,
+    "originalEn": "Matrix Notations"
+  },
+  "2.1.2": {
+    "page": 31,
+    "originalEn": "Matrix Operations"
+  },
+  "2.1.3": {
+    "page": 34,
+    "originalEn": "Algebraic Rules of Matrix Operations"
+  },
+  "2.2": {
+    "page": 38,
+    "originalEn": "Inverse and Transpose of Matrices"
+  },
+  "2.2.1": {
+    "page": 38,
+    "originalEn": "Identity Matrix"
+  },
+  "2.2.2": {
+    "page": 39,
+    "originalEn": "Matrix Inverse"
+  },
+  "2.2.3": {
+    "page": 41,
+    "originalEn": "The Transpose of a Matrix"
+  },
+  "2.2.4": {
+    "page": 42,
+    "originalEn": "Triangular and Diagonal Matrices"
+  },
+  "2.3": {
+    "page": 44,
+    "originalEn": "Partitioned Matrices"
+  },
+  "2.3.1": {
+    "page": 44,
+    "originalEn": "The Notations of Partitioned Matrices"
+  },
+  "2.3.2": {
+    "page": 46,
+    "originalEn": "Block Addition and Scalar Multiplication"
+  },
+  "2.3.3": {
+    "page": 47,
+    "originalEn": "Block Multiplication"
+  },
+  "2.4": {
+    "page": 52,
+    "originalEn": "Linear Combination of Vectors"
+  },
+  "2.4.1": {
+    "page": 52,
+    "originalEn": "Linear Combination of Vectors"
+  },
+  "2.4.2": {
+    "page": 53,
+    "originalEn": "Equivalent Systems"
+  },
+  "2.4.3": {
+    "page": 55,
+    "originalEn": "Elementary Matrices"
+  },
+  "2.4.4": {
+    "page": 59,
+    "originalEn": "Find the Inverse Matrix"
+  },
+  "2.5": {
+    "page": 61,
+    "originalEn": "The Determinant of a Matrix"
+  },
+  "2.5.1": {
+    "page": 62,
+    "originalEn": "CASE I   The Determinant of 1 × 1 Matrices"
+  },
+  "2.5.2": {
+    "page": 62,
+    "originalEn": "CASE II   The Determinant of 2 × 2 Matrices"
+  },
+  "2.5.3": {
+    "page": 63,
+    "originalEn": "CASE III   3 × 3 Matrices"
+  },
+  "2.5.4": {
+    "page": 64,
+    "originalEn": "CASE IV   The Determinant of n × n Matrices"
+  },
+  "2.6": {
+    "page": 67,
+    "originalEn": "Properties of Determinants"
+  },
+  "2.6.1": {
+    "page": 67,
+    "originalEn": "Determinant of the Transposed Matrix"
+  },
+  "2.6.2": {
+    "page": 68,
+    "originalEn": "Determinant of Triangular Matrices"
+  },
+  "2.6.3": {
+    "page": 68,
+    "originalEn": "Determinant of Matrices with All Zeros in a Row or Column"
+  },
+  "2.6.4": {
+    "page": 69,
+    "originalEn": "Determinant of Matrices with Identical Rows or Columns"
+  },
+  "2.6.5": {
+    "page": 70,
+    "originalEn": "Laplace's Definition of Determinant by Using Subdeterminant"
+  },
+  "2.6.6": {
+    "page": 71,
+    "originalEn": "Algebraic Rules of Determinants"
+  },
+  "2.6.7": {
+    "page": 83,
+    "originalEn": "Determinant and Singularity of a Matrix"
+  },
+  "2.7": {
+    "page": 85,
+    "originalEn": "Cramer's Rule"
+  },
+  "2.7.1": {
+    "page": 85,
+    "originalEn": "The Adjoint of a Matrix"
+  },
+  "2.7.2": {
+    "page": 86,
+    "originalEn": "Cramer's Rule"
+  },
+  "3.1": {
+    "page": 89,
+    "originalEn": "Definitions and Examples"
+  },
+  "3.1.1": {
+    "page": 89,
+    "originalEn": "Definitions"
+  },
+  "3.1.2": {
+    "page": 90,
+    "originalEn": "Examples"
+  },
+  "3.1.3": {
+    "page": 91,
+    "originalEn": "Euclidean Vector Space"
+  },
+  "3.1.4": {
+    "page": 92,
+    "originalEn": "Inner Product and Outer Product Expansion of Vectors"
+  },
+  "3.2": {
+    "page": 94,
+    "originalEn": "Subspaces"
+  },
+  "3.2.1": {
+    "page": 94,
+    "originalEn": "Definitions"
+  },
+  "3.2.2": {
+    "page": 95,
+    "originalEn": "The Null Space of a Matrix"
+  },
+  "3.2.3": {
+    "page": 96,
+    "originalEn": "The Span of Vectors"
+  },
+  "3.3": {
+    "page": 102,
+    "originalEn": "Linear Independence"
+  },
+  "3.3.1": {
+    "page": 102,
+    "originalEn": "Concepts and Examples"
+  },
+  "3.3.2": {
+    "page": 103,
+    "originalEn": "The Minimal Spanning Set of a Vector Space"
+  },
+  "3.3.3": {
+    "page": 109,
+    "originalEn": "The Minimal Spanning Set of Nullspace of a Matrix"
+  },
+  "3.4": {
+    "page": 112,
+    "originalEn": "Basis and Dimension"
+  },
+  "3.4.1": {
+    "page": 112,
+    "originalEn": "Basis of Vector Spaces"
+  },
+  "3.4.2": {
+    "page": 114,
+    "originalEn": "Dimension of Vector Spaces"
+  },
+  "3.5": {
+    "page": 117,
+    "originalEn": "Changing of Basis"
+  },
+  "3.5.1": {
+    "page": 117,
+    "originalEn": "Coordinate of Vector"
+  },
+  "3.5.2": {
+    "page": 120,
+    "originalEn": "Changing of Basis in R²"
+  },
+  "3.5.3": {
+    "page": 122,
+    "originalEn": "Changing of Basis in an n-dimensional Vector Space"
+  },
+  "3.6": {
+    "page": 124,
+    "originalEn": "Row Space and Column Space of Matrices"
+  },
+  "3.6.1": {
+    "page": 124,
+    "originalEn": "Concepts and Examples"
+  },
+  "3.6.2": {
+    "page": 126,
+    "originalEn": "Rank of a Matrix"
+  },
+  "3.6.3": {
+    "page": 128,
+    "originalEn": "The Rank and Nullity Theorem"
+  },
+  "4.1": {
+    "page": 131,
+    "originalEn": "Analytic Geometry and Cartesian Coordinate System"
+  },
+  "4.1.1": {
+    "page": 133,
+    "originalEn": "Cartesian Coordinate System on Plane"
+  },
+  "4.1.2": {
+    "page": 134,
+    "originalEn": "Cartesian Coordinate System in Space"
+  },
+  "4.1.3": {
+    "page": 135,
+    "originalEn": "Vectors in Cartesian Coordinate System"
+  },
+  "4.2": {
+    "page": 136,
+    "originalEn": "Algebra in Euclidean Geometry"
+  },
+  "4.2.1": {
+    "page": 136,
+    "originalEn": "Euclidean Length"
+  },
+  "4.2.2": {
+    "page": 139,
+    "originalEn": "Included Angle of Two Vectors"
+  },
+  "4.2.3": {
+    "page": 140,
+    "originalEn": "The Geometric Interpretations of Operations on Vectors"
+  },
+  "4.2.4": {
+    "page": 142,
+    "originalEn": "The Projection of Vectors"
+  },
+  "4.2.5": {
+    "page": 144,
+    "originalEn": "Inner Product"
+  },
+  "4.2.6": {
+    "page": 151,
+    "originalEn": "Cross Product"
+  },
+  "4.2.7": {
+    "page": 153,
+    "originalEn": "The Triple Scalar or Box Product"
+  },
+  "4.3": {
+    "page": 156,
+    "originalEn": "Planes and Lines"
+  },
+  "4.3.1": {
+    "page": 157,
+    "originalEn": "The Equation and Figure of Space Surface"
+  },
+  "4.3.2": {
+    "page": 158,
+    "originalEn": "The Equation of a Plane"
+  },
+  "4.3.3": {
+    "page": 162,
+    "originalEn": "The Relative Positions of Planes"
+  },
+  "4.3.4": {
+    "page": 165,
+    "originalEn": "The Equation of a Line"
+  },
+  "4.3.5": {
+    "page": 170,
+    "originalEn": "The Relative Positions of Lines"
+  },
+  "4.3.6": {
+    "page": 175,
+    "originalEn": "The Relative Positions Between a Line and a Plane"
+  },
+  "4.3.7": {
+    "page": 177,
+    "originalEn": "The Distance from a Point to a Plane or a Line"
+  },
+  "5.1": {
+    "page": 180,
+    "originalEn": "Definition and Examples"
+  },
+  "5.2": {
+    "page": 185,
+    "originalEn": "The Image and Kernel"
+  },
+  "5.3": {
+    "page": 188,
+    "originalEn": "Matrix Representation of Linear Transformations"
+  },
+  "5.4": {
+    "page": 192,
+    "originalEn": "Similar Matrices"
+  },
+  "6.1": {
+    "page": 198,
+    "originalEn": "Inner Product and Inner Product Space"
+  },
+  "6.2": {
+    "page": 204,
+    "originalEn": "Orthonormal Sets and Orthogonal Subspaces"
+  },
+  "6.2.1": {
+    "page": 204,
+    "originalEn": "Orthonormal Sets"
+  },
+  "6.2.2": {
+    "page": 206,
+    "originalEn": "Orthogonal Matrices"
+  },
+  "6.2.3": {
+    "page": 207,
+    "originalEn": "Orthogonal Subspaces"
+  },
+  "6.3": {
+    "page": 210,
+    "originalEn": "The Gram-Schmidt Orthogonalization Process"
+  },
+  "6.4": {
+    "page": 215,
+    "originalEn": "Eigenvalues and Eigenvectors"
+  },
+  "6.4.1": {
+    "page": 216,
+    "originalEn": "Concepts and Examples"
+  },
+  "6.4.2": {
+    "page": 218,
+    "originalEn": "The Product and Sum of the Eigenvalues"
+  },
+  "6.4.3": {
+    "page": 219,
+    "originalEn": "The Eigenvalues and Eigenvectors of Similar Matrices"
+  },
+  "6.5": {
+    "page": 221,
+    "originalEn": "Diagonalization"
+  },
+  "7.1": {
+    "page": 226,
+    "originalEn": "Quadratic Form and Its Matrix Representation"
+  },
+  "7.2": {
+    "page": 231,
+    "originalEn": "The Diagonalization of Real Symmetric Matrices"
+  },
+  "7.3": {
+    "page": 234,
+    "originalEn": "Conic Sections and Quadric Surfaces"
+  },
+  "7.3.1": {
+    "page": 235,
+    "originalEn": "Conic Sections"
+  },
+  "7.3.2": {
+    "page": 244,
+    "originalEn": "Quadric Surfaces"
+  }
+}

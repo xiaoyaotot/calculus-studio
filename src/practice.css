@@ -7,6 +7,10 @@
 
 .chapter-practice { scroll-margin-top: 5.8rem; }
 .chapter-practice > summary { min-height: 2rem; }
+.exam-switcher { display: flex; gap: 1.05rem; flex-wrap: wrap; max-width: 52rem; margin: .55rem auto; border-bottom: 1px solid var(--border); }
+.exam-switcher a { padding: .4rem .1rem; text-decoration: none; color: var(--muted); }
+.exam-switcher [aria-current] { color: var(--accent); font-weight: 650; border-bottom: 2px solid currentColor; }
+.exam-question-tools .solution-credit { font-size: .83rem; margin-block: .35rem; }
 .exam-toolbar {
   max-width: 52rem;
   margin: .6rem auto .75rem;
@@ -146,7 +150,7 @@
   .printing-exam > :not(.app-shell), .printing-exam .app-shell > :not(main),
   .printing-exam main > :not(.outline-list), .printing-exam .outline-list > :not(:has(.print-exam)),
   .printing-exam .outline-chapter > summary, .printing-exam .outline-body > :not(.print-exam),
-  .printing-exam .print-exam > summary, .printing-exam .exam-toolbar,
+  .printing-exam .print-exam > summary, .printing-exam .exam-switcher, .printing-exam .exam-toolbar,
   .printing-exam .exam-question-tools, .printing-exam .exam-prompt .lesson-language-controls,
   .printing-exam .exam-footer a { display: none !important; }
   .printing-exam :is(.app-shell, .outline-list, .outline-chapter, .outline-body, .print-exam, .exam-paper) {
@@ -169,8 +173,9 @@
   .printing-exam .katex-display { overflow: visible; }
   .printing-exam .exam-section[data-part="2"] .exam-workspace { height: 29mm; }
   .printing-exam .exam-section[data-part="3"] .exam-workspace { height: 50mm; }
-  .printing-exam .exam-section[data-part="2"] .exam-question:nth-of-type(3),
-  .printing-exam .exam-section[data-part="2"] .exam-question:nth-of-type(8),
-  .printing-exam .exam-section[data-part="3"] .exam-question:nth-of-type(2) { break-before: page; }
+  .printing-exam .exam-paper:not([data-supplement]) .exam-section[data-part="2"] .exam-question:nth-of-type(3),
+  .printing-exam .exam-paper:not([data-supplement]) .exam-section[data-part="2"] .exam-question:nth-of-type(8),
+  .printing-exam .exam-paper:not([data-supplement]) .exam-section[data-part="3"] .exam-question:nth-of-type(2) { break-before: page; }
+  .printing-exam [data-supplement] .exam-section[data-part="2"] .exam-question:nth-of-type(4) { break-before: page; }
   .printing-exam .exam-footer { margin-top: 3mm; break-before: avoid-page; }
 }

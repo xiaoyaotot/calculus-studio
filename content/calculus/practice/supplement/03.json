@@ -1,0 +1,157 @@
+[
+  {
+    "paper": 23,
+    "number": "一（2）",
+    "page": 56,
+    "kind": "填空题",
+    "topics": [
+      "mvt-lagrange"
+    ],
+    "title": "从远处的导数判断函数差",
+    "prompt": "已知 $\\lim_{x\\to+\\infty}f'(x)=A$，则 $\\lim_{x\\to+\\infty}[f(x+1)-f(x-1)]=\\underline{\\qquad}$。",
+    "promptEn": "If $f'(x)\\to A$ as $x\\to+\\infty$, then $\\lim_{x\\to+\\infty}[f(x+1)-f(x-1)]=\\underline{\\qquad}$.",
+    "answer": "在 $[x-1,x+1]$ 用拉格朗日中值定理，差值等于 $2f'(\\xi_x)$，其中 $x-1<\\xi_x<x+1$。随 $x\\to+\\infty$，也有 $\\xi_x\\to+\\infty$，故答案为 $2A$。",
+    "answerEn": "The mean value theorem on $[x-1,x+1]$ gives $f(x+1)-f(x-1)=2f'(\\xi_x)$. Since $\\xi_x>x-1\\to+\\infty$, the limit is $2A$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 32,
+    "number": "一（5）",
+    "page": 82,
+    "kind": "填空题",
+    "topics": [
+      "curve-convexity"
+    ],
+    "title": "指数衰减曲线向下弯曲的区间",
+    "prompt": "曲线 $y=x^2e^{-x}$ 满足 $y''<0$ 的区间为 $\\underline{\\qquad}$。",
+    "promptEn": "For $y=x^2e^{-x}$, the interval on which $y''<0$ is $\\underline{\\qquad}$.",
+    "answer": "$y'=(2x-x^2)e^{-x}$，$y''=(x^2-4x+2)e^{-x}$。指数因子为正，二次项在两根之间为负，因此填 $(2-\\sqrt2,2+\\sqrt2)$。",
+    "answerEn": "Differentiate twice to get $y''=(x^2-4x+2)e^{-x}$. The quadratic is negative between its roots, so the answer is $(2-\\sqrt2,2+\\sqrt2)$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 29,
+    "number": "一（5）",
+    "page": 73,
+    "kind": "填空题",
+    "topics": [
+      "taylor-common-expansions"
+    ],
+    "title": "对数差的五次项",
+    "prompt": "$\\ln\\frac{1+x}{1-x}$ 在 $x=0$ 的麦克劳林展开中，$x^5$ 项的系数为 $\\underline{\\qquad}$。",
+    "promptEn": "The coefficient of $x^5$ in the Maclaurin expansion of $\\ln\\frac{1+x}{1-x}$ is $\\underline{\\qquad}$.",
+    "answer": "导数为 $2/(1-x^2)=2(1+x^2+x^4+O(x^6))$。从 $0$ 积到 $x$，五次项为 $\\tfrac25 x^5$，故系数是 $\\tfrac25$。",
+    "answerEn": "The derivative is $2/(1-x^2)=2(1+x^2+x^4+O(x^6))$. Integrating from $0$ to $x$ gives the coefficient $2/5$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 40,
+    "number": "一（1）",
+    "page": 102,
+    "kind": "计算题",
+    "topics": [
+      "lhospital-zero-over-zero"
+    ],
+    "title": "一次求导简化三角极限",
+    "prompt": "求 $\\displaystyle\\lim_{x\\to0}\\frac{\\sin x-x\\cos x}{\\sin^3x}$。",
+    "promptEn": "Evaluate $\\displaystyle\\lim_{x\\to0}\\frac{\\sin x-x\\cos x}{\\sin^3x}$.",
+    "answer": "这是 $0/0$ 型。在 $0$ 的去心小邻域中，分母的导数 $3\\sin^2x\\cos x$ 非零。用一次洛必达法则，约去 $\\sin x$，便得 $\\lim_{x\\to0}\\frac{x}{3\\sin x\\cos x}=\\tfrac13$。",
+    "answerEn": "The quotient is of type $0/0$, and the denominator derivative $3\\sin^2x\\cos x$ is nonzero in a punctured neighborhood of zero. Apply l’Hôpital’s rule once and cancel $\\sin x$ to obtain $\\lim_{x\\to0}x/(3\\sin x\\cos x)=1/3$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 24,
+    "number": "一（7）",
+    "page": 59,
+    "kind": "计算题",
+    "topics": [
+      "curve-asymptotes"
+    ],
+    "title": "立方根曲线在两端的渐近线",
+    "prompt": "求 $y=\\sqrt[3]{x^3+x^2}$ 的斜渐近线。",
+    "promptEn": "Find the oblique asymptote of $y=\\sqrt[3]{x^3+x^2}$.",
+    "answer": "两端均可写作 $y=x(1+1/x)^{1/3}$。当 $x\\to\\pm\\infty$ 时，$y/x\\to1$，且由 $(1+u)^{1/3}=1+u/3+o(u)$ 有 $y-x\\to1/3$。故两端共用 $y=x+\\tfrac13$。",
+    "answerEn": "Write $y=x(1+1/x)^{1/3}$ at either end. The slope tends to $1$. Since $(1+u)^{1/3}=1+u/3+o(u)$, we get $y-x\\to1/3$ and hence $y=x+1/3$ at both ends.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 35,
+    "number": "三",
+    "page": 90,
+    "kind": "计算题",
+    "topics": [
+      "extrema-global"
+    ],
+    "title": "固定一条直角边与斜边之和",
+    "prompt": "直角三角形的一条直角边与斜边之和固定为 $a>0$。求使面积最大的三边长，并说明为何取得最大值。",
+    "promptEn": "In a right triangle, one leg plus the hypotenuse equals a fixed $a>0$. Find the three side lengths that maximize area and justify the maximum.",
+    "answer": "设该直角边为 $x$，则斜边为 $a-x$，另一直角边为 $\\sqrt{a^2-2ax}$，要求 $0<x<a/2$。面积平方的四倍是 $G(x)=a^2x^2-2ax^3$，导数 $G'=2ax(a-3x)$ 先正后负。于是两条直角边为 $a/3,\\ a/\\sqrt3$，斜边为 $2a/3$。",
+    "answerEn": "Let the specified leg be $x$. The hypotenuse is $a-x$ and the other leg is $\\sqrt{a^2-2ax}$, with $0<x<a/2$. Four times the squared area is $G=a^2x^2-2ax^3$. Its derivative $2ax(a-3x)$ changes from positive to negative at $a/3$. The legs are $a/3$ and $a/\\sqrt3$, and the hypotenuse is $2a/3$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 32,
+    "number": "四",
+    "page": 82,
+    "kind": "计算题",
+    "topics": [
+      "extrema-global"
+    ],
+    "title": "把关于所有自变量的不等式化为最值",
+    "prompt": "求常数 $A$ 的取值范围，使 $x^2+A/x^4\\ge6$ 对每一个非零实数 $x$ 都成立。",
+    "promptEn": "Determine all constants $A$ for which $x^2+A/x^4\\ge6$ for every nonzero real $x$.",
+    "answer": "乘以 $x^4>0$ 并设 $t=x^2>0$，得到 $A\\ge6t^2-t^3$。右端的导数为 $3t(4-t)$，故在 $t=4$ 取全局最大值 $32$。所以 $A\\in[32,+\\infty)$；当 $A=32$ 时，$x=\\pm2$ 取等。",
+    "answerEn": "Multiply by $x^4>0$ and set $t=x^2$. We need $A\\ge6t^2-t^3$ for all $t>0$. Its derivative $3t(4-t)$ shows a global maximum of $32$ at $t=4$. Thus $A\\ge32$, with equality in the original inequality at $x=\\pm2$ when $A=32$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 24,
+    "number": "二",
+    "page": 59,
+    "kind": "计算题",
+    "topics": [
+      "extrema-first-derivative",
+      "curve-inflection",
+      "curve-convexity"
+    ],
+    "title": "实立方根函数的极值与拐点",
+    "prompt": "设 $f(x)=x^{5/3}-5x^{2/3}$，分数幂取实立方根。求单调区间、极值、凹凸区间及拐点。",
+    "promptEn": "For $f(x)=x^{5/3}-5x^{2/3}$, with powers interpreted by the real cube root, determine monotonicity, extrema, concavity and inflection points.",
+    "answer": "$x\\ne0$ 时，$f'(x)=5(x-2)/(3\\sqrt[3]x)$。函数在 $(-\\infty,0)$ 与 $(2,\\infty)$ 递增，在 $(0,2)$ 递减，故极大值为 $f(0)=0$，极小值为 $f(2)=-3\\sqrt[3]4$。又 $f''=10(x+1)/(9x^{4/3})$，在 $(-\\infty,-1)$ 向下弯曲，在 $(-1,0)$ 和 $(0,\\infty)$ 向上弯曲。唯一拐点是 $(-1,-6)$；在 $0$ 两侧凹凸性相同。",
+    "answerEn": "For $x\\ne0$, $f'=5(x-2)/(3\\sqrt[3]x)$. It is positive on $(-\\infty,0)$ and $(2,\\infty)$ and negative on $(0,2)$, giving a local maximum of $0$ at $0$ and a local minimum of $-3\\sqrt[3]4$ at $2$. Since $f''=10(x+1)/(9x^{4/3})$, the graph is concave down on $(-\\infty,-1)$ and up on $(-1,0)$ and $(0,\\infty)$. Only $(-1,-6)$ is an inflection point.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 21,
+    "number": "八",
+    "page": 52,
+    "kind": "综合解答题",
+    "topics": [
+      "mvt-cauchy",
+      "taylor-lagrange-remainder"
+    ],
+    "title": "两端导数平均值的余项",
+    "prompt": "$f$ 在区间 $I$ 上三阶可导，$[a,b]\\subset I$ 且 $a<b$。证明存在 $\\xi\\in(a,b)$，使 $f(b)=f(a)+\\tfrac{b-a}{2}[f'(a)+f'(b)]-\\tfrac{(b-a)^3}{12}f'''(\\xi)$。",
+    "promptEn": "Suppose $f$ is three times differentiable on $I$ and $[a,b]\\subset I$ with $a<b$. Show that for some $\\xi\\in(a,b)$, $f(b)=f(a)+\\tfrac{b-a}{2}[f'(a)+f'(b)]-\\tfrac{(b-a)^3}{12}f'''(\\xi)$.",
+    "answer": "取 $F(x)=f(x)-f(a)-\\tfrac{x-a}{2}[f'(a)+f'(x)]$，$H(x)=f'(x)-f'(a)-(x-a)f''(x)$。有 $F(a)=H(a)=0$，$F'=H/2$，$H'=-(x-a)f'''(x)$。对 $F(x)$ 和 $(x-a)^3$ 用柯西中值定理，得 $F(b)/(b-a)^3=H(u)/[6(u-a)^2]$，其中 $a<u<b$。再在 $[a,u]$ 对 $H(x)$ 和 $(x-a)^2$ 用同一定理，有 $H(u)/(u-a)^2=-f'''(\\xi)/2$。合并即得所证。",
+    "answerEn": "Set $F(x)=f(x)-f(a)-\\frac{x-a}{2}[f'(a)+f'(x)]$ and $H(x)=f'(x)-f'(a)-(x-a)f''(x)$. Then $F(a)=H(a)=0$, $F'=H/2$ and $H'=-(x-a)f'''(x)$. Cauchy’s mean value theorem for $F$ and $(x-a)^3$ gives $F(b)/(b-a)^3=H(u)/[6(u-a)^2]$ at some $u\\in(a,b)$. Apply it again to $H$ and $(x-a)^2$ on $[a,u]$: $H(u)/(u-a)^2=-f'''(\\xi)/2$ for some $\\xi\\in(a,u)$. Combine the two identities.",
+    "solutionOrigin": "本站编写",
+    "sourceSolution": "证明略（附提示）"
+  },
+  {
+    "paper": 33,
+    "number": "五",
+    "page": 85,
+    "kind": "综合解答题",
+    "topics": [
+      "derivative-monotonicity-test",
+      "extrema-global"
+    ],
+    "title": "由水平线的高度分类讨论根数",
+    "prompt": "随实参数 $k$ 变化，方程 $x-\\frac{\\pi}{2}\\sin x=k$ 在开区间 $(0,\\pi/2)$ 内有几个根？说明各个临界值的情形。",
+    "promptEn": "Classify the number of roots of $x-\\frac{\\pi}{2}\\sin x=k$ on $(0,\\pi/2)$ as $k$ varies over the reals, including the boundary cases.",
+    "answer": "设 $g=x-\\tfrac\\pi2\\sin x$，则 $g'=1-\\tfrac\\pi2\\cos x$ 在 $c=\\arccos(2/\\pi)$ 左侧为负、右侧为正。极小值是 $m=c-\\tfrac12\\sqrt{\\pi^2-4}$，两端的单侧极限均为 $0$，而端点都不在区间内。故 $m<k<0$ 有两根，$k=m$ 有一根，$k<m$ 或 $k\\ge0$ 无根。",
+    "answerEn": "For $g=x-\\tfrac\\pi2\\sin x$, the derivative $1-\\tfrac\\pi2\\cos x$ changes from negative to positive at $c=\\arccos(2/\\pi)$. The minimum is $m=c-\\tfrac12\\sqrt{\\pi^2-4}$. Both endpoint limits are $0$ and neither endpoint is included. Thus there are two roots for $m<k<0$, one for $k=m$, and none for $k<m$ or $k\\ge0$.",
+    "solutionOrigin": "本站编写"
+  }
+]

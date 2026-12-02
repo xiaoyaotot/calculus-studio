@@ -1,0 +1,162 @@
+[
+  {
+    "paper": 26,
+    "number": "一（3）",
+    "page": 64,
+    "kind": "填空题",
+    "topics": [
+      "integral-antiderivative",
+      "integral-basic-formulas"
+    ],
+    "title": "从复合导函数恢复原函数",
+    "prompt": "已知可导函数 $f$ 满足 $f'(\\cos^2t)=\\sin^2t$，且 $f(0)=0$。在 $0\\le x\\le1$ 上，$f(x)=\\underline{\\qquad}$。",
+    "promptEn": "A differentiable function satisfies $f'(\\cos^2t)=\\sin^2t$ and $f(0)=0$. On $0\\le x\\le1$, $f(x)=\\underline{\\qquad}$.",
+    "answer": "令 $x=\\cos^2t$，则 $x$ 遍历 $[0,1]$，且 $f'(x)=1-x$。取原函数并用 $f(0)=0$ 定常数，得 $f(x)=x-x^2/2$。",
+    "answerEn": "Set $x=\\cos^2t$. Its range is $[0,1]$ and $f'(x)=1-x$ there. An antiderivative satisfying $f(0)=0$ is $x-x^2/2$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 24,
+    "number": "一（8）",
+    "page": 59,
+    "kind": "填空题",
+    "topics": [
+      "integral-antiderivative",
+      "integral-basic-formulas"
+    ],
+    "title": "取倒数后再求原函数",
+    "prompt": "在 $\\cos x\\ne0$ 的区间上，若 $\\int \\frac{1}{f(x)}\\,dx=\\tan x+C$，则 $\\int f(x)\\,dx=\\underline{\\qquad}+C$。",
+    "promptEn": "On an interval where $\\cos x\\ne0$, suppose $\\int \\frac{1}{f(x)}\\,dx=\\tan x+C$. Then $\\int f(x)\\,dx=\\underline{\\qquad}+C$.",
+    "answer": "对已知等式求导得 $1/f(x)=\\sec^2x$，从而 $f(x)=\\cos^2x=(1+\\cos2x)/2$。横线上填 $x/2+\\sin(2x)/4$。",
+    "answerEn": "Differentiate the given identity: $1/f(x)=\\sec^2x$. Thus $f(x)=\\cos^2x=(1+\\cos2x)/2$, and the blank is $x/2+\\sin(2x)/4$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 36,
+    "number": "一（6）",
+    "page": 92,
+    "kind": "填空题",
+    "topics": [
+      "integral-by-parts"
+    ],
+    "title": "一次函数与二倍角正弦的乘积",
+    "prompt": "$\\displaystyle\\int x\\sin(2x)\\,dx=\\underline{\\qquad}+C$。",
+    "promptEn": "$\\displaystyle\\int x\\sin(2x)\\,dx=\\underline{\\qquad}+C$.",
+    "answer": "分部积分取 $u=x$、$v=-\\cos(2x)/2$，可得横线上填 $-\\tfrac{x}{2}\\cos(2x)+\\tfrac14\\sin(2x)$。",
+    "answerEn": "Use integration by parts with $u=x$ and $v=-\\cos(2x)/2$. This gives $-x\\cos(2x)/2+\\sin(2x)/4$ for the blank.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 26,
+    "number": "一（5）",
+    "page": 64,
+    "kind": "计算题",
+    "topics": [
+      "integral-linearity",
+      "integral-basic-formulas"
+    ],
+    "title": "把分式拆成三个幂函数",
+    "prompt": "在 $x>0$ 时，求 $\\displaystyle\\int\\frac{2x+\\sqrt{x}+1}{x}\\,dx$。",
+    "promptEn": "For $x>0$, evaluate $\\displaystyle\\int\\frac{2x+\\sqrt{x}+1}{x}\\,dx$.",
+    "answer": "逐项除以 $x$ 后，被积函数是 $2+x^{-1/2}+x^{-1}$，故原函数为 $2x+2\\sqrt{x}+\\ln x+C$。",
+    "answerEn": "Divide each term by $x$ to obtain $2+x^{-1/2}+x^{-1}$. Integrating gives $2x+2\\sqrt{x}+\\ln x+C$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 18,
+    "number": "一（20）",
+    "page": 46,
+    "kind": "计算题",
+    "topics": [
+      "rational-integrate-fractions",
+      "integral-inverse-trig-forms"
+    ],
+    "title": "从有理分式中分离反正切项",
+    "prompt": "在不含 $0$ 的区间内，求 $\\displaystyle\\int\\frac{1+x+x^2}{x(1+x^2)}\\,dx$。",
+    "promptEn": "On an interval not containing $0$, evaluate $\\displaystyle\\int\\frac{1+x+x^2}{x(1+x^2)}\\,dx$.",
+    "answer": "分子等于 $(1+x^2)+x$，故被积函数为 $1/x+1/(1+x^2)$。积分得 $\\ln|x|+\\arctan x+C$。",
+    "answerEn": "Split the numerator as $(1+x^2)+x$. The integrand becomes $1/x+1/(1+x^2)$, with antiderivative $\\ln|x|+\\arctan x+C$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 32,
+    "number": "一（7）",
+    "page": 82,
+    "kind": "计算题",
+    "topics": [
+      "integral-first-substitution",
+      "integral-inverse-trig-forms"
+    ],
+    "title": "指数换元后出现两种标准积分",
+    "prompt": "求 $\\displaystyle\\int\\frac{e^x(1+e^x)}{\\sqrt{1-e^{2x}}}\\,dx$，并注明被积函数的实数定义区间。",
+    "promptEn": "Evaluate $\\displaystyle\\int\\frac{e^x(1+e^x)}{\\sqrt{1-e^{2x}}}\\,dx$ and specify its real domain.",
+    "answer": "定义域为 $x<0$。设 $u=e^x$，则积分为 $\\int(1+u)/\\sqrt{1-u^2}\\,du$。两项分别积分，得到 $\\arcsin(e^x)-\\sqrt{1-e^{2x}}+C$。",
+    "answerEn": "The domain is $x<0$. With $u=e^x$, the integral becomes $\\int (1+u)/\\sqrt{1-u^2}\\,du$. The two terms give $\\arcsin(e^x)-\\sqrt{1-e^{2x}}+C$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 39,
+    "number": "一（7）",
+    "page": 99,
+    "kind": "计算题",
+    "topics": [
+      "integral-first-substitution",
+      "integral-inverse-trig-forms"
+    ],
+    "title": "指数分式中的常数项",
+    "prompt": "求 $\\displaystyle\\int\\frac{(1+e^x)^2}{1+e^{2x}}\\,dx$。",
+    "promptEn": "Find $\\displaystyle\\int\\frac{(1+e^x)^2}{1+e^{2x}}\\,dx$.",
+    "answer": "展开分子得 $1+e^{2x}+2e^x$。商化为 $1+2e^x/(1+e^{2x})$，再令 $u=e^x$，可得 $x+2\\arctan(e^x)+C$。",
+    "answerEn": "Expanding the numerator gives $1+e^{2x}+2e^x$. The first two terms yield $1$ after division; substitute $u=e^x$ in the remainder. The result is $x+2\\arctan(e^x)+C$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 30,
+    "number": "一（7）",
+    "page": 76,
+    "kind": "计算题",
+    "topics": [
+      "integral-antiderivative",
+      "integral-first-substitution"
+    ],
+    "title": "从对数复合中恢复全部原函数",
+    "prompt": "已知在 $x>0$ 时，$\\displaystyle\\int\\frac{f'(\\ln x)}{x}\\,dx=x^2+C$。求所有可能的函数 $f$。",
+    "promptEn": "For $x>0$, suppose $\\displaystyle\\int\\frac{f'(\\ln x)}{x}\\,dx=x^2+C$. Find all possible functions $f$.",
+    "answer": "链式法则给出 $\\frac{d}{dx}f(\\ln x)=f'(\\ln x)/x$，所以 $f(\\ln x)=x^2+K$。令 $t=\\ln x$，则 $t$ 取遍实数，得到 $f(t)=e^{2t}+K$。题设只确定导数，任意实数 $K$ 都满足条件。",
+    "answerEn": "By the chain rule, the integrand is the derivative of $f(\\ln x)$, so $f(\\ln x)=x^2+K$. Set $t=\\ln x$, which ranges over all real numbers. Thus $f(t)=e^{2t}+K$ for any real $K$; the data determine only the derivative.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 29,
+    "number": "一（7）",
+    "page": 73,
+    "kind": "综合解答题",
+    "topics": [
+      "rational-partial-fractions",
+      "integral-first-substitution"
+    ],
+    "title": "含整数参数的有理分式",
+    "prompt": "设 $n$ 为正整数。在被积函数有定义的任一区间内，求 $\\displaystyle\\int\\frac{dx}{x(x^n+10)}$，说明所用换元及分式分解。",
+    "promptEn": "Let $n$ be a positive integer. On any interval where the integrand is defined, evaluate $\\displaystyle\\int\\frac{dx}{x(x^n+10)}$ by substitution and partial fractions.",
+    "answer": "令 $u=x^n$，则 $dx/x=du/(nu)$。由于 $1/[u(u+10)]=[1/u-1/(u+10)]/10$，积分为 $\\frac1{10n}\\ln\\left|\\frac{x^n}{x^n+10}\\right|+C$。须避开 $x=0$ 以及 $x^n=-10$ 的实根。",
+    "answerEn": "Set $u=x^n$, so $dx/x=du/(nu)$. Use $1/[u(u+10)]=(1/u-1/(u+10))/10$. The result is $\\frac1{10n}\\ln\\left|\\frac{x^n}{x^n+10}\\right|+C$ on intervals avoiding $x=0$ and any real root of $x^n=-10$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 30,
+    "number": "五（1）",
+    "page": 77,
+    "kind": "综合解答题",
+    "topics": [
+      "rational-integrate-fractions",
+      "integral-first-substitution",
+      "integral-inverse-trig-forms"
+    ],
+    "title": "把四次分母分成对数项与反正切项",
+    "prompt": "求 $\\displaystyle\\int\\frac{3x^3+x}{x^4+1}\\,dx$，写出两部分各自使用的换元或原函数。",
+    "promptEn": "Evaluate $\\displaystyle\\int\\frac{3x^3+x}{x^4+1}\\,dx$, showing how to integrate each term in the numerator.",
+    "answer": "分子中的 $3x^3$ 是分母导数的 $3/4$，给出 $\\tfrac34\\ln(1+x^4)$。余下 $\\int x/(1+x^4)\\,dx$ 令 $u=x^2$，得到 $\\tfrac12\\arctan(x^2)$。合起来是 $\\tfrac34\\ln(1+x^4)+\\tfrac12\\arctan(x^2)+C$。",
+    "answerEn": "Because $3x^3$ is $3/4$ of the denominator’s derivative, its contribution is $\\tfrac34\\ln(1+x^4)$. For the remaining term put $u=x^2$ to get $\\tfrac12\\arctan(x^2)$. Adding gives $\\tfrac34\\ln(1+x^4)+\\tfrac12\\arctan(x^2)+C$.",
+    "solutionOrigin": "本站编写"
+  }
+]

@@ -1,0 +1,164 @@
+[
+  {
+    "paper": 30,
+    "number": "一（5）",
+    "page": 76,
+    "kind": "填空题",
+    "topics": [
+      "definite-integral-laws",
+      "ftc-evaluation"
+    ],
+    "title": "先确定函数关系中的定积分",
+    "prompt": "在 $[0,1]$ 上，连续函数 $f$ 满足 $f(x)=\\dfrac1{1+x}+x\\int_0^1 f(t)\\,dt$，则 $f(x)=\\underline{\\qquad}$。",
+    "promptEn": "A continuous function on $[0,1]$ satisfies $f(x)=\\dfrac1{1+x}+x\\int_0^1 f(t)\\,dt$. Then $f(x)=\\underline{\\qquad}$.",
+    "answer": "记 $A=\\int_0^1 f(t)\\,dt$。将等式在 $[0,1]$ 上积分得 $A=\\ln 2+A/2$，所以 $A=2\\ln 2$，从而 $f(x)=1/(1+x)+2x\\ln 2$。",
+    "answerEn": "Write $A=\\int_0^1 f(t)\\,dt$. Integrating the given equation gives $A=\\ln 2+A/2$, hence $A=2\\ln 2$ and $f(x)=1/(1+x)+2x\\ln 2$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 32,
+    "number": "一（8）",
+    "page": 82,
+    "kind": "填空题",
+    "topics": [
+      "definite-integral-signed-area",
+      "definite-integral-substitution"
+    ],
+    "title": "用半圆的对称性算积分",
+    "prompt": "$\\displaystyle\\int_0^2(x+4)\\sqrt{2x-x^2}\\,dx=\\underline{\\qquad}$。",
+    "promptEn": "Evaluate $\\displaystyle\\int_0^2(x+4)\\sqrt{2x-x^2}\\,dx=\\underline{\\qquad}$.",
+    "answer": "置 $u=x-1$，被积式变为 $(u+5)\\sqrt{1-u^2}$，区间变为 $[-1,1]$。含 $u$ 的奇函数项积分为零，其余为单位上半圆面积的五倍，即 $5\\pi/2$。",
+    "answerEn": "Set $u=x-1$. The new integrand is $(u+5)\\sqrt{1-u^2}$ on $[-1,1]$. The odd part integrates to zero. The rest is five times the area of the upper unit semicircle, giving $5\\pi/2$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 39,
+    "number": "一（10）",
+    "page": 99,
+    "kind": "填空题",
+    "topics": [
+      "improper-integral-infinite-interval",
+      "ftc-evaluation"
+    ],
+    "title": "在取极限前合并对数",
+    "prompt": "$\\displaystyle\\int_0^{+\\infty}\\frac{dx}{x^2+3x+2}=\\underline{\\qquad}$。",
+    "promptEn": "Find $\\displaystyle\\int_0^{+\\infty}\\frac{dx}{x^2+3x+2}=\\underline{\\qquad}$.",
+    "answer": "拆为 $1/(x+1)-1/(x+2)$。先积到共同的上限 $R$，得 $\\ln((R+1)/(R+2))+\\ln 2$。令 $R\\to\\infty$，第一项趋于零，故原积分为 $\\ln 2$。",
+    "answerEn": "Use $1/(x+1)-1/(x+2)$ and integrate both terms up to the same cutoff $R$. The result is $\\ln((R+1)/(R+2))+\\ln 2$. As $R\\to\\infty$ this tends to $\\ln 2$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 27,
+    "number": "一（6）",
+    "page": 67,
+    "kind": "计算题",
+    "topics": [
+      "ftc-accumulation",
+      "definite-integral-average"
+    ],
+    "title": "缩短积分区间时的平均值",
+    "prompt": "函数 $f$ 在 $2$ 附近连续且 $f(2)=1$。求 $\\displaystyle\\lim_{x\\to2}\\frac{x^2}{x-2}\\int_2^x f(t)\\,dt$。",
+    "promptEn": "Assume $f$ is continuous near $2$ and $f(2)=1$. Find $\\displaystyle\\lim_{x\\to2}\\frac{x^2}{x-2}\\int_2^x f(t)\\,dt$.",
+    "answer": "令 $F(x)=\\int_2^x f(t)\\,dt$。由微积分基本定理，$F(2)=0$ 且 $F'(2)=1$。原式是 $x^2$ 乘以 $F$ 在 $2$ 处的差商，极限为 $4$。",
+    "answerEn": "For $F(x)=\\int_2^x f(t)\\,dt$, the fundamental theorem gives $F(2)=0$ and $F'(2)=1$. The given expression is $x^2$ times the difference quotient for $F$ at $2$, so its limit is $4$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 25,
+    "number": "一（7）",
+    "page": 62,
+    "kind": "计算题",
+    "topics": [
+      "definite-integral-laws",
+      "definite-integral-substitution"
+    ],
+    "title": "按半周期拆开带权积分",
+    "prompt": "设 $n$ 是正整数，计算 $\\displaystyle\\int_0^{n\\pi}x|\\sin x|\\,dx$。",
+    "promptEn": "For a positive integer $n$, evaluate $\\displaystyle\\int_0^{n\\pi}x|\\sin x|\\,dx$.",
+    "answer": "在 $[k\\pi,(k+1)\\pi]$ 上置 $t=x-k\\pi$，此时 $|\\sin x|=\\sin t$。这段贡献为 $\\int_0^\\pi(k\\pi+t)\\sin t\\,dt=2k\\pi+\\pi$。从 $k=0$ 加到 $n-1$ 得 $\\pi n^2$。",
+    "answerEn": "On $[k\\pi,(k+1)\\pi]$ put $t=x-k\\pi$, so $|\\sin x|=\\sin t$. This interval contributes $\\int_0^\\pi(k\\pi+t)\\sin t\\,dt=(2k+1)\\pi$. Sum over $k=0,\\ldots,n-1$ to get $\\pi n^2$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 32,
+    "number": "一（9）",
+    "page": 82,
+    "kind": "计算题",
+    "topics": [
+      "improper-integral-singularity",
+      "definite-integral-substitution"
+    ],
+    "title": "把端点奇性化成无穷上限",
+    "prompt": "计算反常积分 $\\displaystyle\\int_0^1\\frac{dx}{(1+x^2)\\sqrt{1-x^2}}$，说明积分收敛。",
+    "promptEn": "Evaluate $\\displaystyle\\int_0^1\\frac{dx}{(1+x^2)\\sqrt{1-x^2}}$ and establish its convergence.",
+    "answer": "先积到 $b<1$，用 $x=\\sin\\theta$ 消去根式，再用 $t=\\tan\\theta$，积分化为 $\\int_0^{b/\\sqrt{1-b^2}}dt/(1+2t^2)$。当 $b\\uparrow1$，上限趋于无穷，所得值为 $\\left.\\arctan(\\sqrt2\\,t)/\\sqrt2\\right|_0^\\infty=\\pi/(2\\sqrt2)$，因此收敛。",
+    "answerEn": "First truncate at $b<1$. Set $x=\\sin\\theta$, then $t=\\tan\\theta$. The integral becomes $\\int_0^{b/\\sqrt{1-b^2}}dt/(1+2t^2)$. As $b\\uparrow1$ the upper limit tends to infinity and $\\arctan(\\sqrt2\\,t)/\\sqrt2$ has limit $\\pi/(2\\sqrt2)$. Thus the integral converges to that value.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 39,
+    "number": "五",
+    "page": 99,
+    "kind": "计算题",
+    "topics": [
+      "volume-cross-sections",
+      "area-between-curves"
+    ],
+    "title": "从切点确定垫片的内外半径",
+    "prompt": "曲线 $y=\\ln x$、它的一条过原点的切线和 $x$ 轴围成一个区域。求此区域绕 $y$ 轴旋转一周得到的体积。",
+    "promptEn": "The curve $y=\\ln x$, its tangent through the origin and the $x$-axis enclose a region. Find the volume obtained by revolving this region about the $y$-axis.",
+    "answer": "若切点横坐标为 $a$，切线在原点的条件为 $\\ln a-1=0$，故 $a=e$，切线为 $y=x/e$。在高度 $0\\le y\\le1$ 处，水平截段从 $x=ey$ 延伸至 $x=e^y$，外、内半径分别为 $e^y,ey$。故 $V=\\pi\\int_0^1(e^{2y}-e^2y^2)\\,dy=\\pi(e^2-3)/6$。",
+    "answerEn": "At a tangency point with coordinate $a$, the tangent has intercept $\\ln a-1=0$, so $a=e$ and the tangent is $y=x/e$. At height $0\\le y\\le1$ the slice runs from $x=ey$ to $x=e^y$. The washer formula gives $V=\\pi\\int_0^1(e^{2y}-e^2y^2)\\,dy=\\pi(e^2-3)/6$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 30,
+    "number": "六（2）",
+    "page": 77,
+    "kind": "计算题",
+    "topics": [
+      "arc-length",
+      "integral-element-method"
+    ],
+    "title": "摆线一拱的参数弧长",
+    "prompt": "设 $a>0$，摆线的一拱由 $x=a(t-\\sin t),\\ y=a(1-\\cos t)$，$0\\le t\\le2\\pi$ 给出。求这段弧的长度。",
+    "promptEn": "For $a>0$, one arch of a cycloid is given by $x=a(t-\\sin t),\\ y=a(1-\\cos t)$ for $0\\le t\\le2\\pi$. Find its length.",
+    "answer": "速度大小为 $a\\sqrt{(1-\\cos t)^2+\\sin^2t}=2a|\\sin(t/2)|$。在给定区间上 $\\sin(t/2)\\ge0$，故弧长 $L=\\int_0^{2\\pi}2a\\sin(t/2)\\,dt=8a$。",
+    "answerEn": "The speed is $a\\sqrt{(1-\\cos t)^2+\\sin^2 t}=2a|\\sin(t/2)|$. As $\\sin(t/2)\\ge0$ on this arch, the length is $\\int_0^{2\\pi}2a\\sin(t/2)\\,dt=8a$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 25,
+    "number": "四",
+    "page": 62,
+    "kind": "综合解答题",
+    "topics": [
+      "area-between-curves",
+      "volume-cross-sections",
+      "extrema-global"
+    ],
+    "title": "改变交点以最大化旋转体积",
+    "prompt": "取 $a>0$，设 $A$ 为 $y=ax^2$ 与 $y=1-x^2$ 在第一象限的交点。直线 $OA$ 与 $y=ax^2$ 围成区域 $D$，其中 $O$ 是原点。（1）求 $D$ 的面积。（2）$D$ 绕 $x$ 轴旋转一周，求使体积最大的 $a$。",
+    "promptEn": "Let $a>0$, and let $A$ be the first-quadrant intersection of $y=ax^2$ and $y=1-x^2$. The line $OA$ and the parabola $y=ax^2$ bound a region $D$, where $O$ is the origin. Find its area and the value of $a$ maximizing the volume of revolution about the $x$-axis.",
+    "answer": "写 $b=(1+a)^{-1/2}$，则 $A=(b,ab^2)$，直线为 $y=abx$。面积为 $\\int_0^b(abx-ax^2)\\,dx=ab^3/6=a/[6(1+a)^{3/2}]$。垫片法给出 $V=\\pi a^2\\int_0^b(b^2x^2-x^4)\\,dx=2\\pi a^2/[15(1+a)^{5/2}]$。对数导数 $V'/V=2/a-5/[2(1+a)]$ 的符号与 $4-a$ 相同，故在 $a=4$ 取得最大体积。",
+    "answerEn": "Put $b=(1+a)^{-1/2}$, so that $A=(b,ab^2)$ and $OA$ is $y=abx$. The area is $\\int_0^b(abx-ax^2)\\,dx=ab^3/6=a/[6(1+a)^{3/2}]$. Washers give $V=\\pi a^2\\int_0^b(b^2x^2-x^4)\\,dx=2\\pi a^2/[15(1+a)^{5/2}]$. The logarithmic derivative $2/a-5/[2(1+a)]$ changes from positive to negative at $a=4$, the maximizing value.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 35,
+    "number": "八",
+    "page": 91,
+    "kind": "综合解答题",
+    "topics": [
+      "definite-integral-bounds",
+      "ftc-evaluation"
+    ],
+    "title": "根据函数是否变号估计绝对值积分",
+    "prompt": "设 $f\\in C^1[0,1]$。证明 $\\displaystyle\\int_0^1|f(x)|\\,dx\\le\\max\\!\\left\\{\\int_0^1|f'(x)|\\,dx,\\ \\left|\\int_0^1 f(x)\\,dx\\right|\\right\\}$。",
+    "promptEn": "For $f\\in C^1[0,1]$, prove $\\displaystyle\\int_0^1|f(x)|\\,dx\\le\\max\\!\\left\\{\\int_0^1|f'(x)|\\,dx,\\ \\left|\\int_0^1 f(x)\\,dx\\right|\\right\\}$.",
+    "answer": "若 $f$ 不变号，左端就等于 $\\left|\\int_0^1 f(x)\\,dx\\right|$。若 $f$ 取到正值和负值，由连续性存在 $c\\in(0,1)$ 使 $f(c)=0$。于是对每个 $x$ 都有 $|f(x)|=\\left|\\int_c^x f'(t)\\,dt\\right|\\le\\int_0^1|f'(t)|\\,dt$。再对 $x$ 从 $0$ 到 $1$ 积分即得结论。",
+    "answerEn": "If $f$ has constant sign, the left side equals $\\left|\\int_0^1f(x)\\,dx\\right|$. Otherwise, continuity gives a zero $c\\in(0,1)$. For every $x$, $|f(x)|=\\left|\\int_c^x f'(t)\\,dt\\right|\\le\\int_0^1|f'(t)|\\,dt$. Integrating this bound in $x$ over an interval of length one completes the proof.",
+    "solutionOrigin": "本站编写",
+    "sourceSolution": "证明略"
+  }
+]

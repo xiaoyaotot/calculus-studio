@@ -1,7 +1,10 @@
 (() => {
   'use strict';
 
-  const course = globalThis.calculusCourse;
+  const courses = new Map(globalThis.mathCourses.map((item) => [item.id, item]));
+  const indexes = new Map();
+  const sessionStates = new Map();
+  const unsavedCourses = new Set();
   const chapterLoads = new Map();
   const main = document.querySelector('#main');
   const sidebar = document.querySelector('#course-sidebar');
@@ -11,29 +14,39 @@
   const restoreStatus = document.querySelector('#restore-status');
   const storageNotice = document.querySelector('#storage-notice');
 
-  const tasksById = new Map(course.tasks.map((task) => [task.id, task]));
-  const sections = new Map();
-  const tasksBySection = new Map();
-  for (const chapter of course.chapters) {
-    for (const section of chapter.sections) {
-      sections.set(section.number, { chapter, section });
-      tasksBySection.set(section.number, []);
+  const picker = document.querySelector('#course-picker');
+  let course, tasksById, sections, tasksBySection, entriesByNumber;
+  function courseIndex(item) {
+    if (!indexes.has(item.id)) {
+      const bySection = new Map();
+      const sectionMap = new Map();
+      const entries = new Map();
+      for (const chapter of item.chapters) {
+        entries.set(chapter.number, chapter);
+        for (const section of chapter.sections) {
+          sectionMap.set(section.number, { chapter, section });
+          bySection.set(section.number, []);
+          for (const entry of [section, ...section.subsections]) entries.set(entry.number, entry);
+        }
+      }
+      for (const task of item.tasks) bySection.get(task.sectionNumber).push(task);
+      indexes.set(item.id, {
+        tasksById: new Map(item.tasks.map((task) => [task.id, task])),
+        sections: sectionMap, tasksBySection: bySection, entriesByNumber: entries,
+      });
     }
+    return indexes.get(item.id);
   }
-  for (const task of course.tasks) tasksBySection.get(task.sectionNumber).push(task);
-
-  const firstChapter = course.chapters[0];
-  // Keep the original key so the site rename can read existing study records.
-  const storageKey = 'calculus-study-notebook/' + course.id + '/v1';
+  // The calculus namespace and v1 payload are also used by the original single-course site.
+  const storageKey = (id) => 'calculus-study-notebook/' + id + '/v1';
   const emptyRecord = { completed: false, needsReview: false, notes: '' };
   const validId = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/u;
-  let state = { version: 1, courseId: course.id, lastTopicId: null, records: Object.create(null) };
-  let storageAvailable = true;
+  let state;
   let pendingBackup;
   let selectedTasks;
 
-  function validateState(value) {
-    if (value?.version !== 1 || value.courseId !== course.id ||
+  function validateState(value, courseId) {
+    if (value?.version !== 1 || value.courseId !== courseId ||
         !(value.lastTopicId === null || (typeof value.lastTopicId === 'string' && validId.test(value.lastTopicId))) ||
         !value.records || typeof value.records !== 'object' || Array.isArray(value.records)) {
       throw new Error('此文件不是本课程支持的备份。');
@@ -46,31 +59,40 @@
       }
       records[id] = { completed: record.completed, needsReview: record.needsReview, notes: record.notes };
     }
-    return { version: 1, courseId: course.id, lastTopicId: value.lastTopicId, records };
+    return { version: 1, courseId, lastTopicId: value.lastTopicId, records };
   }
 
-  function reportStorageError() {
-    storageAvailable = false;
+  function reportStorageError(id) {
+    unsavedCourses.add(id);
     storageNotice.hidden = false;
   }
 
-  function syncState() {
-    if (!storageAvailable) return;
-    try {
-      const saved = localStorage.getItem(storageKey);
-      if (saved) state = validateState(JSON.parse(saved));
-    } catch {
-      reportStorageError();
+  function readState(id) {
+    const empty = () => ({ version: 1, courseId: id, lastTopicId: null, records: Object.create(null) });
+    if (!unsavedCourses.has(id)) {
+      try {
+        const saved = localStorage.getItem(storageKey(id));
+        sessionStates.set(id, saved ? validateState(JSON.parse(saved), id) : empty());
+      } catch {
+        reportStorageError(id);
+      }
     }
+    if (!sessionStates.has(id)) sessionStates.set(id, empty());
+    return sessionStates.get(id);
+  }
+
+  function syncState() {
+    state = readState(course.id);
   }
 
   function saveState() {
+    sessionStates.set(course.id, state);
     try {
-      localStorage.setItem(storageKey, JSON.stringify(state));
-      storageAvailable = true;
-      storageNotice.hidden = true;
+      localStorage.setItem(storageKey(course.id), JSON.stringify(state));
+      unsavedCourses.delete(course.id);
+      storageNotice.hidden = !unsavedCourses.size;
     } catch {
-      reportStorageError();
+      reportStorageError(course.id);
     }
   }
 
@@ -86,10 +108,23 @@
 
   const escapedCharacters = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
   const escapeHtml = (value) => String(value).replace(/[&<>"']/gu, (character) => escapedCharacters[character]);
-  const taskUrl = (task) => '#/topic/' + task.id;
+  const courseUrl = (path = '', id = course.id) => '#/course/' + id + (path ? '/' + path : '');
+  const taskUrl = (task) => courseUrl('topic/' + task.id);
   const sectionUrl = (section, number = section.number) =>
-    '#/section/' + section.number + (number === section.number ? '' : '/' + number);
-  const chapterUrl = (chapter) => '#/outline/' + chapter.number;
+    courseUrl('section/' + section.number + (number === section.number ? '' : '/' + number));
+  const chapterUrl = (chapter) => courseUrl('outline/' + chapter.number);
+
+  function route() {
+    const [hash, query] = location.hash.slice(1).split('?');
+    const parts = hash.split('/').filter(Boolean);
+    if (!parts.length) return {};
+    if (parts[0] === 'course') {
+      const [, courseId, page, id, entryId] = parts;
+      return { courseId, page, id, entryId, query };
+    }
+    const [page, id, entryId] = parts;
+    return { courseId: 'calculus', page, id, entryId, query };
+  }
 
   function bilingualTitle({ zh, en }) {
     return `<span class="title-zh">${zh}</span> <span class="title-en" lang="en">${en}</span>`;
@@ -113,22 +148,31 @@
   function searchItem(id, title, href, description, aliases = []) {
     const keys = [id, titleText(title.zh), titleText(title.en), ...aliases];
     if (course.titleAliases?.[id]) keys.push(course.titleAliases[id]);
-    return { title, href, description, keys: keys.map(searchKey) };
+    return { title, href, description: course.name + ' · ' + description, keys: keys.map(searchKey) };
   }
 
-  const searchItems = [];
-  for (const chapter of course.chapters) {
-    const { number, title } = chapter;
-    searchItems.push(searchItem(number, title, chapterUrl(chapter), `第 ${number} 章`, [`第 ${number} 章`, 'Chapter ' + number]));
-    for (const section of chapter.sections) {
-      for (const entry of [section, ...section.subsections]) {
-        const kind = entry === section ? '课程小节' : '细分主题';
-        searchItems.push(searchItem(entry.number, entry.title, sectionUrl(section, entry.number), kind + ' · ' + entry.number));
+  function searchIndex() {
+    const index = courseIndex(course);
+    if (index.search) return index.search;
+    const items = [];
+    for (const task of course.tasks) {
+      const entry = entriesByNumber.get(task.outlineNumber);
+      const aliases = [task.outlineNumber, titleText(entry.title.en), titleText(entry.title.zh)];
+      if (entry.printed) aliases.push(entry.printed.originalEn);
+      items.push(searchItem(task.id, task.title, taskUrl(task), '知识点 · §' + task.outlineNumber, aliases));
+    }
+    for (const chapter of course.chapters) {
+      const { number, title } = chapter;
+      items.push(searchItem(number, title, chapterUrl(chapter), `第 ${number} 章`, [`第 ${number} 章`, 'Chapter ' + number]));
+      for (const section of chapter.sections) {
+        for (const entry of [section, ...section.subsections]) {
+          const kind = entry === section ? '课程小节' : '细分主题';
+          items.push(searchItem(entry.number, entry.title, sectionUrl(section, entry.number), kind + ' · ' + entry.number));
+        }
       }
     }
-  }
-  for (const task of course.tasks) {
-    searchItems.push(searchItem(task.id, task.title, taskUrl(task), '学习任务 · ' + task.outlineNumber, [task.outlineNumber]));
+    index.search = items;
+    return items;
   }
 
   function showSearchResults(value) {
@@ -139,7 +183,7 @@
     outlineList.hidden = Boolean(query);
     if (!query) return;
 
-    const matches = searchItems
+    const matches = searchIndex()
       .filter((item) => item.keys.some((key) => key.includes(query)))
       .sort((a, b) => Number(b.keys.includes(query)) - Number(a.keys.includes(query)));
     const visible = matches.slice(0, 25);
@@ -168,6 +212,33 @@
 
   function buttonLink(href, text, style = '') {
     return `<a class="button ${style}" href="${href}">${text}</a>`;
+  }
+
+  function courseOverview() {
+    return `<header class="library-heading"><h1>我的课程</h1></header>
+      <div class="course-shelf">${[...courses.values()].map((item) => {
+        const saved = readState(item.id);
+        const index = courseIndex(item);
+        const last = index.tasksById.get(saved.lastTopicId);
+        const done = item.tasks.filter((task) => saved.records[task.id]?.completed).length;
+        const toReview = item.tasks.filter((task) => saved.records[task.id]?.needsReview).length;
+        const reading = last ?? item.tasks[0];
+        const scope = item.subject === item.name ? item.english : item.subject + ' / ' + item.english;
+        return `<article class="shelf-card" data-course-card="${item.id}">
+          <a class="card-cover" href="${courseUrl('', item.id)}" aria-label="进入${item.name}课程首页">
+            <img src="./assets/${item.cover}" width="1120" height="360" alt=""></a>
+          <div class="card-content"><p class="subject-line">${escapeHtml(scope)}</p>
+            <h2><a href="${courseUrl('', item.id)}">${escapeHtml(item.name)}</a></h2>
+            <p class="course-summary">${escapeHtml(item.summary)}</p>
+            <p class="catalog-size">${item.chapters.length} 章 · ${index.sections.size} 节 · ${item.tasks.length} 个知识点</p>
+            <div class="card-progress"><div><span>已学完 <strong>${done}</strong> / ${item.tasks.length}</span>
+              ${toReview ? `<a href="${courseUrl('review', item.id)}">待复习 ${toReview}</a>` : ''}</div>
+              <progress max="${item.tasks.length}" value="${done}" aria-label="${item.name}学习进度"></progress></div>
+            <p class="card-bookmark">${last ? '上次读到' : '起点'} <a href="${courseUrl('topic/' + reading.id, item.id)}">${reading.title.zh}</a></p>
+            <div class="card-actions">${buttonLink(courseUrl('outline', item.id), '进入目录', last ? '' : 'primary')}
+              ${buttonLink(courseUrl('topic/' + reading.id, item.id), last ? '继续学习' : '开始学习', last ? 'primary' : '')}</div>
+          </div></article>`;
+      }).join('')}</div>`;
   }
 
   function stats(tasks) {
@@ -201,8 +272,8 @@
   function renderSidebar(activeChapter) {
     sidebar.innerHTML = `
       <div class="sidebar-course">
-        <strong>${escapeHtml(course.title.zh)}</strong>
-        <span>${escapeHtml(course.volume.zh)}</span>
+        <strong>${escapeHtml(course.name)}</strong>
+        <span>${escapeHtml(course.english)} · ${escapeHtml(course.volume.zh)}</span>
       </div>
       <nav aria-label="章节目录">
         <h2>章节</h2>
@@ -231,12 +302,12 @@
     const percent = Math.round(100 * progress.completed / progress.total) || 0;
     const primary = next
       ? buttonLink(taskUrl(next), state.lastTopicId ? '继续学习' : '开始学习', 'primary')
-      : buttonLink('#/outline', '查看课程目录', 'primary');
+      : buttonLink(courseUrl('outline'), '查看课程目录', 'primary');
     const taskHint = next ? `<p class="next-hint">${state.lastTopicId ? '接下来学' : '第一项任务'} <strong>${next.title.zh}</strong></p>` : '';
     return `
       <section class="dashboard-hero">
         <div class="hero-copy">
-          <p class="eyebrow">${escapeHtml(course.volume.zh)} <span aria-hidden="true">·</span> 第 ${chapter.number} 章</p>
+          <p class="eyebrow">${escapeHtml(course.name)} <span aria-hidden="true">·</span> 第 ${chapter.number} 章</p>
           <h1>${bilingualTitle(chapter.title)}</h1>
           <div class="hero-actions">
             ${primary}
@@ -251,7 +322,7 @@
       </section>
       <div class="dashboard-bar">
         <h2>第 ${chapter.number} 章 · 学习任务</h2>
-        <a class="review-link" href="#/review"><span>待复习</span> <strong>${progress.review}</strong></a>
+        <a class="review-link" href="${courseUrl('review')}"><span>待复习</span> <strong>${progress.review}</strong></a>
       </div>
       <div class="section-grid">
         ${chapter.sections.map((section) => {
@@ -271,7 +342,7 @@
     const title = bilingualTitle(entry.title);
     return `<div class="outline-entry" id="outline-${entry.number}" tabindex="-1">
       <span class="outline-number">${entry.number}${entry.starred ? '*' : ''}</span>
-      <span><a href="${href}">${title}</a></span>
+      <span><a href="${href}">${title}</a>${entry.printed ? ` <small class="printed-page">p. ${entry.printed.page}</small>` : ''}</span>
     </div>`;
   }
 
@@ -281,17 +352,36 @@
     </li>`;
   }
 
-  function outline(activeChapter) {
+  function textbookReference(entry) {
+    if (!entry?.printed) return '';
+    return `<p class="textbook-reference">教材 §${entry.number} · <span lang="en">${escapeHtml(entry.printed.originalEn)}</span> · 第 ${entry.printed.page} 页</p>`;
+  }
+
+  function practicePanel(chapter, target) {
+    const regular = course.practice?.[chapter.number];
+    if (!regular?.length) return '';
+    const extra = course.supplements?.[chapter.number] ?? [];
+    const showExtra = target === 'supplement' || extra.includes(target);
+    return `<details class="chapter-practice" data-exercises="${chapter.number}" data-sheet="${showExtra ? 'supplement' : 'exercises'}">
+      <summary>章节练习<span class="exercise-count">${regular.length + extra.length} 道</span></summary>
+      <nav class="exam-switcher" aria-label="选择本章试卷">
+        <a href="${chapterUrl(chapter)}/exercises"${showExtra ? '' : ' aria-current="page"'}>章节训练卷 · ${regular.length} 题</a>
+        ${extra.length ? `<a href="${chapterUrl(chapter)}/supplement"${showExtra ? ' aria-current="page"' : ''}>补充训练卷 · ${extra.length} 题</a>` : ''}
+      </nav><div class="exercise-body"><p class="lecture-loading" role="status">正在加载本章习题…</p></div>
+    </details>`;
+  }
+
+  function outline(activeChapter, target) {
     return `
       <header class="page-heading outline-heading">
         <div>
-          <p class="eyebrow">${escapeHtml(course.title.zh)} <span aria-hidden="true">/</span> ${escapeHtml(course.volume.zh)}</p>
+          <p class="eyebrow">${escapeHtml(course.name)} <span aria-hidden="true">/</span> ${escapeHtml(course.volume.zh)}</p>
           <h1>课程目录</h1>
           <p class="outline-counts">${course.chapters.length} 章 <span aria-hidden="true">/</span> ${sections.size} 节 <span aria-hidden="true">/</span> ${course.tasks.length} 个知识点</p>
         </div>
         <div class="course-search" role="search" aria-label="课程搜索">
-          <label for="course-search">搜索课程内容</label>
-          <input id="course-search" type="search" placeholder="单侧极限、Riemann、3.5.2" autocomplete="off">
+          <label for="course-search">在${escapeHtml(course.name)}中搜索</label>
+          <input id="course-search" type="search" placeholder="${escapeHtml(course.exampleSearch)}" autocomplete="off">
         </div>
       </header>
       <section id="course-search-results" aria-label="搜索结果" hidden>
@@ -308,12 +398,11 @@
               <span class="chapter-size">${chapter.sections.length} 节 · ${taskCount} 个知识点</span>
             </summary>
             <div class="outline-body">
+              ${textbookReference(chapter)}
+              ${chapter.introduction ? `<div class="chapter-introduction">${chapter.introduction}</div>` : ''}
               ${resourceList('本章学习资源', course.resources[chapter.number])}
               <ol>${chapter.sections.map(outlineSection).join('')}</ol>
-              <details class="chapter-practice" data-exercises="${chapter.number}">
-                <summary>章节练习<span class="exercise-count">${course.practice[chapter.number].length} 道</span></summary>
-                <div class="exercise-body"><p class="lecture-loading" role="status">正在加载本章习题…</p></div>
-              </details>
+              ${practicePanel(chapter, activeChapter === chapter.number ? target : undefined)}
             </div>
           </details>`;
         }).join('')}
@@ -349,6 +438,7 @@
           ${subsection ? `<span aria-hidden="true">/</span> <a href="${sectionUrl(section)}">${section.number} ${section.title.zh}</a>` : ''}
         </p>
         <h1>${entry.number} ${bilingualTitle(entry.title)}</h1>
+        ${textbookReference(entry)}
         <p>已学完 ${progress.completed} / ${progress.total} 项</p>
       </header>
       <div class="list-toolbar"><h2>学习任务</h2>
@@ -367,7 +457,7 @@
     const tasks = course.tasks.filter((task) => recordFor(task).needsReview);
     return `<header class="page-heading">
       <h1>待复习</h1>
-      <p>共 ${tasks.length} 项</p>
+      <p>${escapeHtml(course.name)} · 共 ${tasks.length} 项</p>
     </header>
     ${taskRows(tasks, '在知识点页勾选「待复习」，就能在这里找到它。', 'review')}`;
   }
@@ -379,14 +469,13 @@
   }
 
   function loadChapter(number, folder = 'lectures') {
-    const key = folder + '/' + number;
+    const key = course.id + '/' + folder + '/' + number;
     if (!chapterLoads.has(key)) {
       const request = new Promise((resolve, reject) => {
         const script = document.createElement('script');
-        script.src = './' + key + '.js';
+        script.src = './courses/' + key + '.js';
         script.addEventListener('load', () => {
-          const collection = folder === 'lectures' ? globalThis.calculusLectures : globalThis.calculusPractice;
-          const lectures = collection?.[number];
+          const lectures = globalThis.notebookChunks?.[key];
           if (lectures) resolve(lectures);
           else reject(new Error('Missing chapter content'));
         }, { once: true });
@@ -421,7 +510,8 @@
       for (const spec of lecture.components) {
         const figure = container.querySelector('[data-component="' + spec.id + '"]');
         try {
-          globalThis.notebookComponents?.mount(figure, spec);
+          if (spec.kind) globalThis.linearAlgebraVisuals.render(figure, spec);
+          else globalThis.notebookComponents.mount(figure, spec);
         } catch (error) {
           console.warn('Using the static version of ' + spec.id, error);
         }
@@ -446,7 +536,7 @@
   }
 
   function recordStatus() {
-    return storageAvailable ? '已保存在此浏览器' : '暂未保存，请导出备份';
+    return unsavedCourses.has(course.id) ? '暂未保存，请导出备份' : '已保存在此浏览器';
   }
 
   function topicPage(task) {
@@ -458,10 +548,12 @@
     return `
       <header class="page-heading lesson-heading">
         <p class="breadcrumb">
+          <a href="${courseUrl()}">${escapeHtml(course.name)}</a> <span aria-hidden="true">/</span>
           <a href="${chapterUrl(chapter)}">第 ${chapter.number} 章</a> <span aria-hidden="true">/</span>
           <a href="${sectionUrl(section)}">${section.number} ${section.title.zh}</a>
         </p>
         <h1>${bilingualTitle(task.title)}</h1>
+        ${textbookReference(entriesByNumber.get(task.outlineNumber))}
       </header>
       <div class="lesson-layout">
         <article class="lesson-content" aria-label="知识点内容">
@@ -483,26 +575,56 @@
       </div>`;
   }
 
-  function render({ moveFocus = false, rememberVisit = true } = {}) {
+  function setCourse(item) {
+    if (course !== item) {
+      if (backupDialog.open) backupDialog.close();
+      pendingBackup = undefined;
+      backupFile.value = '';
+      restoreStatus.textContent = '';
+      restoreButton.disabled = true;
+    }
+    course = item;
+    picker.value = item?.id ?? '';
+    sidebar.hidden = !item;
+    document.querySelector('.primary-nav').hidden = !item;
+    document.querySelector('#open-backup').hidden = !item;
+    document.body.classList.toggle('at-overview', !item);
+    document.body.dataset.course = item?.id ?? '';
+    if (!item) return;
+    ({ tasksById, sections, tasksBySection, entriesByNumber } = courseIndex(item));
     syncState();
-    const [path, query] = location.hash.slice(1).split('?');
-    const [page, id, entryId] = path.split('/').filter(Boolean);
+    document.querySelector('[data-nav="study"]').href = courseUrl();
+    document.querySelector('[data-nav="outline"]').href = courseUrl('outline');
+    document.querySelector('[data-nav="review"]').href = courseUrl('review');
+    document.querySelector('#backup-title').textContent = item.name + ' · 数据备份';
+  }
+
+  function render({ moveFocus = false, rememberVisit = true } = {}) {
+    const { courseId, page, id, entryId, query } = route();
+    setCourse(courses.get(courseId));
+    selectedTasks = undefined;
+    if (!course) {
+      main.innerHTML = courseId ? '<h1>未找到课程</h1><p><a href="#/">返回课程总览</a></p>' : courseOverview();
+      document.title = '数学学习站 · 课程总览';
+      if (moveFocus) { main.focus({ preventScroll: true }); window.scrollTo(0, 0); }
+      return;
+    }
+    const firstChapter = course.chapters[0];
     // Older saved links now open the exercises at their place in the outline.
     if (page === 'practice' || page === 'question') {
       const chapter = page === 'question'
-        ? Object.keys(course.practice).find((number) => course.practice[number].includes(id))
+        ? Object.keys(course.practice ?? {}).find((number) => course.practice[number].includes(id) || course.supplements?.[number]?.includes(id))
         : new URLSearchParams(query).get('chapter');
-      const knownChapter = Object.hasOwn(course.practice, chapter);
+      const knownChapter = Object.hasOwn(course.practice ?? {}, chapter);
       location.replace(knownChapter
-        ? '#/outline/' + chapter + '/' + (page === 'question' ? id : 'exercises')
-        : '#/outline');
+        ? courseUrl('outline/' + chapter + '/' + (page === 'question' ? id : 'exercises'))
+        : courseUrl('outline'));
       return;
     }
     let html;
     let activeNav = 'study';
     let activeChapter = firstChapter.number;
     let selectedTask;
-    selectedTasks = undefined;
 
     if (page === 'topic' && tasksById.has(id)) {
       activeNav = 'outline';
@@ -521,7 +643,7 @@
     } else if (page === 'outline') {
       activeNav = 'outline';
       activeChapter = course.chapters.find((chapter) => chapter.number === id)?.number;
-      html = outline(activeChapter);
+      html = outline(activeChapter, entryId);
     } else if (page === 'review') {
       activeNav = 'review';
       activeChapter = undefined;
@@ -534,7 +656,7 @@
       html = dashboard(chapter, next);
     } else {
       html = `<header class="page-heading"><h1>未找到页面</h1><p>可以从课程目录查找章节或学习任务。</p>
-        ${buttonLink('#/outline', '课程目录', 'primary')}</header>`;
+        ${buttonLink(courseUrl('outline'), '课程目录', 'primary')}</header>`;
     }
 
     for (const link of document.querySelectorAll('[data-nav]')) {
@@ -542,6 +664,7 @@
       else link.removeAttribute('aria-current');
     }
     main.innerHTML = html;
+    document.title = (selectedTask ? titleText(selectedTask.title.zh) + ' · ' : '') + course.name + ' · 数学学习站';
     const savedList = history.state?.courseList;
     if (savedList?.hash === location.hash && typeof savedList.value === 'string') {
       if (page === 'outline' && savedList.value) {
@@ -558,7 +681,9 @@
       populateLecture(main.querySelector('[data-lecture-id]'));
     }
     renderSidebar(activeChapter);
-    if (page === 'outline' && activeChapter && (entryId === 'exercises' || course.practice[activeChapter].includes(entryId))) {
+    if (page === 'outline' && activeChapter && course.practice?.[activeChapter] &&
+        (entryId === 'exercises' || entryId === 'supplement' ||
+        course.practice[activeChapter].includes(entryId) || course.supplements?.[activeChapter]?.includes(entryId))) {
       const panel = main.querySelector('[data-exercises="' + activeChapter + '"]');
       panel.open = true;
       const summary = panel.querySelector('summary');
@@ -585,8 +710,8 @@
   }
 
   function currentTask() {
-    const [, , id] = location.hash.split('/');
-    return tasksById.get(id);
+    const { courseId, page, id } = route();
+    return page === 'topic' && courseId === course?.id ? tasksById.get(id) : undefined;
   }
 
   function filterSectionTasks(value) {
@@ -695,7 +820,7 @@
     const url = URL.createObjectURL(file);
     const download = document.createElement('a');
     download.href = url;
-    download.download = 'calculus.study-backup.json';
+    download.download = course.id + '.study-backup.json';
     download.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
@@ -705,10 +830,11 @@
     pendingBackup = undefined;
     restoreButton.disabled = true;
     restoreStatus.textContent = '';
-    if (!file) return;
+    if (!file || !course) return;
+    const courseId = course.id;
     try {
-      const backup = validateState(JSON.parse(await file.text()));
-      if (backupFile.files[0] !== file) return;
+      const backup = validateState(JSON.parse(await file.text()), courseId);
+      if (course?.id !== courseId || backupFile.files[0] !== file) return;
       pendingBackup = backup;
       restoreButton.disabled = false;
       const count = Object.keys(backup.records).length;
@@ -721,16 +847,34 @@
 
   document.querySelector('#restore-form').addEventListener('submit', (event) => {
     event.preventDefault();
-    if (!pendingBackup) return;
+    if (!pendingBackup || course?.id !== pendingBackup.courseId) return;
     state = pendingBackup;
     saveState();
     render({ rememberVisit: false });
     pendingBackup = undefined;
     backupFile.value = '';
     restoreButton.disabled = true;
-    restoreStatus.textContent = storageAvailable ? '已恢复学习记录。' : '已在此页面恢复记录，浏览器暂时无法保存。';
+    restoreStatus.textContent = unsavedCourses.has(course.id) ? '已在此页面恢复记录，浏览器暂时无法保存。' : '已恢复学习记录。';
   });
 
+  for (const item of courses.values()) {
+    picker.add(new Option(item.name === item.subject ? item.name : item.subject + ' · ' + item.name, item.id));
+  }
+  picker.addEventListener('change', () => { location.hash = picker.value ? courseUrl('', picker.value) : '#/'; });
+  window.addEventListener('storage', (event) => {
+    if (event.key !== null && ![...courses.keys()].some((id) => storageKey(id) === event.key)) return;
+    if (!course) { render(); return; }
+    if (event.key !== null && event.key !== storageKey(course.id)) return;
+    const task = currentTask();
+    if (!task) { render({ rememberVisit: false }); return; }
+    syncState();
+    const record = recordFor(task);
+    main.querySelector('#task-completed').checked = record.completed;
+    main.querySelector('#task-review').checked = record.needsReview;
+    const notes = main.querySelector('#personal-notes');
+    if (document.activeElement !== notes) notes.value = record.notes;
+    showSavedStatus(task);
+  });
   window.addEventListener('hashchange', () => render({ moveFocus: true }));
   render();
 })();

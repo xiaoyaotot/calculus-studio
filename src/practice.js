@@ -6,7 +6,8 @@ async function populateExercises(panel, loadChapter) {
   panel.dataset.loaded = 'pending';
   body.setAttribute('aria-busy', 'true');
   try {
-    const html = await loadChapter(panel.dataset.exercises, 'practice');
+    const key = panel.dataset.exercises + (panel.dataset.sheet === 'supplement' ? '-extra' : '');
+    const html = await loadChapter(key, 'practice');
     if (!panel.isConnected) return;
     body.innerHTML = html;
     panel.dataset.loaded = 'ready';

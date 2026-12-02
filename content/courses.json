@@ -1,0 +1,22 @@
+[
+  {
+    "id": "calculus",
+    "name": "微积之间",
+    "subject": "微积分",
+    "english": "Calculus",
+    "summary": "从极限、连续与导数，到积分及其应用，研究变化率和累积量。",
+    "exampleSearch": "单侧极限、Riemann、3.5.2",
+    "cover": "course-calculus.png",
+    "practice": true
+  },
+  {
+    "id": "linear-algebra",
+    "name": "线性代数",
+    "subject": "线性代数",
+    "english": "Linear Algebra",
+    "summary": "从消元和矩阵运算，到向量空间、线性映射、特征值与二次型。",
+    "exampleSearch": "高斯消元、Gaussian elimination、1.3.2",
+    "cover": "course-linear-algebra.png",
+    "printedOutline": true
+  }
+]

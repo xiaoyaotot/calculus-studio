@@ -1,0 +1,361 @@
+(() => {
+  'use strict';
+
+  const escape = (value) => String(value).replace(/[&<>"']/gu, (char) =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+  const number = (n) => String(Number(n.toFixed(4))).replace('-', '−');
+  const tuple = (values) => '(' + values.map(number).join(', ') + ')';
+  const add = (a, b) => a.map((v, i) => v + b[i]);
+  const times = (a, k) => a.map((v) => v * k);
+  const dot = (a, b) => a.reduce((sum, v, i) => sum + v * b[i], 0);
+  const bil = (zh, en) => `<span lang="zh-CN">${escape(zh)}</span><span class="la-en" lang="en">${escape(en)}</span>`;
+  const expression = (plain) => `<span class="la-expression">${escape(plain)}</span>`;
+  const tile = (drawing, label) => `<div class="la-tile">${drawing}<div class="la-tile-label">${label}</div></div>`;
+  const scroll = (content) => `<div class="la-table-wrap">${content}</div>`;
+  const note = (markup) => `<div class="la-visual-note">${markup}</div>`;
+
+  function matrix(data, { cellClass = () => '', cutCol = -1, cutRow = -1, label = '' } = {}) {
+    const rows = data.map((row, i) => `<tr>${row.map((v, j) => {
+      const classes = [cellClass(i, j), j === cutCol ? 'la-cut-col' : '', i === cutRow ? 'la-cut-row' : ''];
+      return `<td class="${classes.join(' ')}">${escape(number(v))}</td>`;
+    }).join('')}</tr>`).join('');
+    return `<span class="la-brackets"><table aria-label="${escape(label)}"><tbody>${rows}</tbody></table></span>`;
+  }
+
+  function table(headers, rows) {
+    return scroll(`<table class="la-grid-table"><thead><tr>${headers.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((row) =>
+      `<tr>${row.map((v, i) => i ? `<td>${v}</td>` : `<th scope="row">${v}</th>`).join('')}</tr>`).join('')}</tbody></table>`);
+  }
+
+  // Every drawing uses a single uniform scale along both axes, including the ellipse and right angles.
+  function plot(bounds, { grid = true, axes = ['x', 'y'], compact = false } = {}) {
+    const [xmin, xmax, ymin, ymax] = bounds;
+    const [width, height] = compact ? [190, 138] : [300, 220];
+    const scale = Math.min((width - 36) / (xmax - xmin), (height - 34) / (ymax - ymin));
+    const px = (x) => width / 2 + (x - (xmin + xmax) / 2) * scale;
+    const py = (y) => height / 2 - (y - (ymin + ymax) / 2) * scale;
+    const xy = ([x, y]) => `${px(x).toFixed(2)},${py(y).toFixed(2)}`;
+    const shapes = [], labels = [];
+    const line = (a, b, style = 'curve') => shapes.push(`<line x1="${px(a[0])}" y1="${py(a[1])}" x2="${px(b[0])}" y2="${py(b[1])}" class="la-${style}"/>`);
+    const path = (points, style = 'curve') => shapes.push(`<polyline points="${points.map(xy).join(' ')}" class="la-${style}"/>`);
+    const region = (points) => shapes.push(`<polygon points="${points.map(xy).join(' ')}" class="la-region"/>`);
+    const mark = (p, style = 'point') => shapes.push(`<circle cx="${px(p[0])}" cy="${py(p[1])}" r="3.8" class="la-${style}"/>`);
+    const text = (p, t, dx = 0, dy = -8, anchor = 'middle') => labels.push(`<text x="${px(p[0]) + dx}" y="${py(p[1]) + dy}" text-anchor="${anchor}">${escape(t)}</text>`);
+    const arrow = (a, b, style = 'curve') => {
+      line(a, b, style);
+      const angle = Math.atan2(py(b[1]) - py(a[1]), px(b[0]) - px(a[0]));
+      const head = (offset) => [px(b[0]) - 7 * Math.cos(angle + offset), py(b[1]) - 7 * Math.sin(angle + offset)].join(',');
+      shapes.push(`<polyline points="${head(-0.46)} ${xy(b)} ${head(0.46)}" class="la-${style}"/>`);
+    };
+    if (grid) {
+      for (let i = Math.ceil(xmin); i <= xmax; i++) line([i, ymin], [i, ymax], 'grid');
+      for (let j = Math.ceil(ymin); j <= ymax; j++) line([xmin, j], [xmax, j], 'grid');
+    }
+    if (axes) {
+      line([xmin, 0], [xmax, 0], 'axis');
+      line([0, ymin], [0, ymax], 'axis');
+      text([xmax, 0], axes[0], 5, 4, 'start');
+      text([0, ymax], axes[1], 0, -5);
+    }
+    const svg = () => `<svg class="la-plot" viewBox="0 0 ${width} ${height}" aria-hidden="true" focusable="false">${shapes.join('')}${labels.join('')}</svg>`;
+    return { line, path, region, arrow, mark, text, svg };
+  }
+
+  function borderedFigure(container, spec, title, content, interactive = false) {
+    const figure = document.createElement('figure');
+    figure.className = 'la-visual';
+    figure.dataset.visualId = spec.id;
+    figure.dataset.visualMode = interactive ? 'interactive' : 'static';
+    const description = spec.a11y || spec.staticText;
+    figure.innerHTML = `<figcaption>${bil(...title)}</figcaption>${content}`;
+    if (description) {
+      const summary = document.createElement('p');
+      summary.className = 'la-sr';
+      summary.innerHTML = bil(description.zh, description.en);
+      figure.append(summary);
+    }
+    container.replaceChildren(figure);
+    return figure;
+  }
+
+  function constraintOverlay(d) {
+    const g = plot([-0.3, 3.55, -0.6, 3.6]);
+    const [first, second, third] = d.equations;
+    for (const [eq, style] of [[first, 'curve'], [second, 'warm']]) {
+      const [a, b, c] = eq;
+      const y = (x) => (c - a * x) / b;
+      const endpoints = [[0, y(0)], [3.4, y(3.4)]];
+      if (endpoints[0][1] < -0.6) endpoints[0] = [(c + b * 0.6) / a, -0.6];
+      g.line(...endpoints, style);
+    }
+    for (const [i, rhs] of d.thirdRhs.entries()) {
+      const x = rhs / third[0];
+      g.line([x, -0.6], [x, 3.6], i ? 'dotted' : 'dashed');
+      g.text([x, 3.35], `2x = ${rhs}`, i ? 4 : -4, 0, i ? 'start' : 'end');
+    }
+    g.text([0.2, 2.8], 'x + y = 3', 2, -9, 'start');
+    g.text([3.35, 2.35], 'x − y = 1', 0, -8, 'end');
+    g.mark(d.candidate); g.text(d.candidate, tuple(d.candidate), -8, -9, 'end');
+    return g.svg();
+  }
+
+  function blockProduct(d) {
+    const cut = d.innerCuts[0];
+    const a = matrix(d.A, { cutCol: cut, cellClass: (i) => i === 1 ? 'la-active-cell' : '', label: 'A' });
+    const b = matrix(d.B, { cutRow: cut, cellClass: (i, j) => j === 0 ? 'la-active-cell' : '', label: 'B' });
+    const c = matrix(d.output, { cellClass: (i, j) => i === 1 && j === 0 ? 'la-result-cell' : '', label: 'AB' });
+    const terms = d.A[1].map((v, i) => v * d.B[i][0]);
+    const left = terms.slice(0, cut).reduce((sum, x) => sum + x, 0);
+    const right = terms.slice(cut).reduce((sum, x) => sum + x, 0);
+    return `<div class="la-math-line">${a}<span>×</span>${b}<span>=</span>${c}</div>` + note(expression(`(AB)₂₁ = ${left} + ${right} = ${d.output[1][0]}`));
+  }
+
+  function parallelograms(d) {
+    const origin = [0, 0];
+    const possibilities = d.secondEndpoints.map((v, i) => {
+      const g = plot([-0.5, 6.4, -0.55, 4.45], { compact: true, grid: false });
+      g.region([origin, d.u, add(d.u, v), v]);
+      g.arrow(origin, d.u); g.arrow(origin, v, 'warm');
+      return tile(g.svg(), `v = ${tuple(v)}<br>det[u　v] = ${number(d.determinants[i])}`);
+    });
+    return `<div class="la-tiles">${possibilities.join('')}</div>` + note(expression(`u = ${tuple(d.u)}　·　det[v　u] = −det[u　v]`));
+  }
+
+  function cofactor(d) {
+    const [row, col] = d.initialEntry.map((n) => n - d.indexBase);
+    const full = matrix(d.matrix, { label: 'A', cellClass: (i, j) => i === row && j === col ? 'la-result-cell' : i === row || j === col ? 'la-removed-cell' : '' });
+    const minorMatrix = d.matrix.filter((_, i) => i !== row).map((r) => r.filter((_, j) => j !== col));
+    return `<div class="la-math-line">${full}<span>→</span>${matrix(minorMatrix, { label: 'Minor submatrix / 余子阵' })}</div>` +
+      note(expression(`M₂₃ = ${number(d.minor)}　·　C₂₃ = ${number(d.cofactor)}　·　a₂₃ C₂₃ = ${number(d.term)}`));
+  }
+
+  const oblique = ([x, y, z]) => [x - 0.48 * y, 0.22 * x + 0.38 * y + 0.92 * z];
+
+  function span(d) {
+    const [u, v] = d.generators, [a, b] = d.initial;
+    const p = add(times(u, a), times(v, b));
+    const at = (i, j) => oblique(add(times(u, i), times(v, j)));
+    const g = plot([-2.1, 3.55, -0.5, 8.25], { axes: false, grid: false });
+    g.region([at(0, 0), at(3, 0), at(3, 3), at(0, 3)]);
+    for (let i = 0; i <= 3; i++) {
+      g.line(at(i, 0), at(i, 3), 'faint');
+      g.line(at(0, i), at(3, i), 'faint');
+    }
+    const ground = oblique([p[0], p[1], 0]);
+    g.line(ground, at(a, b), 'dashed'); g.mark(ground, 'hollow');
+    g.arrow(at(0, 0), at(a, 0)); g.arrow(at(a, 0), at(a, b), 'warm'); g.mark(at(a, b));
+    g.text(at(a, b), tuple(p), 7, -6, 'start'); g.text(ground, tuple([p[0], p[1], 0]), -4, 15);
+    return g.svg() + note(expression(`${a} ${tuple(u)} + ${b} ${tuple(v)} = ${tuple(p)}　·　z = x + y`));
+  }
+
+  function basis(d) {
+    const [u, v] = d.basisColumns, [a, b] = d.basisCoordinates;
+    const g = plot([-0.5, 3.55, -1.2, 2.55]);
+    g.line([-0.4, -0.4], [2.45, 2.45], 'dashed');
+    g.line([-0.4, 0.4], [1.15, -1.15], 'dashed');
+    g.arrow([0, 0], times(u, a)); g.arrow(times(u, a), d.standardPoint, 'warm');
+    g.mark(d.standardPoint); g.text(d.standardPoint, 'P', 9, -3, 'start');
+    g.text(u, 'b₁', -9, -6); g.text(v, 'b₂', 10, 1);
+    return g.svg() + note(expression(`P = ${tuple(d.standardPoint)} = ${a}b₁ + ${b === 1 ? '' : b}b₂`));
+  }
+
+  function projection(d) {
+    const g = plot([-0.45, 2.7, -0.55, 2.3]);
+    g.line([-0.4, -0.4], [2.2, 2.2], 'dashed');
+    g.arrow([0, 0], d.point, 'faint'); g.arrow([0, 0], d.foot); g.arrow(d.foot, d.point, 'warm');
+    const [x, y] = d.foot;
+    g.path([[x - 0.15, y - 0.15], [x, y - 0.3], [x + 0.15, y - 0.15]], 'axis');
+    g.mark(d.foot); g.text(d.foot, `F ${tuple(d.foot)}`, -6, -10, 'end'); g.text(d.point, `P ${tuple(d.point)}`, 0, 16);
+    const coefficients = d.directionScale.map((k) => k === 1 || k === -1 ? number(k) : `1/${k}`);
+    return g.svg() + table([bil('方向倍数', 'Scale'), ...d.directionScale.map((v) => expression(number(v)))], [[bil('投影系数', 'Coefficient'), ...coefficients.map(expression)]]);
+  }
+
+  function linePair(d) {
+    const common = [-1.45, 1.45, -0.7, 1.5];
+    const top = plot(common, { compact: true, axes: ['x', 'y'], grid: false });
+    top.line([-1.35, 0], [1.35, 0]); top.line([0, -0.65], [0, 1.3], 'warm');
+    const sides = d.heights.map((h) => {
+      const g = plot(common, { compact: true, axes: ['x', 'z'], grid: false });
+      g.line([-1.35, 0], [1.35, 0]); g.mark([0, h], 'point-warm'); g.text([0, h], `h = ${h}`, 8, -6, 'start');
+      return tile(g.svg(), h ? bil('异面', 'Skew lines') : bil('相交', 'Intersecting lines'));
+    });
+    return `<div class="la-tiles">${tile(top.svg(), bil('共同的俯视图', 'Shared top view'))}${sides.join('')}</div>`;
+  }
+
+  function distancePlane(d) {
+    const [a, b] = [[1.35, -1.35, 0], [0, 1.15, -1.15]];
+    const corners = [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([i, j]) => oblique(add(d.foot, add(times(a, i), times(b, j)))));
+    const g = plot([-4, 2, -1, 4.9], { axes: false, grid: false });
+    g.region(corners);
+    const f = oblique(d.foot), p = oblique(d.point);
+    g.arrow(f, p, 'warm'); g.mark(f); g.mark(p, 'point-warm'); g.text(f, `F ${tuple(d.foot)}`, -6, 16); g.text(p, `P ${tuple(d.point)}`, 0, -10);
+    const residual = add(d.point, times(d.foot, -1));
+    return g.svg() + note(expression(`F · n = ${number(dot(d.foot, d.normal))}　·　P − F = ${tuple(residual)} = 2n　·　‖P − F‖² = ${d.distanceSquared}`));
+  }
+
+  function fibres(d) {
+    return table(['t', bil('输入', 'Input'), bil('输出', 'Output')], d.parameters.map((t) => {
+      const point = add(d.particular, times(d.kernelDirection, t));
+      return [number(t), expression(tuple(point)), expression(tuple(d.matrix.map((row) => dot(row, point))))];
+    }));
+  }
+
+  function derivativeColumns(d) {
+    const third = (i, j) => j === 2 ? 'la-active-cell' : '';
+    const tupleText = (basis) => '(' + basis.join(', ') + ')';
+    const orderedMatrix = (basis, rows) => `<div class="la-labelled-matrix">${expression(tupleText(basis))}${matrix(rows, { cellClass: third, label: 'D ' + tupleText(basis) })}</div>`;
+    return `<div class="la-math-line">${orderedMatrix(d.codomain, d.matrix)}<span>⇄</span>${orderedMatrix([...d.codomain].reverse(), [...d.matrix].reverse())}</div>` + note(expression(`D(${d.domain[2]}) = 2t`));
+  }
+
+  function gramSchmidt(d) {
+    const s = Math.sqrt(dot(d.projected, d.projected)), r = Math.sqrt(dot(d.residual, d.residual));
+    const g = plot([-0.2, 1.6, -0.25, 1.55], { axes: false, grid: false });
+    g.line([-0.16, 0], [1.55, 0], 'dashed'); g.arrow([0, 0], [s, r], 'faint');
+    g.arrow([0, 0], [s, 0]); g.arrow([s, 0], [s, r], 'warm');
+    g.path([[s - 0.12, 0], [s - 0.12, 0.12], [s, 0.12]], 'axis');
+    g.text([0, 0], 'O', -5, 15); g.text([s / 2, 0], 'proj', 0, 18); g.text([s, r / 2], 'r', 12, 3); g.text([s, r], 'v₂', 0, -9);
+    return g.svg() + note(expression(`r = (½, −½, 1)　·　r · v₁ = ${number(dot(d.residual, d.inputs[0]))}　·　q₂ = ${tuple(d.unitNumerator)}/√${d.unitDenominatorSquared}`));
+  }
+
+  function eigenpairs(d) {
+    return `<div class="la-tiles">${d.inputs.map((v, i) => {
+      const image = d.outputs[i], det = v[0] * image[1] - v[1] * image[0];
+      const g = plot([-0.45, 3.35, -0.45, 3.45], { compact: true });
+      g.arrow([0, 0], image, 'warm'); g.arrow([0, 0], v); g.mark(v, 'hollow');
+      return tile(g.svg(), `${expression(tuple(v) + ' → ' + tuple(image))}<br>det[v　Av] = ${number(det)}`);
+    }).join('')}</div>`;
+  }
+
+  function eigenvectorOrder(d) {
+    const [first, second] = d.orders;
+    const cases = [[first, first], [first, second], [second, second]];
+    return table([bil('向量列', 'Columns of P'), bil('对角元', 'Diagonal of D'), bil('逐列相等', 'Equality')], cases.map(([p, order]) => {
+      const targets = p.map((index) => d.matrix.map((row) => dot(row, d.columns[index])));
+      const results = p.map((index, j) => times(d.columns[index], d.values[order[j]]));
+      const same = targets.every((col, j) => col.every((v, i) => v === results[j][i]));
+      return [p.map((i) => ['v₁', 'v₂'][i]).join(', '), expression(tuple(order.map((i) => d.values[i]))), same ? 'AP = PD' : 'AP ≠ PD'];
+    }));
+  }
+
+  function ellipse(d, center) {
+    const axes = d.axes.map((axis) => times(axis, 1 / Math.sqrt(dot(axis, axis))));
+    const lengths = d.eigenvalues.map((lambda) => Math.sqrt(d.level / lambda));
+    const extent = 2.62, [cx, cy] = center;
+    const g = plot([cx - extent, cx + extent, cy - extent, cy + extent]);
+    const endpoint = (i, length) => add(center, times(axes[i], length));
+    const points = Array.from({ length: 129 }, (_, i) => {
+      const theta = 2 * Math.PI * i / 128;
+      return add(endpoint(0, lengths[0] * Math.cos(theta)), times(axes[1], lengths[1] * Math.sin(theta)));
+    });
+    g.region(points);
+    for (const i of [0, 1]) {
+      g.line(endpoint(i, -2.72), endpoint(i, 2.72), 'dashed');
+      const end = endpoint(i, lengths[i]);
+      g.arrow(center, end, i ? 'warm' : 'curve');
+      g.text(end, i ? '√5' : '1', i ? -4 : 7, -8);
+    }
+    g.mark(center); g.text(center, 'C', -3, 17);
+    const params = `<div class="la-ellipse-facts"><div>${bil('中心', 'Center')}${expression('C = ' + tuple(center))}</div><div>${bil('短半轴', 'Semiminor axis')}${expression('ℓ = 1　u ∥ ' + tuple(d.axes[0]))}</div><div>${bil('长半轴', 'Semimajor axis')}${expression('ℓ = √5　v ∥ ' + tuple(d.axes[1]))}</div></div>`;
+    return `<div class="la-ellipse">${g.svg()}${params}</div>` + `<div class="la-math-line la-equation"><span>A =</span>${matrix(d.matrix, { label: 'A' })}${expression('5s² + t² = 5')}</div>`;
+  }
+
+  function conicTypes(d) {
+    const chinese = ['抛物线', '两条平行线', '二重直线'];
+    return `<div class="la-tiles">${d.presets.map((eq, i) => {
+      const g = plot([-2.55, 2.55, -1.85, 2], { compact: true, grid: false });
+      if (i === 0) g.path(Array.from({ length: 51 }, (_, k) => { const x = -2.55 + k * 5.1 / 50; return [x, x * x / 4]; }));
+      if (i === 1) for (const x of [-2, 2]) g.line([x, -1.85], [x, 2]);
+      if (i === 2) g.line([-2, 2], [1.85, -1.85]);
+      return tile(g.svg(), `${expression(eq)}<br>${bil(chinese[i], d.loci[i])}`);
+    }).join('')}</div>` + note(expression('B² − 4AC = 0'));
+  }
+
+  function slices(d) {
+    const k = d.initial.k;
+    const possibilities = d.heights.filter((h) => h >= 0).map((h) => {
+      const r2 = k + h * h, g = plot([-2.1, 2.1, -2, 2], { compact: true, grid: false });
+      let description;
+      if (r2 < 0) { g.text([0.7, 0.8], '∅', 0, 0); description = bil('无实截线', 'Empty trace'); }
+      else if (r2 === 0) { g.mark([0, 0]); description = bil('一个点', 'One point'); }
+      else {
+        g.path(Array.from({ length: 81 }, (_, i) => [Math.cos(i * Math.PI / 40) * Math.sqrt(r2), Math.sin(i * Math.PI / 40) * Math.sqrt(r2)]));
+        description = expression(`r = √${r2}`);
+      }
+      return tile(g.svg(), `${expression(`z = ${h}　·　r² = ${number(r2)}`)}<br>${description}`);
+    });
+    return `<div class="la-tiles">${possibilities.join('')}</div>` + note(expression(`x² + y² = k + h²　·　k = ${number(k)}`));
+  }
+
+  const staticViews = {
+    'translated-principal-axes': [['平移后的中心与主轴', 'Center and principal axes after translation'], d => ellipse(d, d.center)],
+    'constraint-overlay': [['三条直线的公共点', 'A common point of three lines'], constraintOverlay],
+    'block-product-inspector': [['分块乘积', 'Block multiplication'], blockProduct],
+    'oriented-parallelogram': [['平行四边形的有向面积', 'Signed areas'], parallelograms],
+    'cofactor-grid': [['沿第二行展开', 'Cofactor expansion along row 2'], cofactor],
+    'span-parameters': [['平面上的线性组合', 'A linear combination in the plane'], span],
+    'basis-coordinates': [['同一点，两组坐标', 'One point in two bases'], basis],
+    'projection-foot': [['垂足和残差', 'Projection and residual'], projection],
+    'line-position': [['从两个方向看直线', 'Two views of the lines'], linePair],
+    'distance-to-plane': [['点到平面的垂线', 'The perpendicular to a plane'], distancePlane],
+    'map-fibres': [['同一输出的原像', 'Preimages of one output'], fibres],
+    'basis-image-columns': [['导数映射的矩阵', 'Matrix of the derivative map'], derivativeColumns],
+    'projection-steps': [['正交分解', 'Orthogonal decomposition'], gramSchmidt],
+    'eigendirections': [['向量与它的像', 'Vectors and their images'], eigenpairs],
+    'eigenvector-order': [['特征向量与特征值的顺序', 'Matching eigenvectors with eigenvalues'], eigenvectorOrder],
+    'principal-axis-ellipse': [['椭圆的主轴', 'Principal axes of an ellipse'], (d) => ellipse(d, [0, 0])],
+    'conic-degeneracy': [['相同判别式下的三种曲线', 'Three conics with the same discriminant'], conicTypes],
+    'quadric-slices': [['不同高度的水平截面', 'Horizontal cross sections'], slices],
+  };
+
+  const subscript = (n) => String(n).replace(/\d/gu, (c) => '₀₁₂₃₄₅₆₇₈₉'[Number(c)]);
+
+  function readOperation(step) {
+    const swap = /^swap\((\d+),(\d+)\)$/u.exec(step);
+    if (swap) {
+      const rows = [Number(swap[1]), Number(swap[2])];
+      return { rows, formula: `R${subscript(rows[0])} ↔ R${subscript(rows[1])}` };
+    }
+    const change = /^R(\d+)\s*=\s*R\d+\s*([+-])\s*(\d+)?\s*R(\d+)$/u.exec(step);
+    if (!change) return { rows: [], formula: step };
+    const [target, source] = [Number(change[1]), Number(change[4])];
+    return { rows: [target, source], formula: `R${subscript(target)} ← R${subscript(target)} ${change[2] === '-' ? '−' : '+'} ${change[3] || ''}R${subscript(source)}` };
+  }
+
+  function gaussian(container, spec) {
+    const d = spec.data, states = [d.initial, ...d.states], operations = d.steps.map(readOperation);
+    const figure = borderedFigure(container, spec, ['行变换', 'Elementary row operations'],
+      '<div class="la-stage" aria-live="polite" aria-atomic="true"></div><div class="la-controls">' +
+      `<button type="button" data-la-action="back">${bil('上一步', 'Back')}</button><button type="button" data-la-action="next">${bil('下一步', 'Next')}</button><button type="button" data-la-action="reset">${bil('复位', 'Reset')}</button></div>`, true);
+    const stage = figure.querySelector('.la-stage');
+    const buttons = Object.fromEntries([...figure.querySelectorAll('button')].map((button) => [button.dataset.laAction, button]));
+    let step = 0;
+    const paint = () => {
+      const upcoming = operations[step], completed = operations[step - 1];
+      const header = '<th scope="col"><span class="la-sr">Row / 行</span></th>' + d.columnNames.map((x) => `<th scope="col">${escape(x)}</th>`).join('');
+      const rows = states[step].map((row, i) => {
+        const rowName = 'R' + subscript(i + 1);
+        return `<tr class="${upcoming?.rows.includes(i + 1) ? 'la-next-row' : ''}"><th scope="row">${rowName}</th>${row.map((v, j) => `<td class="${step > 0 && v !== states[step - 1][i][j] ? 'la-updated-cell' : ''}">${number(v)}</td>`).join('')}</tr>`;
+      }).join('');
+      const status = step === 0 ? bil('初始增广矩阵', 'Initial augmented matrix') : bil('已执行', 'Applied') + expression(completed.formula);
+      const next = upcoming ? bil('下一次行变换', 'Next row operation') + expression(upcoming.formula) : bil('回代得解', 'Back substitution') + expression(`(x, y, z) = ${tuple(d.solution)}`);
+      stage.innerHTML = `<div class="la-step-heading"><span>${status}</span><span class="la-step-count">${step} / ${operations.length}</span></div>` +
+        `<div class="la-operation-matrix"><table aria-label="增广矩阵 / Augmented matrix"><thead><tr>${header}</tr></thead><tbody>${rows}</tbody></table></div><div class="la-next">${next}</div>`;
+      buttons.back.disabled = buttons.reset.disabled = step === 0;
+      buttons.next.disabled = step === states.length - 1;
+      figure.dataset.laStep = String(step);
+    };
+    buttons.back.addEventListener('click', () => { step = Math.max(step - 1, 0); paint(); });
+    buttons.next.addEventListener('click', () => { step = Math.min(step + 1, states.length - 1); paint(); });
+    buttons.reset.addEventListener('click', () => { step = 0; paint(); });
+    paint();
+    return figure;
+  }
+
+  function render(container, spec) {
+    if (spec.kind === 'row-operation-player') return gaussian(container, spec);
+    const definition = staticViews[spec.kind];
+    if (definition) return borderedFigure(container, spec, definition[0], definition[1](spec.data));
+  }
+
+  globalThis.linearAlgebraVisuals = { render };
+})();

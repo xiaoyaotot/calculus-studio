@@ -1,0 +1,165 @@
+[
+  {
+    "paper": 1,
+    "number": "一（1）",
+    "page": 1,
+    "kind": "填空题",
+    "topics": [
+      "function-composition",
+      "function-piecewise"
+    ],
+    "title": "二次复合一个只取两个值的函数",
+    "prompt": "设 $f(x)=1$（$|x|\\le1$），$f(x)=0$（$|x|>1$）。对任意实数 $x$，有 $f(f(x))=$ $\\underline{\\qquad}$。",
+    "promptEn": "Let $f(x)=1$ for $|x|\\le1$ and $f(x)=0$ otherwise. For every real $x$, $f(f(x))=$ $\\underline{\\qquad}$.",
+    "answer": "$1$。内层函数只取 $0$ 或 $1$，而 $f(0)=f(1)=1$。",
+    "answerEn": "$1$. The inner value is either $0$ or $1$, and both inputs give $f(0)=f(1)=1$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 16,
+    "number": "一（5）",
+    "page": 39,
+    "kind": "填空题",
+    "topics": [
+      "limit-infinitesimal-order",
+      "limit-equivalent-substitution"
+    ],
+    "title": "嵌套根式中逐层比较主项",
+    "prompt": "当 $x\\to0^+$ 时，$\\sqrt{x+\\sqrt{x+\\sqrt[3]{x}}}$ 是关于 $x$ 的 $\\underline{\\qquad}$ 阶无穷小。",
+    "promptEn": "As $x\\to0^+$, the order of $\\sqrt{x+\\sqrt{x+\\sqrt[3]{x}}}$ relative to $x$ is $\\underline{\\qquad}$.",
+    "answer": "$\\tfrac1{12}$。先有 $x+x^{1/3}\\sim x^{1/3}$，故内层平方根等价于 $x^{1/6}$。再用 $x=o(x^{1/6})$，最外层根式便等价于 $x^{1/12}$。",
+    "answerEn": "$\\tfrac1{12}$. Since $x+x^{1/3}\\sim x^{1/3}$, the inner square root is asymptotic to $x^{1/6}$. Adding $x=o(x^{1/6})$ does not change this leading term, so the outer square root is asymptotic to $x^{1/12}$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 16,
+    "number": "一（6）",
+    "page": 39,
+    "kind": "填空题",
+    "topics": [
+      "continuity-composition",
+      "limit-sine-ratio",
+      "limit-exponential-e"
+    ],
+    "title": "由内层极限确定函数取值",
+    "prompt": "已知 $f$ 处处连续且 $f(2)=5$，则 $\\displaystyle\\lim_{x\\to0}\\frac{\\tan(3x)}x\\,f\\!\\left(\\frac{e^{2x}-1}{x}\\right)=$ $\\underline{\\qquad}$。",
+    "promptEn": "Suppose $f$ is continuous and $f(2)=5$. Then $\\displaystyle\\lim_{x\\to0}\\frac{\\tan(3x)}x\\,f\\!\\left(\\frac{e^{2x}-1}{x}\\right)=$ $\\underline{\\qquad}$.",
+    "answer": "$15$。第一个因子趋于 $3$。函数的自变量 $(e^{2x}-1)/x$ 趋于 $2$，连续性使第二个因子趋于 $f(2)=5$。",
+    "answerEn": "$15$. The first factor tends to $3$. The argument $(e^{2x}-1)/x$ tends to $2$, so continuity makes the second factor tend to $f(2)=5$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 12,
+    "number": "一（3）",
+    "page": 29,
+    "kind": "计算题",
+    "topics": [
+      "sequence-limit-arithmetic",
+      "limit-equivalent-substitution"
+    ],
+    "title": "从参数幂的差中提取增量",
+    "prompt": "给定 $0<\\alpha<1$，求 $\\displaystyle\\lim_{n\\to\\infty}\\bigl[(n+n^\\alpha)^{1-\\alpha}-n^{1-\\alpha}\\bigr]$。",
+    "promptEn": "For $0<\\alpha<1$, evaluate $\\displaystyle\\lim_{n\\to\\infty}\\bigl[(n+n^\\alpha)^{1-\\alpha}-n^{1-\\alpha}\\bigr]$.",
+    "answer": "令 $u=n^{\\alpha-1}\\to0^+$，则 $n^{1-\\alpha}=1/u$。原式化为 $[(1+u)^{1-\\alpha}-1]/u$，由 $(1+u)^r-1\\sim ru$ 得极限 $1-\\alpha$。",
+    "answerEn": "Set $u=n^{\\alpha-1}\\to0^+$. Since $n^{1-\\alpha}=1/u$, the expression becomes $[(1+u)^{1-\\alpha}-1]/u$, whose limit is $1-\\alpha$ by the standard power limit.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 12,
+    "number": "一（6）",
+    "page": 29,
+    "kind": "计算题",
+    "topics": [
+      "sequence-squeeze",
+      "sequence-limit-order"
+    ],
+    "title": "把不同的分母夹在同一对界之间",
+    "prompt": "求 $\\displaystyle\\lim_{n\\to\\infty}\\sum_{k=1}^{n}\\frac{2^k}{2^n+k}$。",
+    "promptEn": "Find $\\displaystyle\\lim_{n\\to\\infty}\\sum_{k=1}^{n}\\frac{2^k}{2^n+k}$.",
+    "answer": "由 $2^n\\le 2^n+k\\le 2^n+n$ 及 $\\sum_{k=1}^n2^k=2^{n+1}-2$，原和不小于 $(2^{n+1}-2)/(2^n+n)$，不大于 $(2^{n+1}-2)/2^n$。两界都趋于 $2$。",
+    "answerEn": "Using $2^n\\le 2^n+k\\le 2^n+n$ and $\\sum_{k=1}^n2^k=2^{n+1}-2$, bound the sum between $(2^{n+1}-2)/(2^n+n)$ and $(2^{n+1}-2)/2^n$. Both bounds tend to $2$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 16,
+    "number": "一（3）",
+    "page": 39,
+    "kind": "计算题",
+    "topics": [
+      "limit-infinite-arithmetic",
+      "function-boundedness"
+    ],
+    "title": "无界对数与有界振荡量",
+    "prompt": "求 $\\displaystyle\\lim_{x\\to0^+}\\frac{\\ln x+\\cos(1/x)}{\\ln x+\\sin(1/x)}$。",
+    "promptEn": "Evaluate $\\displaystyle\\lim_{x\\to0^+}\\frac{\\ln x+\\cos(1/x)}{\\ln x+\\sin(1/x)}$.",
+    "answer": "分子、分母同时除以 $\\ln x$。由于 $\\ln x\\to-\\infty$，两个有界三角函数分别除以 $\\ln x$ 都趋于 $0$，所以极限为 $1$。",
+    "answerEn": "Divide numerator and denominator by $\\ln x$. Each bounded trigonometric term divided by $\\ln x\\to-\\infty$ tends to $0$, leaving the limit $1$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 3,
+    "number": "一（2）",
+    "page": 6,
+    "kind": "计算题",
+    "topics": [
+      "limit-exponential-e",
+      "limit-sine-ratio"
+    ],
+    "title": "正切底数趋于一的幂极限",
+    "prompt": "求 $\\displaystyle\\lim_{x\\to+\\infty}\\left[\\tan\\!\\left(\\frac{\\pi}{4}+\\frac1x\\right)\\right]^x$。",
+    "promptEn": "Find $\\displaystyle\\lim_{x\\to+\\infty}\\left[\\tan\\!\\left(\\frac{\\pi}{4}+\\frac1x\\right)\\right]^x$.",
+    "answer": "令 $u=1/x$。由正切加法公式，$\\tan(\\pi/4+u)-1=2\\tan u/(1-\\tan u)\\sim 2u$。底数在极限附近为正，取对数后有 $\\ln(\\tan(\\pi/4+u))/u\\to2$，故原极限为 $e^2$。",
+    "answerEn": "Put $u=1/x$. The addition formula gives $\\tan(\\pi/4+u)-1=2\\tan u/(1-\\tan u)\\sim2u$. The base is positive near the limit and $\\ln(\\tan(\\pi/4+u))/u\\to2$. Exponentiating gives $e^2$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 2,
+    "number": "一（5）",
+    "page": 3,
+    "kind": "计算题",
+    "topics": [
+      "limit-exponential-e",
+      "limit-equivalent-substitution"
+    ],
+    "title": "从幂极限反求二阶比值",
+    "prompt": "若 $\\displaystyle\\lim_{x\\to0}\\left(1+\\frac{f(2x)}x\\right)^{1/x}=e$，求 $\\displaystyle\\lim_{x\\to0}\\frac{f(x)}{x^2}$。",
+    "promptEn": "Given $\\displaystyle\\lim_{x\\to0}\\left(1+\\frac{f(2x)}x\\right)^{1/x}=e$, find $\\displaystyle\\lim_{x\\to0}\\frac{f(x)}{x^2}$.",
+    "answer": "设 $L(x)=\\ln(1+f(2x)/x)$。取对数得 $L(x)/x\\to1$，特别地 $L(x)\\to0$。于是 $f(2x)/x=e^{L(x)}-1\\sim L(x)\\sim x$，再把 $2x$ 改记为 $t$，得到 $f(t)/t^2\\to1/4$。",
+    "answerEn": "Set $L(x)=\\ln(1+f(2x)/x)$. Taking logarithms yields $L(x)/x\\to1$, so $L(x)\\to0$. Thus $f(2x)/x=e^{L(x)}-1\\sim L(x)\\sim x$. Substituting $t=2x$ gives $f(t)/t^2\\to1/4$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 2,
+    "number": "一（3）",
+    "page": 3,
+    "kind": "综合解答题",
+    "topics": [
+      "sequence-subsequence",
+      "sequence-monotone-convergence",
+      "sequence-limit-arithmetic"
+    ],
+    "title": "逐一判断四个数列的收敛性",
+    "prompt": "判断下列四个数列中有几个收敛，并分别说明理由：$a_n=(2^n+(-2)^n)^{1/n}$，$b_n=\\sum_{k=1}^n(1+2^k)^{-1}$，$c_n=(1+1/n)^{n^2}$，$d_n=(n+2^n)/3^n$。",
+    "promptEn": "How many of the following four sequences converge? Justify each classification: $a_n=(2^n+(-2)^n)^{1/n}$, $b_n=\\sum_{k=1}^n(1+2^k)^{-1}$, $c_n=(1+1/n)^{n^2}$, and $d_n=(n+2^n)/3^n$.",
+    "answer": "共 $2$ 个。$a_n$ 在奇数项取 $0$，偶数项趋于 $2$，故不收敛。$b_n$ 递增且小于 $\\sum_{k=1}^n2^{-k}<1$，故收敛。因 $(1+1/n)^n\\to e>2$，$c_n$ 最终大于 $2^n$，发散至正无穷。$d_n=n/3^n+(2/3)^n\\to0$，故收敛。",
+    "answerEn": "Two converge. The odd terms of $a_n$ are zero and its even terms tend to $2$. The positive partial sums $b_n$ increase and are bounded by $\\sum_{k=1}^n2^{-k}<1$. Since $(1+1/n)^n\\to e>2$, eventually $c_n>2^n$. Finally $d_n=n/3^n+(2/3)^n\\to0$. Thus exactly $b_n$ and $d_n$ converge.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 6,
+    "number": "三（1）",
+    "page": 14,
+    "kind": "综合解答题",
+    "topics": [
+      "continuity-discontinuity-types",
+      "limit-one-sided",
+      "continuity-on-interval"
+    ],
+    "title": "同时检查拼接点和正切的极点",
+    "prompt": "设 $f(x)=\\tan x/x$（$x>0$），$f(x)=x/(\\sqrt{1-x}-1)$（$x<0$）。讨论其连续性，指出全部间断点及类型。",
+    "promptEn": "Let $f(x)=\\tan x/x$ for $x>0$ and $f(x)=x/(\\sqrt{1-x}-1)$ for $x<0$. Describe its continuity and classify all discontinuities.",
+    "answer": "左支有理化后为 $-(\\sqrt{1-x}+1)$，故 $f(0^-)=-2$，而 $f(0^+)=1$，原点为跳跃间断点。正半轴上 $x=\\pi/2+k\\pi$（$k=0,1,2,\\ldots$）处左右无界，是无穷间断点。除此以外各点均连续。",
+    "answerEn": "Rationalization gives $-(\\sqrt{1-x}+1)$ on the negative half-line. The one-sided limits at zero are $-2$ and $1$, so zero is a jump. At $x=\\pi/2+k\\pi$ for $k=0,1,2,\\ldots$, the positive branch has vertical asymptotes and hence infinite discontinuities. The function is continuous everywhere else.",
+    "solutionOrigin": "本站编写"
+  }
+]

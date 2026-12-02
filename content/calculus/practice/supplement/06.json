@@ -1,0 +1,164 @@
+[
+  {
+    "paper": 23,
+    "number": "一（10）",
+    "page": 56,
+    "kind": "填空题",
+    "topics": [
+      "ode-separation",
+      "ode-order-and-solution"
+    ],
+    "title": "分离变量得到反正切积分",
+    "prompt": "微分方程 $dy-2x(1+y^2)\\,dx=0$ 的通解为 $\\underline{\\qquad}$。",
+    "promptEn": "The general solution of $dy-2x(1+y^2)\\,dx=0$ is $\\underline{\\qquad}$.",
+    "answer": "因 $1+y^2>0$，可写为 $dy/(1+y^2)=2x\\,dx$。积分并取正切，得 $y=\\tan(x^2+C)$，解在正切有定义的各个区间上成立。",
+    "answerEn": "Since $1+y^2>0$, integrate $dy/(1+y^2)=2x\\,dx$. Thus $y=\\tan(x^2+C)$ on intervals where this expression is defined.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 30,
+    "number": "一（10）",
+    "page": 76,
+    "kind": "填空题",
+    "topics": [
+      "ode-missing-independent-variable",
+      "ode-other-linearizing-substitutions"
+    ],
+    "title": "识别对数导数的导数",
+    "prompt": "若 $yy''-(y')^2=0$，且 $y(0)=y'(0)=1$，则满足初值的解为 $y=\\underline{\\qquad}$。",
+    "promptEn": "If $yy''-(y')^2=0$ with $y(0)=y'(0)=1$, the solution is $y=\\underline{\\qquad}$.",
+    "answer": "在初始点附近 $y\\ne0$，于是 $(y'/y)'=[yy''-(y')^2]/y^2=0$。由初值得 $y'/y=1$，再用 $y(0)=1$ 得 $y=e^x$。它在整个实轴上满足原方程。",
+    "answerEn": "Near the initial point $y\\ne0$, so $(y'/y)'=0$. The initial data give $y'/y=1$ and then $y=e^x$. This solution satisfies the equation on all of $\\mathbb R$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 35,
+    "number": "一（10）",
+    "page": 90,
+    "kind": "填空题",
+    "topics": [
+      "ode-separation",
+      "ode-order-and-solution"
+    ],
+    "title": "以正切变量求特解",
+    "prompt": "设 $x\\cos^2 y\\,dx+(1+x^2)\\,dy=0$ 且 $y(0)=\\pi/4$，则 $y=\\underline{\\qquad}$。",
+    "promptEn": "For $x\\cos^2 y\\,dx+(1+x^2)\\,dy=0$ with $y(0)=\\pi/4$, find $y=\\underline{\\qquad}$.",
+    "answer": "将方程写成 $\\sec^2 y\\,dy=-x\\,dx/(1+x^2)$，积分得 $\\tan y=C-\\tfrac12\\ln(1+x^2)$。初值给出 $C=1$ 且选定主值分支，故 $y=\\arctan(1-\\tfrac12\\ln(1+x^2))$。",
+    "answerEn": "Rewrite as $\\sec^2 y\\,dy=-x\\,dx/(1+x^2)$. Integration gives $\\tan y=C-\\tfrac12\\ln(1+x^2)$. The initial value fixes $C=1$ and the principal branch, so $y=\\arctan(1-\\tfrac12\\ln(1+x^2))$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 27,
+    "number": "一（10）",
+    "page": 67,
+    "kind": "计算题",
+    "topics": [
+      "ode-integrating-factor",
+      "ode-separation"
+    ],
+    "title": "从积分因子读出通解",
+    "prompt": "在不含 $0$ 的区间上，求 $y'=y(1+2x^2)/x$ 的通解。",
+    "promptEn": "Solve $y'=y(1+2x^2)/x$ on an interval that excludes $0$.",
+    "answer": "写成 $y'-(1/x+2x)y=0$。用积分因子 $e^{-x^2}/x$ 后，左端化为 $(y e^{-x^2}/x)'$。所以 $y=Cxe^{x^2}$，其中 $C=0$ 也给出零解。",
+    "answerEn": "Write $y'-(1/x+2x)y=0$ and use the integrating factor $e^{-x^2}/x$. Then $(y e^{-x^2}/x)'=0$, giving $y=Cxe^{x^2}$, including the zero solution.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 32,
+    "number": "一（10）",
+    "page": 82,
+    "kind": "计算题",
+    "topics": [
+      "ode-affine-substitutions",
+      "ode-separation"
+    ],
+    "title": "含仿射组合的方程",
+    "prompt": "求微分方程 $y'=(x+y+1)^2$ 的通解。",
+    "promptEn": "Find the general solution of $y'=(x+y+1)^2$.",
+    "answer": "置 $u=x+y+1$，则 $u'=1+u^2$。分离变量得 $\\arctan u=x+C$，于是 $y=\\tan(x+C)-x-1$，定义在相邻正切极点之间。",
+    "answerEn": "With $u=x+y+1$ we have $u'=1+u^2$. Separation gives $\\arctan u=x+C$, so $y=\\tan(x+C)-x-1$ on intervals between consecutive poles.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 37,
+    "number": "五",
+    "page": 94,
+    "kind": "计算题",
+    "topics": [
+      "ode-multiple-root-bases",
+      "ode-particular-plus-homogeneous"
+    ],
+    "title": "消去二重特征根对应的指数因子",
+    "prompt": "求 $y''-2y'+y=e^x\\sin x$ 的通解。",
+    "promptEn": "Find the general solution of $y''-2y'+y=e^x\\sin x$.",
+    "answer": "置 $y=e^xu$，则 $y''-2y'+y=e^xu''$，故 $u''=\\sin x$。两次积分得到 $u=C_1+C_2x-\\sin x$，所以 $y=e^x(C_1+C_2x-\\sin x)$。",
+    "answerEn": "Put $y=e^xu$. Then $y''-2y'+y=e^xu''$, hence $u''=\\sin x$. Integrating twice yields $y=e^x(C_1+C_2x-\\sin x)$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 34,
+    "number": "六",
+    "page": 88,
+    "kind": "计算题",
+    "topics": [
+      "ode-undetermined-coefficients",
+      "ode-linear-superposition"
+    ],
+    "title": "区分共振指数项和三角项",
+    "prompt": "求 $y''-3y'+2y=\\sin x+e^x$ 的通解。",
+    "promptEn": "Solve $y''-3y'+2y=\\sin x+e^x$.",
+    "answer": "特征根为 $1,2$。对 $\\sin x$，试取 $A\\sin x+B\\cos x$，比较系数得 $A+3B=1,\\ B-3A=0$，故 $A=1/10,\\ B=3/10$。对 $e^x$ 须试取 $Kxe^x$，代入得 $-Ke^x=e^x$。于是 $y=C_1e^x+C_2e^{2x}-xe^x+(\\sin x+3\\cos x)/10$。",
+    "answerEn": "The characteristic roots are $1,2$. A trigonometric trial $A\\sin x+B\\cos x$ gives $A+3B=1,\\ B-3A=0$, so $A=1/10,\\ B=3/10$. For the resonant term use $Kxe^x$; substitution gives $-K=1$. Therefore $y=C_1e^x+C_2e^{2x}-xe^x+(\\sin x+3\\cos x)/10$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 25,
+    "number": "三",
+    "page": 62,
+    "kind": "计算题",
+    "topics": [
+      "ode-characteristic-roots",
+      "ode-undetermined-coefficients"
+    ],
+    "title": "为两种驱动分别求特解",
+    "prompt": "求方程 $y''+2y'+2y=x(e^x+1)$ 的通解。",
+    "promptEn": "Find the general solution of $y''+2y'+2y=x(e^x+1)$.",
+    "answer": "齐次特征根为 $-1\\pm i$。对 $xe^x$ 置 $y=e^xu$，有 $u''+4u'+5u=x$，以一次多项式试解得 $u=x/5-4/25$。对 $x$ 可取特解 $x/2-1/2$。叠加可得 $y=e^{-x}(C_1\\cos x+C_2\\sin x)+e^x(x/5-4/25)+x/2-1/2$。",
+    "answerEn": "The homogeneous roots are $-1\\pm i$. For $xe^x$, put $y=e^xu$; then $u''+4u'+5u=x$ has the linear particular solution $u=x/5-4/25$. For $x$, a particular solution is $x/2-1/2$. Thus $y=e^{-x}(C_1\\cos x+C_2\\sin x)+e^x(x/5-4/25)+x/2-1/2$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 35,
+    "number": "七",
+    "page": 90,
+    "kind": "综合解答题",
+    "topics": [
+      "ode-curve-models",
+      "ode-other-linearizing-substitutions",
+      "ode-integrating-factor"
+    ],
+    "title": "用法线的横截距建立方程",
+    "prompt": "一条曲线经过 $(0,1)$。在曲线上每一点 $(x,y)$ 处，法线在 $x$ 轴上的截距等于 $y^2$。求过给定点的曲线方程。",
+    "promptEn": "A curve passes through $(0,1)$. At every point $(x,y)$, the $x$-intercept of the normal equals $y^2$. Find the branch through the given point.",
+    "answer": "法线的方向向量可取 $(y',-1)$，它与 $x$ 轴相交于 $(x+yy',0)$。故 $x+yy'=y^2$。令 $z=y^2$，得到 $z'-2z=-2x,\\ z(0)=1$；通解 $z=x+1/2+Ce^{2x}$，初值确定 $C=1/2$。取过 $(0,1)$ 的正根支，得到 $y=\\sqrt{x+(1+e^{2x})/2}$，在根号内为正且包含 $0$ 的区间上成立。",
+    "answerEn": "A normal direction is $(y',-1)$, so the intercept is $x+yy'$. Hence $x+yy'=y^2$. Put $z=y^2$; then $z'-2z=-2x$ and $z(0)=1$. The solution is $z=x+1/2+Ce^{2x}$ with $C=1/2$. Take the positive branch $y=\\sqrt{x+(1+e^{2x})/2}$ on the interval containing $0$ where the radicand is positive.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 40,
+    "number": "八",
+    "page": 102,
+    "kind": "综合解答题",
+    "topics": [
+      "ode-linear-models",
+      "ode-undetermined-coefficients",
+      "ftc-accumulation"
+    ],
+    "title": "从积分关系恢复方程和两个初值",
+    "prompt": "已知 $f(0)=1$，并且 $\\displaystyle f'(x)+f(x)-2\\int_0^x f(t)\\,dt=\\sin x$。求 $f(x)$。",
+    "promptEn": "Given $f(0)=1$ and $\\displaystyle f'(x)+f(x)-2\\int_0^x f(t)\\,dt=\\sin x$, determine $f(x)$.",
+    "answer": "取 $x=0$ 得 $f'(0)=-1$。微分得 $f''+f'-2f=\\cos x$，特征根为 $1,-2$；代入 $A\\cos x+B\\sin x$ 得 $A=-3/10,\\ B=1/10$。故 $f=C_1e^x+C_2e^{-2x}-(3/10)\\cos x+(1/10)\\sin x$，初值给出 $C_1=1/2,\\ C_2=4/5$。这个解代回原式时，两端之差导数恒为零且在 $0$ 为零，故满足原积分关系。",
+    "answerEn": "Set $x=0$ to get $f'(0)=-1$, then differentiate to obtain $f''+f'-2f=\\cos x$. The characteristic roots are $1,-2$ and a trigonometric trial gives $-(3/10)\\cos x+(1/10)\\sin x$. Applying both initial conditions yields $f=\\tfrac12 e^x+\\tfrac45e^{-2x}-\\tfrac3{10}\\cos x+\\tfrac1{10}\\sin x$. The residual in the original equation has derivative zero and vanishes at $0$, which verifies the integral relation.",
+    "solutionOrigin": "本站编写"
+  }
+]

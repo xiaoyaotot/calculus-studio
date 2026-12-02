@@ -613,6 +613,74 @@ progress::-moz-progress-bar { background: var(--progress); }
 .restore-form label { display: block; font-weight: 700; }
 .restore-form input { width: 100%; font-size: 0.95rem; }
 
+.header-tools { justify-self: end; display: flex; align-items: center; gap: 0.6rem; }
+#course-picker {
+  min-height: 2.55rem; max-width: 13rem; padding: 0.35rem 0.45rem;
+  border: 1px solid var(--border); border-radius: 0.55rem; background: var(--surface);
+  font-weight: 600; font-size: 0.92rem; cursor: pointer;
+}
+.at-overview .header-inner { grid-template-columns: 1fr auto; }
+.at-overview { background: #f7f7f2; }
+.at-overview .app-shell { display: block; max-width: 77rem; padding: clamp(2rem, 5vw, 4rem) 2rem 4rem; }
+.library-heading { margin-bottom: 1.5rem; }
+.library-heading h1 { font-size: clamp(2rem, 4.5vw, 3.45rem); font-weight: 650; letter-spacing: 0.02em; }
+.course-shelf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); }
+.shelf-card {
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--surface); border: 1px solid #cdd8ce; border-radius: 1rem;
+  box-shadow: 0 5px 18px #182a2010;
+}
+.card-cover { display: block; border-bottom: 1px solid #deded1; background: #efeee5; }
+.card-cover:focus-visible { outline-offset: -4px; }
+.card-cover img { display: block; width: 100%; height: auto; }
+.card-content { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: clamp(1rem, 2.6vw, 2rem); }
+.subject-line { color: #426953; font-family: var(--display-font); font-size: 1rem; letter-spacing: 0.025em; }
+.shelf-card[data-course-card="linear-algebra"] .subject-line { color: #415c72; }
+.card-content h2 { font-family: var(--display-font); font-size: clamp(1.8rem, 3vw, 2.55rem); margin: 0.2rem 0 0.65rem; }
+.card-content h2 a { text-decoration: none; color: var(--text); }
+.card-content h2 a:hover { text-decoration: underline; }
+.course-summary { color: #394b44; line-height: 1.7; }
+.catalog-size { color: var(--muted); font-size: 0.89rem; margin: 0.75rem 0 1.25rem; }
+.card-progress { width: 100%; margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border); }
+.card-progress > div { display: flex; justify-content: space-between; gap: 0.6rem; align-items: baseline; }
+.card-progress, .card-bookmark { color: var(--muted); font-size: 0.9rem; }
+.card-progress strong { color: var(--text); }
+.card-progress progress { appearance: none; display: block; width: 100%; height: 0.38rem; border: none; overflow: hidden; border-radius: 1rem; margin-top: 0.48rem; background: var(--accent-light); }
+.card-bookmark { margin-top: 0.75rem; }
+.card-bookmark a { color: var(--text); text-decoration-color: #aebdb5; }
+.card-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.25rem; }
+.printed-page { color: var(--muted); white-space: nowrap; font-weight: 400; font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+.textbook-reference { color: var(--muted); font-size: 0.91rem; overflow-wrap: anywhere; }
+.outline-body > .textbook-reference { margin-bottom: 0.8rem; }
+.chapter-introduction { margin: 0.75rem 0 1rem; }
+body[data-course="linear-algebra"] .dashboard-hero { background: linear-gradient(105deg, #203c42, #304f5e); }
+body[data-course="linear-algebra"] .dashboard-hero::before { background-image: url("./assets/course-linear-algebra.png"); opacity: 0.19; }
+.lesson-language-panels { grid-template-columns: minmax(0, 1fr); }
+.lesson-language-panel { width: 100%; }
+.katex-display { padding-block: 0.2em; }
+.katex-display > .katex { min-width: max-content; }
+
+@media (max-width: 46rem) {
+  .header-inner { grid-template-columns: 1fr auto; gap: 0.3rem 0.8rem; padding: 0.55rem 0.9rem; }
+  .header-tools { display: contents; }
+  #course-picker { grid-column: 2; grid-row: 1; justify-self: end; max-width: min(13rem, 47vw); }
+  .primary-nav { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+  .header-button { grid-column: 2; grid-row: 2; justify-self: end; }
+}
+@media (max-width: 42rem) {
+  .course-shelf { grid-template-columns: 1fr; }
+  .at-overview .app-shell { padding: 1.55rem 0.9rem 2rem; }
+  .library-heading { margin-bottom: 1rem; }
+  .card-content { padding: 1.1rem 1.15rem 1.25rem; }
+  .card-cover img { max-height: 11rem; object-fit: contain; }
+}
+
+@media (max-width: 23rem) {
+  .brand-copy > span:first-child { white-space: nowrap; font-size: 1.08rem; }
+  .brand-subtitle { font-size: 0.7rem; white-space: nowrap; }
+  #course-picker { max-width: 8rem; font-size: 0.85rem; }
+}
+
 @media (max-width: 75rem) {
   .app-shell { grid-template-columns: 14rem minmax(0, 1fr); padding-inline: 1.4rem; }
   .lesson-layout { grid-template-columns: minmax(0, 1fr); }

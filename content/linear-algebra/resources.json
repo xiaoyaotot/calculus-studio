@@ -1,0 +1,36 @@
+{
+  "1": [
+    {
+      "title": "The Chinese Roots of Linear Algebra",
+      "source": "Roger Hart · Johns Hopkins University Press",
+      "format": "研究专著",
+      "language": "English",
+      "note": "§1.1.1 方程术与算筹背景。",
+      "url": "https://www.press.jhu.edu/books/title/10232/chinese-roots-linear-algebra",
+      "topics": [
+        "la-fangcheng"
+      ]
+    },
+    {
+      "title": "A Memoir on the Theory of Matrices",
+      "source": "Arthur Cayley · Philosophical Transactions of the Royal Society of London (1858)",
+      "format": "原始论文",
+      "language": "English",
+      "note": "§1.1.1 从消元到矩阵代数。",
+      "url": "https://www.jstor.org/stable/108649",
+      "topics": [
+        "la-fangcheng"
+      ]
+    }
+  ],
+  "course": [
+    {
+      "title": "Linear Algebra · Video Lectures",
+      "source": "MIT OpenCourseWare · Gilbert Strang",
+      "format": "课程视频",
+      "language": "English",
+      "note": "可对照第 2 讲消元、第 17 讲正交化、第 22 讲对角化。",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/video_galleries/video-lectures/"
+    }
+  ]
+}
