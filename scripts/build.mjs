@@ -2,6 +2,7 @@ import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { micromark } from 'micromark';
 import { math, mathHtml } from 'micromark-extension-math';
 import '../src/components.js';
+import '../src/linear-visuals.js';
 import { buildPractice } from './practice.mjs';
 
 const contentRoot = new URL('../content/', import.meta.url);
@@ -94,8 +95,10 @@ function parseBlocks(source, id, componentIds) {
       }
       componentIds.add(spec.id);
       const supplemental = match[1] === 'illustration';
-      components.push({ ...spec, supplemental });
-      figures.push(`<div data-component="${spec.id}"${supplemental ? ' data-illustration' : ''}></div>`);
+      const component = { ...spec, supplemental };
+      components.push(component);
+      const reference = globalThis.linearAlgebraVisuals.staticFigure(component);
+      figures.push(`<div data-component="${spec.id}"${supplemental ? ' data-illustration' : ''}>${reference}</div>`);
     }
     let answer = '';
     if (kind === 'check') {

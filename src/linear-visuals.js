@@ -14,12 +14,22 @@
   const scroll = (content) => `<div class="la-table-wrap">${content}</div>`;
   const note = (markup) => `<div class="la-visual-note">${markup}</div>`;
 
-  function matrix(data, { cellClass = () => '', cutCol = -1, cutRow = -1, label = '' } = {}) {
+  function matrix(data, { cellClass = () => '', cutCol = -1, cutRow = -1, label = '', cellContent } = {}) {
     const rows = data.map((row, i) => `<tr>${row.map((v, j) => {
       const classes = [cellClass(i, j), j === cutCol ? 'la-cut-col' : '', i === cutRow ? 'la-cut-row' : ''];
-      return `<td class="${classes.join(' ')}">${escape(number(v))}</td>`;
+      return `<td class="${classes.join(' ')}">${cellContent ? cellContent(v, i, j) : escape(number(v))}</td>`;
     }).join('')}</tr>`).join('');
     return `<span class="la-brackets"><table aria-label="${escape(label)}"><tbody>${rows}</tbody></table></span>`;
+  }
+
+  function cellMatrix(key, values, selected, label, options = {}) {
+    return matrix(values, { ...options, label, cellContent(value, row, col) {
+      const index = row * values[0].length + col;
+      const active = index === selected;
+      const accessible = `第 ${row + 1} 行第 ${col + 1} 列 / Row ${row + 1}, column ${col + 1}: ${number(value)}`;
+      return `<button type="button" data-la-cell="${escape(key)}" data-index="${index}" aria-pressed="${active}"
+        tabindex="${active ? 0 : -1}" aria-label="${escape(accessible)}">${escape(number(value))}</button>`;
+    } });
   }
 
   function table(headers, rows) {
@@ -42,6 +52,7 @@
     const mark = (p, style = 'point') => shapes.push(`<circle cx="${px(p[0])}" cy="${py(p[1])}" r="3.8" class="la-${style}"/>`);
     const text = (p, t, dx = 0, dy = -8, anchor = 'middle') => labels.push(`<text x="${px(p[0]) + dx}" y="${py(p[1]) + dy}" text-anchor="${anchor}">${escape(t)}</text>`);
     const arrow = (a, b, style = 'curve') => {
+      if (Math.hypot(a[0] - b[0], a[1] - b[1]) < 1e-10) return;
       line(a, b, style);
       const angle = Math.atan2(py(b[1]) - py(a[1]), px(b[0]) - px(a[0]));
       const head = (offset) => [px(b[0]) - 7 * Math.cos(angle + offset), py(b[1]) - 7 * Math.sin(angle + offset)].join(',');
@@ -61,20 +72,12 @@
     return { line, path, region, arrow, mark, text, svg };
   }
 
-  function borderedFigure(container, spec, title, content, interactive = false) {
+  function interactiveFigure(spec, title, content) {
     const figure = document.createElement('figure');
     figure.className = 'la-visual';
     figure.dataset.visualId = spec.id;
-    figure.dataset.visualMode = interactive ? 'interactive' : 'static';
-    const description = spec.a11y || spec.staticText;
+    figure.dataset.visualMode = 'interactive';
     figure.innerHTML = `<figcaption>${bil(...title)}</figcaption>${content}`;
-    if (description) {
-      const summary = document.createElement('p');
-      summary.className = 'la-sr';
-      summary.innerHTML = bil(description.zh, description.en);
-      figure.append(summary);
-    }
-    container.replaceChildren(figure);
     return figure;
   }
 
@@ -267,7 +270,7 @@
       if (i === 1) for (const x of [-2, 2]) g.line([x, -1.85], [x, 2]);
       if (i === 2) g.line([-2, 2], [1.85, -1.85]);
       return tile(g.svg(), `${expression(eq)}<br>${bil(chinese[i], d.loci[i])}`);
-    }).join('')}</div>` + note(expression('B² − 4AC = 0'));
+    }).join('')}</div>` + note(expression('b² − 4ac = 0'));
   }
 
   function slices(d) {
@@ -321,11 +324,12 @@
     return { rows: [target, source], formula: `R${subscript(target)} ← R${subscript(target)} ${change[2] === '-' ? '−' : '+'} ${change[3] || ''}R${subscript(source)}` };
   }
 
-  function gaussian(container, spec) {
+  const gaussianTitle = ['行变换', 'Elementary row operations'];
+  function gaussian(spec) {
     const d = spec.data, states = [d.initial, ...d.states], operations = d.steps.map(readOperation);
-    const figure = borderedFigure(container, spec, ['行变换', 'Elementary row operations'],
+    const figure = interactiveFigure(spec, gaussianTitle,
       '<div class="la-stage" aria-live="polite" aria-atomic="true"></div><div class="la-controls">' +
-      `<button type="button" data-la-action="back">${bil('上一步', 'Back')}</button><button type="button" data-la-action="next">${bil('下一步', 'Next')}</button><button type="button" data-la-action="reset">${bil('复位', 'Reset')}</button></div>`, true);
+      `<button type="button" data-la-action="back">${bil('上一步', 'Back')}</button><button type="button" data-la-action="next">${bil('下一步', 'Next')}</button><button type="button" data-la-action="reset">${bil('复位', 'Reset')}</button></div>`);
     const stage = figure.querySelector('.la-stage');
     const buttons = Object.fromEntries([...figure.querySelectorAll('button')].map((button) => [button.dataset.laAction, button]));
     let step = 0;
@@ -351,11 +355,156 @@
     return figure;
   }
 
-  function render(container, spec) {
-    if (spec.kind === 'row-operation-player') return gaussian(container, spec);
-    const definition = staticViews[spec.kind];
-    if (definition) return borderedFigure(container, spec, definition[0], definition[1](spec.data));
+  const models = new Map();
+  function register(kind, model) {
+    if (models.has(kind)) throw new Error('Duplicate linear algebra visualization: ' + kind);
+    models.set(kind, model);
   }
 
-  globalThis.linearAlgebraVisuals = { render };
+  const choice = (key, label, options, initial = 0) => ({ type: 'choice', key, label, options, initial });
+  const stepper = (key, label, options, initial = 0) => ({ type: 'stepper', key, label, options, initial });
+  const range = (key, label, min, max, step, initial) => ({ type: 'range', key, label, min, max, step, initial });
+  const grid = (key, rows, cols, initial) => ({ type: 'grid', key, rows, cols, initial });
+  const optionText = (label) => Array.isArray(label) ? label.join(' / ') : String(label);
+
+  function controlMarkup(control) {
+    const { key, label, type, options } = control;
+    if (type === 'grid') return '';
+    const name = bil(...label);
+    if (type === 'stepper') {
+      return `<div class="la-step-control" role="group" aria-label="${escape(optionText(label))}">
+        <span>${name}</span><div class="la-controls">
+          <button type="button" data-la-step-key="${key}" data-delta="-1">${bil('上一步', 'Back')}</button>
+          <button type="button" data-la-step-key="${key}" data-delta="1">${bil('下一步', 'Next')}</button>
+        </div><span class="la-control-value" data-la-value="${key}"></span></div>`;
+    }
+    if (type === 'range') {
+      return `<label class="la-field"><span>${name} <span class="la-control-value" data-la-value="${key}" aria-hidden="true"></span></span>
+        <input type="range" data-la-setting="${key}" min="${control.min}" max="${control.max}" step="${control.step}"></label>`;
+    }
+    return `<label class="la-field"><span>${name}</span><select data-la-setting="${key}">
+      ${options.map((option, i) => `<option value="${i}">${escape(optionText(option))}</option>`).join('')}
+      </select></label>`;
+  }
+
+  function gridDestination(event, control, index) {
+    const row = Math.floor(index / control.cols), col = index % control.cols;
+    switch (event.key) {
+      case 'ArrowLeft': return row * control.cols + Math.max(0, col - 1);
+      case 'ArrowRight': return row * control.cols + Math.min(control.cols - 1, col + 1);
+      case 'ArrowUp': return Math.max(0, row - 1) * control.cols + col;
+      case 'ArrowDown': return Math.min(control.rows - 1, row + 1) * control.cols + col;
+      case 'Home': return event.ctrlKey ? 0 : row * control.cols;
+      case 'End': return (event.ctrlKey ? control.rows : row + 1) * control.cols - 1;
+      default: return undefined;
+    }
+  }
+
+  function explorer(spec, model) {
+    const controls = model.controls(spec.data);
+    const initial = Object.fromEntries(controls.map((c) => [c.key, c.initial]));
+    const state = { ...initial };
+    const figure = interactiveFigure(spec, model.title,
+      `<div class="la-fields">${controls.map(controlMarkup).join('')}</div>
+       <div class="la-scene"></div><div class="la-readout" role="status" aria-atomic="true"></div>
+       <div class="la-controls la-reset"><button type="button" data-la-action="reset">${bil('复位', 'Reset')}</button></div>`);
+    const scene = figure.querySelector('.la-scene'), readout = figure.querySelector('.la-readout');
+    const reset = figure.querySelector('[data-la-action="reset"]');
+    function paint() {
+      const view = model.draw(spec.data, state);
+      scene.innerHTML = view.html;
+      readout.innerHTML = view.status;
+      for (const control of controls) {
+        const { key, type, options } = control, value = state[key];
+        const input = figure.querySelector('[data-la-setting="' + key + '"]');
+        if (input) input.value = String(value);
+        const display = figure.querySelector('[data-la-value="' + key + '"]');
+        if (display) display.textContent = type === 'stepper'
+          ? `${value + 1} / ${options.length} · ${optionText(options[value])}` : number(value);
+        if (type === 'stepper') for (const button of figure.querySelectorAll('[data-la-step-key="' + key + '"]')) {
+          const next = value + Number(button.dataset.delta);
+          button.disabled = next < 0 || next >= options.length;
+        }
+      }
+      reset.disabled = controls.every(({ key, initial: start }) => state[key] === start);
+    }
+    function update(key, value) {
+      if (value === state[key]) return;
+      state[key] = value;
+      paint();
+    }
+    function selectCell(key, index) {
+      update(key, index);
+      scene.querySelector('[data-la-cell="' + key + '"][data-index="' + index + '"]').focus({ preventScroll: true });
+    }
+    const change = ({ target }) => {
+      if (target.hasAttribute('data-la-setting')) update(target.dataset.laSetting, Number(target.value));
+    };
+    figure.addEventListener('input', change);
+    figure.addEventListener('change', change);
+    figure.addEventListener('click', ({ target }) => {
+      const button = target.closest('button');
+      if (!button || button.disabled) return;
+      if (button === reset) {
+        Object.assign(state, initial);
+        paint();
+        figure.querySelector('select, input, [data-la-step-key]:enabled, [data-la-cell][tabindex="0"]')?.focus({ preventScroll: true });
+      } else if (button.hasAttribute('data-la-cell')) {
+        selectCell(button.dataset.laCell, Number(button.dataset.index));
+      } else if (button.hasAttribute('data-la-step-key')) {
+        const key = button.dataset.laStepKey;
+        update(key, state[key] + Number(button.dataset.delta));
+      }
+    });
+    figure.addEventListener('keydown', (event) => {
+      const key = event.target.dataset.laCell;
+      if (!key) return;
+      const control = controls.find((c) => c.key === key);
+      const index = gridDestination(event, control, Number(event.target.dataset.index));
+      if (index === undefined) return;
+      event.preventDefault();
+      selectCell(key, index);
+    });
+    paint();
+    return figure;
+  }
+
+  function gaussianReference(d) {
+    const tiles = [d.initial, ...d.states].map((state, i) => {
+      const label = i ? escape(readOperation(d.steps[i - 1]).formula) : bil('初始矩阵', 'Initial matrix');
+      return tile(matrix(state, { cutCol: state[0].length - 1, label: '增广矩阵 / Augmented matrix' }), label);
+    });
+    return '<div class="la-tiles">' + tiles.join('') + '</div>';
+  }
+
+  function staticFigure(spec) {
+    const [title, draw] = spec.kind === 'row-operation-player' ? [gaussianTitle, gaussianReference]
+      : (staticViews[spec.kind] ?? [['读图', 'Reading the figure'], () => '']);
+    const reading = spec.staticText;
+    return `<figure class="la-visual" data-visual-id="${escape(spec.id)}" data-visual-mode="static">
+      <figcaption>${bil(...title)}</figcaption><div data-la-reference>${draw(spec.data)}
+      <p class="${spec.supplemental ? 'la-sr' : 'la-reference-reading'}">${bil(reading.zh, reading.en)}</p></div></figure>`;
+  }
+
+  function render(container, spec) {
+    if (!container.firstElementChild) container.innerHTML = staticFigure(spec);
+    const current = container.firstElementChild;
+    if (current.dataset.visualMode === 'interactive' && current.dataset.visualId === spec.id) return current;
+    const model = models.get(spec.kind);
+    if (!model && spec.kind !== 'row-operation-player') return current;
+    const figure = model ? explorer(spec, model) : gaussian(spec);
+    const reference = container.querySelector('[data-la-reference]');
+    if (reference) {
+      const details = document.createElement('details');
+      details.className = 'la-reference';
+      details.innerHTML = '<summary>静态读图 / Static reference</summary>';
+      details.append(reference);
+      figure.append(details);
+    }
+    container.replaceChildren(figure);
+    return figure;
+  }
+
+  globalThis.linearAlgebraVisuals = { render, staticFigure, register, choice, range, grid, stepper,
+    cellMatrix, plot, matrix, table, bil, expression, note, tile, number, tuple, add, times, dot, oblique, subscript, escape };
 })();

@@ -6,6 +6,7 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "test": "node --test tests/linear-visuals.test.mjs",
     "preview": "node scripts/preview.mjs"
   },
   "dependencies": {
