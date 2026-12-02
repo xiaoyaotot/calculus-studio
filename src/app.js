@@ -130,9 +130,16 @@
     return `<span class="title-zh">${zh}</span> <span class="title-en" lang="en">${en}</span>`;
   }
 
+  const titleSymbols = { varepsilon: 'ε', delta: 'δ', Gamma: 'Γ', phi: 'φ', infty: '∞', to: '→', sin: 'sin' };
+
+  function plainTitleMath(value) {
+    return value.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/gu, '$1/$2')
+      .replace(/\\([A-Za-z]+)/gu, (command, name) => titleSymbols[name] ?? command)
+      .replace(/\^\{([^{}]+)\}/gu, '^($1)');
+  }
+
   function searchKey(value) {
-    return value.normalize('NFKD').toLowerCase().replace(/\p{M}+/gu, '')
-      .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/gu, '$1/$2').replaceAll('\\infty', '∞')
+    return plainTitleMath(value).normalize('NFKD').toLowerCase().replace(/\p{M}+/gu, '')
       .replace(/[\s$§'’‐‑–-]+/gu, '');
   }
 
@@ -140,7 +147,7 @@
     const template = document.createElement('template');
     template.innerHTML = markup;
     for (const formula of template.content.querySelectorAll('.katex')) {
-      formula.replaceWith(formula.querySelector('annotation')?.textContent ?? formula.textContent);
+      formula.replaceWith(plainTitleMath(formula.querySelector('annotation')?.textContent ?? formula.textContent));
     }
     return template.content.textContent;
   }
@@ -157,7 +164,7 @@
     const items = [];
     for (const task of course.tasks) {
       const entry = entriesByNumber.get(task.outlineNumber);
-      const aliases = [task.outlineNumber, titleText(entry.title.en), titleText(entry.title.zh)];
+      const aliases = [task.outlineNumber, titleText(entry.title.en), titleText(entry.title.zh), ...(task.aliases ?? [])];
       if (entry.printed) aliases.push(entry.printed.originalEn);
       items.push(searchItem(task.id, task.title, taskUrl(task), '知识点 · §' + task.outlineNumber, aliases));
     }
@@ -215,7 +222,7 @@
   }
 
   function courseOverview() {
-    return `<header class="library-heading"><h1>我的课程</h1></header>
+    return `<header class="library-heading"><h1>数学课程</h1><span lang="en">Mathematics Courses</span></header>
       <div class="course-shelf">${[...courses.values()].map((item) => {
         const saved = readState(item.id);
         const index = courseIndex(item);
@@ -234,7 +241,7 @@
             <div class="card-progress"><div><span>已学完 <strong>${done}</strong> / ${item.tasks.length}</span>
               ${toReview ? `<a href="${courseUrl('review', item.id)}">待复习 ${toReview}</a>` : ''}</div>
               <progress max="${item.tasks.length}" value="${done}" aria-label="${item.name}学习进度"></progress></div>
-            <p class="card-bookmark">${last ? '上次读到' : '起点'} <a href="${courseUrl('topic/' + reading.id, item.id)}">${reading.title.zh}</a></p>
+            <p class="card-bookmark">${last ? '上次读到' : '首篇讲义'} <a href="${courseUrl('topic/' + reading.id, item.id)}">${reading.title.zh}</a></p>
             <div class="card-actions">${buttonLink(courseUrl('outline', item.id), '进入目录', last ? '' : 'primary')}
               ${buttonLink(courseUrl('topic/' + reading.id, item.id), last ? '继续学习' : '开始学习', last ? 'primary' : '')}</div>
           </div></article>`;
@@ -299,38 +306,40 @@
 
   function dashboard(chapter, next) {
     const progress = stats(course.tasks);
-    const percent = Math.round(100 * progress.completed / progress.total) || 0;
     const primary = next
       ? buttonLink(taskUrl(next), state.lastTopicId ? '继续学习' : '开始学习', 'primary')
       : buttonLink(courseUrl('outline'), '查看课程目录', 'primary');
-    const taskHint = next ? `<p class="next-hint">${state.lastTopicId ? '接下来学' : '第一项任务'} <strong>${next.title.zh}</strong></p>` : '';
+    const taskHint = next ? `<p class="next-hint">${state.lastTopicId ? '接下来读' : '首篇讲义'} <a href="${taskUrl(next)}">${next.title.zh}</a></p>` : '';
     return `
       <section class="dashboard-hero">
         <div class="hero-copy">
-          <p class="eyebrow">${escapeHtml(course.name)} <span aria-hidden="true">·</span> 第 ${chapter.number} 章</p>
-          <h1>${bilingualTitle(chapter.title)}</h1>
+          <h1>${escapeHtml(course.name)}</h1>
+          <p class="course-subtitle">${course.name === course.subject ? '' : escapeHtml(course.subject) + ' · '}<span lang="en">${escapeHtml(course.english)}</span></p>
+          <p class="syllabus-description">${escapeHtml(course.summary)}</p>
           <div class="hero-actions">
             ${primary}
-            ${buttonLink(chapterUrl(chapter), '本章目录', 'on-dark')}
+            ${next ? buttonLink(courseUrl('outline'), '课程目录') : ''}
           </div>
-          ${taskHint}
         </div>
         <div class="hero-progress">
-          <div class="progress-ring" style="--completion: ${percent}%" aria-hidden="true"><span>${percent}%</span></div>
-          <div><strong>课程进度</strong><p>已学完 ${progress.completed} / ${progress.total} 项</p></div>
+          <p class="progress-caption">已学完的知识点</p>
+          <p class="progress-count"><strong>${progress.completed}</strong><span> / ${progress.total}</span></p>
+          <progress value="${progress.completed}" max="${progress.total}" aria-label="课程进度"></progress>
+          ${taskHint}
         </div>
       </section>
       <div class="dashboard-bar">
-        <h2>第 ${chapter.number} 章 · 学习任务</h2>
+        <div><p class="chapter-reference">第 ${chapter.number} 章</p>
+          <h2><a href="${chapterUrl(chapter)}">${bilingualTitle(chapter.title)}</a></h2></div>
         <a class="review-link" href="${courseUrl('review')}"><span>待复习</span> <strong>${progress.review}</strong></a>
       </div>
       <div class="section-grid">
         ${chapter.sections.map((section) => {
           const sectionProgress = stats(tasksBySection.get(section.number));
           return `<a class="section-card" href="${sectionUrl(section)}">
-            <span class="section-number">${section.number}</span>
+            <span class="section-number">§ ${section.number}</span>
             <h3>${bilingualTitle(section.title)}</h3>
-            <div class="section-progress"><span>已学完 ${sectionProgress.completed} / ${sectionProgress.total} 项</span>
+            <div class="section-progress"><span>已学完 ${sectionProgress.completed} / ${sectionProgress.total}</span>
               <progress value="${sectionProgress.completed}" max="${sectionProgress.total || 1}" aria-label="本节学习进度"></progress>
             </div>
           </a>`;
@@ -423,7 +432,7 @@
             ${record.completed ? '<span class="pill completed">已学完</span>' : ''}
             ${record.needsReview && view !== 'review' ? '<span class="pill review">待复习</span>' : ''}
           </span>
-        </a>${withLectures ? `<details class="lesson-preview"><summary>查看讲解 / Open lesson</summary>
+        </a>${withLectures ? `<details class="lesson-preview"><summary>阅读讲义 / Read lesson</summary>
           ${lecturePlaceholder(task)}</details>` : ''}</li>`;
       }).join('')}
     </ul>`;
@@ -441,7 +450,7 @@
         ${textbookReference(entry)}
         <p>已学完 ${progress.completed} / ${progress.total} 项</p>
       </header>
-      <div class="list-toolbar"><h2>学习任务</h2>
+      <div class="list-toolbar"><h2>本节知识点</h2>
         <label for="task-filter">筛选
           <select id="task-filter">
             <option value="all">全部</option>
@@ -450,7 +459,7 @@
           </select>
         </label>
       </div>
-      <div id="section-task-list">${taskRows(tasks, '本节暂未录入学习任务。', 'section')}</div>`;
+      <div id="section-task-list">${taskRows(tasks, '本节暂未收录知识点。', 'section')}</div>`;
   }
 
   function reviewPage() {
@@ -557,7 +566,7 @@
       </header>
       <div class="lesson-layout">
         <article class="lesson-content" aria-label="知识点内容">
-          ${task.prerequisites.length ? `<section class="lesson-block"><h2>前置知识点</h2>${prerequisiteList(task)}</section>` : ''}
+          ${task.prerequisites.length ? `<section class="lesson-prerequisites"><h2>先修知识</h2>${prerequisiteList(task)}</section>` : ''}
           ${lecturePlaceholder(task)}
           <nav class="topic-navigation" aria-label="知识点导航">
             ${previous ? `<a href="${taskUrl(previous)}"><small>上一个知识点</small><strong>${previous.title.zh}</strong></a>` : ''}
@@ -655,7 +664,7 @@
       activeChapter = chapter.number;
       html = dashboard(chapter, next);
     } else {
-      html = `<header class="page-heading"><h1>未找到页面</h1><p>可以从课程目录查找章节或学习任务。</p>
+      html = `<header class="page-heading"><h1>未找到页面</h1><p>可以从课程目录查找章节或知识点。</p>
         ${buttonLink(courseUrl('outline'), '课程目录', 'primary')}</header>`;
     }
 
@@ -721,7 +730,7 @@
       if (value === 'review') return record.needsReview;
       return true;
     });
-    document.querySelector('#section-task-list').innerHTML = taskRows(filtered, '没有符合筛选条件的任务。', 'section');
+    document.querySelector('#section-task-list').innerHTML = taskRows(filtered, '没有符合筛选条件的知识点。', 'section');
   }
 
   function showSavedStatus(task) {

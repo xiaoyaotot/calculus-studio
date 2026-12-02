@@ -2,6 +2,15 @@
 
 [Course index / 课程总目录](../outline.md)
 
+The value of a function at a point and the values it approaches nearby can be different. Sets and intervals specify which inputs are admissible. Limits of sequences and functions then make precise what it means to approach a value. Continuity brings these ideas together and explains, for example, why opposite signs at the endpoints of an interval can guarantee a zero inside.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+函数在一点的取值与它在附近所趋近的值可能不同。集合与区间先确定允许考察哪些自变量，数列极限与函数极限则给出“趋近”的精确定义。连续性把极限与点值联系起来，并说明在什么条件下，区间两端的函数值异号足以保证内部存在零点。
+
+</details>
+
 ## Topics / 本章知识点
 
 - **1.1 Sets and Functions / 集合与函数**
@@ -26,8 +35,8 @@
   - [Hyperbolic identities / 双曲函数恒等式](#function-hyperbolic-identities)
   - [Inverse hyperbolic functions / 反双曲函数](#function-inverse-hyperbolic)
 - **1.2 Limits of Sequences / 数列的极限**
-  - [Intuition for sequence limits / 数列极限的直观判断](#sequence-limit-intuition)
-  - [Terms of a sequence / 数列的项](#sequence-read-terms)
+  - [Geometric interpretation of sequence convergence / 数列收敛的几何意义](#sequence-limit-intuition)
+  - [Explicit and recursive formulas for sequences / 数列的通项公式与递推公式](#sequence-read-terms)
   - [The $\varepsilon$–$N$ definition of a sequence limit / 数列极限的 $\varepsilon$–$N$ 定义](#sequence-limit-definition)
   - [Uniqueness of the limit of a sequence / 数列极限的唯一性](#sequence-limit-uniqueness)
   - [Boundedness of convergent sequences / 收敛数列的有界性](#sequence-limit-boundedness)
@@ -36,22 +45,22 @@
   - [Arithmetic of sequence limits / 数列极限的四则运算](#sequence-limit-arithmetic)
   - [Squeeze theorem for sequences / 数列的夹逼准则](#sequence-squeeze)
   - [The monotone convergence theorem for sequences / 数列的单调有界收敛准则](#sequence-monotone-convergence)
-  - [Cauchy convergence criterion / 柯西收敛准则](#sequence-cauchy)
+  - [The Cauchy criterion for convergence of real sequences / 实数列的柯西收敛准则](#sequence-cauchy)
 - **1.3 Limits of Functions / 函数的极限**
   - [Finite limits at infinity / 无穷远处的有限极限](#limit-at-infinity)
-  - [The $\varepsilon$–$\delta$ definition of a limit at a point / 函数在一点的 $\varepsilon$–$\delta$ 定义](#limit-at-point-definition)
+  - [The $\varepsilon$–$\delta$ definition of a limit at a point / 函数极限的 $\varepsilon$–$\delta$ 定义](#limit-at-point-definition)
   - [One-sided limits / 单侧极限](#limit-one-sided)
   - [Local consequences of a finite function limit / 有限函数极限的局部性质](#limit-function-local)
   - [Squeeze theorem for functions / 函数极限的夹逼准则](#limit-function-squeeze)
-  - [One-sided limits of bounded monotone functions / 单侧函数极限的单调有界准则](#limit-function-monotone)
-  - [Sequential criterion for function limits / 函数极限的海涅定理](#limit-sequential-criterion)
+  - [One-sided limits of bounded monotone functions / 有界单调函数的单侧极限](#limit-function-monotone)
+  - [Sequential criterion for function limits / 函数极限的数列判别准则（海涅定理）](#limit-sequential-criterion)
   - [Arithmetic of function limits / 函数极限的四则运算](#limit-function-arithmetic)
   - [Limits of composite functions and change of variable / 复合函数的极限与换元](#limit-composition)
   - [Sine and tangent inequalities / 正弦与正切的不等式](#limit-trig-inequalities)
-  - [The limit of $\sin t/t$ as $t$ tends to zero / 正弦比值的重要极限](#limit-sine-ratio)
+  - [The limit of $\sin t/t$ as $t$ tends to zero / 当 $t\to0$ 时 $\sin t/t$ 的极限](#limit-sine-ratio)
   - [The exponential limit defining $e$ / 定义 $e$ 的指数型极限](#limit-exponential-e)
 - **1.4 Infinitesimals and Quantities of Infinite Magnitude / 无穷小量与无穷大量**
-  - [Infinitesimals and limit errors / 无穷小量与极限误差](#limit-infinitesimal)
+  - [Infinitesimals and the characterization of finite limits / 无穷小量与有限极限的刻画](#limit-infinitesimal)
   - [Infinite limits / 无穷极限](#limit-infinite-quantity)
   - [Reciprocals of infinitesimals and infinite quantities / 无穷小量与无穷大量的倒数关系](#limit-infinite-reciprocal)
   - [Arithmetic with infinite quantities / 无穷大量的运算](#limit-infinite-arithmetic)
@@ -67,7 +76,7 @@
   - [Continuity of elementary functions and direct substitution / 初等函数的连续性与直接代入](#continuity-elementary)
   - [Types of discontinuity / 间断点分类](#continuity-discontinuity-types)
   - [Continuous extension at a removable discontinuity / 可去间断点的连续延拓](#continuity-removable-extension)
-  - [Boundedness and the extreme value theorem on a closed, bounded interval / 闭区间上的有界性与最值性](#continuity-extreme-value)
+  - [Boundedness and the extreme value theorem on a closed, bounded interval / 闭区间上连续函数的有界性与最值定理](#continuity-extreme-value)
   - [The intermediate value theorem and the existence of zeros / 介值定理与零点存在定理](#continuity-intermediate-value)
 
 <a id="section-1-1"></a>
@@ -87,7 +96,7 @@
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to read a set in either form and decide whether a proposed element belongs to it.**
 
@@ -96,7 +105,7 @@ Suppose a locker accepts an integer code only if its square is less than $5$. Yo
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能读懂两种集合表示法，并判断一个给定元素是否属于该集合。**
 
@@ -106,14 +115,14 @@ Suppose a locker accepts an integer code only if its square is less than $5$. Yo
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Definitions and notation
 
 A **set** is a collection of distinct elements. $x\in A$ means that $x$ is an element of $A$, and $x\notin A$ means it is not an element of $A$. Roster notation lists members in braces. Set-builder notation gives an ambient set and a condition, as in $\{x\in\mathbb Z:x^2<5\}$. Read $\mathbb Z$ as “the integers” and the colon inside the braces as “such that”. Reordering or repeating members does not change the set.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**定义与记号**
 
 **集合**是由不同元素组成的整体。$x\in A$ 表示 $x$ 属于 $A$，$x\notin A$ 表示不属于。列举法在花括号里列出元素。描述法给出元素来自哪个集合以及须满足什么条件，例如 $\{x\in\mathbb Z:x^2<5\}$。$\mathbb Z$ 表示整数集，花括号内的冒号读成「使得」。调换排列顺序或重复书写某个元素都不会改变集合。
 
@@ -121,7 +130,7 @@ A **set** is a collection of distinct elements. $x\in A$ means that $x$ is an el
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $A=\{x\in\mathbb Z:x^2<5\}$, keep both tests in view.
 
@@ -132,7 +141,7 @@ For $A=\{x\in\mathbb Z:x^2<5\}$, keep both tests in view.
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $A=\{x\in\mathbb Z:x^2<5\}$，要同时保留两个条件。
 
@@ -144,7 +153,7 @@ For $A=\{x\in\mathbb Z:x^2<5\}$, keep both tests in view.
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 If the ambient set in $\{x\in\mathbb Z:x^2<5\}$ is changed to $\mathbb R$, does $1.5$ belong to the resulting set? Is that set finite?
 
@@ -180,7 +189,7 @@ Yes. The ambient set now allows real numbers, and $1.5^2<5$. The new set is the 
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to check inclusion in both directions and justify when two sets are equal.**
 
@@ -189,7 +198,7 @@ Take $A=\{1,2\}$ and $B=\{1,2,3\}$. Imagine going through $A$ one item at a time
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能检查两个方向的包含关系，并说明什么时候两个集合相等。**
 
@@ -199,14 +208,14 @@ Take $A=\{1,2\}$ and $B=\{1,2,3\}$. Imagine going through $A$ one item at a time
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Definitions and notation
 
 $A\subseteq B$ means every element of $A$ also belongs to $B$. To disprove it, find one element that is in $A$ but outside $B$. The sets are equal precisely when $A\subseteq B$ and $B\subseteq A$. If $A\subseteq B$ and $A\ne B$, then $A$ is a **proper subset of $B$**. The empty set is a subset of every set because there is no element in it that can fail the membership check.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**定义与记号**
 
 $A\subseteq B$ 表示 $A$ 的每个元素也属于 $B$。要否定它，只需找出一个属于 $A$ 却不属于 $B$ 的元素。两个集合相等当且仅当 $A\subseteq B$ 且 $B\subseteq A$。若 $A\subseteq B$ 且 $A\ne B$，则 $A$ 是 **$B$ 的真子集**。空集是任意集合的子集，因为它没有任何元素可以成为检查不通过的反例。
 
@@ -214,7 +223,7 @@ $A\subseteq B$ 表示 $A$ 的每个元素也属于 $B$。要否定它，只需�
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 In the opening pair, both elements of $A$ occur in $B$, so $A\subseteq B$. When you reverse the check, the element $3$ fails. Therefore $A$ is a proper subset of $B$. When a set is described by a rule, you can check an arbitrary member instead of listing all the elements. For example, every real number greater than $2$ is greater than $0$, so $\{x\in\mathbb R:x>2\}\subseteq\{x\in\mathbb R:x>0\}$. The number $1$ disproves the reverse inclusion.
 
@@ -223,7 +232,7 @@ Use $\in$ to compare an element with a set and $\subseteq$ to compare two sets. 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 回到开头，$A$ 的两个元素都出现在 $B$ 中，所以 $A\subseteq B$。反过来检查时，元素 $3$ 不能通过。因此 $A$ 是 $B$ 的真子集。若集合由规则描述，可以检查任意一个元素，无需列出全部元素。例如，大于 $2$ 的实数一定大于 $0$，所以 $\{x\in\mathbb R:x>2\}\subseteq\{x\in\mathbb R:x>0\}$。数 $1$ 可否定反向包含。
 
@@ -233,7 +242,7 @@ Use $\in$ to compare an element with a set and $\subseteq$ to compare two sets. 
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Must $A=B$ if every element of $A$ lies in $B$? What else would make that conclusion valid?
 
@@ -269,7 +278,7 @@ That proves $A\subseteq B$. You also need $B\subseteq A$, meaning every element 
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to turn “either,” “both,” and “only one side” into the right set operation.**
 
@@ -278,7 +287,7 @@ Take $A=\{1,2\}$ and $B=\{2,3\}$. Start with the element $2$. It passes the memb
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能根据「至少一边」「两边都要」「只在指定一边」选择恰当的集合运算。**
 
@@ -288,7 +297,7 @@ Take $A=\{1,2\}$ and $B=\{2,3\}$. Start with the element $2$. It passes the memb
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Definitions and notation
 
 - In $A\cup B$ (**union**), an element must belong to at least one set. Belonging to both is allowed.
 - In $A\cap B$ (**intersection**), it must belong to both.
@@ -298,7 +307,7 @@ Take $A=\{1,2\}$ and $B=\{2,3\}$. Start with the element $2$. It passes the memb
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**定义与记号**
 
 - 在 $A\cup B$（**并集**）里，元素必须属于至少一个集合，同时属于两边也允许。
 - 在 $A\cap B$（**交集**）里，元素必须同时属于两个集合。
@@ -309,7 +318,7 @@ Take $A=\{1,2\}$ and $B=\{2,3\}$. Start with the element $2$. It passes the memb
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 With the opening sets, union keeps $1,2,3$, and intersection keeps just $2$. For $A\setminus B$, start with $A$ and remove its shared element $2$, leaving $\{1\}$. Starting instead with $B$ gives $B\setminus A=\{3\}$. If the universal set is $U=\{1,2,3,4\}$, the complement of $A$ is $\{3,4\}$. Notice that $4$ is eligible for this complement because it lies in the universal set even though neither of the original two lists contains it.
 
@@ -320,7 +329,7 @@ With the opening sets, union keeps $1,2,3$, and intersection keeps just $2$. For
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 用开头的两个集合，并集保留 $1,2,3$，交集只保留 $2$。对 $A\setminus B$，从 $A$ 开始去掉共有元素 $2$，剩下 $\{1\}$。反过来从 $B$ 开始，得到 $B\setminus A=\{3\}$。若全集为 $U=\{1,2,3,4\}$，$A$ 的补集是 $\{3,4\}$。注意，虽然原来的两张清单都没有 $4$，但它在全集里，因而有资格进入这个补集。
 
@@ -328,7 +337,7 @@ With the opening sets, union keeps $1,2,3$, and intersection keeps just $2$. For
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 In the same example, enlarge $U$ by adding $5$ without changing $A$ and $B$. Compare what happens to $A\setminus B$ and to $A^c$.
 
@@ -364,7 +373,7 @@ The difference remains $\{1\}$ because it starts from $A$ and uses only the memb
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to prove a set identity by translating membership on both sides into matching conditions.**
 
@@ -373,7 +382,7 @@ When an identity is supposed to hold for any three sets, testing a few concrete 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能把等式两侧的元素归属翻成条件，通过条件等价来证明集合恒等式。**
 
@@ -383,14 +392,14 @@ When an identity is supposed to hold for any three sets, testing a few concrete 
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Algebraic properties
 
 $S=T$ exactly when $x\in S$ is equivalent to $x\in T$ for every $x$. In membership tests, $\cap$ means “and”, $\cup$ means inclusive “or”, and $\setminus$ introduces “and outside”. Keep parentheses when translating so you know which conditions are grouped together.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**代数性质**
 
 $S=T$ 当且仅当对每个 $x$，$x\in S$ 与 $x\in T$ 等价。在归属判断里，$\cap$ 表示「且」，$\cup$ 表示包含两者同时成立的「或」，$\setminus$ 表示「且不在另一边」。翻译时保留括号对应的分组。
 
@@ -398,7 +407,7 @@ $S=T$ 当且仅当对每个 $x$，$x\in S$ 与 $x\in T$ 等价。在归属判断
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 To prove
 $$
@@ -411,7 +420,7 @@ A quick way to detect a misplaced parenthesis is to check an element outside $A$
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 要证明
 $$
@@ -425,7 +434,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 What goes wrong if you change the right side to $(A\cap B)\cup C$? Think of an element in $C$ but outside $A$.
 
@@ -461,7 +470,7 @@ That element qualifies for $(A\cap B)\cup C$ because it is in $C$. It does not q
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to build an ordered-pair set and translate interval factors into a region on the plane.**
 
@@ -470,7 +479,7 @@ Imagine an address with two fields: a horizontal coordinate and a vertical coord
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能构造有序对集合，并把两个区间因子翻成平面上的区域。**
 
@@ -480,7 +489,7 @@ Imagine an address with two fields: a horizontal coordinate and a vertical coord
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Definitions and notation
 
 For sets $A,B$, their **Cartesian product** is
 $$
@@ -491,7 +500,7 @@ Membership requires both coordinate checks, in order. In general $(x,y)$ and $(y
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**定义与记号**
 
 两个集合 $A,B$ 的**笛卡儿积**是
 $$
@@ -503,7 +512,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 If $A=\{0,2\}$ and $B=\{1,3\}$, attach both $1$ and $3$ to each first coordinate. You obtain $(0,1),(0,3),(2,1),(2,3)$. The coordinates $1$ and $0$ both occur in the inputs, but $(1,0)$ fails because its first coordinate is not in $A$.
 
@@ -516,7 +525,7 @@ Now let $A=[0,2]$ and $B=[1,3]$. Each horizontal coordinate between $0$ and $2$ 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 若 $A=\{0,2\}$、$B=\{1,3\}$，给每个第一坐标都配上 $1$ 和 $3$，就得到 $(0,1),(0,3),(2,1),(2,3)$。虽然 $1$ 和 $0$ 都在原来的清单中出现过，但 $(1,0)$ 仍不符合要求，因为它的第一坐标不在 $A$ 内。
 
@@ -526,7 +535,7 @@ Now let $A=[0,2]$ and $B=[1,3]$. Each horizontal coordinate between $0$ and $2$ 
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Keep $A=[0,2]$ but change $B$ to $(1,3]$. Is $(2,1)$ included? Which edge disappears?
 
@@ -562,7 +571,7 @@ The vertical coordinate $1$ is excluded. Thus $(2,1)$ is excluded and the entire
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to turn a real inequality into intervals and verify the endpoints.**
 
@@ -571,7 +580,7 @@ The condition $1\le x<3$ gives two different answers at the ends. The input $1$ 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能把实数不等式写成区间，并检验端点是否包含。**
 
@@ -581,14 +590,14 @@ The condition $1\le x<3$ gives two different answers at the ends. The input $1$ 
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Definitions and notation
 
 A square bracket includes that endpoint and a parenthesis excludes it. Thus $[1,3)$ contains $1$ but excludes $3$. The symbols $-\infty$ and $+\infty$ indicate an unbounded direction rather than an input, so use parentheses next to them. On the number line, use a filled dot for an included finite endpoint and an open dot for an excluded one.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**定义与记号**
 
 方括号包含该端点，圆括号排除该端点。因此 $[1,3)$ 包含 $1$，但不包含 $3$。$-\infty$ 和 $+\infty$ 表示无界方向，并非可代入的实数，所以它们旁边总用圆括号。数轴上，包含的有限端点画实心点，排除的有限端点画空心点。
 
@@ -596,14 +605,14 @@ A square bracket includes that endpoint and a parenthesis excludes it. Thus $[1,
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $x^2\ge4$, think of $|x|$ as distance from $0$. The condition means that distance is at least $2$. You can be at least $2$ units to the left or at least $2$ units to the right, giving $x\le-2$ or $x\ge2$. Thus the answer is $(-\infty,-2]\cup[2,+\infty)$. Substitute $-2$ and $2$ into the original inequality to check the brackets. Both give equality, so both are included. The test value $0$ confirms that the middle is excluded.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $x^2\ge4$，把 $|x|$ 想成到 $0$ 的距离。条件要求距离至少为 $2$。向左至少走 $2$ 个单位，或向右至少走 $2$ 个单位，得到 $x\le-2$ 或 $x\ge2$。所以答案是 $(-\infty,-2]\cup[2,+\infty)$。把 $-2$ 和 $2$ 代回原不等式检查括号，两者都取到等号，因此都包含。用 $0$ 检查，可确认中间一段被排除。
 
@@ -611,7 +620,7 @@ For $x^2\ge4$, think of $|x|$ as distance from $0$. The condition means that dis
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 If the condition changes to $x^2>4$, what exactly changes in the interval notation?
 
@@ -647,7 +656,7 @@ The direction and the two pieces are the same, but $-2$ and $2$ now fail the str
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to read a distance bound as an interval and identify which points are removed by a puncture.**
 
@@ -656,7 +665,7 @@ Imagine being told to stand less than $1$ unit away from position $3$ on a numbe
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能把距离条件读成区间，并找出「去心」排除的点。**
 
@@ -666,7 +675,7 @@ Imagine being told to stand less than $1$ unit away from position $3$ on a numbe
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Definitions and notation
 
 For a center $a$ and a radius $\delta>0$, the neighborhood is $(a-\delta,a+\delta)$, equivalently $|x-a|<\delta$. The punctured neighborhood satisfies
 $$
@@ -677,7 +686,7 @@ so it is $(a-\delta,a)\cup(a,a+\delta)$. The two pieces are the left and right n
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**定义与记号**
 
 对中心 $a$ 和半径 $\delta>0$，邻域为 $(a-\delta,a+\delta)$，等价条件是 $|x-a|<\delta$。去心邻域满足
 $$
@@ -689,7 +698,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 With $a=3$ and $\delta=1$, the ordinary neighborhood is $(2,4)$. The punctured version is $(2,3)\cup(3,4)$. Test a few positions using distance. The point $2$ has distance $1$, so it lies outside both. The point $2.5$ has distance $0.5$ and belongs to both. The point $3$ has distance $0$ and belongs only to the ordinary neighborhood. That last distinction will matter when the definition of a limit deliberately skips the function value at its center.
 
@@ -700,7 +709,7 @@ With $a=3$ and $\delta=1$, the ordinary neighborhood is $(2,4)$. The punctured v
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 取 $a=3$、$\delta=1$，普通邻域为 $(2,4)$，去心邻域是 $(2,3)\cup(3,4)$。用距离检验几个位置。点 $2$ 的距离为 $1$，在两种邻域之外。点 $2.5$ 的距离为 $0.5$，两种邻域都包括它。点 $3$ 的距离为 $0$，只属于普通邻域。后来定义极限时，正要用这个区别特意跳过中心处的函数值。
 
@@ -708,7 +717,7 @@ With $a=3$ and $\delta=1$, the ordinary neighborhood is $(2,4)$. The punctured v
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 The center is $3$ and the radius is reduced to $0.5$. Is $2.5$ still in the punctured neighborhood? Is $3$?
 
@@ -748,7 +757,7 @@ Neither point qualifies. The distance from $2.5$ to the center is exactly $0.5$.
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to decide which inputs are allowed and which outputs can actually occur.**
 
@@ -757,7 +766,7 @@ Think of $f(x)=\sqrt{x-1}$ as two instructions: subtract $1$, then take the nonn
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能分别判断哪些输入允许使用，以及哪些输出确实能取到。**
 
@@ -767,14 +776,14 @@ Think of $f(x)=\sqrt{x-1}$ as two instructions: subtract $1$, then take the nonn
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Definitions and notation
 
 A function assigns exactly one value $f(x)$ to each input $x$ in its domain $D$. Its range is $\{f(x):x\in D\}$. The range can be a proper subset of the specified codomain. If only a real formula is given, its natural domain consists of the inputs for which every operation makes sense. A problem can also specify a smaller domain, which then controls the range.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**定义与记号**
 
 函数为定义域 $D$ 中每个输入 $x$ 指定唯一的值 $f(x)$。值域是 $\{f(x):x\in D\}$，它可以是指定陪域（目标集合）的真子集。若只给出一个实数公式，自然定义域包括所有运算都有意义的输入。题目也可以指定一个更小的定义域，此时应从这个指定范围求值域。
 
@@ -782,7 +791,7 @@ A function assigns exactly one value $f(x)$ to each input $x$ in its domain $D$.
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 1. **Check the input.** A real square root needs $x-1\ge0$, so the natural domain is $[1,+\infty)$.
 2. **Bound the output.** A principal square root is always nonnegative, so every output lies in $[0,+\infty)$.
@@ -793,7 +802,7 @@ For a new formula, check restrictions together before computing the range. A den
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 1. **检查输入。** 实数平方根要求 $x-1\ge0$，所以自然定义域是 $[1,+\infty)$。
 2. **限制输出。** 算术平方根总是非负的，因此每个输出都落在 $[0,+\infty)$。
@@ -805,7 +814,7 @@ For a new formula, check restrictions together before computing the range. A den
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 If the given domain of $f(x)=\sqrt{x-1}$ is restricted to $[1,5]$, what is the range? Does the range contain $3$?
 
@@ -841,7 +850,7 @@ The range is $[0,2]$. For each $y$ in this interval, $x=y^2+1$ belongs to $[1,5]
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to tell whether a simplification preserves the whole function.**
 
@@ -850,7 +859,7 @@ Consider $f(x)=(x^2-1)/(x-1)$ and $g(x)=x+1$. They give the same answer at input
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能判断一次化简是否保留了整个函数。**
 
@@ -860,14 +869,14 @@ Consider $f(x)=(x^2-1)/(x-1)$ and $g(x)=x+1$. They give the same answer at input
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 Two real-valued functions are equal if they have the same domain and their outputs agree at every point of that domain. Check the domains first. When an algebraic manipulation divides by a factor, it establishes agreement only at points where that factor is nonzero.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 两个实值函数相等，需要定义域相同，并且对公共定义域内的每个输入都给出相同的值。先检查定义域。若变形中除去了一个因子，所得相等关系只在该因子非零处得到保证。
 
@@ -875,7 +884,7 @@ Two real-valued functions are equal if they have the same domain and their outpu
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 With the natural real domains, $f$ is defined on $\mathbb R\setminus\{1\}$ and $g$ on $\mathbb R$. For $x\ne1$,
 $$
@@ -886,7 +895,7 @@ The factorization shows agreement away from $1$. It gives no value to the origin
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 按自然实数定义域，$f$ 的定义域为 $\mathbb R\setminus\{1\}$，而 $g$ 的定义域为 $\mathbb R$。当 $x\ne1$ 时，
 $$
@@ -898,7 +907,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 With natural domains, is $(\sqrt{x})^2$ the same function as $x$? What domain restriction would make them equal?
 
@@ -934,7 +943,7 @@ The square-root expression requires $x\ge0$, but $x$ alone is defined on all of 
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to choose a branch and draw the correct endpoint marks.**
 
@@ -943,7 +952,7 @@ Suppose a rule changes at $x=1$. To evaluate the function right there, check whi
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能选对分支，并在图上正确标出分界点。**
 
@@ -953,14 +962,14 @@ Suppose a rule changes at $x=1$. To evaluate the function right there, check whi
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 In a piecewise-defined function, each formula applies only on its stated set of inputs. First test the input against the conditions, then substitute into the selected formula. On a graph, a filled dot marks a value actually taken at a boundary. An open dot marks an endpoint of an arc that is excluded.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 分段函数中的每条公式只适用于列出的输入范围。先判断输入满足哪一条条件，再代入选中的公式。图上的实心点表示边界处实际取到的值，空心点表示该段曲线排除的端点。
 
@@ -968,7 +977,7 @@ In a piecewise-defined function, each formula applies only on its stated set of 
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Use
 $$
@@ -989,7 +998,7 @@ To sketch it, restrict each line to its own half of the axis. Both line formulas
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 看下面的例子：
 $$
@@ -1007,7 +1016,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 The right-hand branch is changed to $4-x$. Someone extends the left-hand line to $x=1$ and reports $f(1)=2$. Which condition on the domain of that branch has been overlooked?
 
@@ -1047,7 +1056,7 @@ The left formula requires $x<1$ and cannot be used at the breakpoint. The right 
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to show that a horizontal bound works for the entire domain, or produce inputs that defeat it.**
 
@@ -1056,7 +1065,7 @@ Look at $f(x)=1/x$ on $(0,1]$. At $x=1$, the output is $1$. As you move toward t
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能证明一条水平界对整个定义域有效，或者找出超出任意候选界的输入。**
 
@@ -1066,14 +1075,14 @@ Look at $f(x)=1/x$ on $(0,1]$. At $x=1$, the output is $1$. As you move toward t
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Definitions and notation
 
 On a set $D$, an upper bound is a real number $M$ such that $f(x)\le M$ for every $x\in D$. A lower bound is a real number $m$ such that $m\le f(x)$ for every $x\in D$. If both bounds exist, the function is bounded on $D$. An equivalent test is $|f(x)|\le K$ for all $x\in D$ for some $K\ge0$. A bound does not have to be attained.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**定义与记号**
 
 在集合 $D$ 上，若对所有 $x\in D$ 都有 $f(x)\le M$，实数 $M$ 就是上界。若对所有 $x\in D$ 有 $m\le f(x)$，实数 $m$ 就是下界。上下界都存在时，函数在 $D$ 上有界。等价地，存在 $K\ge0$ 使所有 $x\in D$ 都满足 $|f(x)|\le K$。界不一定会被取到。
 
@@ -1081,7 +1090,7 @@ On a set $D$, an upper bound is a real number $M$ such that $f(x)\le M$ for ever
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $f(x)=1/x$ on $(0,1]$, we have $f(x)\ge1$, so $1$ is a lower bound. To show there is no upper bound, start with any proposed real $M$. Choose a positive integer $n>M$ and let $x=1/n$. This input is allowed, and $f(x)=n>M$. Since we can defeat any proposed bound, the function is unbounded above.
 
@@ -1090,7 +1099,7 @@ If the domain is changed to $[1/2,1]$, both $1\le f(x)$ and $f(x)\le2$ hold. The
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $(0,1]$ 上的 $f(x)=1/x$，有 $f(x)\ge1$，所以 $1$ 是下界。要证明无上界，从任意候选实数 $M$ 开始。取正整数 $n>M$，令 $x=1/n$。这是允许的输入，并且 $f(x)=n>M$。任意候选界都能被超出，因此函数无上界。
 
@@ -1100,7 +1109,7 @@ If the domain is changed to $[1/2,1]$, both $1\le f(x)$ and $f(x)\le2$ hold. The
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 For $f(x)=x$ on $(0,1)$, is $1$ an upper bound? Is it a maximum value?
 
@@ -1136,7 +1145,7 @@ It is an upper bound because every output is below $1$. It is not a maximum beca
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to prove the direction of change on a specified interval.**
 
@@ -1145,7 +1154,7 @@ For $f(x)=x^2$, moving from $0$ to $2$ increases the height. Moving from $-2$ to
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能证明函数在一个指定区间上的变化方向。**
 
@@ -1155,14 +1164,14 @@ For $f(x)=x^2$, moving from $0$ to $2$ increases the height. Moving from $-2$ to
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Definitions and notation
 
 On an interval $I$, a function is nondecreasing if $x_1<x_2$ in $I$ always implies $f(x_1)\le f(x_2)$. Strict increase uses $f(x_1)<f(x_2)$. Reverse the respective inequalities to define a nonincreasing or a strictly decreasing function. Comparing just a few points can suggest the direction. A proof must handle an arbitrary pair.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**定义与记号**
 
 在区间 $I$ 上，若 $I$ 内任意 $x_1<x_2$ 都能推出 $f(x_1)\le f(x_2)$，函数就单调不减。严格递增要求 $f(x_1)<f(x_2)$。单调不增或严格递减则将相应的输出不等号反向。试几个点可以帮助猜走势，证明要处理任意一对点。
 
@@ -1170,7 +1179,7 @@ On an interval $I$, a function is nondecreasing if $x_1<x_2$ in $I$ always impli
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Compare $f(x_2)-f(x_1)$ rather than the two squares separately:
 $$
@@ -1181,7 +1190,7 @@ The first factor is positive when $x_1<x_2$. On $[0,+\infty)$ the second factor 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 比较 $f(x_2)-f(x_1)$，比把两个平方各算一遍更能看出符号：
 $$
@@ -1193,7 +1202,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Can $f(x)=x^2$ be nondecreasing on $[-1,2]$ just because $f(-1)<f(2)$? Give a pair of inputs that justifies your conclusion.
 
@@ -1229,7 +1238,7 @@ No. Take $x_1=-1$ and $x_2=0$. Then $x_1<x_2$ but $f(x_1)>f(x_2)$. One failing p
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to test symmetry by pairing each input with its opposite.**
 
@@ -1238,7 +1247,7 @@ If you know a graph on the right of the vertical axis, can you reconstruct its l
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能把每个输入与它的相反数配对，检验函数的对称性。**
 
@@ -1248,14 +1257,14 @@ If you know a graph on the right of the vertical axis, can you reconstruct its l
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Definitions and notation
 
 Begin by checking that the domain is symmetric about $0$, so $x$ in the domain always implies $-x$ is also in it. On such a domain, $f$ is even if $f(-x)=f(x)$ for all inputs, and $f$ is odd if $f(-x)=-f(x)$ for all inputs. If an odd function is defined at $0$, these equations force $f(0)=0$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**定义与记号**
 
 先检查定义域是否关于 $0$ 对称。也就是说，定义域包含 $x$ 就要包含 $-x$。在这种定义域上，对所有输入有 $f(-x)=f(x)$ 时，$f$ 为偶函数；恒有 $f(-x)=-f(x)$ 时，$f$ 为奇函数。若奇函数在 $0$ 有定义，就必须满足 $f(0)=0$。
 
@@ -1263,14 +1272,14 @@ Begin by checking that the domain is symmetric about $0$, so $x$ in the domain a
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $f(x)=x^2+1$ on $\mathbb R$, the domain passes the symmetry check. Now compute $f(-x)=(-x)^2+1=x^2+1=f(x)$, so the graph reflects about the vertical axis. For $g(x)=x^3$, $g(-x)=-x^3=-g(x)$, so the graph has origin symmetry. If the first formula is restricted to $[0,+\infty)$, the inputs no longer come in opposite pairs and the parity test breaks at the domain step.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $\mathbb R$ 上的 $f(x)=x^2+1$，定义域通过对称性检查。再计算 $f(-x)=(-x)^2+1=x^2+1=f(x)$，可知图形关于纵轴对称。对 $g(x)=x^3$，有 $g(-x)=-x^3=-g(x)$，所以它关于原点对称。若把第一个公式限制在 $[0,+\infty)$，输入不再成对出现，检验在定义域这一步就不成立。
 
@@ -1278,7 +1287,7 @@ For $f(x)=x^2+1$ on $\mathbb R$, the domain passes the symmetry check. Now compu
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Can a real function on a symmetric domain be both even and odd? What must it look like?
 
@@ -1314,7 +1323,7 @@ Yes. The two equations give $f(x)=-f(x)$ for every input, which forces $f(x)=0$.
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to distinguish a repeating shift from an accidental repeated value.**
 
@@ -1323,7 +1332,7 @@ The sine graph contains many pairs of equal values. One pair alone cannot tell y
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能区分整段图形的重复平移与两个点碰巧取到相同的值。**
 
@@ -1333,14 +1342,14 @@ The sine graph contains many pairs of equal values. One pair alone cannot tell y
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Definitions and notation
 
 For a function on $\mathbb R$, a positive number $T$ is a period if $f(x+T)=f(x)$ for every $x$. On a smaller domain $D$, the shift must preserve the domain as well, meaning $x\in D$ exactly when $x+T\in D$. For example, a shift by $\pi$ carries the excluded points of $\tan x$ onto the same set of excluded points and preserves every defined value. The smallest positive period, when it exists, is the fundamental period. Every positive shift is a period of a constant function on $\mathbb R$, so there is no smallest one.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**定义与记号**
 
 对定义在 $\mathbb R$ 上的函数，若对每个 $x$ 都有 $f(x+T)=f(x)$，则正数 $T$ 是一个周期。若定义域是较小的集合 $D$，平移还要使定义域与原来重合，即 $x\in D$ 当且仅当 $x+T\in D$。例如，平移 $\pi$ 后，$\tan x$ 无定义的点仍重合，有定义处的函数值也逐点重合。所有正周期中最小的叫作最小正周期。定义在 $\mathbb R$ 上的常函数以任意正数为周期，因此没有最小正周期。
 
@@ -1348,14 +1357,14 @@ For a function on $\mathbb R$, a positive number $T$ is a period if $f(x+T)=f(x)
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $f(x)=\sin(2x)$, an input shift $T$ changes the angle inside the sine by $2T$. Choose $T=\pi$ so that the angle increases by $2\pi$. Then $\sin(2(x+\pi))=\sin(2x+2\pi)=\sin(2x)$ for every $x$. To rule out any smaller positive period, recall that $\sin$ has fundamental period $2\pi$. Since the inner angle $2x$ runs through all real values, a smaller period of $f$ would give a sine period strictly between $0$ and $2\pi$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $f(x)=\sin(2x)$，输入平移 $T$ 后，正弦中的角度改变 $2T$。取 $T=\pi$，让角度增加 $2\pi$。于是对任意 $x$，都有 $\sin(2(x+\pi))=\sin(2x+2\pi)=\sin(2x)$。要排除更小的正周期，可以利用正弦函数 $\sin$ 的最小正周期为 $2\pi$。内层角度 $2x$ 遍历全体实数，若 $f$ 有更小的周期，就会得到一个严格介于 $0$ 和 $2\pi$ 之间的正弦周期。
 
@@ -1363,7 +1372,7 @@ For $f(x)=\sin(2x)$, an input shift $T$ changes the angle inside the sine by $2T
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 For the same $f$, $f(0)=f(\pi/2)$. Does that make $\pi/2$ a period? Check at $x=\pi/4$.
 
@@ -1403,7 +1412,7 @@ No. At $x=\pi/4$ the output is $1$, while adding the proposed shift gives $f(3\p
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to put two rules in the right order and find which inputs can pass through both.**
 
@@ -1412,7 +1421,7 @@ Suppose one machine turns $x$ into $2-x$, and the next takes the square root. Bo
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能按正确顺序串联两条规则，并找出能通过两步的输入。**
 
@@ -1422,7 +1431,7 @@ Suppose one machine turns $x$ into $2-x$, and the next takes the square root. Bo
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Definitions and notation
 
 For $(f\circ g)(x)=f(g(x))$, apply $g$ first. The domain is
 $$
@@ -1433,7 +1442,7 @@ The original input must belong to $D_g$, and the intermediate value must belong 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**定义与记号**
 
 对于 $(f\circ g)(x)=f(g(x))$，先用 $g$。它的定义域是
 $$
@@ -1445,7 +1454,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Take $g(x)=2-x$ and $f(u)=\sqrt{u}$. First compute $u=2-x$, which is available for every real input. Then require $u\ge0$, so $x\le2$. Thus $(f\circ g)(x)=\sqrt{2-x}$ on $(-\infty,2]$.
 
@@ -1458,7 +1467,7 @@ For the reverse order, the first step is $\sqrt{x}$, requiring $x\ge0$. The seco
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 取 $g(x)=2-x$、$f(u)=\sqrt{u}$。先算 $u=2-x$，这一步允许所有实数输入。再要求 $u\ge0$，得到 $x\le2$。因此 $(f\circ g)(x)=\sqrt{2-x}$，定义域为 $(-\infty,2]$。
 
@@ -1468,7 +1477,7 @@ For the reverse order, the first step is $\sqrt{x}$, requiring $x\ge0$. The seco
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 For $f(u)=1/u$ and $g(x)=x^2-1$, why are both $x=1$ and $x=-1$ excluded from $f\circ g$?
 
@@ -1504,7 +1513,7 @@ Both inputs pass the first stage but produce $g(x)=0$. The second stage requires
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to undo a function without losing track of the branch.**
 
@@ -1513,7 +1522,7 @@ If a machine squares every real input, an output of $9$ could have come from $3$
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能反向还原一个函数，同时分清应该用哪条分支。**
 
@@ -1523,7 +1532,7 @@ If a machine squares every real input, an output of $9$ could have come from $3$
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Definitions and notation
 
 A function has an inverse from its range back to its domain when it is one-to-one. That means different inputs never share an output. Strict monotonicity is one way to ensure this on an interval. Writing the inverse as $f^{-1}$, the defining identities are
 $$
@@ -1534,7 +1543,7 @@ Use the first for inputs in the original domain and the second for inputs in the
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**定义与记号**
 
 若函数是一一对应到其值域的，它就有从值域返回定义域的反函数。这里的要求是不同输入不会得到同一输出。在区间上严格单调可以保证这一点。反函数记为 $f^{-1}$，两条反向验证式为
 $$
@@ -1546,7 +1555,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Restrict $f(x)=x^2$ to $x\ge0$. Its range is $y\ge0$. Solve $y=x^2$ using the original branch restriction to obtain $x=\sqrt y$. Then $\sqrt{x^2}=x$ for $x\ge0$, and $(\sqrt y)^2=y$ for $y\ge0$. Both identities hold on the intended inputs.
 
@@ -1555,7 +1564,7 @@ If you restrict the original function to $x\le0$ instead, $y=x^2$ leads to $x=-\
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 把 $f(x)=x^2$ 限制在 $x\ge0$，值域是 $y\ge0$。解 $y=x^2$ 时带上原分支条件，得到 $x=\sqrt y$。验证时，$x\ge0$ 保证 $\sqrt{x^2}=x$，$y\ge0$ 保证 $(\sqrt y)^2=y$。两式在各自允许的输入上都成立。
 
@@ -1565,7 +1574,7 @@ If you restrict the original function to $x\le0$ instead, $y=x^2$ leads to $x=-\
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Why does checking only $(\sqrt y)^2=y$ fail to prove that the square function on all of $\mathbb R$ has an inverse?
 
@@ -1605,7 +1614,7 @@ The other composition is $\sqrt{x^2}=|x|$. It gives $-x$ for $x<0$, so it does n
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to recognize the basic families and choose the right domain check for each.**
 
@@ -1614,7 +1623,7 @@ In $2^x$ and $x^2$, the symbol $x$ moves from the exponent to the base. That sma
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能识别基本函数族，并选择相应的定义域检验。**
 
@@ -1624,7 +1633,7 @@ In $2^x$ and $x^2$, the symbol $x$ moves from the exponent to the base. That sma
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 - **Constants** $f(x)=c$ and positive integer **powers** such as $x^2$ have all real inputs. For a general real power $x^\alpha$, positive bases always work. At zero or negative bases, check the exponent and the real interpretation separately.
 - An **exponential** $a^x$ with $a>0$, $a\ne1$ is defined for all real $x$. Its inverse **logarithm** $\log_a x$ takes only $x>0$.
@@ -1634,7 +1643,7 @@ In $2^x$ and $x^2$, the symbol $x$ moves from the exponent to the base. That sma
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 - **常值函数** $f(x)=c$ 和 $x^2$ 这样的正整数**幂函数**可以取任意实数输入。对一般实指数幂 $x^\alpha$，正底数总可用，零或负底数是否可用，要结合指数和所采用的实数解释判断。
 - **指数函数** $a^x$ 在 $a>0$、$a\ne1$ 时对所有实数 $x$ 有定义。它的反函数**对数函数** $\log_a x$ 只接受 $x>0$。
@@ -1645,14 +1654,14 @@ In $2^x$ and $x^2$, the symbol $x$ moves from the exponent to the base. That sma
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Compare $\sqrt x=x^{1/2}$, $2^x$, and $\log_2 x$. For the first, the exponent is fixed and the real square root needs $x\ge0$. For the second, the base is positive and fixed, so negative $x$ gives a positive reciprocal power. For the third, the input must be a possible output of $2^x$, so $x>0$. In particular $0$ is allowed by the first two formulas but excluded by the logarithm.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 比较 $\sqrt x=x^{1/2}$、$2^x$ 和 $\log_2 x$。第一式的指数固定，实数平方根要求 $x\ge0$。第二式的底数固定且为正，负的 $x$ 会得到正的倒数幂。第三式的输入必须是 $2^x$ 能取到的输出，所以 $x>0$。特别地，前两式允许输入 $0$，对数却排除它。
 
@@ -1660,7 +1669,7 @@ Compare $\sqrt x=x^{1/2}$, $2^x$, and $\log_2 x$. For the first, the exponent is
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Which of $\arcsin x$ and $\log_2 x$ is defined at $x=0$? Which is defined at $x=2$?
 
@@ -1696,7 +1705,7 @@ $x=0$ 时只有 $\arcsin x$ 有定义；$x=2$ 时只有 $\log_2 x$ 有定义。�
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to read an elementary formula as a sequence of operations and propagate the domain restrictions.**
 
@@ -1705,7 +1714,7 @@ Consider $\ln(1-x^2)$. To compute it, you square the input, subtract that square
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能把初等函数公式拆成运算步骤，并把每一步的限制传回原输入。**
 
@@ -1715,14 +1724,14 @@ Consider $\ln(1-x^2)$. To compute it, you square the input, subtract that square
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 An elementary function is formed from basic elementary functions using finitely many compositions and arithmetic operations. To find a natural domain, inspect the inner expressions first. Combine all imposed conditions, including nonzero denominators, permitted root inputs, and positive logarithm arguments.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 初等函数由基本初等函数经有限次复合和四则运算构成。求自然定义域时，先查看内层表达式，再合并所有限制，包括分母非零、根式允许的输入，以及对数真数为正。
 
@@ -1730,7 +1739,7 @@ An elementary function is formed from basic elementary functions using finitely 
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $\ln(1-x^2)$, the operation $x^2$ has no real restriction. The subtraction also works for all real inputs. The logarithm adds $1-x^2>0$, equivalent to $-1<x<1$. Thus the domain is $(-1,1)$. At $x=1$ or $x=-1$, the preceding operations still produce a number, but that number is $0$, so the final stage fails.
 
@@ -1739,7 +1748,7 @@ For $\sqrt{1-x^2}$, the inner steps are the same. The final condition becomes $1
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $\ln(1-x^2)$，$x^2$ 没有实数输入限制，减法也适用于所有实数。对数加入条件 $1-x^2>0$，等价于 $-1<x<1$，所以定义域是 $(-1,1)$。在 $x=1$ 或 $x=-1$，前面的运算仍能算出数，但得到的是 $0$，最后一步失败。
 
@@ -1749,7 +1758,7 @@ For $\sqrt{1-x^2}$, the inner steps are the same. The final condition becomes $1
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Find the domain of $1/\sqrt{1-x^2}$. Is the condition on the radicand the same as for a square root on its own?
 
@@ -1785,7 +1794,7 @@ Here the square root is also the denominator, so it must exist and be nonzero. T
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to recover a hyperbolic identity from exponentials.**
 
@@ -1794,7 +1803,7 @@ The terms $e^x$ and $e^{-x}$ swap when $x$ changes sign. Their average therefore
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能从指数表达式推导双曲函数恒等式。**
 
@@ -1804,7 +1813,7 @@ $x$ 变号时，$e^x$ 与 $e^{-x}$ 交换位置。因此它们的平均值保持
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 The basic definitions are
 $$
@@ -1817,7 +1826,7 @@ The first is odd, the second is even, and $\cosh x$ is positive because both exp
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 基本定义为
 $$
@@ -1831,7 +1840,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 To find $\cosh^2 x-\sinh^2 x$, look for a difference of squares rather than expanding both squares. The definitions give $\cosh x+\sinh x=e^x$ and $\cosh x-\sinh x=e^{-x}$. Multiplying them gives
 $$
@@ -1842,7 +1851,7 @@ This also shows $\cosh x\ge1$, since $\cosh^2 x=1+\sinh^2 x$ and $\cosh x>0$. Th
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 求 $\cosh^2 x-\sinh^2 x$ 时，先找平方差结构。由定义得到 $\cosh x+\sinh x=e^x$ 和 $\cosh x-\sinh x=e^{-x}$。把两式相乘：
 $$
@@ -1854,7 +1863,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Can $\tanh x$ ever equal $1$ for finite real $x$? Use the identity to decide.
 
@@ -1890,7 +1899,7 @@ No. Dividing the identity by $\cosh^2 x$ gives $1-\tanh^2 x=1/\cosh^2 x>0$. Henc
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to solve an inverse hyperbolic equation and justify the chosen root.**
 
@@ -1899,7 +1908,7 @@ In $x=\sinh y$, the unknown $y$ appears in two exponents. Set $u=e^y$ so that th
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能解反双曲函数方程，并说明为什么选中某个根。**
 
@@ -1909,7 +1918,7 @@ In $x=\sinh y$, the unknown $y$ appears in two exponents. Set $u=e^y$ so that th
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 For the usual real branches,
 $$
@@ -1924,7 +1933,7 @@ The first inverts $\sinh$ on all real inputs. The second uses the branch $y\ge0$
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 通常采用下列实数分支：
 $$
@@ -1940,7 +1949,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $x=\sinh y$, write $2x=u-1/u$. Multiply by the positive $u$ to obtain $u^2-2xu-1=0$. Its roots are $x+\sqrt{x^2+1}$ and $x-\sqrt{x^2+1}$. Since $\sqrt{x^2+1}>|x|$, only the first is positive. Taking $\ln u$ gives the first formula.
 
@@ -1949,7 +1958,7 @@ For $x=\cosh y$, the sign in $2x=u+1/u$ changes the quadratic. For $x>1$ both ro
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $x=\sinh y$，写成 $2x=u-1/u$。乘上正数 $u$，得到 $u^2-2xu-1=0$。两根为 $x+\sqrt{x^2+1}$ 和 $x-\sqrt{x^2+1}$。由 $\sqrt{x^2+1}>|x|$ 可知仅第一根为正。取 $\ln u$ 就得到第一式。
 
@@ -1959,7 +1968,7 @@ For $x=\cosh y$, the sign in $2x=u+1/u$ changes the quadratic. For $x>1$ both ro
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Why is there no real value of $\operatorname{arcosh}(1/2)$, regardless of the branch?
 
@@ -1998,13 +2007,13 @@ $\cosh$ 的每个实数输出都满足 $\cosh y\ge1$，所以找不到映到 $1/
 
 <a id="sequence-limit-intuition"></a>
 
-#### Intuition for sequence limits / 数列极限的直观判断
+#### Geometric interpretation of sequence convergence / 数列收敛的几何意义
 
-<!-- site:lesson {"id":"sequence-limit-intuition","status":"deep","phase":2,"prerequisites":[]} -->
+<!-- site:lesson {"id":"sequence-limit-intuition","status":"deep","phase":2,"prerequisites":[],"aliases":["Intuition for sequence limits","数列极限的直观判断"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to use a table of terms to guess a limit and tell what still needs proof.**
 
@@ -2013,7 +2022,7 @@ A sequence is an ordered list indexed by positive integers. For $a_n=(n+1)/n$, t
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能用数列表猜测极限，并说明哪些判断还需要证明。**
 
@@ -2023,14 +2032,14 @@ A sequence is an ordered list indexed by positive integers. For $a_n=(n+1)/n$, t
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 To say that a sequence tends to $L$ means its terms eventually stay within any chosen positive distance of $L$. A table or a graph helps you guess $L$, but the word “stay” refers to the entire tail. It takes an argument about all sufficiently large indices to establish that claim.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 数列趋于 $L$，指的是无论指定多小的一段正距离，从某一项起，每一项到 $L$ 的距离都比它小。表格和图像能帮助猜出 $L$，要验证「以后一直如此」，就要处理所有充分大的下标。
 
@@ -2038,7 +2047,7 @@ To say that a sequence tends to $L$ means its terms eventually stay within any c
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Rewrite $a_n=(n+1)/n$ as $1+1/n$. At $n=1,10,100$, the values are $2,1.1,1.01$. The useful part of the rewrite is the exact distance from $1$: it is $1/n$, which gets small as the index grows. That explains the pattern beyond the three displayed rows.
 
@@ -2051,7 +2060,7 @@ Now compare $1+(-1)^n/n$. Its terms alternate sides, but the distance from $1$ i
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 将 $a_n=(n+1)/n$ 写成 $1+1/n$。当 $n=1,10,100$ 时，取值分别为 $2,1.1,1.01$。改写的关键是看出了它到 $1$ 的精确距离：$1/n$。下标越大，这个距离越小。这才解释了表中三行以外的规律。
 
@@ -2061,7 +2070,7 @@ Now compare $1+(-1)^n/n$. Its terms alternate sides, but the distance from $1$ i
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 If the first ten terms of a sequence are exactly $1$, does that prove that its limit is $1$?
 
@@ -2095,13 +2104,13 @@ No. The later terms could all be $4$, in which case the limit is $4$. To prove a
 
 <a id="sequence-read-terms"></a>
 
-#### Terms of a sequence / 数列的项
+#### Explicit and recursive formulas for sequences / 数列的通项公式与递推公式
 
-<!-- site:lesson {"id":"sequence-read-terms","status":"deep","phase":2,"prerequisites":[]} -->
+<!-- site:lesson {"id":"sequence-read-terms","status":"deep","phase":2,"prerequisites":[],"aliases":["Terms of a sequence","数列的项"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to read a sequence formula and use a starting value to follow a recurrence.**
 
@@ -2110,7 +2119,7 @@ The symbol $a_3$ means “the value at position $3$.” To find it, first look f
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能读懂数列通项，也能从初值出发按递推式逐项计算。**
 
@@ -2120,14 +2129,14 @@ The symbol $a_3$ means “the value at position $3$.” To find it, first look f
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 A real sequence assigns a real number $a_n$ to each positive integer $n$. An explicit formula computes $a_n$ directly from $n$. A recurrence such as $a_{n+1}=2a_n$ needs an initial value such as $a_1$, because the recurrence by itself does not tell you where to start.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 实数列为每个正整数 $n$ 指定一个实数 $a_n$。通项公式直接用 $n$ 算出 $a_n$。像 $a_{n+1}=2a_n$ 这样的递推式还要给初值，例如 $a_1$，因为递推关系本身没有给出起点。
 
@@ -2135,14 +2144,14 @@ A real sequence assigns a real number $a_n$ to each positive integer $n$. An exp
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Start with $a_1=1$ and $a_{n+1}=2a_n$. Substituting $n=1$ gives $a_2=2$. Carry that result forward to get $a_3=4$, then $a_4=8$. The first four terms suggest $a_n=2^{n-1}$. Check the index at the start. At $n=1$ this is $1$, and multiplying by $2$ gives $2^n$, exactly the formula at the next index. These two checks show the explicit rule agrees with the recurrence.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 从 $a_1=1$ 和 $a_{n+1}=2a_n$ 出发。令 $n=1$，得 $a_2=2$。带着结果继续算，得到 $a_3=4$、$a_4=8$。前四项提示通项可能是 $a_n=2^{n-1}$。先核对起点：$n=1$ 时结果为 $1$。再核对递推：乘以 $2$ 后变成 $2^n$，恰好是下一个下标对应的值。两步合起来，说明这个通项与递推一致。
 
@@ -2150,7 +2159,7 @@ Start with $a_1=1$ and $a_{n+1}=2a_n$. Substituting $n=1$ gives $a_2=2$. Carry t
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 With $b_1=2$ and $b_{n+1}=b_n+3$, what are the first three terms? How many additions are needed to get to index $n$?
 
@@ -2186,7 +2195,7 @@ The terms are $2,5,8$. From index $1$ to index $n$ there are $n-1$ moves, so $b_
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to turn a demanded accuracy into a tail cutoff and prove the limit.**
 
@@ -2195,7 +2204,7 @@ For $a_n=1/n$, seeing that $a_{100}=0.01$ suggests closeness to $0$. Now suppose
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能从要求的精度出发选出一个下标阈值，并证明极限。**
 
@@ -2205,7 +2214,7 @@ For $a_n=1/n$, seeing that $a_{100}=0.01$ suggests closeness to $0$. Now suppose
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Definitions and notation
 
 The statement $\lim_{n\to\infty}a_n=L$ means
 $$
@@ -2217,7 +2226,7 @@ The tolerance $\varepsilon$ is given first. You then pick a cutoff $N$ that may 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**定义与记号**
 
 $\lim_{n\to\infty}a_n=L$ 的含义是
 $$
@@ -2230,14 +2239,14 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $a_n=1/n$ and candidate limit $L=0$, the error is $1/n$. Work backward by solving $1/n<\varepsilon$, which gives $n>1/\varepsilon$. Now work forward. For a given $\varepsilon>0$, choose $N=\lceil1/\varepsilon\rceil$, where the ceiling rounds up to an integer. Whenever $n>N$, we have $n>1/\varepsilon$ and therefore $1/n<\varepsilon$. This also handles strictness when $1/\varepsilon$ is itself an integer. At tolerance $0.001$, the choice is $N=1000$ and the guarantee begins at $n=1001$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $a_n=1/n$ 和候选极限 $L=0$，误差为 $1/n$。先倒推，解 $1/n<\varepsilon$ 得 $n>1/\varepsilon$。再正向验证。对给定的 $\varepsilon>0$，取 $N=\lceil1/\varepsilon\rceil$，上取整符号表示向上取整数。只要 $n>N$，就有 $n>1/\varepsilon$，因此 $1/n<\varepsilon$。即使 $1/\varepsilon$ 本身是整数，严格不等号也成立。若误差要求为 $0.001$，可取 $N=1000$，从 $n=1001$ 开始得到保证。
 
@@ -2245,7 +2254,7 @@ For $a_n=1/n$ and candidate limit $L=0$, the error is $1/n$. Work backward by so
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 For $b_n=2-1/(n+1)$, use the same idea to choose a cutoff proving $b_n\to2$. Does reusing $N=\lceil1/\varepsilon\rceil$ work?
 
@@ -2285,7 +2294,7 @@ Yes. The distance is $1/(n+1)$, which is smaller than $1/n$. For $n>N$, the old 
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to rule out two distinct limits using the distance between them.**
 
@@ -2294,7 +2303,7 @@ Suppose two people propose different target values for the same sequence. For a 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能利用两个目标之间的距离，排除同一数列有两个不同极限。**
 
@@ -2304,14 +2313,14 @@ Suppose two people propose different target values for the same sequence. For a 
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Uniqueness of the limit
 
 A convergent sequence has exactly one real limit. A proof uses the same sufficiently late term for both limit guarantees. If one condition starts after one cutoff and the other starts after another, use an index greater than both.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**极限的唯一性**
 
 收敛数列的实数极限唯一。证明时要让同一个足够靠后的项同时满足两个极限要求。若两个要求分别从不同的阈值后开始，就选一个比两个阈值都大的下标。
 
@@ -2319,7 +2328,7 @@ A convergent sequence has exactly one real limit. A proof uses the same sufficie
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Suppose $A$ and $B$ are distinct limits. Their distance is $d=|A-B|>0$. Choose $\varepsilon=d/3$ so that two intervals of this radius cannot overlap. Pick one $n$ beyond both cutoffs. By the two guarantees,
 $$
@@ -2330,7 +2339,7 @@ The inequality contradicts $d>0$. The fraction $1/3$ is convenient because twice
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 假设 $A$ 和 $B$ 是两个不同的极限。它们的距离是 $d=|A-B|>0$。取 $\varepsilon=d/3$，让以两者为中心的误差区间无法重叠。选同一个 $n$，比两个阈值都大。由两个极限的保证，
 $$
@@ -2342,7 +2351,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 If the proposed limits are $0$ and $2$, could you run the same contradiction with $\varepsilon=0.9$? What happens if you try $\varepsilon=2$?
 
@@ -2378,7 +2387,7 @@ The first choice works because $2(0.9)<2$. The second does not provide a contrad
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to bound a convergent sequence without overlooking its first few terms.**
 
@@ -2387,7 +2396,7 @@ A sequence may begin with a very large term and then settle close to its limit. 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能给收敛数列找一个覆盖全体项的界，并且考虑到开头的几项。**
 
@@ -2397,14 +2406,14 @@ A sequence may begin with a very large term and then settle close to its limit. 
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Boundedness of convergent sequences
 
 If $a_n\to L$ for a finite $L$, there is a real $K$ such that $|a_n|\le K$ for every index $n$. Thus an unbounded sequence cannot converge to a finite limit. The converse fails: values can stay in a fixed interval forever without approaching one point.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**收敛数列的有界性**
 
 若 $a_n\to L$ 且 $L$ 有限，则存在实数 $K$，使每个下标 $n$ 都满足 $|a_n|\le K$。因此无界数列不可能收敛到有限极限。反过来不成立：各项可以一直留在一个固定区间里，却不靠近同一个点。
 
@@ -2412,7 +2421,7 @@ If $a_n\to L$ for a finite $L$, there is a real $K$ such that $|a_n|\le K$ for e
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Use the limit definition with the tolerance $1$. Beyond some $N$, $|a_n-L|<1$, and the triangle inequality gives $|a_n|\le|L|+1$. Enlarge this tail bound if needed by putting
 $$
@@ -2423,7 +2432,7 @@ The maximum exists because the list is finite. The single number $K$ now handles
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 在极限定义中取误差 $1$。超过某个 $N$ 后，$|a_n-L|<1$，用三角不等式得到 $|a_n|\le|L|+1$。必要时把尾部的界扩大，取
 $$
@@ -2435,7 +2444,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 A convergent sequence has limit $0$, its first term is $100$, and all remaining terms have magnitude below $1$. Which bound includes every term?
 
@@ -2471,7 +2480,7 @@ Use $K=100$. The bound $1$ describes the tail but misses the first term. Changin
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to reason about signs and inequalities that hold eventually.**
 
@@ -2480,7 +2489,7 @@ If $a_n$ approaches a positive number, it must eventually stay on the positive s
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能推断数列尾部的符号和大小关系。**
 
@@ -2490,14 +2499,14 @@ If $a_n$ approaches a positive number, it must eventually stay on the positive s
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 If $a_n\to A>0$, then $a_n>0$ eventually. A negative limit gives eventual negativity. If $a_n\to A$, $b_n\to B$, and $a_n\le b_n$ eventually, then $A\le B$. Conversely, if $A<B$, then $a_n<b_n$ eventually. The word “eventually” allows finitely many early exceptions.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 若 $a_n\to A>0$，则最终有 $a_n>0$。负极限则推出尾部为负。若 $a_n\to A$、$b_n\to B$，且最终有 $a_n\le b_n$，则 $A\le B$。反过来，若 $A<B$，则最终有 $a_n<b_n$。「最终」允许开头有有限个例外。
 
@@ -2505,7 +2514,7 @@ If $a_n\to A>0$, then $a_n>0$ eventually. A negative limit gives eventual negati
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 To prove the positive case, set $\varepsilon=A/2$, so late terms satisfy $a_n>A/2>0$. For $A<B$, use the same radius $\varepsilon=(B-A)/3$ around both limits. Once both conditions hold,
 $$
@@ -2516,7 +2525,7 @@ The gap between the middle bounds is what makes the ordering strict. This also p
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 要证明正值的情形，取 $\varepsilon=A/2$，从而尾项满足 $a_n>A/2>0$。当 $A<B$，给两个极限取同一个半径 $\varepsilon=(B-A)/3$。两个条件同时成立后，
 $$
@@ -2528,7 +2537,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Suppose $a_n\to A$ and $b_n\to B$. If $a_n<b_n$ for every $n$, must $A<B$? Try $a_n=0$ and $b_n=1/n$.
 
@@ -2564,7 +2573,7 @@ Both limits are $0$ despite the strict comparison at each index. The weak inequa
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to use two different patterns in the same sequence to prove divergence.**
 
@@ -2573,7 +2582,7 @@ Keep only the terms with even indices, or only those with odd indices. Each sele
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能利用同一个数列中的两种规律证明发散。**
 
@@ -2583,14 +2592,14 @@ Keep only the terms with even indices, or only those with odd indices. Each sele
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 A subsequence $a_{n_k}$ has positive integer indices $n_1<n_2<\cdots$. If $a_n\to L$, then every subsequence also tends to $L$. Indeed, $n_k\ge k$, so the selected indices eventually pass any cutoff used for the original sequence. Finding two subsequences with different limits therefore disproves convergence of the original sequence.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 子列 $a_{n_k}$ 的正整数下标满足 $n_1<n_2<\cdots$。若 $a_n\to L$，每条子列也趋于 $L$。因为 $n_k\ge k$，所以挑出的下标最终会超过原数列证明中的任意阈值。因此，只要找到两条极限不同的子列，就能证明原数列不收敛。
 
@@ -2598,14 +2607,14 @@ A subsequence $a_{n_k}$ has positive integer indices $n_1<n_2<\cdots$. If $a_n\t
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $a_n=(-1)^n+1/n$, use indices that keep the alternating sign fixed. With $n=2k$, the terms are $1+1/(2k)$ and tend to $1$. With $n=2k-1$, they are $-1+1/(2k-1)$ and tend to $-1$. The shrinking correction does not remove the two different targets. If the full sequence converged, both targets would have to equal its limit, which is impossible.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $a_n=(-1)^n+1/n$，挑出能让交替符号保持不变的下标。当 $n=2k$，各项为 $1+1/(2k)$，趋于 $1$。当 $n=2k-1$，各项为 $-1+1/(2k-1)$，趋于 $-1$。逐渐缩小的修正项无法消掉两个不同的目标。若原数列收敛，两者都必须等于原数列的极限，这是不可能的。
 
@@ -2613,7 +2622,7 @@ For $a_n=(-1)^n+1/n$, use indices that keep the alternating sign fixed. With $n=
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 A learner shows that the subsequence of even-indexed terms tends to $1$ and stops. Why does this alone neither prove convergence nor prove divergence of the whole sequence?
 
@@ -2653,7 +2662,7 @@ The remaining terms could also tend to $1$, or could follow a different pattern.
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to combine known limits and recognize when a quotient needs more work.**
 
@@ -2662,7 +2671,7 @@ In $(2n+1)/(n+2)$, the numerator and denominator both grow. Dividing both by $n$
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能组合已知极限，并辨认什么时候商还需要化简。**
 
@@ -2672,14 +2681,14 @@ In $(2n+1)/(n+2)$, the numerator and denominator both grow. Dividing both by $n$
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 If $a_n\to A$ and $b_n\to B$ are finite, then the limits of $a_n+b_n$, $a_n-b_n$, and $a_nb_n$ are $A+B$, $A-B$, and $AB$, respectively. If $B\ne0$, then $b_n$ is eventually nonzero and $a_n/b_n\to A/B$. A zero denominator limit requires a separate argument.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 若 $a_n\to A$、$b_n\to B$ 且极限有限，则 $a_n+b_n$、$a_n-b_n$、$a_nb_n$ 分别趋于 $A+B$、$A-B$、$AB$。若 $B\ne0$，则尾部的 $b_n$ 非零，且 $a_n/b_n\to A/B$。分母极限为零时，要另作分析。
 
@@ -2687,7 +2696,7 @@ If $a_n\to A$ and $b_n\to B$ are finite, then the limits of $a_n+b_n$, $a_n-b_n$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Divide through by $n$ to obtain
 $$
@@ -2698,7 +2707,7 @@ The numerator tends to $2$ and the denominator tends to $1$, so the answer is $2
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 同除以 $n$ 得
 $$
@@ -2710,7 +2719,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Both numerator and denominator tend to $0$ in $(1/n)/(1/n^2)$. What does simplifying first show?
 
@@ -2750,7 +2759,7 @@ The quotient is $n$, which grows without bound. A zero denominator limit does no
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to contain an awkward sequence between two simpler ones.**
 
@@ -2759,7 +2768,7 @@ The sign of $\sin n$ varies, so directly describing its limit is not the right t
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能用两个更容易求极限的数列夹住一个难处理的数列。**
 
@@ -2769,14 +2778,14 @@ $\sin n$ 的符号不断变化，直接去描述它的极限并不能解决 $\si
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Theorem and hypotheses
 
 If $u_n\le a_n\le v_n$ eventually and $u_n,v_n\to L$, then $a_n\to L$. The two bounds must approach the same target. For any prescribed $\varepsilon>0$, choose an index beyond the cutoffs of both bounding sequences and beyond the start of the inequalities. Both bounds then lie within $\varepsilon$ of $L$, forcing the middle term into the same interval.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**定理及其条件**
 
 若最终有 $u_n\le a_n\le v_n$ 且 $u_n,v_n\to L$，则 $a_n\to L$。上下界必须趋于同一个值。任给 $\varepsilon>0$，将下标取到超出两个界数列的阈值，也超过夹逼不等式开始成立的位置。此时两界到 $L$ 的距离都小于 $\varepsilon$，中间项只能落在同一个区间里。
 
@@ -2784,7 +2793,7 @@ If $u_n\le a_n\le v_n$ eventually and $u_n,v_n\to L$, then $a_n\to L$. The two b
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Start with $-1\le\sin n\le1$. Since $n>0$, dividing preserves both directions:
 $$
@@ -2795,7 +2804,7 @@ Both outer sequences tend to $0$, so the middle sequence tends to $0$. A useful 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 先用 $-1\le\sin n\le1$。因为 $n>0$，同除后两个不等号方向都保持：
 $$
@@ -2807,7 +2816,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 If $-1\le a_n\le1$ for every $n$, can you use the squeeze theorem to conclude that $a_n\to0$?
 
@@ -2843,7 +2852,7 @@ No. These bounds tend to $-1$ and $1$, which are different. For instance the con
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to prove convergence of a recurrence before solving its limit equation.**
 
@@ -2852,7 +2861,7 @@ Start with $a_1=0$ and compute each new value by averaging the previous one with
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能先证明递推数列收敛，再解极限方程。**
 
@@ -2862,14 +2871,14 @@ Start with $a_1=0$ and compute each new value by averaging the previous one with
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Theorem and hypotheses
 
 A nondecreasing real sequence bounded above converges to the supremum of its values, meaning their least upper bound. A nonincreasing real sequence bounded below converges to their greatest lower bound. For the first case, if the supremum is $S$, there is a term above $S-\varepsilon$ for every $\varepsilon>0$. All later terms stay above that term and at or below $S$. The decreasing case reverses the bounds and uses the infimum.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**定理及其条件**
 
 单调不减且有上界的实数列收敛于各项的上确界，即最小上界。单调不增且有下界的实数列收敛于各项的最大下界。对第一种情形，设上确界为 $S$，则任给 $\varepsilon>0$，都有一项高于 $S-\varepsilon$。后续各项不会低于这一项，也不会超过 $S$。递减情形把界的方向反过来，并使用下确界。
 
@@ -2877,7 +2886,7 @@ A nondecreasing real sequence bounded above converges to the supremum of its val
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $a_{n+1}=(a_n+2)/2$, begin with $0\le a_1\le2$. Whenever $0\le a_n\le2$, their average with $2$ lies in $[0,2]$. Induction supplies an upper bound for all indices. Also
 $$
@@ -2892,7 +2901,7 @@ Now the monotone convergence theorem gives a finite limit $L$. The shifted seque
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $a_{n+1}=(a_n+2)/2$，从 $0\le a_1\le2$ 开始。只要 $0\le a_n\le2$，它和 $2$ 的平均数就属于 $[0,2]$。用归纳得到对所有下标有效的上界。并且
 $$
@@ -2904,7 +2913,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Let $a_1=3$ and $a_{n+1}=(a_n+2)/2$. Determine whether the sequence is increasing or decreasing, give a bound, and find its limit.
 
@@ -2934,13 +2943,13 @@ Averaging with $2$ keeps every term at least $2$. Then $a_{n+1}-a_n=(2-a_n)/2\le
 
 <a id="sequence-cauchy"></a>
 
-#### Cauchy convergence criterion / 柯西收敛准则
+#### The Cauchy criterion for convergence of real sequences / 实数列的柯西收敛准则
 
-<!-- site:lesson {"id":"sequence-cauchy","status":"deep","phase":2,"prerequisites":["sequence-limit-definition","sequence-monotone-convergence"]} -->
+<!-- site:lesson {"id":"sequence-cauchy","status":"deep","phase":2,"prerequisites":["sequence-limit-definition","sequence-monotone-convergence"],"aliases":["Cauchy convergence criterion","柯西收敛准则"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to test whether a real sequence converges without guessing its limit first.**
 
@@ -2949,7 +2958,7 @@ A limit proof usually starts with a candidate $L$. Sometimes you do not know it,
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能在不知道候选极限时，判断实数列是否收敛。**
 
@@ -2959,7 +2968,7 @@ A limit proof usually starts with a candidate $L$. Sometimes you do not know it,
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Criterion and hypotheses
 
 A real sequence converges if and only if for every $\varepsilon>0$ there is an integer $N$ such that
 $$
@@ -2970,7 +2979,7 @@ The same threshold $N$ must work for every pair of indices $m,n>N$. Checking jus
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**判据及其条件**
 
 实数列收敛当且仅当对每个 $\varepsilon>0$，都存在整数 $N$，使得
 $$
@@ -2982,7 +2991,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 If $a_n\to L$, make each late term lie within $\varepsilon/2$ of $L$. The triangle inequality then guarantees $|a_m-a_n|<\varepsilon$. Conversely, the Cauchy condition with tolerance $1$ bounds one tail by keeping it within distance $1$ of a fixed term from that tail. The finite prefix is bounded too.
 
@@ -2991,7 +3000,7 @@ For each tail, take its infimum $s_N$ and supremum $t_N$. When the cutoff grows,
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 若 $a_n\to L$，让尾部每一项到 $L$ 的距离小于 $\varepsilon/2$。三角不等式就保证 $|a_m-a_n|<\varepsilon$。反之，取容差 $1$，柯西条件能把某段尾部限制在距其中一个固定项 $1$ 以内。有限的前缀也有界。
 
@@ -3001,7 +3010,7 @@ For each tail, take its infimum $s_N$ and supremum $t_N$. When the cutoff grows,
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Let $a_n=1+1/2+\cdots+1/n$. The difference between consecutive terms is $a_{n+1}-a_n=1/(n+1)\to0$. Check $a_{2n}-a_n$ to decide if the sequence is Cauchy.
 
@@ -3046,7 +3055,7 @@ The difference contains $n$ summands, each at least $1/(2n)$, so $a_{2n}-a_n\ge1
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to choose a cutoff beyond which every output is within a given distance of its limit.**
 
@@ -3057,7 +3066,7 @@ Recall that $|f(x)-L|$ measures distance from the actual output to the target $L
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能为给定误差选出一个阈值，保证超过阈值后的每个输出都足够接近极限。**
 
@@ -3069,7 +3078,7 @@ Recall that $|f(x)-L|$ measures distance from the actual output to the target $L
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Definitions and notation
 
 Assume the function is defined for all sufficiently large positive $x$. The statement $\lim_{x\to+\infty}f(x)=L$ means
 $$
@@ -3082,7 +3091,7 @@ For $x\to-\infty$, the function must be defined sufficiently far to the left, an
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**定义与记号**
 
 假设函数对充分大的正数 $x$ 都有定义。$\lim_{x\to+\infty}f(x)=L$ 表示
 $$
@@ -3096,7 +3105,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For this walkthrough, use the formula $f(x)=2+1/x$ on all $x\ne0$, so both tails are available.
 
@@ -3113,7 +3122,7 @@ The tolerance controls the height of an output band. The cutoff controls how far
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 这一遍推导把同一公式 $f(x)=2+1/x$ 用在全部 $x\ne0$ 上，因此可以同时观察两端。
 
@@ -3127,7 +3136,7 @@ The tolerance controls the height of an output band. The cutoff controls how far
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 You have proved both tail limits for $f(x)=2+1/x$. Suppose the allowed error drops from $0.1$ to $0.01$. Which cutoff works now, and why would the previous one be insufficient?
 
@@ -3157,13 +3166,13 @@ Use $M=100$. Then $|x|>100$ guarantees $1/|x|<0.01$. The previous choice $M=10$ 
 
 <a id="limit-at-point-definition"></a>
 
-#### The $\varepsilon$–$\delta$ definition of a limit at a point / 函数在一点的 $\varepsilon$–$\delta$ 定义
+#### The $\varepsilon$–$\delta$ definition of a limit at a point / 函数极限的 $\varepsilon$–$\delta$ 定义
 
-<!-- site:lesson {"id":"limit-at-point-definition","status":"deep","phase":1,"prerequisites":["real-neighborhoods","limit-at-infinity"]} -->
+<!-- site:lesson {"id":"limit-at-point-definition","status":"deep","phase":1,"prerequisites":["real-neighborhoods","limit-at-infinity"],"aliases":["The $\\varepsilon$–$\\delta$ definition of a limit at a point","函数在一点的 $\\varepsilon$–$\\delta$ 定义"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to turn a required output accuracy into an input radius and use it to prove a limit.**
 
@@ -3174,7 +3183,7 @@ A **neighborhood** of radius $\delta$ around $a$ is the interval $(a-\delta,a+\d
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能把给定的输出精度换成输入半径，并用它证明极限。**
 
@@ -3186,7 +3195,7 @@ A **neighborhood** of radius $\delta$ around $a$ is the interval $(a-\delta,a+\d
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Definitions and notation
 
 Suppose $f$ is defined on some punctured neighborhood of $a$. We write $\lim_{x\to a}f(x)=L$ when
 $$
@@ -3197,7 +3206,7 @@ The number $\varepsilon$ is the permitted distance on the **output** axis, while
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**定义与记号**
 
 设 $f$ 在 $a$ 的某个去心邻域上有定义。若
 $$
@@ -3209,7 +3218,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 **Discover the radius by working backward.** For $f(x)=3x+1$, moving $x$ away from $2$ by a certain distance moves the output away from $7$ by three times that distance:
 $$
@@ -3228,7 +3237,7 @@ To make this less than $\varepsilon$, it is enough to require $|x-2|<\varepsilon
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 **先从目标倒推半径。** 对 $f(x)=3x+1$，输入 $x$ 离开 $2$ 多远，输出离开 $7$ 的距离就是它的三倍：
 $$
@@ -3244,14 +3253,14 @@ $$
 
 <!-- site:block boundary -->
 
-##### Where the rule changes
+##### Scope and cautions
 
 Now keep $f(x)=3x+1$ for $x\ne2$, but redefine $f(2)=100$. The proof concerns $0<|x-2|$, so none of its steps uses $100$. The limit is still $7$, even though the value at the point has changed. This is why the condition must be punctured when describing a limit.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**条件变化时怎么办**
+**适用范围与易错点**
 
 现在让 $x\ne2$ 时仍有 $f(x)=3x+1$，但重新定义 $f(2)=100$。证明只考察 $0<|x-2|$ 的点，所以没有任何一步用到了 $100$。虽然这个点的函数值改了，极限仍为 $7$。这就是为什么定义极限时要用去心条件。
 
@@ -3259,7 +3268,7 @@ Now keep $f(x)=3x+1$ for $x\ne2$, but redefine $f(2)=100$. The proof concerns $0
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 For $g(x)=5x-1$, prove that $\lim_{x\to2}g(x)=9$. Given $\varepsilon>0$, choose a radius $\delta$ and give an inequality that verifies the definition.
 
@@ -3295,11 +3304,11 @@ Take $\delta=\varepsilon/5$. For $0<|x-2|<\delta$, the inequality $|g(x)-9|=5|x-
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to choose the correct branch on each side of a breakpoint, compute both one-sided limits, and decide whether a finite two-sided limit exists.**
 
-**Original example.** For the function below, evaluate both one-sided limits at $3$ and determine whether the two-sided limit exists. As you move along the input axis toward $3$, the formula you use depends on the side you start from.
+Evaluate the left- and right-hand limits at $3$ and determine whether the two-sided limit exists for the following piecewise function.
 $$
 f(x)=
 \begin{cases}
@@ -3308,7 +3317,7 @@ f(x)=
 x+1,& x>3.
 \end{cases}
 $$
-From the left, inputs such as $2.9$ and $2.99$ produce $4.9$ and $4.99$. From the right, $3.1$ and $3.01$ produce $4.1$ and $4.01$. Before looking at the algebra, predict whether the two groups of outputs are heading toward the same value. Keep the value at $x=3$ separate as you compare them.
+From the left, inputs such as $2.9$ and $2.99$ produce $4.9$ and $4.99$. From the right, $3.1$ and $3.01$ produce $4.1$ and $4.01$. The samples suggest two candidate limits. To verify each one, use the formula on the corresponding side of $3$.
 
 <!-- site:component
 {"id":"one-sided-branch-approach","kind":"interactive-plot","mount":"after-current-paragraph","data":{"breakpoint":3,"left":"x+2 for x<3","right":"x+1 for x>3","pointValue":8,"distanceOptions":[0.1,0.01,0.001],"initialDistance":0.1,"initialSide":"left"},"behavior":["Use separate paths and open dots at (3,5) and (3,4). Draw the filled point at (3,8) with a distinct shape or label.","Let the learner choose the side and reduce distance to 3. Show both x and f(x) of the selected sample.","Keep opposite-side samples accessible with a side toggle and in the static fallback. Keep the graph scale fixed across side switches."],"a11y":{"en":"The two branches approach different heights at x=3. A separate filled point shows f(3)=8.","zh":"两条分支在 x=3 处趋于不同高度。单独的实心点表示 f(3)=8。"},"fallback":"A shared bilingual sample table showing x=2.9,2.99,3.01,3.1 and outputs 4.9,4.99,4.01,4.1, plus a separate labeled row for (3,8)."}
@@ -3317,11 +3326,11 @@ From the left, inputs such as $2.9$ and $2.99$ produce $4.9$ and $4.99$. From th
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能在分界点左右各选对一条分支，求两个单侧极限，并判断有限双侧极限是否存在。**
 
-**自拟例题。** 对下面的函数，求在 $3$ 处的两个单侧极限，并判断双侧极限是否存在。沿输入轴向 $3$ 靠近时，起点在哪一侧，决定了你用哪个公式。
+求下列分段函数在 $3$ 处的左极限和右极限，并判断双侧极限是否存在。
 $$
 f(x)=
 \begin{cases}
@@ -3330,44 +3339,44 @@ f(x)=
 x+1,& x>3.
 \end{cases}
 $$
-从左边取 $2.9$、$2.99$，得到 $4.9$、$4.99$。从右边取 $3.1$、$3.01$，得到 $4.1$、$4.01$。先不做代数推导，猜猜两组输出是否在奔向同一个值。比较时，把 $x=3$ 处的函数值单独放在一边。
+从左边取 $2.9$、$2.99$，得到 $4.9$、$4.99$。从右边取 $3.1$、$3.01$，得到 $4.1$、$4.01$。采样值提示了两个候选极限。要验证它们，须分别考察 $3$ 左右两侧的函数表达式。
 
 </details>
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### One-sided limits and the two-sided limit criterion
 
-If $f$ is defined on a left-hand interval ending at $a$, then $\lim_{x\to a^-}f(x)=L_-$ means that for every $\varepsilon>0$ some $\delta>0$ makes
+Let $a$ be approached by points of the domain of $f$ from the left. The statement $\lim_{x\to a^-}f(x)=L_-$ means that for every $\varepsilon>0$ there is a $\delta_->0$ such that every domain point $x$ satisfies
 $$
-a-\delta<x<a\ \Longrightarrow\ |f(x)-L_-|<\varepsilon.
+0<a-x<\delta_-\quad\Longrightarrow\quad |f(x)-L_-|<\varepsilon.
 $$
-If $f$ is defined on a right-hand interval starting at $a$, the definition of the right-hand limit uses
+For approach from the right, the corresponding condition is
 $$
-a<x<a+\delta\ \Longrightarrow\ |f(x)-L_+|<\varepsilon.
+0<x-a<\delta_+\quad\Longrightarrow\quad |f(x)-L_+|<\varepsilon.
 $$
-Choose $\delta$ small enough to stay within the relevant interval. When both approaches are available, a finite two-sided limit equals $L$ exactly when both one-sided limits equal $L$. A two-sided guarantee automatically covers each side. Conversely, with separate left and right radii, take their minimum so the same radius works on both sides.
+If the domain approaches $a$ from both sides, $\lim_{x\to a}f(x)=L$ holds exactly when $L_-=L_+=L$. A radius that works for the two-sided limit works on either side. Conversely, given $\varepsilon$ and a common $L$, taking $\delta=\min(\delta_-,\delta_+)$ covers every domain point with $0<|x-a|<\delta$. Neither definition uses $f(a)$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**单侧极限的定义与双侧极限存在准则**
 
-若 $f$ 在以 $a$ 为终点的左侧区间有定义，则 $\lim_{x\to a^-}f(x)=L_-$ 表示，对任意 $\varepsilon>0$ 都存在 $\delta>0$，使得
+设函数 $f$ 的定义域中有点可以从左侧任意逼近 $a$。左极限 $\lim_{x\to a^-}f(x)=L_-$ 是指，对任意 $\varepsilon>0$，存在 $\delta_->0$，使定义域中每个 $x$ 都满足
 $$
-a-\delta<x<a\ \Longrightarrow\ |f(x)-L_-|<\varepsilon.
+0<a-x<\delta_-\quad\Longrightarrow\quad |f(x)-L_-|<\varepsilon.
 $$
-若 $f$ 在以 $a$ 为起点的右侧区间有定义，右极限改用
+从右侧趋近时，右极限的相应条件为
 $$
-a<x<a+\delta\ \Longrightarrow\ |f(x)-L_+|<\varepsilon.
+0<x-a<\delta_+\quad\Longrightarrow\quad |f(x)-L_+|<\varepsilon.
 $$
-选 $\delta$ 时要小到足以落在所考虑的区间内。左右两种趋近都可讨论时，有限双侧极限等于 $L$ 当且仅当两个单侧极限都等于 $L$。双侧保证自然涵盖每一侧。反过来，若左右各有一个半径，就取其中较小的，使同一个半径在两侧都管用。
+若定义域中的点可以从两侧任意逼近 $a$，则 $\lim_{x\to a}f(x)=L$ 当且仅当 $L_-=L_+=L$。双侧极限对应的半径在每一侧都适用。反过来，给定 $\varepsilon$ 且两侧极限同为 $L$ 时，取 $\delta=\min(\delta_-,\delta_+)$，即可涵盖定义域中所有满足 $0<|x-a|<\delta$ 的点。两个定义都不涉及 $f(a)$。
 
 </details>
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 1. **Use only the left branch for the left-hand limit.** The denominator vanishes at $3$, so substituting $3$ into the original fraction gives no value. For $x<3$, however, $x-3\ne0$, and
    $$
@@ -3382,7 +3391,7 @@ If you need to justify the one-sided limits with the definition, note that the l
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 1. **求左极限只用左分支。** 分母在 $3$ 处为零，因此把 $3$ 直接代入原分式得不到一个数。但对 $x<3$，有 $x-3\ne0$，可以写成
    $$
@@ -3398,16 +3407,16 @@ If you need to justify the one-sided limits with the definition, note that the l
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
-**Original quick check.** Keep the left-hand branch. Replace the right-hand branch $x+1$ with $x+2$, and set $f(3)=0$. Which one-sided limit at $3$ changes? Evaluate the new two-sided limit.
+Keep the left-hand branch. Replace the right-hand branch $x+1$ with $x+2$, and set $f(3)=0$. Which one-sided limit at $3$ changes? Evaluate the new two-sided limit.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
 **随读自检**
 
-**自拟自检。** 保留左分支，把右分支由 $x+1$ 改为 $x+2$，并令 $f(3)=0$。判断 $3$ 处哪个单侧极限发生改变，并求新的双侧极限。
+保留左分支，把右分支由 $x+1$ 改为 $x+2$，并令 $f(3)=0$。判断 $3$ 处哪个单侧极限发生改变，并求新的双侧极限。
 
 </details>
 
@@ -3438,7 +3447,7 @@ The right-hand limit changes from $4$ to $5$. The left-hand limit remains $5$, s
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to read three local guarantees from a finite limit.**
 
@@ -3447,7 +3456,7 @@ If $f(x)$ approaches $2$ near $a$, zooming in eventually puts the nearby outputs
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能从有限极限读出三个关于附近点的保证。**
 
@@ -3457,14 +3466,14 @@ If $f(x)$ approaches $2$ near $a$, zooming in eventually puts the nearby outputs
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 A finite function limit is unique. If $\lim_{x\to a}f(x)=L$, then $f$ is bounded on some punctured neighborhood of $a$. If $L>0$ or $L<0$, then $f$ has that strict sign on a possibly smaller punctured neighborhood. If $f\le g$ on a punctured neighborhood and both limits exist, their limits satisfy the same weak inequality.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 有限函数极限是唯一的。若 $\lim_{x\to a}f(x)=L$，则 $f$ 在 $a$ 的某个去心邻域内有界。若 $L>0$ 或 $L<0$，则在可能更小的去心邻域内，$f$ 严格保持该符号。若在去心邻域内 $f\le g$ 且两者极限都存在，则极限仍满足同方向的弱不等式。
 
@@ -3472,7 +3481,7 @@ A finite function limit is unique. If $\lim_{x\to a}f(x)=L$, then $f$ is bounded
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For boundedness, take $\varepsilon=1$. Then $|f(x)|\le |L|+|f(x)-L|<|L|+1$ on the resulting punctured neighborhood. For a positive limit, take $\varepsilon=L/2$. Then $f(x)>L/2$ nearby. The negative case uses $\varepsilon=|L|/2$.
 
@@ -3481,7 +3490,7 @@ For uniqueness, suppose $L$ and $K$ are different limits. Choose $\varepsilon=|L
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 要得到有界性，取 $\varepsilon=1$。在相应去心邻域内有 $|f(x)|\le |L|+|f(x)-L|<|L|+1$。若极限为正，取 $\varepsilon=L/2$，便有附近 $f(x)>L/2$。负极限的情形取 $\varepsilon=|L|/2$。
 
@@ -3491,7 +3500,7 @@ For uniqueness, suppose $L$ and $K$ are different limits. Choose $\varepsilon=|L
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 If $f(x)>0$ for all sufficiently small nonzero $x$, must $\lim_{x\to0}f(x)$ be strictly positive whenever it exists?
 
@@ -3527,7 +3536,7 @@ No. The comparison only gives a nonnegative limit. For example, $f(x)=x^2$ is st
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to bound a function whose values are hard to follow directly.**
 
@@ -3536,7 +3545,7 @@ In $x\sin(1/x)$, points closer to $0$ can make the sine oscillate more rapidly. 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能用上下界控制一个难以直接跟踪的函数。**
 
@@ -3546,14 +3555,14 @@ In $x\sin(1/x)$, points closer to $0$ can make the sine oscillate more rapidly. 
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Theorem and hypotheses
 
 If $g(x)\le f(x)\le h(x)$ sufficiently close to the approach point and both bounds tend to the same finite $L$, then $f(x)\to L$ along that approach. For a given tolerance, choose a common input neighborhood in which both bounds are inside the prescribed output band. The inequalities then place $f(x)$ within the same band.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**定理及其条件**
 
 若充分靠近趋近点时有 $g(x)\le f(x)\le h(x)$，且两界都趋于同一有限值 $L$，则沿该趋近方式有 $f(x)\to L$。任给误差，取一个共同邻域，使上下界都进入要求的输出带，中间项就会跟着进入。
 
@@ -3561,7 +3570,7 @@ If $g(x)\le f(x)\le h(x)$ sufficiently close to the approach point and both boun
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Use $|\sin(1/x)|\le1$ for $x\ne0$. This gives
 $$
@@ -3576,7 +3585,7 @@ Working with $|x|$ avoids having to reverse inequalities when $x<0$. Both outer 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $x\ne0$ 使用 $|\sin(1/x)|\le1$，得到
 $$
@@ -3588,7 +3597,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Can you use the same bounds to evaluate the limit of $4+x\sin(1/x)$ at zero?
 
@@ -3618,13 +3627,13 @@ Yes. Its error from $4$ equals $|x\sin(1/x)|\le|x|$, which tends to $0$. Thus th
 
 <a id="limit-function-monotone"></a>
 
-#### One-sided limits of bounded monotone functions / 单侧函数极限的单调有界准则
+#### One-sided limits of bounded monotone functions / 有界单调函数的单侧极限
 
-<!-- site:lesson {"id":"limit-function-monotone","status":"deep","phase":2,"prerequisites":["limit-one-sided","function-monotonicity","function-boundedness","sequence-monotone-convergence"]} -->
+<!-- site:lesson {"id":"limit-function-monotone","status":"deep","phase":2,"prerequisites":["limit-one-sided","function-monotonicity","function-boundedness","sequence-monotone-convergence"],"aliases":["One-sided limits of bounded monotone functions","单侧函数极限的单调有界准则"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to choose the relevant upper or lower bound for a monotone one-sided limit.**
 
@@ -3633,7 +3642,7 @@ Walk toward the left endpoint of an interval along an increasing graph. As the h
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能为单调函数的单侧极限选对上确界或下确界。**
 
@@ -3643,22 +3652,32 @@ Walk toward the left endpoint of an interval along an increasing graph. As the h
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
-A monotone function bounded on a one-sided interval has a finite limit at that endpoint from inside the interval. For a nondecreasing function on $(a,b)$, the right-hand limit at $a$ is the infimum and the left-hand limit at $b$ is the supremum on that interval. For a nonincreasing function, swap those two bounds.
+Let $f$ be nondecreasing on $(a,b)$. If $f$ is bounded below there, its right-hand limit at $a$ exists as a finite number. If $f$ is bounded above there, its left-hand limit at $b$ exists as a finite number. The respective formulas are
+$$
+\lim_{x\to a^+} f(x)=\inf_{a<x<b} f(x),\qquad
+\lim_{x\to b^-} f(x)=\sup_{a<x<b} f(x).
+$$
+For a nonincreasing function, use the supremum at the left endpoint and the infimum at the right endpoint, with the corresponding upper and lower bounds. Thus a bounded monotone function has both one-sided endpoint limits.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
-函数若在一个单侧区间内单调且有界，从区间内趋向端点时就有有限极限。对 $(a,b)$ 上的单调不减函数，$a$ 处右极限是该区间上的下确界，$b$ 处左极限是上确界。若函数单调不增，则交换两种界。
+设 $f$ 在 $(a,b)$ 上单调不减。若 $f$ 在该区间上有下界，则它在 $a$ 处有有限右极限。若 $f$ 在该区间上有上界，则它在 $b$ 处有有限左极限。相应地，
+$$
+\lim_{x\to a^+} f(x)=\inf_{a<x<b} f(x),\qquad
+\lim_{x\to b^-} f(x)=\sup_{a<x<b} f(x).
+$$
+若 $f$ 单调不增，则在左端点用上界及上确界，在右端点用下界及下确界。因此单调有界函数在两个端点都存在相应的有限单侧极限。
 
 </details>
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For the right-hand limit of a nondecreasing function at $a$, write $m$ for the infimum. Given $\varepsilon>0$, choose one input $u>a$ whose value is $f(u)<m+\varepsilon$. This is possible by the meaning of infimum. For $a<x<u$, monotonicity gives
 $$
@@ -3671,7 +3690,7 @@ For example, $f(x)=x/(1+x)$ is increasing and bounded on $(0,1)$. To see the inc
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对单调不减函数在 $a$ 处的右极限，记下确界为 $m$。给定 $\varepsilon>0$，选一个 $u>a$，使 $f(u)<m+\varepsilon$。按下确界的意义，总能选到这样的点。对 $a<x<u$，由单调性，
 $$
@@ -3685,7 +3704,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 The function $1/x$ is decreasing on $(0,1)$. Why does the criterion not give a finite right-hand limit at $0$?
 
@@ -3715,13 +3734,13 @@ At the left endpoint of a nonincreasing graph, the candidate would be the suprem
 
 <a id="limit-sequential-criterion"></a>
 
-#### Sequential criterion for function limits / 函数极限的海涅定理
+#### Sequential criterion for function limits / 函数极限的数列判别准则（海涅定理）
 
-<!-- site:lesson {"id":"limit-sequential-criterion","status":"deep","phase":2,"prerequisites":["sequence-limit-definition","limit-at-point-definition"]} -->
+<!-- site:lesson {"id":"limit-sequential-criterion","status":"deep","phase":2,"prerequisites":["sequence-limit-definition","limit-at-point-definition"],"aliases":["Sequential criterion for function limits","函数极限的海涅定理"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to turn an approach to a point into sequences of test inputs and use them to detect incompatible limits.**
 
@@ -3730,7 +3749,7 @@ Approaching a point does not prescribe a single order of input values. If a func
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能把趋向一点转成数列取样，并用不同取样发现互不相容的极限。**
 
@@ -3740,14 +3759,14 @@ Approaching a point does not prescribe a single order of input values. If a func
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Criterion and hypotheses
 
 For $f$ defined on a punctured neighborhood of $a$, $\lim_{x\to a}f(x)=L$ if and only if $f(x_n)\to L$ for every sequence with $x_n\to a$, $x_n\ne a$, and $x_n$ in the domain. The forward direction follows by applying the input radius from the function limit to sufficiently late terms. Conversely, if the limit statement fails, some $\varepsilon>0$ remains violated arbitrarily close to $a$. For each $n$, choose a violating point within distance $1/n$ of $a$. The resulting sequence disproves the sequence condition.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**判据及其条件**
 
 设 $f$ 在 $a$ 的某个去心邻域有定义。$\lim_{x\to a}f(x)=L$ 当且仅当对每个满足 $x_n\to a$、$x_n\ne a$ 且 $x_n$ 属于定义域的数列，都有 $f(x_n)\to L$。正向是把函数极限给出的输入半径用于足够靠后的项。反过来，若极限条件失败，就有某个 $\varepsilon>0$ 在任意靠近 $a$ 时仍会被违反。对每个 $n$，从距 $a$ 小于 $1/n$ 的范围选一个违反条件的点，所得数列就会否定数列条件。
 
@@ -3755,7 +3774,7 @@ For $f$ defined on a punctured neighborhood of $a$, $\lim_{x\to a}f(x)=L$ if and
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $f(x)=\sin(1/x)$, choose inputs that make the sine angle reach its top and bottom repeatedly:
 $$
@@ -3767,7 +3786,7 @@ Both sequences approach $0$ from the right and avoid zero. Their outputs are con
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $f(x)=\sin(1/x)$，特意选输入，让正弦角度反复落在波峰和波谷：
 $$
@@ -3780,7 +3799,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 If $f(1/n)\to0$, is that alone enough to prove $\lim_{x\to0}f(x)=0$?
 
@@ -3816,7 +3835,7 @@ No. One sequence checks only selected inputs. For example, take $f(x)=0$ for $x>
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to decide when to substitute and when to simplify first.**
 
@@ -3825,7 +3844,7 @@ In $(x^2-4)/(x-2)$ near $x=2$, substituting into the numerator and denominator p
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能判断什么时候可以代入，什么时候需要先化简。**
 
@@ -3835,14 +3854,14 @@ In $(x^2-4)/(x-2)$ near $x=2$, substituting into the numerator and denominator p
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 If $f\to A$ and $g\to B$ are finite for the same approach, then $f+g\to A+B$, $f-g\to A-B$, and $fg\to AB$. Also $f/g\to A/B$ if $B\ne0$. Under that last condition, $g$ stays away from zero near the approach point. Replacing an expression by an equal one on a punctured neighborhood preserves the limit.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 若在同一种趋近方式下 $f\to A$、$g\to B$ 且两者有限，则 $f+g\to A+B$、$f-g\to A-B$、$fg\to AB$。若 $B\ne0$，还有 $f/g\to A/B$，因为此时 $g$ 在趋近点附近与零保持距离。在去心邻域内用相等表达式替换原式，会保留极限。
 
@@ -3850,7 +3869,7 @@ If $f\to A$ and $g\to B$ are finite for the same approach, then $f+g\to A+B$, $f
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $x\ne2$, factor $x^2-4=(x-2)(x+2)$ and cancel the common factor. The quotient equals $x+2$ at each input used in the limit. Then
 $$
@@ -3861,7 +3880,7 @@ The reasoning is “cancel on nearby allowed inputs, then take the limit.” The
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $x\ne2$，利用 $x^2-4=(x-2)(x+2)$，约去公因子。极限所使用的所有输入上，原商都等于 $x+2$。于是
 $$
@@ -3873,7 +3892,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Compare $(x-2)^2/(x-2)$ and $(x-2)/(x-2)^2$ at $2$. Both produce the same symbolic form $0/0$ before simplification. Do they have the same finite limit?
 
@@ -3909,7 +3928,7 @@ For $x\ne2$, the first reduces to $x-2$ and tends to $0$. The second reduces to 
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to check that an inner function really feeds the inputs used by an outer limit.**
 
@@ -3918,7 +3937,7 @@ An outer limit describes values close to a target input. If the inner function r
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能判断内层函数的输出是否真正进入外层极限所考察的范围。**
 
@@ -3928,29 +3947,29 @@ An outer limit describes values close to a target input. If the inner function r
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
-Suppose $g(x)\to b$, $g(x)$ lies in the domain of the outer function near the approach, and $g(x)\ne b$ there. Then $\lim_{u\to b}f(u)=L$ implies $f(g(x))\to L$. In the proof, the inner limit makes $g(x)$ enter the input radius required by the outer limit. Non-equality ensures it is in the punctured part. If $f$ is continuous at $b$, it is safe for $g(x)$ to equal $b$ because the center value already equals the limit.
+Suppose $g(x)\to b$ as $x\to a$ and $f(u)\to L$ as $u\to b$. Assume that for every $x$ sufficiently close to $a$ in the punctured domain, $g(x)$ belongs to the domain of $f$ and $g(x)\ne b$. Then $f(g(x))\to L$. To see how the two limits fit together, fix $\varepsilon>0$. Choose $\eta>0$ so that $0<|u-b|<\eta$ implies $|f(u)-L|<\varepsilon$. Next choose $\delta>0$ so that $0<|x-a|<\delta$ implies $|g(x)-b|<\eta$ and $g(x)\ne b$. Setting $u=g(x)$ gives the required estimate. If $f$ is continuous at $b$, then $f(b)=L$ and the same conclusion holds even when $g(x)=b$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
-设 $g(x)\to b$，趋近时 $g(x)$ 在外层函数的定义域内并且 $g(x)\ne b$。若 $\lim_{u\to b}f(u)=L$，则 $f(g(x))\to L$。证明中，内层极限使 $g(x)$ 进入外层极限要求的输入半径，非等条件确保它位于去心部分。若 $f$ 在 $b$ 连续，则 $g(x)$ 可以等于 $b$，因为中心值已经等于极限。
+设当 $x\to a$ 时 $g(x)\to b$，当 $u\to b$ 时 $f(u)\to L$。若在 $a$ 的某个去心邻域内，对定义域中的每个 $x$，$g(x)$ 都属于 $f$ 的定义域且 $g(x)\ne b$，则 $f(g(x))\to L$。具体地，给定 $\varepsilon>0$，先由外层极限选取 $\eta>0$，使 $0<|u-b|<\eta$ 时有 $|f(u)-L|<\varepsilon$。再由内层极限取 $\delta>0$，且将它限制在上述邻域内，使 $0<|x-a|<\delta$ 时有 $|g(x)-b|<\eta$ 且 $g(x)\ne b$。代入 $u=g(x)$ 即得所需估计。若 $f$ 在 $b$ 处连续，则 $f(b)=L$，即使 $g(x)$ 取到 $b$，结论也成立。
 
 </details>
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Let $f(u)=(u^2-1)/(u-1)$ for $u\ne1$, so $f(u)=u+1$ there and the outer limit at $1$ is $2$. Put $g(x)=1+x^2$ and let $x\to0$. For $x\ne0$, $g(x)>1$, so the inner output is allowed and never hits the excluded center. Substituting gives $f(g(x))=2+x^2$, which tends to $2$. Here even the right-hand outer limit would have been enough, because the inner values always approach from the right.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 令 $u\ne1$ 时 $f(u)=(u^2-1)/(u-1)$。在这个范围内 $f(u)=u+1$，所以外层在 $1$ 处的极限为 $2$。再令 $g(x)=1+x^2$，考察 $x\to0$。对 $x\ne0$，有 $g(x)>1$，所以内层输出既被允许，也不会取到排除的中心。代入得 $f(g(x))=2+x^2$，趋于 $2$。本例只用外层右极限也够，因为内层始终从右侧靠近。
 
@@ -3958,7 +3977,7 @@ Let $f(u)=(u^2-1)/(u-1)$ for $u\ne1$, so $f(u)=u+1$ there and the outer limit at
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Let $f(0)=1$, let $f(u)=0$ for $u\ne0$, and take $g(x)=0$ for every $x$. Is the limit of $f(g(x))$ at zero equal to the limit of $f(u)$ as $u\to0$?
 
@@ -3998,7 +4017,7 @@ No. The composite constantly reads $f(0)=1$, while the outer limit is $0$. The i
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to explain where the small-angle inequalities come from.**
 
@@ -4007,7 +4026,7 @@ On the unit circle, compare a chord-based triangle, a sector, and a larger trian
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能解释小角度不等式从哪里来。**
 
@@ -4017,7 +4036,7 @@ On the unit circle, compare a chord-based triangle, a sector, and a larger trian
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 For $0<t<\pi/2$, with $t$ measured in radians,
 $$
@@ -4028,7 +4047,7 @@ For real $t$ one also has $|\sin t|\le|t|$. For $|t|<\pi/2$, $|t|\le|\tan t|$. E
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 当 $t$ 用弧度计且 $0<t<\pi/2$，
 $$
@@ -4040,7 +4059,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Put the center at $O=(0,0)$, let $A=(1,0)$, and let $B=(\cos t,\sin t)$. Extend the ray $OB$ to the vertical tangent at $A$ to meet it at $C=(1,\tan t)$. Triangle $OAB$ lies inside sector $OAB$, which lies inside triangle $OAC$. All three areas can be read:
 $$
@@ -4055,7 +4074,7 @@ The sector formula uses radians and radius $1$. Multiply by two. Using the oddne
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 取圆心 $O=(0,0)$，令 $A=(1,0)$、$B=(\cos t,\sin t)$。延长射线 $OB$，与 $A$ 处的竖直切线相交于 $C=(1,\tan t)$。三角形 $OAB$ 在扇形 $OAB$ 内，后者又在三角形 $OAC$ 内。三个面积依次为
 $$
@@ -4067,7 +4086,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 If the angle is measured in degrees, can the sector area on the unit circle be computed as $t/2$ with the numerical degree value $t$?
 
@@ -4097,13 +4116,13 @@ No. Convert it first to $t\pi/180$ radians. The area formula uses the radian num
 
 <a id="limit-sine-ratio"></a>
 
-#### The limit of $\sin t/t$ as $t$ tends to zero / 正弦比值的重要极限
+#### The limit of $\sin t/t$ as $t$ tends to zero / 当 $t\to0$ 时 $\sin t/t$ 的极限
 
-<!-- site:lesson {"id":"limit-sine-ratio","status":"deep","phase":2,"prerequisites":["limit-trig-inequalities","limit-function-squeeze","limit-composition"]} -->
+<!-- site:lesson {"id":"limit-sine-ratio","status":"deep","phase":2,"prerequisites":["limit-trig-inequalities","limit-function-squeeze","limit-composition"],"aliases":["The limit of $\\sin t/t$ as $t$ tends to zero","正弦比值的重要极限"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to prove the basic sine ratio limit and recognize it inside a scaled angle.**
 
@@ -4112,7 +4131,7 @@ For a small positive radian angle, the unit-circle comparison puts its sine belo
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能证明正弦比值的重要极限，并在缩放后的角度中识别它。**
 
@@ -4122,7 +4141,7 @@ For a small positive radian angle, the unit-circle comparison puts its sine belo
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 With angles in radians,
 $$
@@ -4133,7 +4152,7 @@ The ratio is considered only at $t\ne0$. You may replace $t$ with another expres
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 角度用弧度时，
 $$
@@ -4145,7 +4164,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $0<t<\pi/2$, the inequality $\sin t<t$ gives $\sin t/t<1$. Also $t<\tan t=\sin t/\cos t$ gives $\cos t<\sin t/t$ because both $t$ and $\cos t$ are positive. The identity $1-\cos t=2\sin^2(t/2)$ and the bound $|\sin(t/2)|\le|t/2|$ show that $\cos t\to1$, so the squeeze theorem gives the limit from the right. The ratio is even in $t$, so the left gives the same limit.
 
@@ -4154,7 +4173,7 @@ For a new expression, match the denominator to the entire angle. In $\sin(3x)/x$
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $0<t<\pi/2$，由 $\sin t<t$ 得 $\sin t/t<1$。又由 $t<\tan t=\sin t/\cos t$，且 $t$、$\cos t$ 都为正，得到 $\cos t<\sin t/t$。恒等式 $1-\cos t=2\sin^2(t/2)$ 与界 $|\sin(t/2)|\le|t/2|$ 说明 $\cos t\to1$，所以夹逼给出右极限。这个比值关于 $t$ 为偶函数，因此左极限相同。
 
@@ -4164,7 +4183,7 @@ For a new expression, match the denominator to the entire angle. In $\sin(3x)/x$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Evaluate $\lim_{x\to0}\sin(5x)/(2x)$ with angles measured in radians.
 
@@ -4200,7 +4219,7 @@ For nonzero $x$, write $\sin(5x)/(2x)=(5/2)\sin(5x)/(5x)$. Its limit is $5/2$. T
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to recognize repeated small relative changes and convert them to the exponential limit.**
 
@@ -4209,7 +4228,7 @@ Start at one and increase it by a relative fraction $1/n$ each time for $n$ step
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能识别反复累积的小比例变化，并把它转成指数型重要极限。**
 
@@ -4219,7 +4238,7 @@ Start at one and increase it by a relative fraction $1/n$ each time for $n$ step
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 The number $e$ is the limit of $(1+1/n)^n$ as $n\to\infty$ over positive integers. The real-variable forms are
 $$
@@ -4231,7 +4250,7 @@ The two forms are related by $u=1/t$. The real powers are considered sufficientl
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 $e$ 是正整数 $n\to\infty$ 时 $(1+1/n)^n$ 的极限。实变量形式为
 $$
@@ -4244,7 +4263,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $(1+3x)^{2/x}$ near $x=0$, the small change in the base is $u=3x$. The exponent is $2/x=6/u$. Therefore
 $$
@@ -4255,7 +4274,7 @@ Read the multiplier $6$ from the adjusted exponent. Replacing the original expre
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $x=0$ 附近的 $(1+3x)^{2/x}$，底数的小改变量是 $u=3x$。此时指数 $2/x=6/u$，所以
 $$
@@ -4267,7 +4286,7 @@ $$
 
 <!-- site:block proof -->
 
-##### Why it works
+##### Justification
 
 Here is why the integer limit exists and why the real version has the same value. In the binomial sum for $(1+1/n)^n$, the coefficient contribution at index $j\le n$ is $(1/j!)\prod_{k=0}^{j-1}(1-k/n)$, with the empty product equal to one. For any fixed $j$, increasing $n$ increases or preserves every factor, and the new terms are nonnegative. The sum is nondecreasing. Each contribution is at most $1/j!$, and for $j\ge1$ this is at most $2^{-(j-1)}$. The sum is therefore at most $3$, so it converges.
 
@@ -4282,7 +4301,7 @@ Each bound differs from an integer form by one factor tending to one, so both te
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**为什么成立**
+**论证**
 
 下面解释整数极限为什么存在，以及实变量为什么得到同一个值。二项展开 $(1+1/n)^n$ 时，第 $j\le n$ 项为 $(1/j!)\prod_{k=0}^{j-1}(1-k/n)$，空乘积取一。固定 $j$ 后，增大 $n$ 会让每个因子不减，且新增项非负，因此总和单调不减。每项至多为 $1/j!$，对 $j\ge1$ 这又至多为 $2^{-(j-1)}$。所以总和至多为 $3$，必定收敛。
 
@@ -4298,7 +4317,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 What is the limit of $(1-2x)^{1/x}$ as $x\to0$?
 
@@ -4337,13 +4356,13 @@ Use $u=-2x$, so $1/x=-2/u$. Near zero the base is positive and the expression eq
 
 <a id="limit-infinitesimal"></a>
 
-#### Infinitesimals and limit errors / 无穷小量与极限误差
+#### Infinitesimals and the characterization of finite limits / 无穷小量与有限极限的刻画
 
-<!-- site:lesson {"id":"limit-infinitesimal","status":"deep","phase":2,"prerequisites":["limit-function-arithmetic","limit-function-squeeze"]} -->
+<!-- site:lesson {"id":"limit-infinitesimal","status":"deep","phase":2,"prerequisites":["limit-function-arithmetic","limit-function-squeeze"],"aliases":["Infinitesimals and limit errors","无穷小量与极限误差"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to isolate a vanishing error from a finite target.**
 
@@ -4352,7 +4371,7 @@ In $5+x^2\cos(1/x)$, the cosine can change rapidly near zero while the whole fun
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能从函数中分离出固定目标和趋于零的误差。**
 
@@ -4362,14 +4381,14 @@ In $5+x^2\cos(1/x)$, the cosine can change rapidly near zero while the whole fun
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 An infinitesimal is a quantity tending to zero under a specified approach. For that same approach, $f\to L$ exactly when $f=L+\alpha$ with $\alpha\to0$. Finite sums and products of infinitesimals tend to zero. A bounded factor times an infinitesimal also tends to zero, because its absolute value is bounded by a fixed multiple of the vanishing error.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 在指定趋近方式下趋于零的量叫作无穷小量。在同一种趋近中，$f\to L$ 当且仅当可写成 $f=L+\alpha$，且 $\alpha\to0$。有限个无穷小量的和与积仍趋于零。有界量乘无穷小量也趋于零，因为其绝对值不超过趋零误差的固定倍数。
 
@@ -4377,7 +4396,7 @@ An infinitesimal is a quantity tending to zero under a specified approach. For t
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $x\to0$, write the error as $\alpha(x)=x^2\cos(1/x)$. For $x\ne0$,
 $$
@@ -4388,7 +4407,7 @@ The bound tends to zero, so $\alpha\to0$ and $5+\alpha\to5$. The conclusion is t
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 在 $x\to0$ 时，把误差写成 $\alpha(x)=x^2\cos(1/x)$。对 $x\ne0$，
 $$
@@ -4400,7 +4419,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 If $f(x)-3\to0$ as $x\to a$, do you need the value of $f(a)$ to recover the limit?
 
@@ -4440,7 +4459,7 @@ No. The error form $f(x)=3+[f(x)-3]$ gives the limit $3$ from the nearby values.
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to distinguish large magnitude from a definite direction of divergence.**
 
@@ -4449,7 +4468,7 @@ Near zero, $1/x^2$ rises on both sides. The graph of $1/x$ instead rises on one 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能区分绝对值无界增大与沿固定符号方向趋于无穷。**
 
@@ -4459,14 +4478,14 @@ Near zero, $1/x^2$ rises on both sides. The graph of $1/x$ instead rises on one 
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Definitions and notation
 
 For a prescribed approach, $f\to+\infty$ means that for every $M>0$, eventually $f>M$. The definition of $f\to-\infty$ uses $f<-M$, and $|f|\to+\infty$ uses $|f|>M$. The cutoff or neighborhood must work for all subsequent inputs in the specified approach. An unbounded function takes values of arbitrarily large absolute value. This property alone does not imply divergence to positive or negative infinity along the specified approach.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**定义与记号**
 
 对指定的趋近方式，$f\to+\infty$ 指任给 $M>0$，足够靠近后恒有 $f>M$。$f\to-\infty$ 改用 $f<-M$，而 $|f|\to+\infty$ 改用 $|f|>M$。所选阈值或邻域必须管住这种趋近方式下以后的所有输入。无界性表示函数值的绝对值可以任意大。仅凭这个性质，无法断定函数沿指定方式趋于正无穷或负无穷。
 
@@ -4474,7 +4493,7 @@ For a prescribed approach, $f\to+\infty$ means that for every $M>0$, eventually 
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $f(x)=1/x^2$, start with a target $M>0$. The requirement $1/x^2>M$ is equivalent to $0<|x|<1/\sqrt M$, so choose $\delta=1/\sqrt M$. Both sides then give $+\infty$.
 
@@ -4487,7 +4506,7 @@ For $1/x$, use $0<|x|<1/M$ to control its magnitude. On the right the value is p
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $f(x)=1/x^2$，先给任意目标 $M>0$。要求 $1/x^2>M$ 等价于 $0<|x|<1/\sqrt M$，所以取 $\delta=1/\sqrt M$。两侧都趋于 $+\infty$。
 
@@ -4497,7 +4516,7 @@ For $1/x$, use $0<|x|<1/M$ to control its magnitude. On the right the value is p
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Does $(-1)^n n$ eventually stay above every positive threshold? What does its magnitude do?
 
@@ -4533,7 +4552,7 @@ The signs alternate, so it does not tend to $+\infty$. Its magnitude is $n$, whi
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to use reciprocals to switch between small errors and large magnitudes.**
 
@@ -4542,7 +4561,7 @@ If a positive denominator is halved repeatedly, its reciprocal doubles. The same
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能用倒数在小误差和大绝对值之间转换。**
 
@@ -4552,14 +4571,14 @@ If a positive denominator is halved repeatedly, its reciprocal doubles. The same
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 If $\alpha\to0$ and $\alpha$ is eventually nonzero, then $|1/\alpha|\to+\infty$. If its sign is eventually positive or negative, the reciprocal tends to the corresponding signed infinity. Conversely, $|g|\to+\infty$ implies $1/g\to0$. In both directions, reciprocation relates the two bounds $M$ and $1/M$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 若 $\alpha\to0$ 且 $\alpha$ 最终非零，则 $|1/\alpha|\to+\infty$。若最终严格保持正号或负号，倒数就趋于对应符号的无穷。反过来，若 $|g|\to+\infty$，则 $1/g\to0$。两个方向都是用倒数联系 $M$ 和 $1/M$。
 
@@ -4567,7 +4586,7 @@ If $\alpha\to0$ and $\alpha$ is eventually nonzero, then $|1/\alpha|\to+\infty$.
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Given $M>0$, use the smallness of $\alpha$ to ensure $0<|\alpha|<1/M$. Taking reciprocals gives $|1/\alpha|>M$. Conversely, given $\varepsilon>0$, use $|g|>1/\varepsilon$ to obtain $|1/g|<\varepsilon$.
 
@@ -4576,7 +4595,7 @@ For $\alpha(x)=x^3$ near $0$, it is nonzero off the center and has the sign of $
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 任给 $M>0$，利用 $\alpha$ 趋零保证 $0<|\alpha|<1/M$，取倒数得到 $|1/\alpha|>M$。反过来，任给 $\varepsilon>0$，先保证 $|g|>1/\varepsilon$，就得到 $|1/g|<\varepsilon$。
 
@@ -4586,7 +4605,7 @@ For $\alpha(x)=x^3$ near $0$, it is nonzero off the center and has the sign of $
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 If $|g(x)|\to+\infty$ but $g(x)$ does not keep one sign, must $1/g(x)$ still tend to zero?
 
@@ -4622,7 +4641,7 @@ Yes. Eventually $g(x)\ne0$ and $|1/g(x)|=1/|g(x)|\to0$. The sign may vary withou
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to distinguish combinations whose growth is predictable from those that require an actual calculation.**
 
@@ -4631,7 +4650,7 @@ A growing positive quantity still grows after adding something bounded. Two grow
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能辨认哪些无穷量运算可以直接判断，哪些必须比较具体表达式。**
 
@@ -4641,14 +4660,14 @@ A growing positive quantity still grows after adding something bounded. Two grow
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 Adding a bounded term to a function tending to signed infinity preserves that signed infinity. A product of two factors tending to signed infinities has the sign from multiplying their signs. A factor tending to a finite nonzero number also preserves divergent magnitude, since it stays bounded away from zero. A difference of two positive infinite quantities, or a product of an infinitesimal and an infinite quantity, needs further analysis.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 给趋于带符号无穷的量加上有界项，仍趋于同符号无穷。两个趋于带符号无穷的因子相乘，结果的符号由两符号相乘决定。极限有限且非零的因子也会保留无界增长的绝对值，因为该因子在附近与零保持距离。两个正无穷量相减，或无穷小量与无穷大量相乘，则需要再分析。
 
@@ -4656,7 +4675,7 @@ Adding a bounded term to a function tending to signed infinity preserves that si
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $x\to+\infty$, $x+\sin x\ge x-1$, so it tends to $+\infty$. Here a bounded perturbation cannot cancel the growth. In contrast, $x-x=0$, $x-(x-3)=3$, and $2x-x=x$ give different outcomes even though each expression subtracts two quantities tending to $+\infty$.
 
@@ -4665,7 +4684,7 @@ For a product, compare $x(1/x^2)$, $x(1/x)$, and $x(1/\sqrt x)$. Simplification 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 当 $x\to+\infty$，$x+\sin x\ge x-1$，所以它趋于 $+\infty$。这里有界扰动无法抵消增长。相比之下，$x-x=0$、$x-(x-3)=3$、$2x-x=x$ 的结果各不相同，虽然它们都在对两个趋于 $+\infty$ 的量做减法。
 
@@ -4675,7 +4694,7 @@ For a product, compare $x(1/x^2)$, $x(1/x)$, and $x(1/\sqrt x)$. Simplification 
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 At $+\infty$, $x$ grows without bound and $\sin x/x$ tends to zero. Does their product have a limit?
 
@@ -4715,7 +4734,7 @@ The product simplifies to $\sin x$, which keeps oscillating. The separate behavi
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to compare how quickly two quantities become small.**
 
@@ -4724,7 +4743,7 @@ Both $x^2$ and $x^3$ tend to zero as $x\to0$. Compare them by expressing one as 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能比较两个量趋零的速度。**
 
@@ -4734,14 +4753,14 @@ Both $x^2$ and $x^3$ tend to zero as $x\to0$. Compare them by expressing one as 
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 For infinitesimals $\alpha,\beta$ under the same approach, compare $\alpha/\beta$ on a region where $\beta\ne0$. The notation $\alpha=o(\beta)$ means the ratio tends to zero. If the ratio tends to a finite nonzero limit, the infinitesimals are of the same order. The special case $\alpha\sim\beta$ means the ratio tends to one. If $|\alpha/\beta|\to\infty$, then $\alpha$ tends to zero more slowly than $\beta$ and is an infinitesimal of lower order.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 对同一种趋近下的无穷小 $\alpha,\beta$，在 $\beta\ne0$ 的范围比较 $\alpha/\beta$。$\alpha=o(\beta)$ 表示比值趋于零。比值趋于有限非零数表示同阶。其中 $\alpha\sim\beta$ 特指比值趋于一。若 $|\alpha/\beta|\to\infty$，则 $\alpha$ 比 $\beta$ 趋于零更慢，是较低阶的无穷小。
 
@@ -4749,7 +4768,7 @@ For infinitesimals $\alpha,\beta$ under the same approach, compare $\alpha/\beta
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 At $x\to0$, the ratio $x^3/x^2=x$ shows $x^3=o(x^2)$. The phrase “higher order” here describes the smaller quantity. For $\sin x$ and $x$, the basic sine ratio tends to one, so they are equivalent. For $2x$ and $x$, the ratio is two, giving the same order but not equivalence.
 
@@ -4758,7 +4777,7 @@ The identity $1-\cos x=2\sin^2(x/2)$ gives another comparison. Since $\sin(x/2)/
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 当 $x\to0$，比值 $x^3/x^2=x$ 表明 $x^3=o(x^2)$。这里「高阶」描述的反而是较小的量。$\sin x$ 与 $x$ 的比值趋于一，因此等价；$2x$ 与 $x$ 的比值为二，因此同阶但不等价。
 
@@ -4768,7 +4787,7 @@ The identity $1-\cos x=2\sin^2(x/2)$ gives another comparison. Since $\sin(x/2)/
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 As $x\to0$, are $1-\cos x$ and $x^2$ asymptotically equivalent? Are they of the same order?
 
@@ -4804,7 +4823,7 @@ Their ratio tends to $1/2$. They are of the same order, but equivalence would re
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to replace equivalent factors in a product or quotient and spot cancellation where that shortcut is unsafe.**
 
@@ -4813,7 +4832,7 @@ Two expressions can be almost the same relative to their size. Replacing one by 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能在积或商中进行等价替换，并发现抵消使这种捷径不再适用的情形。**
 
@@ -4823,14 +4842,14 @@ Two expressions can be almost the same relative to their size. Replacing one by 
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 If $\alpha/\beta\to1$ with both factors nonzero near the approach, replacing $\alpha$ by $\beta$ as a factor of a product or quotient preserves an existing finite or signed infinite limit. The replacement multiplies the whole expression by a factor tending to one. In sums or differences, first inspect possible cancellation and simplify or factor instead of applying this rule term by term.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 若 $\alpha/\beta\to1$，且两因子在趋近点附近非零，则在积或商中把 $\alpha$ 换成 $\beta$，会保留原本存在的有限或带符号无穷极限。替换相当于给整体乘一个趋于一的因子。遇到和或差，先检查会不会抵消，再化简或因式分解，不能逐项硬套。
 
@@ -4838,7 +4857,7 @@ If $\alpha/\beta\to1$ with both factors nonzero near the approach, replacing $\a
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 At zero, $\sin(3x)\sim3x$ and $\tan(2x)\sim2x$, the latter because $\tan(2x)=\sin(2x)/\cos(2x)$ and $\cos(2x)\to1$. Each occupies an entire factor in the quotient, so $\sin(3x)/\tan(2x)\to3/2$.
 
@@ -4847,7 +4866,7 @@ Now consider $[(x+x^2)-x]/x^2$. Although $x+x^2\sim x$, replacing it inside the 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 在零处，$\sin(3x)\sim3x$，且 $\tan(2x)\sim2x$。后一式来自 $\tan(2x)=\sin(2x)/\cos(2x)$ 且 $\cos(2x)\to1$。两者在商里都各占一个完整因子，所以 $\sin(3x)/\tan(2x)\to3/2$。
 
@@ -4857,7 +4876,7 @@ Now consider $[(x+x^2)-x]/x^2$. Although $x+x^2\sim x$, replacing it inside the 
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 For $(1-\cos x)/\sin^2x$ near zero, may you replace the whole numerator by $x^2/2$ and denominator by $x^2$? Why?
 
@@ -4893,7 +4912,7 @@ Yes. The established equivalences compare each whole factor of the quotient. No 
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to compare divergent magnitudes without assuming their difference is small.**
 
@@ -4902,7 +4921,7 @@ Both $x$ and $\sqrt{x^2+x}$ grow for large positive $x$. Their quotient tends to
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能比较无穷大量的增长速度，同时分清比值接近一与差接近零。**
 
@@ -4912,14 +4931,14 @@ Both $x$ and $\sqrt{x^2+x}$ grow for large positive $x$. Their quotient tends to
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 For quantities with magnitudes tending to infinity along the same approach, $|f/g|\to0$ means the magnitude of $f$ grows more slowly than that of $g$. If $f/g$ tends to a finite nonzero limit, the functions have the same order of growth. If $f/g\to1$, they are asymptotically equivalent. The sign of a ratio matters for equivalence, even if the magnitudes match.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 对同一种趋近下绝对值都趋于无穷的两个量，若 $|f/g|\to0$，则 $f$ 的绝对值增长比 $g$ 慢。比值趋于有限非零数说明同阶，比值 $f/g\to1$ 则说明等价。即使绝对值相同，要判断等价也必须考虑比值的符号。
 
@@ -4927,7 +4946,7 @@ For quantities with magnitudes tending to infinity along the same approach, $|f/
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $x\to+\infty$, divide $\sqrt{x^2+x}$ by $x$ to get $\sqrt{1+1/x}\to1$. To study the difference instead, rationalize and use the same positive tail:
 $$
@@ -4939,7 +4958,7 @@ The ratio tends to one, but the difference tends to a nonzero constant. For $x\t
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 当 $x\to+\infty$，将 $\sqrt{x^2+x}$ 除以 $x$ 得到 $\sqrt{1+1/x}\to1$。若改问差，就在同一正向尾部做有理化：
 $$
@@ -4952,7 +4971,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 As $x\to+\infty$, compare the growth rates of $x^2+1$ and $2x^2$. Are the two functions asymptotically equivalent?
 
@@ -4997,7 +5016,7 @@ The ratio tends to $1/2$ after dividing numerator and denominator by $x^2$. The 
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to check whether nearby behavior agrees with the value at the point.**
 
@@ -5006,7 +5025,7 @@ Imagine a graph with a straight line approaching height $2$ at $x=1$, but the po
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能判断函数在一点的附近行为是否与该点的实际值一致。**
 
@@ -5016,7 +5035,7 @@ Imagine a graph with a straight line approaching height $2$ at $x=1$, but the po
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 At an interior point $a$ of the domain, a function is continuous if
 $$
@@ -5027,7 +5046,7 @@ For a direct check, confirm that $f(a)$ exists, confirm that the finite limit ex
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 在定义域内点 $a$，函数连续的条件是
 $$
@@ -5039,14 +5058,14 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Suppose $f(x)=x+1$ for $x\ne1$ and $f(1)=0$. The point value exists. Along either side, the formula near $1$ tends to $2$, so the two-sided limit exists. But $2\ne0$, so the equality needed for continuity fails. If you put $f(1)=2$ instead, the nearby behavior stays the same and the continuity equality now holds.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 设 $x\ne1$ 时 $f(x)=x+1$，而 $f(1)=0$。点值有定义。从左右任一侧靠近 $1$，附近公式都趋于 $2$，所以双侧极限存在。但 $2\ne0$，连续所需的等式不成立。若改为 $f(1)=2$，附近行为并不改变，而连续等式现在就成立了。
 
@@ -5054,7 +5073,7 @@ Suppose $f(x)=x+1$ for $x\ne1$ and $f(1)=0$. The point value exists. Along eithe
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 If the left-hand and right-hand limits at a point are $2$ and $4$, can you make the function continuous by setting its value to $3$?
 
@@ -5090,7 +5109,7 @@ No. Different one-sided limits mean there is no two-sided limit at that point. A
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to choose the appropriate side when testing an endpoint.**
 
@@ -5099,7 +5118,7 @@ For a graph given only on $[0,1]$, you can approach $0$ from inside the interval
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能在检验区间端点时选对趋近方向。**
 
@@ -5109,14 +5128,14 @@ For a graph given only on $[0,1]$, you can approach $0$ from inside the interval
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 Continuity on an interval means continuity at every interior point and the corresponding one-sided continuity at each included endpoint. At an included left endpoint $a$, require $\lim_{x\to a^+}f(x)=f(a)$. At an included right endpoint $b$, require $\lim_{x\to b^-}f(x)=f(b)$. An excluded endpoint creates no continuity requirement for that interval.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 在区间上连续，要求每个内点连续，也要求每个包含的端点按相应方向单侧连续。含左端点 $a$ 时要求 $\lim_{x\to a^+}f(x)=f(a)$。含右端点 $b$ 时要求 $\lim_{x\to b^-}f(x)=f(b)$。被排除的端点不是该区间连续性的检验对象。
 
@@ -5124,7 +5143,7 @@ Continuity on an interval means continuity at every interior point and the corre
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Use $f(x)=\sqrt x$ on $[0,1]$. At $0$, the right-hand error is $\sqrt x$ and choosing $\delta=\varepsilon^2$ makes it less than $\varepsilon$ whenever $0<x<\delta$. Thus the right-hand limit equals $f(0)=0$. At a positive input $a$, rationalizing gives
 $$
@@ -5139,7 +5158,7 @@ The right-hand side tends to zero as $x\to a$. Use this estimate on both availab
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 取 $[0,1]$ 上的 $f(x)=\sqrt x$。在 $0$ 处，右侧的误差为 $\sqrt x$，取 $\delta=\varepsilon^2$ 就能保证 $0<x<\delta$ 时误差小于 $\varepsilon$。所以右极限等于 $f(0)=0$。在正的输入 $a$ 处，有理化得到
 $$
@@ -5151,7 +5170,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 The function $1/x$ is defined on $(0,1]$. Does failure to have a finite right-hand limit at $0$ prevent continuity on that assigned interval?
 
@@ -5191,7 +5210,7 @@ No. The point $0$ is excluded. Continuity on this interval concerns its interior
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to build continuous expressions and locate the points where a quotient rule stops working.**
 
@@ -5200,7 +5219,7 @@ If two quantities respond continuously as the input changes, their sum and produ
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能组合出连续的表达式，并找出商的法则不能直接用在哪些点。**
 
@@ -5210,14 +5229,14 @@ If two quantities respond continuously as the input changes, their sum and produ
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 If $f$ and $g$ are continuous at $a$, then $f+g$, $f-g$, and $fg$ are continuous at $a$. The quotient $f/g$ is continuous at $a$ provided $g(a)\ne0$. For the proof, replace the component limits by their point values in the corresponding limit laws. In the quotient case the denominator limit equals $g(a)$, so the nonzero condition is satisfied.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 若 $f$、$g$ 在 $a$ 连续，则 $f+g$、$f-g$ 和 $fg$ 也在 $a$ 连续。若 $g(a)\ne0$，则 $f/g$ 在 $a$ 连续。证明是在相应极限运算法则中，把各部分的极限换成各自的点值。对商，分母极限等于 $g(a)$，所以满足非零条件。
 
@@ -5225,7 +5244,7 @@ If $f$ and $g$ are continuous at $a$, then $f+g$, $f-g$, and $fg$ are continuous
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $F(x)=(2+\cos x)/(x^2-4)$, the numerator and denominator are built from continuous functions. The denominator is nonzero except at $x=\pm2$. Hence $F$ is continuous at every point of its natural domain, which excludes those two points. At $x=0$, continuity allows direct substitution:
 $$
@@ -5236,7 +5255,7 @@ The argument uses two facts together: the component functions are continuous at 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $F(x)=(2+\cos x)/(x^2-4)$，分子分母都由连续函数组成。只有在 $x=\pm2$ 时分母为零。因此 $F$ 在排除这两个点的自然定义域上处处连续。在 $x=0$，连续性允许直接代入：
 $$
@@ -5248,7 +5267,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 For $G(x)=(x-2)^2/(x-2)$, does the failure of the quotient continuity rule at $2$ prevent the limit from existing?
 
@@ -5284,7 +5303,7 @@ No. Off $2$, cancellation gives $G(x)=x-2$. The limit is $0$, even though the or
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to explain why reversing a continuous strictly monotone function keeps nearby values nearby.**
 
@@ -5293,7 +5312,7 @@ Picture a strictly increasing graph and choose an interior input. Pick one nearb
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能解释为什么连续严格单调函数反过来仍能让接近的输入对应接近的输出。**
 
@@ -5303,14 +5322,14 @@ Picture a strictly increasing graph and choose an interior input. Pick one nearb
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 If a function is continuous and strictly monotone on an interval, its inverse is continuous on the image interval. Use the appropriate one-sided condition at included endpoints. Strict monotonicity makes the inverse single-valued. Original continuity ensures that there are no gaps between the images of two points in the interval.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 若函数在区间上连续且严格单调，则反函数在对应的值域区间上连续。含端点时用相应的单侧条件。严格单调保证反函数的输出唯一，原函数的连续性保证区间内两点的像之间没有缺口。
 
@@ -5318,7 +5337,7 @@ If a function is continuous and strictly monotone on an interval, its inverse is
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For an increasing branch at an interior input $a$, choose $u<a<v$ with both inputs within a desired distance $\varepsilon$ of $a$. If the output stays between $f(u)$ and $f(v)$, its inverse lies between $u$ and $v$. Choose the output tolerance as the smaller of the two positive gaps from $f(a)$ to $f(u)$ and $f(v)$. This gives the inverse continuity guarantee. A decreasing branch reverses the order of the images.
 
@@ -5327,7 +5346,7 @@ For example, $x^2$ on $[0,+\infty)$ has inverse $\sqrt y$ on $[0,+\infty)$. At t
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对递增分支上的内点 $a$，选 $u<a<v$，使两个输入到 $a$ 的距离都小于要求的 $\varepsilon$。若输出留在 $f(u)$ 与 $f(v)$ 之间，它的反函数值就会留在 $u$ 与 $v$ 之间。取 $f(a)$ 到 $f(u)$、$f(v)$ 两个正距离中较小者作为容差，就得到了反函数的连续性保证。递减分支只需反转像的顺序。
 
@@ -5337,7 +5356,7 @@ For example, $x^2$ on $[0,+\infty)$ has inverse $\sqrt y$ on $[0,+\infty)$. At t
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Why can you not apply the theorem to $x^2$ on all of $\mathbb R$ even though the formula is continuous everywhere?
 
@@ -5373,7 +5392,7 @@ It is not strictly monotone on the whole line and has different inputs with the 
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to follow continuity through two linked rules.**
 
@@ -5382,7 +5401,7 @@ A composite sends the output of one function into another. If a small change at 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能沿着两条串联的规则，判断复合函数的连续性。**
 
@@ -5392,14 +5411,14 @@ A composite sends the output of one function into another. If a small change at 
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 If $g$ is continuous at $a$ and $f$ is continuous at $g(a)$, then $f\circ g$ is continuous at $a$ on its domain. To see why, let the final tolerance be $\varepsilon$. Continuity of $f$ gives a tolerance for the intermediate input around $g(a)$. Then continuity of $g$ gives a radius around $a$ that meets that intermediate tolerance. The composite is also safe at nearby inputs where $g(x)=g(a)$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 若 $g$ 在 $a$ 连续且 $f$ 在 $g(a)$ 连续，则 $f\circ g$ 在其定义域内的 $a$ 处连续。先给最终输出容差 $\varepsilon$。由 $f$ 的连续性，确定中间输入在 $g(a)$ 周围允许偏离多少。再由 $g$ 的连续性，选出 $a$ 周围能满足中间容差的半径。若附近恰有 $g(x)=g(a)$，复合仍可正常使用。
 
@@ -5407,14 +5426,14 @@ If $g$ is continuous at $a$ and $f$ is continuous at $g(a)$, then $f\circ g$ is 
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $\sqrt{1-x^2}$ on $[-1,1]$, let $g(x)=1-x^2$ and $f(u)=\sqrt u$. The inner function is continuous and sends the assigned interval into $[0,1]$. On that image interval, the square root is continuous, with right continuity at $u=0$. At $x=1$, we approach from the left and $g(x)\to0$ through nonnegative values. Applying the outer continuity gives limit $0$, equal to the actual endpoint value.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $[-1,1]$ 上的 $\sqrt{1-x^2}$，取 $g(x)=1-x^2$、$f(u)=\sqrt u$。内层连续，并把给定区间映入 $[0,1]$。外层平方根在这个值域区间上连续，其中在 $u=0$ 处右连续。在 $x=1$ 从左侧靠近时，$g(x)\to0$ 且取非负值。由外层的连续性得到极限 $0$，等于实际端点值。
 
@@ -5422,7 +5441,7 @@ For $\sqrt{1-x^2}$ on $[-1,1]$, let $g(x)=1-x^2$ and $f(u)=\sqrt u$. The inner f
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Does the same reasoning make $\ln(x^2)$ continuous at $x=0$? Start by checking the intermediate value.
 
@@ -5462,7 +5481,7 @@ The inner value is $0$ at the proposed point, but the logarithm accepts only pos
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to tell when a limit can be evaluated by direct substitution.**
 
@@ -5471,7 +5490,7 @@ A long formula often looks harder than it is. If every stage is continuous at th
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能判断一个极限能否直接代入。**
 
@@ -5481,14 +5500,14 @@ A long formula often looks harder than it is. If every stage is continuous at th
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 Basic elementary functions are continuous on their usual domains, taking the appropriate available side at included endpoints of their domain intervals. Arithmetic and composition preserve continuity under their individual domain conditions. To evaluate a limit by substitution, verify the relevant continuity at the target first, including all domain restrictions.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 基本初等函数在通常定义域上连续；若包含定义区间的端点，就取可用的一侧。四则运算和复合在各自的定义域条件下保持连续。要用代入求极限，必须先核对目标点的相应连续性，包括各处定义域限制。
 
@@ -5496,7 +5515,7 @@ Basic elementary functions are continuous on their usual domains, taking the app
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $\ln(1+x^2)$ near $x=1$, the inner value is $2>0$. Both stages are continuous and allowed there, so the limit is $\ln2$.
 
@@ -5509,7 +5528,7 @@ The new expression has nonzero denominator at $1$ and is continuous there. The l
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $x=1$ 附近的 $\ln(1+x^2)$，内层值为 $2>0$。两步在相应输入处都连续且有定义，所以极限为 $\ln2$。
 
@@ -5523,7 +5542,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Can you directly substitute $x=0$ in $\ln(1-x^2)$? Why is the same method not available at $x=1$?
 
@@ -5563,7 +5582,7 @@ $x=0$ 时对数收到 $1$，直接代入得 $\ln1=0$。$x=1$ 时它会收到 $0$
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to classify a break in a graph by testing what both sides do.**
 
@@ -5572,7 +5591,7 @@ A missing point, a jump, and a graph that shoots upward can all look like breaks
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能根据左右两侧的行为给间断点分类。**
 
@@ -5582,14 +5601,14 @@ A missing point, a jump, and a graph that shoots upward can all look like breaks
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 Suppose a function is defined on a punctured neighborhood of a point. A **discontinuity of the first kind** has two finite one-sided limits. If they agree and the function is undefined at the point or has a different value there, the discontinuity is **removable**. If they differ, it is a **jump discontinuity**. At a **discontinuity of the second kind**, at least one finite one-sided limit fails to exist, for example because of divergence to infinity or persistent oscillation.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 考察点的去心邻域有定义时，**第一类间断点**的左右极限都有限。若两者相等，但点值缺失或不相等，则为可去间断；若两者不等，则为跳跃间断。只要至少一侧没有有限极限，就是**第二类间断点**。趋于无穷与持续振荡是其中两种常见机制。
 
@@ -5597,7 +5616,7 @@ Suppose a function is defined on a punctured neighborhood of a point. A **discon
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Classify four examples at $0$ by asking the same question each time.
 
@@ -5613,7 +5632,7 @@ Classify four examples at $0$ by asking the same question each time.
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 在 $0$ 处分类四个例子，每次都问同一组问题。
 
@@ -5626,7 +5645,7 @@ Classify four examples at $0$ by asking the same question each time.
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 A function is undefined at a point, but both one-sided limits there equal $6$. Is this a jump discontinuity? Classify the discontinuity.
 
@@ -5662,7 +5681,7 @@ No. The equal finite one-sided limits make the discontinuity removable. A jump d
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to fill a hole with the only value that makes the function continuous.**
 
@@ -5671,7 +5690,7 @@ Suppose a curve approaches one particular height from both sides, but its point 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能给缺口填上唯一能使函数连续的值。**
 
@@ -5681,14 +5700,14 @@ Suppose a curve approaches one particular height from both sides, but its point 
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 If a finite limit $\lim_{x\to a}f(x)=L$ exists, extending or redefining the function by $f(a)=L$ makes it continuous at $a$, while preserving all nearby values. If the finite two-sided limit does not exist, changing a single point cannot create continuity there.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 若有限极限 $\lim_{x\to a}f(x)=L$ 存在，则通过延拓或重定义令 $f(a)=L$，即可在保持附近值不变的同时使函数在 $a$ 连续。若没有有限双侧极限，只改一点无法使该点连续。
 
@@ -5696,14 +5715,14 @@ If a finite limit $\lim_{x\to a}f(x)=L$ exists, extending or redefining the func
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $f(x)=\sin x/x$ at $x\ne0$, direct substitution at zero is unavailable. The important sine ratio limit nevertheless gives $L=1$. Define $f(0)=1$ and leave the other values alone. Now the limit at zero equals the newly assigned value, which is the continuity test. Assigning any number different from $1$ leaves the limit unchanged and fails the test.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $x\ne0$ 时的 $f(x)=\sin x/x$，在零处不能直接代入，但正弦比值的重要极限给出 $L=1$。令 $f(0)=1$，其他点保持原样。现在零处极限等于新赋值，通过连续性检验。如果改填任何不同于 $1$ 的数，极限仍不变，检验便会失败。
 
@@ -5711,7 +5730,7 @@ For $f(x)=\sin x/x$ at $x\ne0$, direct substitution at zero is unavailable. The 
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 What value should fill the hole at $0$ in $g(x)=2+\sin x/x$ for $x\ne0$?
 
@@ -5745,13 +5764,13 @@ The ratio tends to $1$, so the whole function tends to $2+1=3$. Fill it with $g(
 
 <a id="continuity-extreme-value"></a>
 
-#### Boundedness and the extreme value theorem on a closed, bounded interval / 闭区间上的有界性与最值性
+#### Boundedness and the extreme value theorem on a closed, bounded interval / 闭区间上连续函数的有界性与最值定理
 
-<!-- site:lesson {"id":"continuity-extreme-value","status":"deep","phase":2,"prerequisites":["continuity-on-interval","function-boundedness","sequence-subsequence"]} -->
+<!-- site:lesson {"id":"continuity-extreme-value","status":"deep","phase":2,"prerequisites":["continuity-on-interval","function-boundedness","sequence-subsequence"],"aliases":["Boundedness and the extreme value theorem on a closed, bounded interval","闭区间上的有界性与最值性"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to distinguish a bound from a value the graph actually attains.**
 
@@ -5760,7 +5779,7 @@ The graph $f(x)=x$ on $(0,1)$ gets arbitrarily close to $1$, but never reaches i
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能区分一个界与图形真正取到的最值。**
 
@@ -5770,14 +5789,14 @@ $(0,1)$ 上的图形 $f(x)=x$ 可以任意接近 $1$，却永远不能到达它�
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Theorem and hypotheses
 
 The **extreme value theorem** says that if $f$ is continuous on a closed bounded interval $[a,b]$, it is bounded and attains a maximum and a minimum at points of that interval. The theorem guarantees existence. A separate calculation can locate those points, which may be at endpoints.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**定理及其条件**
 
 **最值定理**说，若 $f$ 在有界闭区间 $[a,b]$ 上连续，则它在该区间有界，并分别在区间某些点取得最大值与最小值。定理保证存在；要找出位置，还需另算。最值点也可能在端点。
 
@@ -5785,14 +5804,14 @@ The **extreme value theorem** says that if $f$ is continuous on a closed bounded
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $f(x)=x(2-x)$ on $[0,2]$, continuity and the closed bounded domain verify the hypotheses. To locate the top, write $f(x)=1-(x-1)^2$. The maximum $1$ occurs at $x=1$. To locate the bottom, note that $0\le(x-1)^2\le1$ on this interval. The minimum is $0$ at $x=0$ and $x=2$. Comparing with the open interval $(0,2)$ shows why the endpoints matter: the same formula approaches zero but no longer takes it.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $[0,2]$ 上的 $f(x)=x(2-x)$，连续性与有界闭区间验证了定理条件。要找最高处，可配方为 $f(x)=1-(x-1)^2$。最大值 $1$ 在 $x=1$ 取得。要找最低处，注意区间上 $0\le(x-1)^2\le1$，所以最小值为 $0$，在 $x=0$ 和 $x=2$ 取得。与开区间 $(0,2)$ 对比就知道端点为何重要：同一公式仍趋近零，却不再取到零。
 
@@ -5800,7 +5819,7 @@ For $f(x)=x(2-x)$ on $[0,2]$, continuity and the closed bounded domain verify th
 
 <!-- site:block proof -->
 
-##### Why it works
+##### Justification
 
 One proof uses a fact about real closed bounded intervals: every sequence of points in $[a,b]$ has a subsequence converging to a point of $[a,b]$. If the function were unbounded above, choose $x_n$ with $f(x_n)>n$. A subsequence of the inputs converges inside the interval, so continuity makes its outputs converge to a finite value, a contradiction. Apply the same reasoning to $-f$ for a lower bound.
 
@@ -5809,7 +5828,7 @@ Let $S$ be the supremum of the function values. Choose inputs with outputs great
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**为什么成立**
+**论证**
 
 一种证明用到实数有界闭区间的性质：$[a,b]$ 中任意点列都有一条收敛子列，且其极限仍在 $[a,b]$ 内。若函数无上界，就选 $x_n$ 使 $f(x_n)>n$。输入的一条子列在区间内收敛，于是连续性会使对应输出收敛到有限值，产生矛盾。对 $-f$ 同样处理，即得下界。
 
@@ -5819,7 +5838,7 @@ Let $S$ be the supremum of the function values. Choose inputs with outputs great
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 On $[0,1]$, define $f(x)=x$ for $x<1$ and $f(1)=0$. Does the closed interval alone guarantee a maximum?
 
@@ -5855,7 +5874,7 @@ No. The function is not left-continuous at $1$. Its outputs have supremum $1$ an
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to prove that a target height is reached and locate a root by narrowing the interval.**
 
@@ -5864,7 +5883,7 @@ If a graph moves continuously from a negative height to a positive one, it must 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能证明目标高度会被取到，并通过缩小区间来定位零点。**
 
@@ -5874,14 +5893,14 @@ If a graph moves continuously from a negative height to a positive one, it must 
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Theorem and hypotheses
 
 If $f$ is continuous on $[a,b]$ and $u$ lies strictly between $f(a)$ and $f(b)$, the intermediate value theorem gives some $c\in(a,b)$ with $f(c)=u$. In particular, opposite endpoint signs imply a zero inside. The theorem guarantees existence and leaves uniqueness to other information, such as strict monotonicity.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**定理及其条件**
 
 若 $f$ 在 $[a,b]$ 上连续，且 $u$ 严格介于 $f(a)$ 与 $f(b)$ 之间，则介值定理保证存在 $c\in(a,b)$ 满足 $f(c)=u$。特别地，端点异号能保证内部有零点。唯一性还要另用条件，例如严格单调性。
 
@@ -5889,9 +5908,13 @@ If $f$ is continuous on $[a,b]$ and $u$ lies strictly between $f(a)$ and $f(b)$,
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Locating a unique zero by bisection
 
-Take $f(x)=x^3+x-1$ on $[0,1]$. The polynomial is continuous, and $f(0)=-1$, $f(1)=1$. Thus there is a root inside. At $x=1/2$, the value is $-3/8$, so the interval $[1/2,1]$ keeps opposite signs. At $x=3/4$, the value is $11/64$, so $[1/2,3/4]$ still brackets a root. The point of bisection is to preserve a guarantee while making the interval smaller.
+Locate the zeros of $f(x)=x^3+x-1$ in $[0,1]$. Since $f$ is a polynomial, it is continuous. The endpoint values $f(0)=-1$ and $f(1)=1$ give at least one zero in $(0,1)$. To determine whether there is more than one, take $0\le u<v\le1$. Then
+$$
+f(v)-f(u)=(v-u)(v^2+uv+u^2+1)>0.
+$$
+Thus $f$ is strictly increasing on $[0,1]$ and the zero is unique. Two bisection steps locate it more precisely. Since $f(1/2)=-3/8<0$ and $f(3/4)=11/64>0$, the unique zero lies in $(1/2,3/4)$.
 
 <!-- site:component
 {"id":"intermediate-value-bisection","kind":"interactive-plot","mount":"after-current-paragraph","data":{"function":"x^3+x-1","initialInterval":[0,1],"initialValues":[-1,1],"firstMidpoints":[0.5,0.75],"firstMidValues":["-3/8","11/64"],"stepLimit":8},"behavior":["Each step tests the midpoint and keeps a half with opposite endpoint signs, or stops if a midpoint is an exact zero.","Show the bracket on both axes as appropriate and label endpoint signs with text; maintain a fixed plot scale.","Show the numerical bracket width. Do not mark a nonzero midpoint as the exact root."],"a11y":{"en":"Test successive midpoints of an opposite-sign bracket and retain a smaller interval that still contains a zero.","zh":"逐步检查异号区间的中点，保留一个更小且仍含零点的区间。"},"fallback":"A shared three-step table of intervals [0,1], [1/2,1], [1/2,3/4] with endpoint signs."}
@@ -5900,22 +5923,26 @@ Take $f(x)=x^3+x-1$ on $[0,1]$. The polynomial is continuous, and $f(0)=-1$, $f(
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**用二分法定位唯一零点**
 
-取 $[0,1]$ 上的 $f(x)=x^3+x-1$。多项式连续，且 $f(0)=-1$、$f(1)=1$，所以内部有根。$x=1/2$ 时函数值为 $-3/8$，故 $[1/2,1]$ 保持端点异号。$x=3/4$ 时函数值为 $11/64$，因此 $[1/2,3/4]$ 仍夹着一个根。二分的作用是在保留保证的同时缩小区间。
+求 $f(x)=x^3+x-1$ 在 $[0,1]$ 内的零点个数，并缩小零点的取值范围。多项式 $f$ 连续，且 $f(0)=-1$、$f(1)=1$，由介值定理知 $(0,1)$ 内至少有一个零点。为判断其唯一性，任取 $0\le u<v\le1$，有
+$$
+f(v)-f(u)=(v-u)(v^2+uv+u^2+1)>0.
+$$
+因此 $f$ 在 $[0,1]$ 上严格递增，零点唯一。再作两次二分，由 $f(1/2)=-3/8<0$、$f(3/4)=11/64>0$，可将这个零点定位在 $(1/2,3/4)$ 内。
 
 </details>
 
 <!-- site:block proof -->
 
-##### Why it works
+##### Justification
 
 To see why the theorem works, set $F=f-u$ and start with opposite signs. Bisect repeatedly. If a midpoint is zero, you are done. Otherwise one half still has opposite endpoint signs. The resulting intervals are nested and their lengths tend to zero, so the left and right endpoints converge to the same $c$. By continuity, their values converge to $F(c)$. One sequence of values is nonpositive and the other nonnegative, forcing $F(c)=0$. The original endpoint signs are strict, so $c$ is inside the original interval.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**为什么成立**
+**论证**
 
 要看定理为什么成立，先令 $F=f-u$，使两端异号，再反复二分。如果某个中点为零，已经找到所求点；否则至少一半仍保持端点异号。得到的区间依次嵌套，长度趋零，故左右端点趋于同一个 $c$。由连续性，两列函数值都趋于 $F(c)$。其中一列非正，另一列非负，所以只能有 $F(c)=0$。原来的端点严格异号，所以 $c$ 位于原区间内部。
 
@@ -5923,7 +5950,7 @@ To see why the theorem works, set $F=f-u$ and start with opposite signs. Bisect 
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 If two endpoint values are both positive, can you conclude that there is no zero inside? Try $f(x)=(x-1/2)^2$ on $[0,1]$.
 

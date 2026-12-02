@@ -2,28 +2,28 @@
 
 [Course outline / 课程目录](../outline.md)
 
-A linear map can take an arrow to an arrow or a polynomial to its derivative. Its matrix depends on how you name the input and output coordinates.
+Differentiation of polynomials and multiplication by a matrix both preserve linear combinations. This chapter uses that property to determine a linear map from its values on a basis. The kernel and image describe its solutions and attainable outputs. An ordered basis in each space then gives a matrix representation of the same map.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-把箭头送到箭头、把多项式送到导数，都可以是线性映射。先理解映射本身，再追踪输入基与输出基怎样决定每一列。
+多项式求导与矩阵乘向量都保持线性组合。本章利用这一性质，由一组基的像确定整个线性映射，再用核与像描述方程的解及可达到的输出。分别在定义域和陪域中选定有序基，即可用矩阵表示同一个映射。
 
 </details>
 
 ## Topics / 本章知识点
 
 - **5.1 Definition and Examples / 线性变换的定义与例子**
-  - [Test whether a rule is linear / 检验映射是否线性](#la-linear-map)
-  - [Specify a linear map by its action on a basis / 用基的像确定整个映射](#la-basis-images)
+  - [Linear maps, additivity, and homogeneity / 线性映射、可加性与齐次性](#la-linear-map)
+  - [Determination of a linear map by its values on a basis / 由基向量的像确定线性映射](#la-basis-images)
 - **5.2 The Image and Kernel / 像与核**
-  - [Compute image and kernel in their proper spaces / 在定义域求核，在陪域求像](#la-kernel-image)
-  - [Connect uniqueness to the kernel and existence to the image / 用核判断唯一性，用像判断存在性](#la-injective-surjective)
+  - [The kernel and image of a linear map / 线性映射的核与像](#la-kernel-image)
+  - [Kernel and image criteria for injectivity and surjectivity / 用核与像判定线性映射的单射性与满射性](#la-injective-surjective)
 - **5.3 Matrix Representation of Linear Transformations / 线性变换的矩阵表示**
-  - [Write the matrix of a map in specified input and output bases / 在指定的定义域基与陪域基下写矩阵](#la-map-matrix)
-  - [Compose maps and change rectangular coordinates / 复合映射以及长方形矩阵的换基](#la-composition-matrix)
+  - [The matrix of a linear map relative to ordered bases / 线性映射在给定有序基下的矩阵](#la-map-matrix)
+  - [Matrices of composite maps and changes of basis / 线性映射复合与换基的矩阵公式](#la-composition-matrix)
 - **5.4 Similar Matrices / 相似矩阵**
-  - [Recognize two matrices for the same operator / 识别同一算子在不同基下的矩阵](#la-similarity)
+  - [Matrix similarity and change of basis for a linear operator / 矩阵相似与线性算子的换基](#la-similarity)
 
 <a id="section-5-1"></a>
 
@@ -31,20 +31,20 @@ A linear map can take an arrow to an arrow or a polynomial to its derivative. It
 
 <a id="la-linear-map"></a>
 
-#### Test whether a rule is linear / 检验映射是否线性
+#### Linear maps, additivity, and homogeneity / 线性映射、可加性与齐次性
 
-<!-- site:lesson {"id":"la-linear-map","status":"deep","phase":1,"prerequisites":["la-vector-space","la-matrix-arithmetic"]} -->
+<!-- site:lesson {"id":"la-linear-map","status":"deep","phase":1,"prerequisites":["la-vector-space","la-matrix-arithmetic"],"aliases":["Test whether a rule is linear","检验映射是否线性"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 A circuit model doubles each input and then adds a fixed bias. Which part respects superposition? Test what happens to zero and to sums.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**从问题出发**
+**问题引入**
 
 电路模型先把输入加倍，再加固定偏置。哪一步符合叠加性？先试零输入，再试两个输入的和。
 
@@ -52,14 +52,14 @@ A circuit model doubles each input and then adds a fixed bias. Which part respec
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Definitions and notation
 
 A map $T:V\to W$ is linear when $T(au+bv)=aT(u)+bT(v)$ for all input vectors and all scalars. This combines additivity and homogeneity. It implies $T(0)=0$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**概念与条件**
+**定义与记号**
 
 若对所有输入向量与标量都有 $T(au+bv)=aT(u)+bT(v)$，便称 $T:V\to W$ 为线性映射。该式合并了可加性与齐次性，也推出 $T(0)=0$。
 
@@ -74,7 +74,7 @@ Take $T(x,y)=(x+2y,y)$. Substituting a combination distributes both coordinates,
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着算一遍**
+**例题分析**
 
 取 $T(x,y)=(x+2y,y)$。将线性组合代入，两个坐标的运算都可分配，故 $T(au+bv)=aT(u)+bT(v)$。再看带偏置的 $S(x,y)=T(x,y)+(1,0)$，它将零送至 $(1,0)$，立即可知不满足线性条件。
 
@@ -82,14 +82,14 @@ Take $T(x,y)=(x+2y,y)$. Substituting a combination distributes both coordinates,
 
 <!-- site:block boundary -->
 
-##### Where the rule changes
+##### Scope and cautions
 
 Passing the zero-input test alone cannot establish linearity. To disprove a claim you need only one counterexample, whereas a proof must cover arbitrary inputs and scalars.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**边界与易错点**
+**适用范围与易错点**
 
 零输入检验只能排除一部分非线性规则。否定线性只需一个反例，证明线性则要覆盖任意输入与标量。
 
@@ -97,7 +97,7 @@ Passing the zero-input test alone cannot establish linearity. To disprove a clai
 
 <!-- site:block check -->
 
-##### Check your understanding
+##### Self-check
 
 Is $F(x)=x^2$ from $\mathbb R$ to itself linear? Use a nonzero input.
 
@@ -126,20 +126,20 @@ Take $x=1$. Then $F(2x)=4$ but $2F(x)=2$. The scalar rule fails.
 
 <a id="la-basis-images"></a>
 
-#### Specify a linear map by its action on a basis / 用基的像确定整个映射
+#### Determination of a linear map by its values on a basis / 由基向量的像确定线性映射
 
-<!-- site:lesson {"id":"la-basis-images","status":"deep","phase":1,"prerequisites":["la-linear-map","la-basis"]} -->
+<!-- site:lesson {"id":"la-basis-images","status":"deep","phase":1,"prerequisites":["la-linear-map","la-basis"],"aliases":["Specify a linear map by its action on a basis","用基的像确定整个映射"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 If you know the output for just two input vectors in the plane, when can you predict the output for every input?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**从问题出发**
+**问题引入**
 
 只知道平面中两个输入的输出，什么情况下能预测任意输入的输出？
 
@@ -147,14 +147,14 @@ If you know the output for just two input vectors in the plane, when can you pre
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 For a basis $(b_1,\ldots,b_n)$, assigning arbitrary outputs $w_1,\ldots,w_n$ determines exactly one linear map, via $T(\sum_i c_i b_i)=\sum_i c_iw_i$. Unique basis coordinates make this well-defined.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**概念与条件**
+**概念与结论**
 
 对基 $(b_1,\ldots,b_n)$，任取输出 $w_1,\ldots,w_n$，通过 $T(\sum_i c_i b_i)=\sum_i c_iw_i$ 唯一确定一个线性映射。基坐标唯一，因此定义不会因表示方式改变而矛盾。
 
@@ -169,7 +169,7 @@ Let $T(1,1)=(2,0)$ and $T(1,-1)=(0,4)$. Since $(3,1)=2(1,1)+(1,-1)$, its image i
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着算一遍**
+**例题分析**
 
 设 $T(1,1)=(2,0)$、$T(1,-1)=(0,4)$。因为 $(3,1)=2(1,1)+(1,-1)$，故该点的像是 $2(2,0)+(0,4)=(4,4)$。输入向量使用的系数原样用来组合各像。
 
@@ -177,14 +177,14 @@ Let $T(1,1)=(2,0)$ and $T(1,-1)=(0,4)$. Since $(3,1)=2(1,1)+(1,-1)$, its image i
 
 <!-- site:block boundary -->
 
-##### Where the rule changes
+##### Scope and cautions
 
 When the inputs are dependent, their assigned images must satisfy the same relations. When they fail to span, outputs off their span are still free to choose.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**边界与易错点**
+**适用范围与易错点**
 
 输入向量相关时，所指定的像也必须满足相同的相关关系。若输入向量未张成全空间，其张成范围外的像还有选择余地。
 
@@ -192,7 +192,7 @@ When the inputs are dependent, their assigned images must satisfy the same relat
 
 <!-- site:block check -->
 
-##### Check your understanding
+##### Self-check
 
 Could a linear map satisfy $T(1,0)=u$ and $T(2,0)=3u$ for a nonzero $u$?
 
@@ -226,20 +226,20 @@ Linearity requires $T(2,0)=2T(1,0)=2u$. Equating this to $3u$ would force $u=0$,
 
 <a id="la-kernel-image"></a>
 
-#### Compute image and kernel in their proper spaces / 在定义域求核，在陪域求像
+#### The kernel and image of a linear map / 线性映射的核与像
 
-<!-- site:lesson {"id":"la-kernel-image","status":"deep","phase":1,"prerequisites":["la-linear-map","la-rank-nullity"]} -->
+<!-- site:lesson {"id":"la-kernel-image","status":"deep","phase":1,"prerequisites":["la-linear-map","la-rank-nullity"],"aliases":["Compute image and kernel in their proper spaces","在定义域求核，在陪域求像"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 What can a map produce, and what inputs are invisible to it? These questions live on opposite sides of the map.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**从问题出发**
+**问题引入**
 
 一个映射能产生哪些输出，又会把哪些输入完全消去？这两个问题分别应在哪个空间中寻找答案？
 
@@ -247,16 +247,16 @@ What can a map produce, and what inputs are invisible to it? These questions liv
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Kernel and image of a linear map
 
-For $T:V\to W$, the kernel is $\ker T=\{v:T(v)=0\}\subseteq V$ and the image is $\operatorname{im} T=\{T(v):v\in V\}\subseteq W$. Both are subspaces for a linear map. Images of a domain basis span the image.
+For a linear map $T:V\to W$, its kernel is $\ker T=\{v\in V:T(v)=0_W\}$ and its image is $\operatorname{im}T=\{T(v):v\in V\}$. The kernel is a subspace of $V$ because $T(au+bv)=0_W$ whenever $T(u)=T(v)=0_W$. The image is a subspace of $W$ because $aT(u)+bT(v)=T(au+bv)$. If $(b_1,\ldots,b_n)$ is a basis of $V$, these same linearity identities show that $T(b_1),\ldots,T(b_n)$ span the image. Some of these images may be dependent or zero.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**概念与条件**
+**线性映射的核与像**
 
-对 $T:V\to W$，核为 $\ker T=\{v:T(v)=0\}\subseteq V$，像为 $\operatorname{im} T=\{T(v):v\in V\}\subseteq W$。线性映射的核与像都是子空间。定义域任意一组基的像张成整个像空间。
+设 $T:V\to W$ 为线性映射。其核为 $\ker T=\{v\in V:T(v)=0_W\}$，像为 $\operatorname{im}T=\{T(v):v\in V\}$。若 $T(u)=T(v)=0_W$，则 $T(au+bv)=0_W$，所以核是 $V$ 的子空间。又因 $aT(u)+bT(v)=T(au+bv)$，像是 $W$ 的子空间。若 $(b_1,\ldots,b_n)$ 是 $V$ 的一组基，利用线性性展开任意 $T(v)$，可知 $T(b_1),\ldots,T(b_n)$ 张成像空间。这些像向量可能线性相关，也可能包含零向量。
 
 </details>
 
@@ -264,7 +264,7 @@ For $T:V\to W$, the kernel is $\ker T=\{v:T(v)=0\}\subseteq V$ and the image is 
 
 ##### Worked example
 
-Let $T(x,y,z)=(x+y,y+z)$. To find the kernel, solve $x=-y$ and $z=-y$, giving $\operatorname{span}((-1,1,-1))$. To reach any output $(a,b)$, use input $(a,0,b)$. Hence the image is $\mathbb R^2$ and $1+2=3$ checks rank–nullity.
+Consider $T:\mathbb R^3\to\mathbb R^2$ defined by $T(x,y,z)=(x+y,y+z)$. To find the kernel, set both outputs to zero. Then $x=-y$ and $z=-y$, so $(x,y,z)=y(-1,1,-1)$. To find the image, start with an arbitrary target $(a,b)$. The input $(a,0,b)$ maps to $(a,b)$, proving $\operatorname{im}T=\mathbb R^2$. The kernel has dimension $1$ and the image has dimension $2$. Their sum is $3$, the dimension of the domain.
 
 **Compare the values.** The inputs (3, −1, 4), (2, 0, 3), and (1, 1, 2) all map to (2, 3).
 
@@ -275,9 +275,9 @@ Let $T(x,y,z)=(x+y,y+z)$. To find the kernel, solve $x=-y$ and $z=-y$, giving $\
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着算一遍**
+**例题分析**
 
-设 $T(x,y,z)=(x+y,y+z)$。求核需解 $x=-y$、$z=-y$，得 $\operatorname{span}((-1,1,-1))$。任给输出 $(a,b)$，取输入 $(a,0,b)$ 即可达到。故像为 $\mathbb R^2$，$1+2=3$ 也验证了秩–零化度关系。
+设 $T:\mathbb R^3\to\mathbb R^2$，$T(x,y,z)=(x+y,y+z)$。求核时令两个输出分量均为零，得到 $x=-y$、$z=-y$，所以 $(x,y,z)=y(-1,1,-1)$。求像时任取目标 $(a,b)$，代入可知 $T(a,0,b)=(a,b)$，故 $\operatorname{im}T=\mathbb R^2$。核的维数为 $1$，像的维数为 $2$，二者之和等于定义域维数 $3$。
 
 **数值对照。** 输入 (3, −1, 4)、(2, 0, 3)、(1, 1, 2) 的输出均是 (2, 3)。
 
@@ -285,14 +285,14 @@ Let $T(x,y,z)=(x+y,y+z)$. To find the kernel, solve $x=-y$ and $z=-y$, giving $\
 
 <!-- site:block boundary -->
 
-##### Where the rule changes
+##### Scope and cautions
 
 The codomain is prescribed when defining the map. The image consists only of outputs actually attained and can be smaller.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**边界与易错点**
+**适用范围与易错点**
 
 陪域在定义映射时指定，像只含实际可达到的输出，可能是陪域的真子空间。
 
@@ -300,7 +300,7 @@ The codomain is prescribed when defining the map. The image consists only of out
 
 <!-- site:block check -->
 
-##### Check your understanding
+##### Self-check
 
 For $T(p)=p'$ from $\mathcal P_2$ to $\mathcal P_2$, find its image and kernel.
 
@@ -329,20 +329,20 @@ $a+bt+ct^2$ 的导数为 $b+2ct$。所有一次及常数多项式都可达到，
 
 <a id="la-injective-surjective"></a>
 
-#### Connect uniqueness to the kernel and existence to the image / 用核判断唯一性，用像判断存在性
+#### Kernel and image criteria for injectivity and surjectivity / 用核与像判定线性映射的单射性与满射性
 
-<!-- site:lesson {"id":"la-injective-surjective","status":"deep","phase":1,"prerequisites":["la-kernel-image","la-homogeneous"]} -->
+<!-- site:lesson {"id":"la-injective-surjective","status":"deep","phase":1,"prerequisites":["la-kernel-image","la-homogeneous"],"aliases":["Connect uniqueness to the kernel and existence to the image","用核判断唯一性，用像判断存在性"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 If you see one output, can you infer its input uniquely? If you request any output, can you produce it? These ask for different properties.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**从问题出发**
+**问题引入**
 
 拿到一个输出，能唯一推回输入吗？指定任意输出，总能找到对应的输入吗？
 
@@ -350,14 +350,14 @@ If you see one output, can you infer its input uniquely? If you request any outp
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Criterion and hypotheses
 
 A linear map is injective exactly when $\ker T=\{0\}$, since $T(u)=T(v)$ is equivalent to $u-v\in\ker T$. It is surjective exactly when its image is the entire codomain. For a reachable target, all preimages are a particular preimage plus the kernel.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**概念与条件**
+**判据及其条件**
 
 线性映射为单射当且仅当 $\ker T=\{0\}$，因为 $T(u)=T(v)$ 等价于 $u-v\in\ker T$。满射则要求像等于整个陪域。对可达目标，全部原像等于一个特定原像加上核。
 
@@ -372,7 +372,7 @@ Projection $T(x,y)=(x,0)$, viewed as a map to $\mathbb R^2$, has kernel the vert
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着算一遍**
+**例题分析**
 
 投影 $T(x,y)=(x,0)$ 的陪域取 $\mathbb R^2$ 时，核是竖轴，像是横轴。$(3,0)$ 的所有原像是 $(3,t)$，而 $(3,1)$ 没有原像。
 
@@ -380,14 +380,14 @@ Projection $T(x,y)=(x,0)$, viewed as a map to $\mathbb R^2$, has kernel the vert
 
 <!-- site:block boundary -->
 
-##### Where the rule changes
+##### Scope and cautions
 
 Changing the stated codomain to the image can make a map surjective while its formula and kernel stay the same. In equal finite dimensions, injectivity and surjectivity are equivalent by rank–nullity.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**边界与易错点**
+**适用范围与易错点**
 
 将指定陪域缩为像空间，可能使映射变成满射，而公式与核都相同。当定义域与陪域的有限维数相等时，由秩–零化度定理可知单射、满射等价。
 
@@ -395,7 +395,7 @@ Changing the stated codomain to the image can make a map surjective while its fo
 
 <!-- site:block check -->
 
-##### Check your understanding
+##### Self-check
 
 Is $S(x,y)=(x,y,0)$ as a map into $\mathbb R^3$ injective, surjective, both, or neither?
 
@@ -429,20 +429,20 @@ It is injective because the output recovers both input coordinates. Its image is
 
 <a id="la-map-matrix"></a>
 
-#### Write the matrix of a map in specified input and output bases / 在指定的定义域基与陪域基下写矩阵
+#### The matrix of a linear map relative to ordered bases / 线性映射在给定有序基下的矩阵
 
-<!-- site:lesson {"id":"la-map-matrix","status":"deep","phase":1,"prerequisites":["la-basis-images","la-basis-coordinates"]} -->
+<!-- site:lesson {"id":"la-map-matrix","status":"deep","phase":1,"prerequisites":["la-basis-images","la-basis-coordinates"],"aliases":["Write the matrix of a map in specified input and output bases","在指定的定义域基与陪域基下写矩阵"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 What belongs in column two of the matrix of a derivative operator? First identify the second input basis element, then express its derivative in the output basis.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**从问题出发**
+**问题引入**
 
 写求导算子的矩阵时，第二列放什么？先找输入基的第二项，再把它的导数写成输出基下的坐标。
 
@@ -450,16 +450,16 @@ What belongs in column two of the matrix of a derivative operator? First identif
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Matrix representation in ordered bases
 
-For $T:V\to W$ with ordered bases $B=(b_j)$ and $C$, column $j$ of $[T]_{C\leftarrow B}$ is $[T(b_j)]_C$. Consequently $[T(v)]_C=[T]_{C\leftarrow B}[v]_B$. Rows count output basis elements and columns count input basis elements.
+Let $B=(b_1,\ldots,b_n)$ and $C=(c_1,\ldots,c_m)$ be ordered bases of the domain and codomain of a linear map $T:V\to W$. For $v=\sum_j x_j b_j$, linearity gives $T(v)=\sum_j x_jT(b_j)$. Taking $C$-coordinates on both sides yields $[T(v)]_C=\sum_j x_j[T(b_j)]_C$. Thus the matrix $[T]_{C\leftarrow B}$ has size $m\times n$, its $j$th column is $[T(b_j)]_C$, and $[T(v)]_C=[T]_{C\leftarrow B}[v]_B$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**概念与条件**
+**有序基下的矩阵表示**
 
-给定 $T:V\to W$、定义域有序基 $B=(b_j)$ 与陪域有序基 $C$，矩阵 $[T]_{C\leftarrow B}$ 的第 $j$ 列为 $[T(b_j)]_C$。因此 $[T(v)]_C=[T]_{C\leftarrow B}[v]_B$。行数等于输出基的元素个数，列数等于输入基的元素个数。
+设线性映射 $T:V\to W$ 的定义域与陪域分别有有序基 $B=(b_1,\ldots,b_n)$ 和 $C=(c_1,\ldots,c_m)$。把 $v$ 展开成 $\sum_j x_jb_j$，由线性性得到 $T(v)=\sum_j x_jT(b_j)$。两边同取 $C$ 下的坐标，即得 $[T(v)]_C=\sum_j x_j[T(b_j)]_C$。因此表示矩阵 $[T]_{C\leftarrow B}$ 的大小为 $m\times n$，第 $j$ 列为 $[T(b_j)]_C$，且 $[T(v)]_C=[T]_{C\leftarrow B}[v]_B$。
 
 </details>
 
@@ -482,7 +482,7 @@ $$
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着算一遍**
+**例题分析**
 
 对求导映射 $D:\mathcal P_2\to\mathcal P_1$，取基 $B=(1,t,t^2)$、$C=(1,t)$。各像为 $0,1,2t$，故 $[D]_{C\leftarrow B}=\begin{pmatrix}0&1&0\\0&0&2\end{pmatrix}$。作用于 $(2,3,-1)^T$，得到 $(3,-2)^T$，对应多项式 $3-2t$。
 
@@ -496,14 +496,14 @@ $$
 
 <!-- site:block boundary -->
 
-##### Where the rule changes
+##### Scope and cautions
 
 The matrix represents both the map and the chosen bases. The first column is an output coordinate list even when the input and output spaces consist of different mathematical objects.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**边界与易错点**
+**适用范围与易错点**
 
 矩阵取决于映射和两组基。即使输入、输出是不同类型的数学对象，每一列仍然都要写成输出基下的坐标列。
 
@@ -511,7 +511,7 @@ The matrix represents both the map and the chosen bases. The first column is an 
 
 <!-- site:block check -->
 
-##### Check your understanding
+##### Self-check
 
 Replace the output basis in the derivative example by $(t,1)$. What is the new matrix?
 
@@ -540,20 +540,20 @@ The image elements are unchanged, but the two output coordinates exchange positi
 
 <a id="la-composition-matrix"></a>
 
-#### Compose maps and change rectangular coordinates / 复合映射以及长方形矩阵的换基
+#### Matrices of composite maps and changes of basis / 线性映射复合与换基的矩阵公式
 
-<!-- site:lesson {"id":"la-composition-matrix","status":"deep","phase":1,"prerequisites":["la-map-matrix","la-change-general","la-matrix-laws"]} -->
+<!-- site:lesson {"id":"la-composition-matrix","status":"deep","phase":1,"prerequisites":["la-map-matrix","la-change-general","la-matrix-laws"],"aliases":["Compose maps and change rectangular coordinates","复合映射以及长方形矩阵的换基"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 If one map outputs polynomial coefficients in a particular basis, can you feed those numbers directly to any matrix for the next map?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**从问题出发**
+**问题引入**
 
 一个映射输出某组基下的多项式系数，这串数可以直接交给下一个映射的任意矩阵吗？
 
@@ -561,14 +561,14 @@ If one map outputs polynomial coefficients in a particular basis, can you feed t
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 For matching intermediate basis $C$, $[S\circ T]_{D\leftarrow B}=[S]_{D\leftarrow C}[T]_{C\leftarrow B}$. With new input basis $B'$ and output basis $C'$, the matrix becomes $P_{C'\leftarrow C}[T]_{C\leftarrow B}P_{B\leftarrow B'}$. Follow the coordinate arrows from right to left.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**概念与条件**
+**概念与结论**
 
 中间基 $C$ 匹配时，有 $[S\circ T]_{D\leftarrow B}=[S]_{D\leftarrow C}[T]_{C\leftarrow B}$。若输入、输出分别改用 $B'$ 与 $C'$，新矩阵为 $P_{C'\leftarrow C}[T]_{C\leftarrow B}P_{B\leftarrow B'}$。从右往左读，每个因子的输出基都要和下一步的输入基一致。
 
@@ -583,7 +583,7 @@ Differentiate $p=a+bt+ct^2$ and evaluate the derivative at $t=1$. In standard po
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着算一遍**
+**例题分析**
 
 对 $p=a+bt+ct^2$ 先求导，再在 $t=1$ 求值。标准多项式基下，求值映射的行矩阵为 $[1\ 1]$。乘上求导矩阵得 $[0\ 1\ 2]$，它作用于 $(a,b,c)^T$ 得 $b+2c$，与直接求导再代入相符。
 
@@ -591,14 +591,14 @@ Differentiate $p=a+bt+ct^2$ and evaluate the derivative at $t=1$. In standard po
 
 <!-- site:block boundary -->
 
-##### Where the rule changes
+##### Scope and cautions
 
 For different intermediate bases, insert the conversion matrix between the factors. Agreement of dimensions alone cannot detect a mismatched coordinate system.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**边界与易错点**
+**适用范围与易错点**
 
 中间基若不同，须在两因子之间插入换基矩阵。仅仅尺寸匹配不能发现坐标系错配。
 
@@ -606,7 +606,7 @@ For different intermediate bases, insert the conversion matrix between the facto
 
 <!-- site:block check -->
 
-##### Check your understanding
+##### Self-check
 
 Keeping the same derivative matrix, what row represents evaluation of the derivative at $t=0$ after composition?
 
@@ -640,20 +640,20 @@ Evaluation on the basis $(1,t)$ is $[1\ 0]$. The matrix product therefore select
 
 <a id="la-similarity"></a>
 
-#### Recognize two matrices for the same operator / 识别同一算子在不同基下的矩阵
+#### Matrix similarity and change of basis for a linear operator / 矩阵相似与线性算子的换基
 
-<!-- site:lesson {"id":"la-similarity","status":"deep","phase":1,"prerequisites":["la-composition-matrix","la-change-plane"]} -->
+<!-- site:lesson {"id":"la-similarity","status":"deep","phase":1,"prerequisites":["la-composition-matrix","la-change-plane"],"aliases":["Recognize two matrices for the same operator","识别同一算子在不同基下的矩阵"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 The same transformation looks diagonal in one basis and mixed in another. How must the two matrices be related?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**从问题出发**
+**问题引入**
 
 同一变换在一组基下是对角的，在另一组基下分量却会混合。两个矩阵必须满足什么关系？
 
@@ -661,14 +661,14 @@ The same transformation looks diagonal in one basis and mixed in another. How mu
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 For an operator on one finite-dimensional space, let $A$ and $B$ represent it in the old and new bases. If $P$ converts new coordinates to old, then $B=P^{-1}AP$. Such matrices are similar. Equivalently $AP=PB$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**概念与条件**
+**概念与结论**
 
 对同一有限维空间上的算子，设 $A$、$B$ 分别为旧基、新基下的表示。若 $P$ 将新坐标变为旧坐标，则 $B=P^{-1}AP$。这称为相似关系，也可写成 $AP=PB$。
 
@@ -687,7 +687,7 @@ $$
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着算一遍**
+**例题分析**
 
 令 $A=\operatorname{diag}(2,3)$，新基相对标准基为 $((1,0),(1,1))$，则 $P=\begin{pmatrix}1&1\\0&1\end{pmatrix}$。两个基向量的像在新基下坐标为 $(2,0)$、$(-1,3)$，故 $B=\begin{pmatrix}2&-1\\0&3\end{pmatrix}$。例如第二个像的标准坐标实际是 $(2,3)$。
 
@@ -699,14 +699,14 @@ $$
 
 <!-- site:block proof -->
 
-##### Why it works
+##### Justification
 
 Convert the new input to old coordinates with $P$, apply $A$, and convert the result back with $P^{-1}$. This three-step path determines the placement of the inverse.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**为什么成立**
+**论证**
 
 用 $P$ 把新输入坐标转到旧基，再施加 $A$，最后用 $P^{-1}$ 转回。这样逐步追踪即可确定逆矩阵应放在哪一侧。
 
@@ -714,14 +714,14 @@ Convert the new input to old coordinates with $P$, apply $A$, and convert the re
 
 <!-- site:block boundary -->
 
-##### Where the rule changes
+##### Scope and cautions
 
 Row equivalence records reversible changes to equations. Similarity requires an inverse change on the other side and describes one operator in two bases.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**边界与易错点**
+**适用范围与易错点**
 
 行等价来自方程的可逆行变换。相似要求另一侧同时施加逆变换，描述同一算子在两组基中的表示。
 
@@ -729,7 +729,7 @@ Row equivalence records reversible changes to equations. Similarity requires an 
 
 <!-- site:block check -->
 
-##### Check your understanding
+##### Self-check
 
 Could $I_2$ be similar to the shear $\begin{pmatrix}1&1\\0&1\end{pmatrix}$? Both have determinant one.
 

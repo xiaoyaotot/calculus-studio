@@ -2,22 +2,31 @@
 
 [Course index / 课程总目录](../outline.md)
 
+An accumulated quantity can be defined by summing contributions over subintervals and taking a limit as the mesh tends to zero. The fundamental theorem of calculus connects this limit to antiderivatives. The same construction underlies formulas for area, volume, arc length, and work. Unbounded intervals and singular integrands require a further limit, whose convergence must be checked separately.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+把区间分割，在每个小区间内估计贡献量，再令最大区间长度趋于零，就得到定积分所描述的累积量。微积分基本定理把这一极限和原函数联系起来。面积、体积、弧长与功的积分表达式都从局部贡献出发。当区间无界或被积函数在某处无界时，还要另行判断相应反常积分是否收敛。
+
+</details>
+
 ## Topics / 本章知识点
 
 - **5.1 The Definite Integral and Its Properties / 定积分的概念和性质**
-  - [From local contributions to an integral / 从局部贡献到定积分](#definite-integral-accumulation)
+  - [The definite integral as accumulation of a rate / 变化率的累积与定积分](#definite-integral-accumulation)
   - [Riemann sums and the definite integral / 黎曼和与定积分的定义](#definite-integral-riemann)
-  - [Geometric interpretation as signed area / 定积分的几何意义是带符号面积](#definite-integral-signed-area)
+  - [Signed area and total geometric area / 有向面积与总几何面积](#definite-integral-signed-area)
   - [Sufficient conditions for Riemann integrability / 黎曼可积的充分条件](#definite-integral-integrability)
   - [Linearity, interval additivity, and orientation / 线性、区间可加性与积分方向](#definite-integral-laws)
   - [Comparison and bounds for integrals / 定积分的比较与估计](#definite-integral-bounds)
   - [The mean value theorem for integrals and the average value of a function / 积分中值定理与平均值](#definite-integral-average)
 - **5.2 The Fundamental Theorem of Calculus / 微积分基本定理**
-  - [Fundamental Theorem of Calculus, Part I / 微积分第一基本定理](#ftc-accumulation)
+  - [The derivative of an accumulation function (fundamental theorem of calculus, part I) / 变上限积分的导数（微积分基本定理第一部分）](#ftc-accumulation)
   - [Differentiating integrals with variable endpoints / 变限积分求导](#ftc-variable-endpoints)
-  - [Fundamental Theorem of Calculus, Part II / 微积分第二基本定理](#ftc-evaluation)
+  - [The Newton–Leibniz formula (fundamental theorem of calculus, part II) / 牛顿–莱布尼茨公式（微积分基本定理第二部分）](#ftc-evaluation)
 - **5.3 Substitution and Integration by Parts for Definite Integrals / 定积分的换元法与分部积分法**
-  - [Substitution with transformed limits / 定积分换元与换上下限](#definite-integral-substitution)
+  - [Substitution and change of limits in definite integrals / 定积分换元法与积分限的变换](#definite-integral-substitution)
   - [Integration by parts with endpoint terms / 定积分分部积分与边界项](#definite-integral-parts)
 - **5.4 Applications of Definite Integrals / 定积分的应用**
   - [Setting up a definite integral using a differential element / 用微元建立积分](#integral-element-method)
@@ -26,10 +35,10 @@
   - [Arc length in Cartesian, parametric, and polar forms / 直角坐标、参数方程与极坐标的弧长](#arc-length)
   - [Volumes by cross-sections, washers, and cylindrical shells / 截面法、圆环法与壳层法求体积](#volume-cross-sections)
   - [Work done by a variable force / 变力做功](#integral-work)
-  - [Hydrostatic pressure and force / 静水压强与压力](#integral-hydrostatic-force)
+  - [Hydrostatic pressure and force on a vertical plate / 静水压强与竖直平板所受的静水压力](#integral-hydrostatic-force)
 - **5.5 Improper Integrals / 反常积分**
   - [Improper integrals on infinite intervals / 无穷区间上的反常积分](#improper-integral-infinite-interval)
-  - [Improper integrals at infinite discontinuities / 无穷间断点处的反常积分](#improper-integral-singularity)
+  - [Improper integrals with unbounded integrands / 无界函数的反常积分](#improper-integral-singularity)
   - [Comparison tests for nonnegative improper integrals / 非负反常积分的比较判别](#improper-integral-comparison)
   - [The Gamma function and its recurrence / 伽马函数及递推公式](#gamma-function)
 
@@ -44,13 +53,13 @@
 
 <a id="definite-integral-accumulation"></a>
 
-#### From local contributions to an integral / 从局部贡献到定积分
+#### The definite integral as accumulation of a rate / 变化率的累积与定积分
 
-<!-- site:lesson {"id":"definite-integral-accumulation","status":"deep","phase":4,"prerequisites":["derivative-rate","sequence-limit-definition"]} -->
+<!-- site:lesson {"id":"definite-integral-accumulation","status":"deep","phase":4,"prerequisites":["derivative-rate","sequence-limit-definition"],"aliases":["From local contributions to an integral","从局部贡献到定积分"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to turn a changing rate into a sum of small contributions and explain what its limit measures.**
 
@@ -59,7 +68,7 @@ A tap fills a tank at a changing rate. If one reading is in liters per minute, h
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能把变化率化成许多小贡献的和，并说明这个和的极限在度量什么。**
 
@@ -69,14 +78,14 @@ A tap fills a tank at a changing rate. If one reading is in liters per minute, h
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 Over a short interval of duration $\Delta t$, approximate the rate by a sample $q(t_*)$. The corresponding volume is approximately $q(t_*)\Delta t$. Add these products for all intervals. If $q$ is continuous, the sum approaches a unique total as the longest interval shrinks to zero. Rate times time has units of volume, which is the quantity we add.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 在长为 $\Delta t$ 的短时段内，用样本值 $q(t_*)$ 近似该段流量，流入体积约为 $q(t_*)\Delta t$。将各段的乘积相加。若 $q$ 连续，当最长一段的长度趋于零时，和趋于唯一的总量。速率乘时间的单位是体积，这才是要相加的量。
 
@@ -84,7 +93,7 @@ Over a short interval of duration $\Delta t$, approximate the rate by a sample $
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $q(t)=2+t$ liters per minute on $0\le t\le2$, two one-minute pieces give a left estimate of $2+3=5$ liters and a right estimate of $3+4=7$ liters. The increasing rate puts the true volume between them.
 
@@ -97,7 +106,7 @@ Moving each sample to the right end raises its rate by $2/n$, so $R_n-L_n=n(2/n)
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 在 $0\le t\le2$ 时，流量为 $q(t)=2+t$ 升每分钟。分成两个一分钟的时段，用左端读数估得 $2+3=5$ 升，用右端读数估得 $3+4=7$ 升。因为流量递增，真实体积被这两个数夹住。
 
@@ -111,7 +120,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 A machine produces $3$ items per minute for the first $2$ minutes and $5$ items per minute for the next $4$. What total does the sum of rate times duration give?
 
@@ -151,7 +160,7 @@ The rates are constant within the two pieces. The exact total is $3\cdot2+5\cdot
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to form a tagged Riemann sum and distinguish the integral from a single approximation.**
 
@@ -160,7 +169,7 @@ Equal widths are convenient when computing. A definition also needs to handle un
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能写出带取样点的黎曼和，并区分定积分与某一次近似。**
 
@@ -170,30 +179,42 @@ Equal widths are convenient when computing. A definition also needs to handle un
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
-Let $a=x_0<x_1<\cdots<x_n=b$, let $\Delta x_i=x_i-x_{i-1}$, and take $\xi_i\in[x_{i-1},x_i]$. A bounded function $f$ is Riemann integrable on $[a,b]$ if the Riemann sums tend to the same finite limit for every choice of partitions and sample points (tags) as the mesh $\max_i\Delta x_i$ tends to zero. This limit defines the definite integral:
+Let $P$ be a partition $a=x_0<x_1<\cdots<x_n=b$. Write $\Delta x_i=x_i-x_{i-1}$ and let $\|P\|=\max_i\Delta x_i$ be the **mesh** of the partition. For each subinterval choose a **tag** $\xi_i\in[x_{i-1},x_i]$.
+
+A bounded function $f$ on $[a,b]$ is **Riemann integrable** if there is a real number $J$ with the following property. For each $\varepsilon>0$ there is a $\delta>0$ such that every partition with $\|P\|<\delta$ and every choice of its tags satisfy
 $$
-\int_a^b f(x)\,dx=\lim_{\max_i\Delta x_i\to0}\sum_{i=1}^n f(\xi_i)\Delta x_i.
+\left|\sum_{i=1}^{n}f(\xi_i)\Delta x_i-J\right|<\varepsilon.
 $$
-The width multiplies the height in each term. Merely increasing $n$ can leave a wide subinterval untouched.
+This common limit is the definite integral
+$
+\int_a^b f(x)\,dx=\lim_{\|P\|\to0}\sum_{i=1}^{n} f(\xi_i)\Delta x_i=J.
+$
+For a given $\varepsilon$, the same $\delta$ must work for all partitions and tags. Increasing the number of subintervals alone can leave one of them too wide.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
-设 $a=x_0<x_1<\cdots<x_n=b$，记 $\Delta x_i=x_i-x_{i-1}$，取 $\xi_i\in[x_{i-1},x_i]$。对有界函数 $f$，如果分割的网格大小 $\max_i\Delta x_i$ 趋于零时，所有这样的分割和取样都趋于同一个有限值，黎曼积分就存在：
+取区间分割 $P\colon a=x_0<x_1<\cdots<x_n=b$。记 $\Delta x_i=x_i-x_{i-1}$，称 $\|P\|=\max_i\Delta x_i$ 为**分割的细度**。在每个小区间内任取一点 $\xi_i\in[x_{i-1},x_i]$ 作为**取样点**。
+
+若存在实数 $J$，使对任意 $\varepsilon>0$，都存在 $\delta>0$，且对每个满足 $\|P\|<\delta$ 的分割及其取样点的任意选法都有
 $$
-\int_a^b f(x)\,dx=\lim_{\max_i\Delta x_i\to0}\sum_{i=1}^n f(\xi_i)\Delta x_i.
+\left|\sum_{i=1}^{n}f(\xi_i)\Delta x_i-J\right|<\varepsilon,
 $$
-每一项都是宽乘高。只增加 $n$ 仍可能留下某个很宽的小区间。
+则称 $[a,b]$ 上的有界函数 $f$ **黎曼可积**，并将这个共同极限记作
+$
+\int_a^b f(x)\,dx=\lim_{\|P\|\to0}\sum_{i=1}^{n} f(\xi_i)\Delta x_i=J.
+$
+给定 $\varepsilon$ 后，同一个 $\delta$ 必须对所有这些分割及取样点有效。仅增大小区间的个数，可能仍留有一个过宽的小区间。
 
 </details>
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $f(x)=x$ on $[0,1]$, choose right ends $i/n$, widths $1/n$, and use $1+2+\cdots+n=n(n+1)/2$:
 $$
@@ -207,7 +228,7 @@ For any partition, every tagged sum is bracketed by the left- and right-endpoint
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $[0,1]$ 上的 $f(x)=x$，取右端点 $i/n$、宽 $1/n$，并用 $1+2+\cdots+n=n(n+1)/2$：
 $$
@@ -219,7 +240,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 For $f(x)=x$ on $[0,1]$, use the partition with interior point $1/4$. Give the two subinterval widths and compute the right-endpoint Riemann sum.
 
@@ -253,13 +274,13 @@ The subinterval widths are $1/4$ and $3/4$, so the right-endpoint sum is $(1/4)(
 
 <a id="definite-integral-signed-area"></a>
 
-#### Geometric interpretation as signed area / 定积分的几何意义是带符号面积
+#### Signed area and total geometric area / 有向面积与总几何面积
 
-<!-- site:lesson {"id":"definite-integral-signed-area","status":"deep","phase":4,"prerequisites":["definite-integral-riemann"]} -->
+<!-- site:lesson {"id":"definite-integral-signed-area","status":"deep","phase":4,"prerequisites":["definite-integral-riemann"],"aliases":["Geometric interpretation as signed area","定积分的几何意义是带符号面积"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to distinguish net accumulation from total area or total distance.**
 
@@ -268,7 +289,7 @@ Walking one kilometer forward and one back yields zero displacement and two kilo
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能区分净累积量与总面积或总路程。**
 
@@ -278,14 +299,14 @@ Walking one kilometer forward and one back yields zero displacement and two kilo
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 For a continuous function on $[a,b]$ with $a<b$, $\int_a^b f(x)\,dx$ counts areas above the axis positively and those below negatively. The total geometric area between the graph and the axis is $\int_a^b|f(x)|\,dx$. When the sign changes, split at the sign-change points before evaluating the absolute value.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 对 $[a,b]$ 上的连续函数，若 $a<b$，$\int_a^b f(x)\,dx$ 将横轴上方的面积计为正、下方计为负。图像与横轴之间的总几何面积是 $\int_a^b|f(x)|\,dx$。若函数变号，先在变号点分段，再去掉绝对值计算。
 
@@ -293,14 +314,14 @@ For a continuous function on $[a,b]$ with $a<b$, $\int_a^b f(x)\,dx$ counts area
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Take $f(x)=x-1$ on $[0,2]$. It crosses the axis at $x=1$. On each side the graph and the axis enclose a triangle whose base and height both equal $1$. The signed contributions are $-1/2$ and $1/2$, giving integral $0$. Their magnitudes add to $1$. If the graph represents velocity, the former is displacement and the latter is distance.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 取 $[0,2]$ 上的 $f(x)=x-1$。图像在 $x=1$ 处穿过横轴，两侧各围出一个底和高都为 $1$ 的三角形。带符号贡献为 $-1/2$ 和 $1/2$，积分为 $0$。两者的大小相加为 $1$。若图像表示速度，前者是位移，后者是路程。
 
@@ -308,7 +329,7 @@ Take $f(x)=x-1$ on $[0,2]$. It crosses the axis at $x=1$. On each side the graph
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 For $f(x)=-2$ on $[1,4]$, give the signed integral and geometric area.
 
@@ -348,7 +369,7 @@ The rectangle has width $3$ and height $2$, so the integral is $-6$ and the geom
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to apply sufficient integrability conditions and explain why a single jump is allowed.**
 
@@ -357,7 +378,7 @@ A signal may change abruptly at noon, yet its total over the day can be well def
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能用充分条件判断可积性，并解释为什么单个跳跃间断点并不妨碍可积。**
 
@@ -367,14 +388,14 @@ A signal may change abruptly at noon, yet its total over the day can be well def
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 A continuous function on a closed bounded interval is Riemann integrable. A bounded monotone function, or a bounded function continuous except at finitely many points, is also integrable. For a bounded function, the upper Darboux sum uses the supremum on each subinterval and the lower Darboux sum uses the infimum, each multiplied by the width of that subinterval. The function is Riemann integrable if and only if, for every $\varepsilon>0$, there is a partition for which the upper sum minus the lower sum is less than $\varepsilon$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 闭有界区间上的连续函数黎曼可积。有界单调函数，以及仅在有限个点不连续的有界函数，也都可积。对有界函数，达布上和取每个子区间上的上确界乘该段的宽度，再求和；达布下和用下确界。函数黎曼可积当且仅当对任意 $\varepsilon>0$，都存在一个分割使上和减下和小于 $\varepsilon$。
 
@@ -382,22 +403,34 @@ A continuous function on a closed bounded interval is Riemann integrable. A boun
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
-Take $f(x)=0$ for $x<1/2$ and $f(x)=1$ for $x\ge1/2$ on $[0,1]$. Put the jump inside one interval of width $\delta$. All other subintervals have constant height, so the upper-minus-lower gap is at most $\delta$. This gives integral $1/2$. In contrast, a bounded function equal to $1$ at rational points and $0$ at irrational points has both values in every nontrivial subinterval. Its upper and lower sums on $[0,1]$ always differ by $1$.
+On $[0,1]$, let $f(x)=0$ for $x<1/2$ and $f(x)=1$ for $x\ge1/2$. Choose $0<d<1/2$ and partition at $1/2-d$ and $1/2$. Only the middle subinterval contains both function values. Its width is $d$. The final subinterval has constant value $1$ and contributes $1/2$ to both sums. Thus the lower and upper sums are
+$$
+L(P,f)=\frac12,\qquad U(P,f)=\frac12+d.
+$$
+Their difference can be made arbitrarily small. This proves integrability, and the bounds on the integral force its value to be $1/2$.
+
+Now let $g(x)=1$ for rational $x$ and $g(x)=0$ for irrational $x$. Every nontrivial interval contains numbers of both kinds, so for any partition of $[0,1]$ the lower sum equals $0$ and the upper sum equals $1$. Their difference cannot tend to zero. The bounded function $g$ is therefore not Riemann integrable.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
-在 $[0,1]$ 上，令 $x<1/2$ 时 $f(x)=0$，$x\ge1/2$ 时 $f(x)=1$。把跳变点放进宽为 $\delta$ 的一小段。其余各段高度恒定，所以上和减下和至多为 $\delta$，积分为 $1/2$。另看一个有界函数：有理点取 $1$、无理点取 $0$。每个非退化小区间内都有这两个值，因此在 $[0,1]$ 上的上、下和永远相差 $1$。
+在 $[0,1]$ 上，设 $x<1/2$ 时 $f(x)=0$，$x\ge1/2$ 时 $f(x)=1$。取 $0<d<1/2$，在 $1/2-d$ 与 $1/2$ 两点作分割。只有中间长为 $d$ 的小区间同时含有两个函数值。最后一个小区间长为 $1/2$，函数值恒为 $1$，对上下和的贡献均为 $1/2$。因此
+$$
+L(P,f)=\frac12,\qquad U(P,f)=\frac12+d.
+$$
+上下和之差可以任意小，故函数可积。积分介于两和之间，令 $d\downarrow0$ 即知积分为 $1/2$。
+
+再考察有理点取 $1$、无理点取 $0$ 的函数 $g$。每个非退化区间内都有有理数和无理数，所以对 $[0,1]$ 的任何分割，下和恒为 $0$，上和恒为 $1$。两和之差不可能趋于零，因此有界函数 $g$ 不黎曼可积。
 
 </details>
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 If the value of the step function at $x=1/2$ is changed to $100$, does its integral change? Justify your answer by bounding the contribution of the affected subintervals.
 
@@ -437,7 +470,7 @@ Let $\delta$ be the mesh of the partition. Changing the value at $1/2$ affects a
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to rearrange integrals by splitting intervals, reversing endpoints, and combining sums.**
 
@@ -446,7 +479,7 @@ An accumulated change along a trip can be split at a stop. Returning along the s
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能通过分段、倒置积分限和合并被积函数来重组定积分。**
 
@@ -456,7 +489,7 @@ An accumulated change along a trip can be split at a stop. Returning along the s
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Algebraic properties
 
 For integrable functions on an interval containing the endpoints, define zero and reversed integrals by $\int_a^a f=0$ and $\int_b^a f=-\int_a^b f$. Then additivity and linearity give
 $$
@@ -468,7 +501,7 @@ The variable of integration is implicit in these formulas. The first law follows
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**代数性质**
 
 若函数在包含这些端点的区间上可积，规定 $\int_a^a f=0$、$\int_b^a f=-\int_a^b f$。于是区间可加性和线性分别给出
 $$
@@ -481,14 +514,14 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Suppose $\int_0^3 f=7$ and $\int_0^1 f=2$. Splitting at $1$ gives $\int_1^3 f=7-2=5$. If the requested limits are $3$ to $1$, reverse them to get $\int_3^1 f=-5$. If the question asks for $\int_1^3(2f+1)$, use linearity and the interval length to get $2(5)+2=12$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 设 $\int_0^3 f=7$、$\int_0^1 f=2$。在 $1$ 处分段，得 $\int_1^3 f=7-2=5$。若题目要求从 $3$ 积到 $1$，反向后 $\int_3^1 f=-5$。若要求 $\int_1^3(2f+1)$，用线性及区间长度得到 $2(5)+2=12$。
 
@@ -496,7 +529,7 @@ Suppose $\int_0^3 f=7$ and $\int_0^1 f=2$. Splitting at $1$ gives $\int_1^3 f=7-
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Why is $\int_{-2}^2 x^3\,dx=0$? Give a reason using symmetry rather than an antiderivative.
 
@@ -532,7 +565,7 @@ Split at $0$. The intervals are reflections and $(-x)^3=-x^3$, so the negative s
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to bound an integral before calculating it and use a bound to catch an impossible result.**
 
@@ -541,7 +574,7 @@ If a positive height always lies between two constants, rectangles of those heig
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能先给积分估计上下界，并用界发现不可能的计算结果。**
 
@@ -551,7 +584,7 @@ If a positive height always lies between two constants, rectangles of those heig
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 For integrable $f,g$ and $a<b$, a pointwise inequality $f\le g$ on $[a,b]$ implies $\int_a^b f\le\int_a^b g$. Every sample contribution preserves the inequality because its width is positive. Thus if $m\le f(x)\le M$, then
 $$
@@ -563,7 +596,7 @@ The second inequality follows by comparing $f$ with both $-|f|$ and $|f|$.
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 若 $f,g$ 可积且 $a<b$，在 $[a,b]$ 上逐点有 $f\le g$，就有 $\int_a^b f\le\int_a^b g$。每段宽为正，所以各个取样贡献都保留不等号方向。若 $m\le f(x)\le M$，便有
 $$
@@ -576,14 +609,14 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $\int_0^2 1/(1+x^2)\,dx$, the denominator is between $1$ and $5$, so the integrand is between $1/5$ and $1$. The integral is therefore between $2/5$ and $2$. For a tighter bound, split at $1$. On the first piece use bounds $1/2$ and $1$, and on the second use $1/5$ and $1/2$. Adding bounds gives the narrower interval $[7/10,3/2]$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $\int_0^2 1/(1+x^2)\,dx$，分母介于 $1$ 和 $5$，所以被积函数介于 $1/5$ 和 $1$，积分在 $2/5$ 与 $2$ 之间。若要给出更紧的界，在 $1$ 处分段。第一段用 $1/2$ 和 $1$，第二段用 $1/5$ 和 $1/2$。两段的界分别相加，得到更窄的区间 $[7/10,3/2]$。
 
@@ -591,7 +624,7 @@ For $\int_0^2 1/(1+x^2)\,dx$, the denominator is between $1$ and $5$, so the int
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Suppose $f$ is integrable on $[1,5]$ and $2\le f(x)\le3$ throughout that interval. Give lower and upper bounds for $\int_5^1 f(x)\,dx$.
 
@@ -627,7 +660,7 @@ For the forward integral the bounds are $8$ and $12$. Reversing the limits negat
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to compute the average value of a function and use the mean value theorem for integrals to locate a matching height.**
 
@@ -636,7 +669,7 @@ If you flattened a varying graph to a constant height while preserving its signe
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能求函数的平均值，并用积分中值定理找到取得这一高度的位置。**
 
@@ -646,7 +679,7 @@ If you flattened a varying graph to a constant height while preserving its signe
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 For $a<b$ and integrable $f$, define $f_{\mathrm{avg}}=\frac1{b-a}\int_a^b f(x)\,dx$. If $f$ is continuous on $[a,b]$, the mean value theorem for integrals gives a point $c\in[a,b]$ such that
 $$
@@ -657,7 +690,7 @@ Continuity gives a minimum and maximum. The integral bounds put the average betw
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 若 $a<b$ 且 $f$ 可积，定义 $f_{\mathrm{avg}}=\frac1{b-a}\int_a^b f(x)\,dx$。若 $f$ 在 $[a,b]$ 上连续，则积分中值定理给出一点 $c\in[a,b]$，使
 $$
@@ -669,14 +702,14 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 On $[0,2]$, the height $f(x)=x$ gives a triangle whose base and height both equal $2$, so its integral is $2$. Divide by the interval length $2$ to get average value $1$. Solving $f(c)=1$ gives $c=1$. In a step function taking only $0$ and $2$ on equal halves, the average is also $1$, yet there is no point with that value. The continuity hypothesis explains the difference.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 在 $[0,2]$ 上，$f(x)=x$ 与横轴围成底、高都为 $2$ 的三角形，积分为 $2$。除以区间长 $2$，平均值为 $1$。解 $f(c)=1$ 得 $c=1$。如果一个阶跃函数在等长的两半分别只取 $0$ 和 $2$，平均值也为 $1$，却没有一点取这个值。连续性条件解释了这个区别。
 
@@ -684,7 +717,7 @@ On $[0,2]$, the height $f(x)=x$ gives a triangle whose base and height both equa
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 A continuous temperature ranges from $10$ to $18$ degrees. Could its average be $20$? If its average is $14$, must it reach $14$?
 
@@ -723,13 +756,13 @@ The average cannot exceed $18$. If it equals $14$, the mean value theorem for in
 
 <a id="ftc-accumulation"></a>
 
-#### Fundamental Theorem of Calculus, Part I / 微积分第一基本定理
+#### The derivative of an accumulation function (fundamental theorem of calculus, part I) / 变上限积分的导数（微积分基本定理第一部分）
 
-<!-- site:lesson {"id":"ftc-accumulation","status":"deep","phase":4,"prerequisites":["definite-integral-bounds","derivative-definition"]} -->
+<!-- site:lesson {"id":"ftc-accumulation","status":"deep","phase":4,"prerequisites":["definite-integral-bounds","derivative-definition"],"aliases":["Fundamental Theorem of Calculus, Part I","微积分第一基本定理"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to differentiate an accumulation function and explain why the derivative equals the current integrand.**
 
@@ -738,7 +771,7 @@ A running total changes by what is added in the newest time window. To find its 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能对累积函数求导，并说明为何导数等于当前点的被积函数值。**
 
@@ -748,14 +781,14 @@ A running total changes by what is added in the newest time window. To find its 
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Theorem and hypotheses
 
 If $f$ is continuous on $[a,b]$, the accumulation function $A(x)=\int_a^x f(t)\,dt$ satisfies $A'(x)=f(x)$ at interior points. At included endpoints the analogous result is one-sided. The variable $t$ runs inside the integral. The endpoint $x$ determines how much is accumulated.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**定理及其条件**
 
 若 $f$ 在 $[a,b]$ 上连续，累积函数 $A(x)=\int_a^x f(t)\,dt$ 在内点满足 $A'(x)=f(x)$。在纳入区间的端点处，有对应的单侧结论。$t$ 是积分内部的变量，端点 $x$ 决定累计到哪里。
 
@@ -763,7 +796,7 @@ If $f$ is continuous on $[a,b]$, the accumulation function $A(x)=\int_a^x f(t)\,
 
 <!-- site:block proof -->
 
-##### Why it works
+##### Justification
 
 Additivity gives the difference quotient
 $$
@@ -774,7 +807,7 @@ For either sign of $h$, this is the average over the interval between $x$ and $x
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**为什么成立**
+**论证**
 
 由区间可加性，差商是
 $$
@@ -786,9 +819,15 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
-Let $A(x)=\int_0^x(2+t)\,dt$ for $0\le x\le2$. The derivative at $x=1$ is $A'(1)=3$, exactly the height at that location. The anchor condition is $A(0)=0$. The derivative describes the slope of the total at $1$ and the anchor describes its starting value.
+Let $A(x)=\int_0^x(2+t)\,dt$ for $0\le x\le2$. To compute $A'(1)$, examine the change from $1$ to $1+h$, where $0<|h|<1$. The average of a linear function on an interval is the mean of its endpoint values. For $h<0$ the numerator and denominator both change sign. For either sign of $h$ we therefore have
+$$
+\frac{A(1+h)-A(1)}{h}
+=\frac{1}{h}\int_1^{1+h}(2+t)\,dt
+=\frac{3+(3+h)}{2}=3+\frac h2.
+$$
+The limit is $A'(1)=3$, which equals the integrand at $1$. The lower integration endpoint also fixes the initial value $A(0)=0$.
 <!-- site:component
 {"id":"ftc-short-window-average","kind":"interactive-plot","mount":"after-current-paragraph","data":{"function":"2+t","base":1,"hOptions":[-0.8,-0.4,-0.1,0.1,0.4,0.8],"initialH":0.8,"quotient":"3+h/2","limit":3},"behavior":["Shade the interval between 1 and 1+h and label its orientation, including negative h. Report the positive-width average 3+h/2 and compare it with 3.","Provide a keyboard-operated h selector and exclude zero."],"a11y":{"en":"The average on either short interval tends to 3 as h approaches zero.","zh":"无论从哪侧缩短区间，h 趋于零时平均高度都趋于 3。"},"fallback":{"en":"Show h=-0.4 and h=0.4 with average heights 2.8 and 3.2.","zh":"展示 h=-0.4 与 h=0.4 对应的平均高度 2.8 与 3.2。"}}
 -->
@@ -796,15 +835,21 @@ Let $A(x)=\int_0^x(2+t)\,dt$ for $0\le x\le2$. The derivative at $x=1$ is $A'(1)
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
-设 $0\le x\le2$ 时 $A(x)=\int_0^x(2+t)\,dt$。在 $x=1$ 处，$A'(1)=3$，恰好等于该点的高度。起点条件为 $A(0)=0$。导数描述总量在 $1$ 处的斜率，起点条件描述总量的初始值。
+设 $0\le x\le2$ 时 $A(x)=\int_0^x(2+t)\,dt$。为求 $A'(1)$，考察 $1$ 到 $1+h$ 的增量，其中 $0<|h|<1$。一次函数在区间上的平均值等于两端函数值的算术平均。对于 $h<0$，积分方向与分母同时改变符号，仍有
+$$
+\frac{A(1+h)-A(1)}{h}
+=\frac{1}{h}\int_1^{1+h}(2+t)\,dt
+=\frac{3+(3+h)}{2}=3+\frac h2.
+$$
+令 $h\to0$，得 $A'(1)=3$，恰为被积函数在 $1$ 处的值。积分下限还确定了初始值 $A(0)=0$。
 
 </details>
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Differentiate $B(x)=\int_0^x e^{-t^2}\,dt$ at $x=2$. Which value of the integrand is needed?
 
@@ -840,7 +885,7 @@ Use the height at the current endpoint $t=2$, giving $B'(2)=e^{-4}$. The integra
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to differentiate an integral with two moving boundaries and get the sign of each boundary contribution right.**
 
@@ -849,7 +894,7 @@ As the right edge moves right, it adds a strip. As the left edge moves right, it
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能对两个积分限都在变化的积分求导，并正确判断每个边界贡献的符号。**
 
@@ -859,7 +904,7 @@ As the right edge moves right, it adds a strip. As the left edge moves right, it
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 If $f$ is continuous on an interval containing both endpoints and $u,v$ are differentiable, use a fixed anchor and write the integral as $A(v(x))-A(u(x))$. Part I of the fundamental theorem of calculus and the chain rule give
 $$
@@ -871,7 +916,7 @@ The integrand here depends on $t$ alone. If it also explicitly depends on $x$, t
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 若 $f$ 在包含两端的区间上连续，且 $u,v$ 可导，先选定一个固定起点，把积分写成 $A(v(x))-A(u(x))$。微积分第一基本定理和链式法则给出
 $$
@@ -884,14 +929,14 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Differentiate $\int_x^{x^2}(1+t)\,dt$. The upper height is $1+x^2$ and the upper speed is $2x$. The lower height is $1+x$ and the lower speed is $1$. Hence the derivative is $2x(1+x^2)-(1+x)$. At $x=1$ the integral itself is zero because the two endpoints coincide, but the derivative is $2$ because the endpoints have different speeds.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 求 $\int_x^{x^2}(1+t)\,dt$ 的导数。上端高度为 $1+x^2$，端点速度为 $2x$。下端高度为 $1+x$，速度为 $1$。因此导数是 $2x(1+x^2)-(1+x)$。在 $x=1$ 处，两端重合，积分本身为零。但两个端点速度不同，因此导数为 $2$。
 
@@ -899,7 +944,7 @@ Differentiate $\int_x^{x^2}(1+t)\,dt$. The upper height is $1+x^2$ and the upper
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Differentiate $\int_{\sin x}^{2}e^t\,dt$. Which endpoint contributes zero to the derivative?
 
@@ -933,13 +978,13 @@ The upper endpoint is constant, so its term vanishes. The lower endpoint gives $
 
 <a id="ftc-evaluation"></a>
 
-#### Fundamental Theorem of Calculus, Part II / 微积分第二基本定理
+#### The Newton–Leibniz formula (fundamental theorem of calculus, part II) / 牛顿–莱布尼茨公式（微积分基本定理第二部分）
 
-<!-- site:lesson {"id":"ftc-evaluation","status":"deep","phase":4,"prerequisites":["ftc-accumulation","integral-antiderivative"]} -->
+<!-- site:lesson {"id":"ftc-evaluation","status":"deep","phase":4,"prerequisites":["ftc-accumulation","integral-antiderivative"],"aliases":["Fundamental Theorem of Calculus, Part II","微积分第二基本定理"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to evaluate a definite integral from any antiderivative and explain why the integration constant disappears.**
 
@@ -948,7 +993,7 @@ A starting reading and an ending reading are enough to determine the change when
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能用任一原函数计算定积分，并解释积分常数为何会消去。**
 
@@ -958,7 +1003,7 @@ A starting reading and an ending reading are enough to determine the change when
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Theorem and hypotheses
 
 If $f$ is continuous on $[a,b]$ and $F$ is an antiderivative there, the Newton–Leibniz formula is
 $$
@@ -969,7 +1014,7 @@ The accumulation function starting at $a$ has derivative $f$ and value zero at $
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**定理及其条件**
 
 若 $f$ 在 $[a,b]$ 上连续，且 $F$ 是这个区间上的一个原函数，牛顿–莱布尼茨公式为
 $$
@@ -981,14 +1026,14 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Evaluate $\int_1^3(2x-1)\,dx$. An antiderivative is $F(x)=x^2-x$. At the two endpoints it gives $F(3)=6$ and $F(1)=0$, so the integral is $6$. The average height is $3$, and the width is $2$, which confirms the result. When a denominator vanishes inside an interval, check for an improper integral before using endpoint subtraction.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 求 $\int_1^3(2x-1)\,dx$。一个原函数为 $F(x)=x^2-x$。代入两端得到 $F(3)=6$、$F(1)=0$，所以积分为 $6$。平均高度为 $3$，区间宽度为 $2$，与结果相符。若分母在区间内部为零，要先判断是否涉及反常积分，再考虑端点相减。
 
@@ -996,7 +1041,7 @@ Evaluate $\int_1^3(2x-1)\,dx$. An antiderivative is $F(x)=x^2-x$. At the two end
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Evaluate $\int_2^1 3x^2\,dx$ and explain the sign.
 
@@ -1035,13 +1080,13 @@ An antiderivative is $x^3$, so $1^3-2^3=-7$. The original integrand is positive 
 
 <a id="definite-integral-substitution"></a>
 
-#### Substitution with transformed limits / 定积分换元与换上下限
+#### Substitution and change of limits in definite integrals / 定积分换元法与积分限的变换
 
-<!-- site:lesson {"id":"definite-integral-substitution","status":"deep","phase":4,"prerequisites":["integral-first-substitution","ftc-evaluation"]} -->
+<!-- site:lesson {"id":"definite-integral-substitution","status":"deep","phase":4,"prerequisites":["integral-first-substitution","ftc-evaluation"],"aliases":["Substitution with transformed limits","定积分换元与换上下限"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to change the integrand and the limits together, including when the new limits reverse direction.**
 
@@ -1050,7 +1095,7 @@ After replacing $x$ by a new coordinate, the old limit values belong to the old 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能同时换掉被积函数和积分限，包括新积分限方向反转的情形。**
 
@@ -1060,7 +1105,7 @@ After replacing $x$ by a new coordinate, the old limit values belong to the old 
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Formula and hypotheses
 
 Let $g$ be continuously differentiable on $[a,b]$ and $f$ continuous on an interval containing the range of $g$. Then
 $$
@@ -1071,7 +1116,7 @@ If $F$ is an antiderivative of $f$, both sides equal $F(g(b))-F(g(a))$. This ver
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**公式及其条件**
 
 设 $g$ 在 $[a,b]$ 上连续可导，$f$ 在包含 $g$ 值域的区间上连续。则
 $$
@@ -1083,7 +1128,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Evaluate $\int_0^1 2x(1-x^2)^2\,dx$. Set $u=1-x^2$, so $2x\,dx=-du$. The new endpoints are $1$ to $0$. Therefore
 $$
@@ -1094,7 +1139,7 @@ The two minus signs arise from different facts: the differential and the reverse
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 求 $\int_0^1 2x(1-x^2)^2\,dx$。令 $u=1-x^2$，则 $2x\,dx=-du$。新积分限从 $1$ 到 $0$。因此
 $$
@@ -1106,7 +1151,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Evaluate $\int_0^2 2x e^{x^2}\,dx$ with $u=x^2$. What are the transformed limits of integration?
 
@@ -1146,7 +1191,7 @@ They are $0$ and $4$, and $du=2x\,dx$. The answer is $\int_0^4e^u\,du=e^4-1$.
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to choose an integration-by-parts split and evaluate the boundary term at both endpoints.**
 
@@ -1155,7 +1200,7 @@ The same choice that simplifies an indefinite integral helps for a definite one.
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能选择分部积分的拆法，并计算乘积在两端的边界贡献。**
 
@@ -1165,7 +1210,7 @@ The same choice that simplifies an indefinite integral helps for a definite one.
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Formula and hypotheses
 
 For continuously differentiable $u,v$ on $[a,b]$, integrate the product derivative and apply endpoint evaluation:
 $$
@@ -1176,7 +1221,7 @@ Choose $v'$ so you can find $v$, and choose $u$ so the new integrand simplifies.
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**公式及其条件**
 
 若 $u,v$ 在 $[a,b]$ 上连续可导，对乘积求导式积分，再用端点相减：
 $$
@@ -1188,14 +1233,14 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $\int_0^1 xe^x\,dx$, use $u=x$ and $v'=e^x$. Then $v=e^x$ and $u'=1$. The boundary product gives $e-0=e$ and the remaining integral is $e-1$. Hence the difference is $1$. The lower product happens to vanish because of its factor $x$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 求 $\int_0^1 xe^x\,dx$，取 $u=x$、$v'=e^x$。则 $v=e^x$、$u'=1$。边界乘积为 $e-0=e$，剩余积分为 $e-1$，相减得 $1$。下端乘积由于含有因子 $x$，恰好为零。
 
@@ -1203,7 +1248,7 @@ For $\int_0^1 xe^x\,dx$, use $u=x$ and $v'=e^x$. Then $v=e^x$ and $u'=1$. The bo
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Evaluate $\int_1^e\ln x\,dx$ using integration by parts. What remains after the split?
 
@@ -1248,7 +1293,7 @@ Take $u=\ln x$ and $v'=1$. Then $vu'=1$, and the result is $[x\ln x]_1^e-\int_1^
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to build an integral from a local contribution, its width, and the range of the coordinate.**
 
@@ -1257,7 +1302,7 @@ When a wire is thicker at one end, the mass of a short piece depends on where it
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能根据局部贡献、小段宽度和坐标范围建立积分。**
 
@@ -1267,14 +1312,14 @@ When a wire is thicker at one end, the mass of a short piece depends on where it
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 Choose a coordinate $x$ that indexes the pieces once and determine its bounds. For each short piece, identify a contribution per unit $x$, say $q(x)$. Its approximate contribution is $q(x)\Delta x$. If $q$ is integrable and the sum of approximation errors tends to zero as the mesh shrinks, the total is $\int_a^b q(x)\,dx$. Check units by multiplying the density of contribution by the unit of the coordinate.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 选择使每块恰好计入一次的坐标 $x$，确定它的上下限。对每个小段，找出每单位 $x$ 的贡献 $q(x)$，于是这一段近似贡献 $q(x)\Delta x$。若 $q$ 可积且网格细化时近似误差之和趋于零，总量就是 $\int_a^b q(x)\,dx$。将单位坐标的贡献乘以坐标单位，核对所得单位是否正确。
 
@@ -1282,14 +1327,14 @@ Choose a coordinate $x$ that indexes the pieces once and determine its bounds. F
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Measure $x$ in meters from the left end of a $2$-meter wire. Its linear density is $\lambda(x)=1+x$ kilograms per meter, with the coefficients chosen in these units. A piece near $x$ contributes mass $dm=(1+x)\,dx$. This gives $\int_0^2(1+x)\,dx=4$ kilograms. Each piece is indexed once, and the density and width combine to give kilograms.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 从一根长 $2$ 米细杆的左端量起，以米为单位取坐标 $x$。线密度为 $\lambda(x)=1+x$ 千克每米，其中系数按该单位选定。$x$ 附近的小段质量为 $dm=(1+x)\,dx$，所以总质量为 $\int_0^2(1+x)\,dx=4$ 千克。每段计入一次，线密度乘宽的单位是千克。
 
@@ -1297,7 +1342,7 @@ Measure $x$ in meters from the left end of a $2$-meter wire. Its linear density 
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 For a wire on $[0,3]$ with constant linear density $2$ kilograms per meter, write the element and calculate the mass.
 
@@ -1337,7 +1382,7 @@ The element is $dm=2\,dx$ and the mass is $\int_0^3 2\,dx=6$ kilograms.
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to find the limits and choose slice boundaries for the area between two graphs.**
 
@@ -1346,7 +1391,7 @@ The height of a vertical strip is the distance between the graphs at that input.
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能确定积分限，并为两条曲线之间的区域选出薄条边界。**
 
@@ -1356,14 +1401,14 @@ The height of a vertical strip is the distance between the graphs at that input.
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 At each $x$, vertical strips give $\int_a^b(\text{top}-\text{bottom})\,dx$. Horizontal strips use $\int_c^d(\text{right}-\text{left})\,dy$. Find intersections to identify the bounds or possible boundary changes. Check the order on each piece before writing the integrand.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 对每个 $x$ 取竖直薄条，面积为 $\int_a^b(\text{上边界}-\text{下边界})\,dx$，即上减下。若取水平薄条，面积为 $\int_c^d(\text{右边界}-\text{左边界})\,dy$，即右减左。求交点确定边界或发现哪里可能换边，并在每段核对次序后再写被积函数。
 
@@ -1371,7 +1416,7 @@ At each $x$, vertical strips give $\int_a^b(\text{top}-\text{bottom})\,dx$. Hori
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For the region enclosed by $y=x$ and $y=x^2$, solve $x=x^2$ to get $0$ and $1$. Testing $x=1/2$ and using $x(1-x)\ge0$ on the interval identify the line as the upper curve. Hence
 $$
@@ -1385,7 +1430,7 @@ For horizontal strips, the line gives the left edge $x=y$ and the parabola gives
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 求 $y=x$ 和 $y=x^2$ 围成的区域面积。由 $x=x^2$ 得交点横坐标 $0$ 和 $1$。代入 $x=1/2$，再由该区间上 $x(1-x)\ge0$，可判断直线在上。故
 $$
@@ -1397,7 +1442,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Use vertical strips to express the area between $y=x$ and the $x$-axis on $[-1,2]$ as the sum of two integrals. Why is the split necessary?
 
@@ -1433,7 +1478,7 @@ The top curve changes at $0$. The area is $\int_{-1}^0(-x)\,dx+\int_0^2x\,dx=5/2
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to choose an angular interval and integrate the area swept between two polar boundaries.**
 
@@ -1442,7 +1487,7 @@ For a region organized around a point, thin sectors may describe its shape more 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能选择角度范围，并对两条极坐标边界之间扫出的面积积分。**
 
@@ -1452,7 +1497,7 @@ For a region organized around a point, thin sectors may describe its shape more 
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Formula and hypotheses
 
 Use radians. If each ray between $\alpha$ and $\beta$ meets the region along radii from $r_{\mathrm{in}}$ to $r_{\mathrm{out}}$, where $0\le r_{\mathrm{in}}\le r_{\mathrm{out}}$, and the region is covered once, then
 $$
@@ -1463,7 +1508,7 @@ A sector of radius $r$ and small angle $\Delta\theta$ has area $r^2\Delta\theta/
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**公式及其条件**
 
 角度用弧度。若从 $\alpha$ 到 $\beta$ 的各条射线与区域相交于 $r_{\mathrm{in}}$ 到 $r_{\mathrm{out}}$，其中 $0\le r_{\mathrm{in}}\le r_{\mathrm{out}}$，而且区域只被扫过一次，则
 $$
@@ -1475,14 +1520,14 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Find the area of a quarter annulus with radii $1$ and $2$. Between $\theta=0$ and $\theta=\pi/2$, each ray runs through the annulus from $1$ to $2$. The area is $\frac12\int_0^{\pi/2}(4-1)\,d\theta=3\pi/4$. It agrees with one quarter of the difference of the two disk areas. Squaring the difference of radii would describe a sector of radius $1$ and would give a different answer.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 求内外半径为 $1$、$2$ 的四分之一圆环面积。从 $\theta=0$ 到 $\theta=\pi/2$，每条射线在圆环内的半径从 $1$ 到 $2$。面积为 $\frac12\int_0^{\pi/2}(4-1)\,d\theta=3\pi/4$，与两个圆盘面积之差的四分之一一致。如果先减半径再平方，算的将是半径为 $1$ 的扇形，结果会不同。
 
@@ -1490,7 +1535,7 @@ Find the area of a quarter annulus with radii $1$ and $2$. Between $\theta=0$ an
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Find the area between $r=0$ and $r=3$ over an angular span $\pi/3$.
 
@@ -1530,7 +1575,7 @@ The squared outer and inner radii are $9$ and $0$, respectively. The result is $
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to choose a Cartesian, parametric, or polar length formula from the way a curve is described.**
 
@@ -1539,7 +1584,7 @@ Approximate a curve by straight chords. The Pythagorean theorem gives each chord
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能根据曲线的表示方式选择直角坐标、参数方程或极坐标弧长公式。**
 
@@ -1549,7 +1594,7 @@ Approximate a curve by straight chords. The Pythagorean theorem gives each chord
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Formula and hypotheses
 
 For a continuously differentiable parametrization $(x(t),y(t))$, integrate its speed $\sqrt{x'(t)^2+y'(t)^2}$ over an increasing parameter interval. For $y=f(x)$ take $x$ itself as parameter. For polar $r=r(\theta)$ differentiate $x=r\cos\theta$ and $y=r\sin\theta$. On adding the two squares, cross terms cancel. The length elements are
 $$
@@ -1561,7 +1606,7 @@ Take a range that traces the desired arc once when finding the geometric length.
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**公式及其条件**
 
 对连续可导的参数曲线 $(x(t),y(t))$，在参数递增的区间上累加速率 $\sqrt{x'(t)^2+y'(t)^2}$。对 $y=f(x)$，直接把 $x$ 当参数。对极坐标式 $r=r(\theta)$，分别对 $x=r\cos\theta$、$y=r\sin\theta$ 求导，两平方相加时交叉项抵消。弧长微元分别为
 $$
@@ -1574,14 +1619,14 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For the path $(3\cos t,3\sin t)$ with $0\le t\le\pi/2$, the speed simplifies to $\sqrt{9\sin^2t+9\cos^2t}=3$. Thus the length is $3\pi/2$. In polar form, the same curve has $r=3$ and $r'=0$, which also gives rate $3$ per radian.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $0\le t\le\pi/2$ 的路径 $(3\cos t,3\sin t)$，速率化为 $\sqrt{9\sin^2t+9\cos^2t}=3$，所以弧长为 $3\pi/2$。用极坐标表示同一曲线，有 $r=3$、$r'=0$，同样得到每弧度长度为 $3$。
 
@@ -1589,7 +1634,7 @@ For the path $(3\cos t,3\sin t)$ with $0\le t\le\pi/2$, the speed simplifies to 
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Find the length of $y=2x$ on $0\le x\le3$ and compare it with the straight-line distance between its endpoints.
 
@@ -1629,7 +1674,7 @@ The element is $\sqrt{1+2^2}\,dx=\sqrt5\,dx$, giving $3\sqrt5$. The straight-lin
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to choose cross sections, washers, or shells, and explain the geometric dimensions in your volume integral.**
 
@@ -1638,7 +1683,7 @@ A thin slice of a solid has approximately its cross-sectional area times its thi
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能选择截面法、圆环法或壳层法，并说明体积积分里每个长度的几何含义。**
 
@@ -1648,14 +1693,14 @@ A thin slice of a solid has approximately its cross-sectional area times its thi
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Formula and hypotheses
 
 For a solid with integrable perpendicular cross-sectional area $A(x)$, use $V=\int_a^b A(x)\,dx$. For a washer, the area is $\pi(R^2-r^2)$, where $R,r$ are distances to the axis and $r=0$ gives a disk. A cylindrical shell of radius $\rho$ and height $H$ contributes $2\pi\rho H\,d\rho$ when radial layers cover the solid once. Compute height from the length of the slice parallel to the axis.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**公式及其条件**
 
 若立体垂直于横轴的截面积 $A(x)$ 可积，用 $V=\int_a^b A(x)\,dx$。圆环面积为 $\pi(R^2-r^2)$，其中 $R,r$ 是到轴的距离，$r=0$ 时为圆盘。若各径向层将立体覆盖一次，半径为 $\rho$、高为 $H$ 的圆柱壳贡献 $2\pi\rho H\,d\rho$。壳高取平行于旋转轴的薄条长度。
 
@@ -1663,7 +1708,7 @@ For a solid with integrable perpendicular cross-sectional area $A(x)$, use $V=\i
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Rotate the region under $y=x$ on $0\le x\le1$ around the $x$-axis. A perpendicular disk has radius $x$, giving $\int_0^1\pi x^2\,dx=\pi/3$. A horizontal strip at $y=\rho$ runs from $x=\rho$ to $x=1$, giving shell height $1-\rho$. The shell integral agrees:
 $$
@@ -1677,7 +1722,7 @@ If the axis is shifted, redraw the slice and measure both radii from the new axi
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 将 $0\le x\le1$ 上 $y=x$ 下方的区域绕 $x$ 轴旋转。垂直截面的圆盘半径为 $x$，算得 $\int_0^1\pi x^2\,dx=\pi/3$。在 $y=\rho$ 处的水平薄条从 $x=\rho$ 到 $x=1$，壳高为 $1-\rho$。壳层积分也给出同一结果：
 $$
@@ -1689,7 +1734,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Revolve the rectangular region $0\le x\le3$, $1\le y\le2$ about the $x$-axis. Find the cross-sectional area of a washer and the volume of the solid.
 
@@ -1729,7 +1774,7 @@ The washer area is $\pi(2^2-1^2)=3\pi$ at every $x$. Multiplying by length $3$ g
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to integrate a varying force along a line and identify force and distance in a lifting model.**
 
@@ -1738,7 +1783,7 @@ A stretched spring pulls harder as you move it farther. Multiplying the final fo
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能沿直线对变力积分求功，并能在提升模型里识别力和距离。**
 
@@ -1748,14 +1793,14 @@ A stretched spring pulls harder as you move it farther. Multiplying the final fo
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 For motion from $a$ to $b$ along a coordinate axis, let $F(x)$ be the signed component of force in the positive coordinate direction. Then the work is $W=\int_a^b F(x)\,dx$. For pumping, index water slices by height and multiply each slice's weight by its own vertical lifting distance before integrating. In SI units, one newton-meter of work is one joule.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 沿坐标轴从 $a$ 到 $b$ 运动时，令 $F(x)$ 为沿坐标正方向的带符号力分量，则功为 $W=\int_a^b F(x)\,dx$。抽水时，按高度给水层编号，在积分前用各层重量乘各自需要提升的竖直距离。在国际单位制中，力乘距离的单位是焦耳。
 
@@ -1763,14 +1808,14 @@ For motion from $a$ to $b$ along a coordinate axis, let $F(x)$ be the signed com
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For a spring with force constant $k>0$, a slow external pull balancing its restoring force has $F(x)=kx$ for extension $x\ge0$. Stretching from $0$ to $d$ takes $\int_0^d kx\,dx=kd^2/2$ units of external work. The spring itself exerts $-kx$ and does $-kd^2/2$ work over the same displacement. Self-check the first number as the area under a force–extension line.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对劲度系数 $k>0$ 的弹簧，从零缓慢拉长时，平衡回复力的外力为 $F(x)=kx$，其中伸长量 $x\ge0$。从 $0$ 拉到 $d$，外力做功 $\int_0^d kx\,dx=kd^2/2$。弹簧自身的力为 $-kx$，在同一位移上做功 $-kd^2/2$。第一个结果还可用力与伸长量图像下的面积核对。
 
@@ -1778,7 +1823,7 @@ For a spring with force constant $k>0$, a slow external pull balancing its resto
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 A water slice at height $y$ must reach an outlet at height $3$. If its weight element is $20\,dy$ newtons for $0\le y\le2$, give the work integral and value.
 
@@ -1808,13 +1853,13 @@ The distance is $3-y$ meters, so $W=\int_0^2 20(3-y)\,dy=80$ joules.
 
 <a id="integral-hydrostatic-force"></a>
 
-#### Hydrostatic pressure and force / 静水压强与压力
+#### Hydrostatic pressure and force on a vertical plate / 静水压强与竖直平板所受的静水压力
 
-<!-- site:lesson {"id":"integral-hydrostatic-force","status":"deep","phase":4,"prerequisites":["integral-element-method","area-between-curves"]} -->
+<!-- site:lesson {"id":"integral-hydrostatic-force","status":"deep","phase":4,"prerequisites":["integral-element-method","area-between-curves"],"aliases":["Hydrostatic pressure and force","静水压强与压力"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to calculate the total force on a vertical plate by combining depth-dependent pressure with strip area.**
 
@@ -1823,7 +1868,7 @@ Two equally large strips at different depths feel different forces. A strip deep
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能把随深度变化的压强和薄条面积相乘，算出竖直薄板所受的总压力。**
 
@@ -1833,7 +1878,7 @@ Two equally large strips at different depths feel different forces. A strip deep
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 For a liquid at rest with constant density $\rho$ and gravitational acceleration $g$, gauge pressure at depth $h$ below the surface is $p=\rho gh$. On a **vertical** plate, let $w(h)$ be its horizontal width at depth $h$. A narrow strip of thickness $dh$ then has area element $dA=w(h)\,dh$. Multiplying pressure by this area and adding the strips gives the fluid force due to gauge pressure on one side of the plate,
 $$
@@ -1844,7 +1889,7 @@ Depth is measured downward from the liquid surface. Pressure is force per area. 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 若液体静止，密度 $\rho$ 与重力加速度 $g$ 恒定，液面下深度 $h$ 处的表压为 $p=\rho gh$。对一块**竖直**薄板，记 $w(h)$ 为板在深度 $h$ 处的水平宽度。取厚度 $dh$ 的水平薄条，面积微元为 $dA=w(h)\,dh$。将压强乘以薄条面积，再沿深度累加，得到液体表压在板一侧产生的总压力
 $$
@@ -1856,14 +1901,14 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For a rectangle $2$ meters wide with top at depth $1$ meter and bottom at depth $3$ meters, use $w(h)=2$. The setup gives $\int_1^3 2\rho gh\,dh=8\rho g$ in SI units. Here the width is constant, so the result is also the pressure at mean depth $2$ times the plate's area $4$. With variable width, the strip areas weight the contributions differently.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 一块宽 $2$ 米的矩形板，上缘在深度 $1$ 米处，下缘在 $3$ 米处，故 $w(h)=2$。在国际单位制下，计算为 $\int_1^3 2\rho gh\,dh=8\rho g$。由于宽度恒定，也可用平均深度 $2$ 处的压强乘板面积 $4$ 核对。宽度变化时，各条面积对贡献的权重不同。
 
@@ -1871,7 +1916,7 @@ For a rectangle $2$ meters wide with top at depth $1$ meter and bottom at depth 
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 A vertical triangular plate has one vertex at the liquid surface and a horizontal base of width $2$ at depth $4$. Set up the integral for the hydrostatic force on one side of the plate due to gauge pressure.
 
@@ -1916,7 +1961,7 @@ By similar triangles, $w(h)=h/2$ for $0\le h\le4$. Thus $F=\rho g\int_0^4 h^2/2\
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to replace an infinite integration limit by a finite cutoff and test convergence.**
 
@@ -1925,7 +1970,7 @@ An interval can be infinitely long while its accumulated area remains finite. Th
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能把无穷积分限改成有限截断，并检验截断积分是否收敛。**
 
@@ -1935,14 +1980,14 @@ An interval can be infinitely long while its accumulated area remains finite. Th
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 If $f$ is integrable on each finite piece $[a,R]$, define $\int_a^\infty f(x)\,dx$ by $\lim_{R\to\infty}\int_a^R f(x)\,dx$ when that limit exists and is finite. Define the left tail by sending its lower cutoff to negative infinity. On the whole real line, split at a finite point and require each tail to converge independently.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 若 $f$ 在各有限区间 $[a,R]$ 上可积，当 $\lim_{R\to\infty}\int_a^R f(x)\,dx$ 存在且有限时，用它定义 $\int_a^\infty f(x)\,dx$。左尾通过把下端截断点送向负无穷来定义。全实轴上的积分要在某个有限点分开，要求左右两端分别收敛。
 
@@ -1950,7 +1995,7 @@ If $f$ is integrable on each finite piece $[a,R]$, define $\int_a^\infty f(x)\,d
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $p\ne1$, the truncated integral of $x^{-p}$ is
 $$
@@ -1961,7 +2006,7 @@ If $p>1$, the power tends to zero, giving $1/(p-1)$. If $p<1$, the power grows w
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 当 $p\ne1$ 时，$x^{-p}$ 的截断积分为
 $$
@@ -1973,7 +2018,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Does $\int_2^\infty x^{-2}\,dx$ converge? Evaluate it by first integrating over a finite interval and then taking the limit.
 
@@ -2007,13 +2052,13 @@ The cutoff integral is $1/2-1/R$. As $R\to\infty$ this tends to $1/2$, so it con
 
 <a id="improper-integral-singularity"></a>
 
-#### Improper integrals at infinite discontinuities / 无穷间断点处的反常积分
+#### Improper integrals with unbounded integrands / 无界函数的反常积分
 
-<!-- site:lesson {"id":"improper-integral-singularity","status":"deep","phase":4,"prerequisites":["ftc-evaluation","limit-one-sided"]} -->
+<!-- site:lesson {"id":"improper-integral-singularity","status":"deep","phase":4,"prerequisites":["ftc-evaluation","limit-one-sided"],"aliases":["Improper integrals at infinite discontinuities","无穷间断点处的反常积分"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to locate an unbounded point, use one-sided cutoffs there, and reject cancellation across a singularity.**
 
@@ -2022,7 +2067,7 @@ Even a finite interval can require a limit when the function becomes unbounded n
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能定位函数无界的点，使用单侧截断，并识别不能用瑕点两侧相消的情形。**
 
@@ -2032,37 +2077,47 @@ Even a finite interval can require a limit when the function becomes unbounded n
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
-For a left endpoint singularity at $a$, use
+Suppose $f$ is integrable on $[a+\varepsilon,b]$ for every $0<\varepsilon<b-a$ but is unbounded near $a$. The improper integral at this left endpoint is defined by the following limit when it exists and is finite.
 $$
-\int_a^b f(x)\,dx=\lim_{\epsilon\downarrow0}\int_{a+\epsilon}^{b}f(x)\,dx
+\int_a^b f(x)\,dx=\lim_{\varepsilon\downarrow0}\int_{a+\varepsilon}^{b}f(x)\,dx.
 $$
-when the limit is finite. For a right endpoint use an upper cutoff just below it. If the singularity is interior, split at it and require each of the two one-sided improper integrals to converge to a finite value. Apply the same rule at every singularity. The integral over each truncated piece must be proper.
+At a singular right endpoint $b$, truncate the upper limit to $b-\eta$ and let $\eta\downarrow0$. For a single interior singularity $c$, define the integral as the sum of two independent one-sided limits,
+$$
+\lim_{\varepsilon\downarrow0}\int_a^{c-\varepsilon} f(x)\,dx
++\lim_{\eta\downarrow0}\int_{c+\eta}^b f(x)\,dx.
+$$
+Each truncated integral must be proper and both limits must be finite. Apply this criterion at every singularity if there is more than one.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
-若瑕点在左端 $a$，且下式极限有限，则定义
+设 $f$ 在 $a$ 附近无界，但对每个 $0<\varepsilon<b-a$，都在 $[a+\varepsilon,b]$ 上可积。若下列极限存在且有限，则称左端点 $a$ 处的反常积分收敛，并定义
 $$
-\int_a^b f(x)\,dx=\lim_{\epsilon\downarrow0}\int_{a+\epsilon}^{b}f(x)\,dx.
+\int_a^b f(x)\,dx=\lim_{\varepsilon\downarrow0}\int_{a+\varepsilon}^{b}f(x)\,dx.
 $$
-若瑕点在右端，就把上限截在它的左侧。若在内部，要从瑕点拆开，两侧极限都必须存在且有限。每个瑕点都要这样处理。每一段截断积分都应是正常的定积分。
+若奇点为右端点 $b$，则将上限截为 $b-\eta$，令 $\eta\downarrow0$。若区间内部只有一个奇点 $c$，其反常积分由下列两个独立的单侧极限之和给出。
+$$
+\lim_{\varepsilon\downarrow0}\int_a^{c-\varepsilon} f(x)\,dx
++\lim_{\eta\downarrow0}\int_{c+\eta}^b f(x)\,dx.
+$$
+每个截断积分都应为通常意义下的定积分，且两个单侧极限必须分别存在且有限。有多个奇点时，应逐一检验。
 
 </details>
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $\int_0^1 x^{-p}\,dx$ with $p\ne1$, integrate from $\epsilon$ to $1$ to obtain $(1-\epsilon^{1-p})/(1-p)$. It converges precisely when $p<1$, giving $1/(1-p)$. At $p=1$ the result is $-\ln\epsilon$, which diverges. Compare the infinite-tail test: at zero a negative exponent of $\epsilon$ grows, whereas at infinity a negative exponent of the cutoff shrinks.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $p\ne1$ 的 $\int_0^1 x^{-p}\,dx$，从 $\epsilon$ 积到 $1$ 得 $(1-\epsilon^{1-p})/(1-p)$。恰在 $p<1$ 时收敛，结果是 $1/(1-p)$。在 $p=1$ 时得 $-\ln\epsilon$，故发散。对照无穷尾部的检验：趋于零的 $\epsilon$ 取负幂会增长，趋于无穷的截断点取负幂会缩小。
 
@@ -2070,7 +2125,7 @@ For $\int_0^1 x^{-p}\,dx$ with $p\ne1$, integrate from $\epsilon$ to $1$ to obta
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Can $\int_{-1}^1 1/x\,dx$ be assigned zero as an improper integral because the function is odd?
 
@@ -2106,7 +2161,7 @@ Split at $0$. The integral on the right diverges to $+\infty$, and the integral 
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to choose a benchmark integrand and infer convergence or divergence in the correct direction.**
 
@@ -2115,7 +2170,7 @@ Some antiderivatives are hard to calculate. A simpler integrand can still tell w
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能选取基准被积函数，并按正确的不等号方向判断敛散。**
 
@@ -2125,14 +2180,14 @@ Some antiderivatives are hard to calculate. A simpler integrand can still tell w
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Criterion and hypotheses
 
 Near the improper endpoint, suppose $0\le f\le g$ and both are locally integrable elsewhere. Convergence of $\int g$ implies convergence of $\int f$. Divergence of $\int f$ implies divergence of $\int g$. The nonnegative truncated totals are monotone as their domains expand, so a finite upper bound forces a finite limit. For positive $f,g$, if $f/g\to L$ with $0<L<\infty$, the ratio is eventually bounded above and below by positive constants. The two integrals therefore converge or diverge together.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**判据及其条件**
 
 在反常端附近设 $0\le f\le g$，且离开该端点的正常小段上可积。若 $\int g$ 收敛，$\int f$ 也收敛。若 $\int f$ 发散，$\int g$ 也发散。随着区间扩大，非负截断积分单调不减，有有限上界就有有限极限。若 $f,g$ 为正且 $f/g\to L$，其中 $0<L<\infty$，则比值最终夹在两个正常数之间，因此两个积分同敛散。
 
@@ -2140,22 +2195,38 @@ Near the improper endpoint, suppose $0\le f\le g$ and both are locally integrabl
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### An upper bound for convergence and a lower bound for divergence
 
-On $x\ge1$, we have $0<1/(x^2+1)\le1/x^2$. The benchmark on top converges, so $\int_1^\infty dx/(x^2+1)$ converges. For $x/(x^2+1)$, the ratio to $1/x$ is $x^2/(x^2+1)\to1$. This time the benchmark diverges and the positive limiting ratio shows that $\int_1^\infty x/(x^2+1)\,dx$ also diverges.
+Consider the two tails on $[1,\infty)$. For $R>1$,
+$$
+0\le\int_1^R\frac{dx}{x^2+1}\le\int_1^R\frac{dx}{x^2}=1-\frac1R<1.
+$$
+The left-hand integral is nondecreasing in $R$ and bounded above, so it has a finite limit. For the second tail, the ratio of $x/(x^2+1)$ to $1/x$ equals $x^2/(x^2+1)\to1$. In fact $x^2/(x^2+1)\ge1/2$ for $x\ge1$, which gives
+$$
+\int_1^R\frac{x}{x^2+1}\,dx\ge\frac12\int_1^R\frac{dx}{x}=\frac12\ln R.
+$$
+The lower bound tends to infinity, so this integral diverges.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**用上界证明收敛，用下界证明发散**
 
-对 $x\ge1$，有 $0<1/(x^2+1)\le1/x^2$。作为上界的基准可积，所以 $\int_1^\infty dx/(x^2+1)$ 收敛。对于 $x/(x^2+1)$，它与 $1/x$ 的比为 $x^2/(x^2+1)\to1$。这次基准发散，正的比值极限说明 $\int_1^\infty x/(x^2+1)\,dx$ 也发散。
+考察 $[1,\infty)$ 上的两个反常积分。对 $R>1$，有
+$$
+0\le\int_1^R\frac{dx}{x^2+1}\le\int_1^R\frac{dx}{x^2}=1-\frac1R<1.
+$$
+左边的积分随 $R$ 单调不减且有上界，故存在有限极限。再看第二个积分，$x/(x^2+1)$ 与 $1/x$ 的比为 $x^2/(x^2+1)\to1$。实际上对 $x\ge1$，这个比值至少为 $1/2$，因而
+$$
+\int_1^R\frac{x}{x^2+1}\,dx\ge\frac12\int_1^R\frac{dx}{x}=\frac12\ln R.
+$$
+下界随 $R\to\infty$ 趋于正无穷，故第二个反常积分发散。
 
 </details>
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 For $x\ge1$, a nonnegative $f(x)$ is at most $1/x$. Does this upper bound determine whether $\int_1^\infty f(x)\,dx$ converges? Give two examples that justify your answer.
 
@@ -2195,7 +2266,7 @@ The benchmark $\int_1^\infty dx/x$ diverges. Both $f(x)=1/x$ and $f(x)=1/x^2$ sa
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to establish the Gamma recurrence and evaluate integer and simple related Gamma values.**
 
@@ -2204,7 +2275,7 @@ The factorial multiplies successive integers. An integral gives a function with 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能推出伽马函数的递推式，求整数输入以及与已知值相邻的简单函数值。**
 
@@ -2214,7 +2285,7 @@ The factorial multiplies successive integers. An integral gives a function with 
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 For $s>0$ define
 $$
@@ -2225,7 +2296,7 @@ Near zero compare with $t^{s-1}$, integrable because $s>0$. For sufficiently lar
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 对 $s>0$ 定义
 $$
@@ -2237,7 +2308,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $\Gamma(s+1)$, integrate by parts from $\epsilon$ to $R$ with $u=t^s$ and $dv=e^{-t}\,dt$. This gives
 $$
@@ -2248,7 +2319,7 @@ The boundary term tends to zero at both ends, giving $\Gamma(s+1)=s\Gamma(s)$. A
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对于 $\Gamma(s+1)$，在 $\epsilon$ 到 $R$ 上用 $u=t^s$、$dv=e^{-t}\,dt$ 分部积分，得到
 $$
@@ -2260,7 +2331,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Express $\Gamma(5/2)$ in terms of $\Gamma(1/2)$ without evaluating the latter.
 

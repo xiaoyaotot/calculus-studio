@@ -2,10 +2,19 @@
 
 [Course index / 课程总目录](../outline.md)
 
+A secant line measures change over an interval. As the interval shrinks to a point, the limit of its slope, if finite, is the derivative. Differentiation rules extend this definition to compositions and to curves given by implicit or parametric equations. The differential uses the same derivative to approximate a small change in the function by a linear expression.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+割线的斜率给出函数在区间上的平均变化率。区间收缩到一点时，若割线斜率趋于有限值，就得到了该点的导数。由定义出发可以推导求导法则，也可以处理由隐式关系或参数方程给出的曲线。微分则用同一个导数构造函数增量的线性近似。
+
+</details>
+
 ## Topics / 本章知识点
 
 - **2.1 The Derivative / 导数的概念**
-  - [From average to instantaneous rate of change / 从平均变化率到瞬时变化率](#derivative-rate)
+  - [Average and instantaneous rates of change / 平均变化率与瞬时变化率](#derivative-rate)
   - [Definition of the derivative / 导数的定义](#derivative-definition)
   - [One-sided derivatives / 单侧导数](#derivative-one-sided)
   - [Tangent and normal lines / 切线与法线](#derivative-tangent)
@@ -17,17 +26,17 @@
   - [Derivatives of elementary functions / 基本初等函数的导数公式](#derivative-basic-formulas)
 - **2.3 Higher-Order Derivatives / 高阶导数**
   - [Higher-order derivatives / 高阶导数](#derivative-higher-order)
-  - [Patterns for repeated differentiation / 反复求导的规律](#derivative-higher-patterns)
+  - [Higher derivatives of exponential and trigonometric functions / 指数函数与三角函数的高阶导数](#derivative-higher-patterns)
   - [The general Leibniz rule for the derivative of a product / 乘积的高阶导数与莱布尼茨公式](#derivative-leibniz)
 - **2.4 Implicit Differentiation, Parametric Differentiation, and Related Rates / 隐函数求导、参数方程求导与相关变化率**
   - [Implicit differentiation / 隐函数求导](#derivative-implicit)
   - [Second derivatives of implicit functions / 隐函数的二阶导数](#derivative-implicit-second)
-  - [First derivatives of parametric curves / 参数方程的一阶导数](#derivative-parametric)
-  - [Second derivatives of parametric curves / 参数方程的二阶导数](#derivative-parametric-second)
-  - [Derivatives of polar curves / 极坐标曲线的导数](#derivative-polar)
+  - [First derivatives of functions defined parametrically / 参数方程所确定函数的一阶导数](#derivative-parametric)
+  - [Second derivatives of functions defined parametrically / 参数方程所确定函数的二阶导数](#derivative-parametric-second)
+  - [Tangent slopes and second derivatives of polar curves / 极坐标曲线的切线斜率与二阶导数](#derivative-polar)
   - [Related rates / 相关变化率](#derivative-related-rates)
 - **2.5 The Differential of a Function / 函数的微分**
-  - [The differential as the linear part of an increment / 微分是增量的线性部分](#differential-definition)
+  - [The differential as the linear part of an increment / 微分与函数增量的线性主部](#differential-definition)
   - [Geometric meaning of the differential / 微分的几何意义](#differential-geometry)
   - [Rules for differentials / 微分运算法则](#differential-rules)
   - [Linear approximation and error / 线性近似与误差](#differential-linear-approximation)
@@ -43,13 +52,13 @@
 
 <a id="derivative-rate"></a>
 
-#### From average to instantaneous rate of change / 从平均变化率到瞬时变化率
+#### Average and instantaneous rates of change / 平均变化率与瞬时变化率
 
-<!-- site:lesson {"id":"derivative-rate","status":"deep","phase":3,"prerequisites":["function-domain-range","limit-at-point-definition"]} -->
+<!-- site:lesson {"id":"derivative-rate","status":"deep","phase":3,"prerequisites":["function-domain-range","limit-at-point-definition"],"aliases":["From average to instantaneous rate of change","从平均变化率到瞬时变化率"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to read an average rate and explain what changes when the time interval shrinks.**
 
@@ -58,7 +67,7 @@ A position of $4$ meters at $t=2$ seconds locates the object. To estimate its ve
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能读懂平均变化率，并解释缩短时间间隔后发生了什么。**
 
@@ -68,7 +77,7 @@ A position of $4$ meters at $t=2$ seconds locates the object. To estimate its ve
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 For position $s(t)$, the average velocity from $t_0$ to $t_0+h$ with $h\ne0$ is
 $$
@@ -79,7 +88,7 @@ On the graph of position against time, it is the slope of the secant line throug
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 设位置为 $s(t)$。当 $h\ne0$，从 $t_0$ 到 $t_0+h$ 的平均速度为
 $$
@@ -91,7 +100,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Take $s(t)=t^2$ near $t_0=2$. Substituting gives $[(2+h)^2-4]/h=(4h+h^2)/h=4+h$ for $h\ne0$. Try $h=0.1$ and $h=-0.1$. The slopes are $4.1$ and $3.9$, approaching $4$ from different sides. The simplification exhibits the entire limit, so the instantaneous velocity is $4$ meters per second.
 
@@ -102,7 +111,7 @@ Take $s(t)=t^2$ near $t_0=2$. Substituting gives $[(2+h)^2-4]/h=(4h+h^2)/h=4+h$ 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 取 $t_0=2$ 附近的 $s(t)=t^2$。对 $h\ne0$，代入得 $[(2+h)^2-4]/h=(4h+h^2)/h=4+h$。试取 $h=0.1$ 和 $h=-0.1$，斜率为 $4.1$ 和 $3.9$，分别从两侧靠近 $4$。化简式确定了整个极限，所以瞬时速度为每秒 $4$ 米。
 
@@ -110,7 +119,7 @@ Take $s(t)=t^2$ near $t_0=2$. Substituting gives $[(2+h)^2-4]/h=(4h+h^2)/h=4+h$ 
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 If the readings at $2$ and $2.1$ seconds give average velocity $4.1$, why is that not already the instantaneous velocity at $2$?
 
@@ -150,7 +159,7 @@ The average still uses a nonzero interval, $h=0.1$. For this motion the quotient
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to compute a derivative from the definition and distinguish a single slope from a derivative function.**
 
@@ -159,7 +168,7 @@ Given a point on a graph, a second nearby point gives a secant. Move the second 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能用定义求导，并区分一个点的斜率和整个导函数。**
 
@@ -169,7 +178,7 @@ Given a point on a graph, a second nearby point gives a secant. Move the second 
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Definitions and notation
 
 Suppose $f$ is defined in a neighborhood of $a$. Then $f$ is differentiable at $a$ when the following limit exists as a finite number:
 $$
@@ -180,7 +189,7 @@ Form the quotient with $h\ne0$, simplify, and then take the limit. Keeping $a$ a
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**定义与记号**
 
 设 $f$ 在 $a$ 的邻域内有定义。若下列极限存在且有限，就称 $f$ 在 $a$ 处可导：
 $$
@@ -192,7 +201,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $f(x)=x^3$, expand around the fixed input:
 $$
@@ -203,7 +212,7 @@ Canceling the factor of $h$ is allowed before the limit. The last two terms then
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $f(x)=x^3$，围绕固定输入展开：
 $$
@@ -215,7 +224,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 For $f(x)=x^3$, the difference quotient at $a=0$ is $h^3/h$. What is the derivative there, and how does that agree with the function rule?
 
@@ -251,7 +260,7 @@ For nonzero $h$ the quotient equals $h^2$, which tends to $0$. The power rule gi
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to check differentiability at a corner or a breakpoint.**
 
@@ -260,7 +269,7 @@ At a corner, secants from the right can line up with one branch while secants fr
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能检验尖角或分界点处是否可导。**
 
@@ -270,14 +279,14 @@ At a corner, secants from the right can line up with one branch while secants fr
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 Compute the same difference quotient with $h\to0^-$ and $h\to0^+$. At an interior point a finite derivative exists if and only if both one-sided derivatives exist as finite numbers and agree. An included endpoint can be tested from its available side. In either case the quotient uses the actual function value at its base point.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 对同一个差商分别取 $h\to0^-$ 和 $h\to0^+$。在内点，两个单侧导数都有限且相等，当且仅当存在有限双侧导数。在包含的端点，可以检验可用的那一侧。两种情况下，差商都要使用基点的实际函数值。
 
@@ -285,7 +294,7 @@ Compute the same difference quotient with $h\to0^-$ and $h\to0^+$. At an interio
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $f(x)=|x|$ at $0$, $f(0)=0$, so the quotient is $|h|/h$. For $h<0$ this is $-1$, and for $h>0$ it is $1$. Each side settles, but the targets differ. Therefore no derivative exists at the corner. Restricting the domain to $[0,+\infty)$ leaves the right derivative $1$ at the endpoint.
 
@@ -296,7 +305,7 @@ For $f(x)=|x|$ at $0$, $f(0)=0$, so the quotient is $|h|/h$. For $h<0$ this is $
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $f(x)=|x|$ 在 $0$ 处，$f(0)=0$，所以差商是 $|h|/h$。$h<0$ 时为 $-1$，$h>0$ 时为 $1$。两侧各有极限，但目标不同，尖角处因此不可导。若把定义域限制在 $[0,+\infty)$，则端点保留右导数 $1$。
 
@@ -304,7 +313,7 @@ For $f(x)=|x|$ at $0$, $f(0)=0$, so the quotient is $|h|/h$. For $h<0$ this is $
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Is $g(x)=|x|^2$ differentiable at $0$? Compute the left-hand and right-hand derivatives to justify your answer.
 
@@ -344,7 +353,7 @@ $h\ne0$ 时差商为 $|h|^2/h=h$。两侧都趋于 $0$，所以 $g'(0)=0$。平�
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to construct a tangent and its perpendicular line from the point and slope.**
 
@@ -353,7 +362,7 @@ A line through a point needs one more piece of information to be determined. The
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能根据点和斜率写出切线以及与它垂直的法线。**
 
@@ -363,7 +372,7 @@ A line through a point needs one more piece of information to be determined. The
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 At $(a,f(a))$, a finite derivative gives the tangent
 $$
@@ -374,7 +383,7 @@ For $f'(a)\ne0$, the perpendicular normal has slope $-1/f'(a)$. If $f'(a)=0$, th
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 在 $(a,f(a))$ 处，有限导数给出的切线为
 $$
@@ -386,7 +395,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $f(x)=x^2$ at $a=1$, the point is $(1,1)$ and the derivative is $2$. Insert both pieces into the point-slope form to get $y-1=2(x-1)$. Its normal is $y-1=-(x-1)/2$. The slopes multiply to $-1$ and both lines pass through $(1,1)$, two independent checks.
 
@@ -395,7 +404,7 @@ At $a=0$, the derivative is $0$. Write the tangent as $y=0$ and the normal as $x
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $f(x)=x^2$ 在 $a=1$ 处，点为 $(1,1)$，导数为 $2$。将两者代入点斜式得到 $y-1=2(x-1)$。法线为 $y-1=-(x-1)/2$。可以分别检查两条线是否过 $(1,1)$、两斜率乘积是否为 $-1$。
 
@@ -405,7 +414,7 @@ At $a=0$, the derivative is $0$. Write the tangent as $y=0$ and the normal as $x
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 For the parabola $y=x^2$ at $x=-1$, find the slopes of the tangent and normal lines.
 
@@ -445,7 +454,7 @@ The tangent slope is $2a=-2$. The perpendicular normal slope is $1/2$. Both line
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to explain why a finite slope forces continuity and decide which direction the implication goes.**
 
@@ -454,7 +463,7 @@ A finite derivative says the nearby change in output per unit of input does not 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能解释为什么有限导数保证连续，并辨明推理方向。**
 
@@ -464,14 +473,14 @@ A finite derivative says the nearby change in output per unit of input does not 
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Theorem and hypotheses
 
 If $f$ is differentiable at $a$, it is continuous at $a$. The derivative must exist as a finite number. Continuity alone only controls the output change, and does not settle the quotient that measures its rate.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**定理及其条件**
 
 若 $f$ 在 $a$ 处可导，则它在 $a$ 处连续。这里要求导数存在且有限。单有连续性只控制输出增量，不能决定衡量变化率的差商。
 
@@ -479,7 +488,7 @@ If $f$ is differentiable at $a$, it is continuous at $a$. The derivative must ex
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $h\ne0$, factor the increment:
 $$
@@ -490,7 +499,7 @@ As $h\to0$, the first factor tends to $0$ and the second tends to $f'(a)$. The p
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $h\ne0$，把增量拆开：
 $$
@@ -502,7 +511,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 If a piecewise function has a jump at $a$, can it have a finite derivative there because each separate branch is smooth?
 
@@ -547,7 +556,7 @@ No. A finite derivative would imply continuity at $a$, contradicting the jump. S
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to choose the derivative rule for the outermost operation and explain why a product has two terms.**
 
@@ -556,7 +565,7 @@ In a product of two changing quantities, either factor can change the product. I
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能根据最外层运算选择求导法则，并解释乘积为什么有两项。**
 
@@ -566,7 +575,7 @@ In a product of two changing quantities, either factor can change the product. I
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 For functions $u,v$ differentiable at the point and a constant $c$,
 $$
@@ -578,7 +587,7 @@ In the quotient, the denominator must be nonzero at the point of differentiation
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 设 $u,v$ 在所考察点可导，$c$ 为常数，则
 $$
@@ -591,7 +600,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 In the product’s difference quotient, add and subtract $u(x+h)v(x)$:
 $$
@@ -603,7 +612,7 @@ Continuity sends $u(x+h)$ to $u(x)$. The two quotients give the two derivatives.
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 在乘积的差商中，加上又减去 $u(x+h)v(x)$：
 $$
@@ -616,7 +625,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Why must differentiating the product $x\cdot x$ give $2x$ instead of $1\cdot1$?
 
@@ -656,7 +665,7 @@ Each factor changes while the other keeps its current value, giving $1\cdot x+x\
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to locate the point at which to take a reciprocal slope.**
 
@@ -665,7 +674,7 @@ An inverse swaps the coordinate roles. When the original graph rises three units
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能找准应该在哪个点取斜率的倒数。**
 
@@ -675,7 +684,7 @@ An inverse swaps the coordinate roles. When the original graph rises three units
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 Suppose $f$ is continuous and strictly monotone near an interior point $a$, is differentiable at $a$, and satisfies $f'(a)\ne0$. With $b=f(a)$, its inverse has derivative
 $$
@@ -686,7 +695,7 @@ The inverse is evaluated at $b$, whereas the original derivative must be evaluat
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 设 $f$ 在内点 $a$ 附近连续且严格单调，在 $a$ 可导并且 $f'(a)\ne0$。令 $b=f(a)$，则反函数导数为
 $$
@@ -698,7 +707,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Write a nearby inverse input as $y=f(x)$. By inverse continuity, $y\to b$ implies $x\to a$. For $y\ne b$, the inverse difference quotient is $(x-a)/(f(x)-f(a))$, the reciprocal of the original quotient. Its limit is valid because $f'(a)\ne0$.
 
@@ -707,7 +716,7 @@ For $f(x)=x^3$ at $a=2$, we have $b=8$ and $f'(2)=12$. Hence the cube root has d
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 把附近的反函数输入写为 $y=f(x)$。由反函数连续性，$y\to b$ 推出 $x\to a$。在 $y\ne b$ 时，反函数差商为 $(x-a)/(f(x)-f(a))$，是原差商的倒数。因为 $f'(a)\ne0$，才能取这个倒数的极限。
 
@@ -717,7 +726,7 @@ For $f(x)=x^3$ at $a=2$, we have $b=8$ and $f'(2)=12$. Hence the cube root has d
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Let $f(x)=x^2$ for $x>0$. To find $(f^{-1})'(9)$, should you use $f'(9)$ or $f'(3)$?
 
@@ -757,7 +766,7 @@ Use $f'(3)$ because $f(3)=9$. The inverse derivative at $9$ is $1/6$.
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to multiply rates across two linked changes and explain both factors.**
 
@@ -766,7 +775,7 @@ If the input changes, an inner quantity changes first. The outer quantity respon
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能把两段变化率相乘，并解释每个因子从哪里来。**
 
@@ -776,7 +785,7 @@ If the input changes, an inner quantity changes first. The outer quantity respon
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Method and conditions
 
 If $g$ is differentiable at $x$ and $f$ is differentiable at $g(x)$, then
 $$
@@ -787,7 +796,7 @@ Evaluate the outer derivative at the current inner value, then multiply by the i
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**方法与适用条件**
 
 若 $g$ 在 $x$ 可导，且 $f$ 在 $g(x)$ 可导，则
 $$
@@ -799,26 +808,34 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $\sin(x^2)$, let $u=x^2$ and think of the outer rule as $\sin u$. Its derivative with respect to $u$ is $\cos u$. The inner derivative is $2x$, so the answer is $2x\cos(x^2)$. At $x=0$, the inner rate is zero and the composite has zero derivative. The outer factor alone would incorrectly give $\cos0=1$.
 
-For the underlying argument, an inner increment $k=g(x+h)-g(x)$ changes the outer output by $f'(g(x))k$ plus an error small relative to $k$. Dividing by $h$ gives the product in the limit because $k/h\to g'(x)$. If $k=0$ for some inputs, the outer increment and its error are both zero there, so no division by $k$ is needed.
+To justify the rule for an arbitrary increment $h\ne0$, put $b=g(x)$ and $k=g(x+h)-g(x)$. Differentiability of $f$ at $b$ gives $f(b+k)-f(b)=(f'(b)+\eta(k))k$, where $\eta(k)\to0$ as $k\to0$. Set $\eta(0)=0$ so the identity also holds when $k=0$. Consequently
+$$
+\frac{f(g(x+h))-f(g(x))}{h}=(f'(b)+\eta(k))\,\frac{k}{h}.
+$$
+As $h\to0$, differentiability of $g$ gives both $k\to0$ and $k/h\to g'(x)$. The product therefore tends to $f'(g(x))g'(x)$, including at points where $g'(x)=0$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $\sin(x^2)$，令 $u=x^2$，把外层看成 $\sin u$，它对 $u$ 的导数为 $\cos u$。内层导数为 $2x$，所以答案为 $2x\cos(x^2)$。当 $x=0$，内层变化率为零，复合导数也为零。若只保留外层因子，则会错误地得到 $\cos0=1$。
 
-再看背后的推理。内层增量 $k=g(x+h)-g(x)$ 使外层输出改变 $f'(g(x))k$，另加一项相对于 $k$ 很小的误差。除以 $h$ 后，由 $k/h\to g'(x)$ 得到极限中的乘积。若有些输入使 $k=0$，那里的外层增量和误差都为零，不需要除以 $k$。
+为证明一般情形，取 $h\ne0$，记 $b=g(x)$、$k=g(x+h)-g(x)$。由 $f$ 在 $b$ 处可导，可写成 $f(b+k)-f(b)=(f'(b)+\eta(k))k$，其中当 $k\to0$ 时 $\eta(k)\to0$。约定 $\eta(0)=0$，此等式在 $k=0$ 时也成立。于是
+$$
+\frac{f(g(x+h))-f(g(x))}{h}=(f'(b)+\eta(k))\,\frac{k}{h}.
+$$
+当 $h\to0$ 时，由 $g$ 可导知 $k\to0$ 且 $k/h\to g'(x)$。两因子分别取极限便得 $f'(g(x))g'(x)$，这一推导同样适用于 $g'(x)=0$ 的点。
 
 </details>
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 For $(1+x^2)^3$, evaluate the derivative of the outer function at $1+x^2$. By the chain rule, what other factor is required?
 
@@ -858,7 +875,7 @@ The outer factor is $3(1+x^2)^2$, and the inner factor is $2x$. The derivative i
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to choose the formula by asking whether the base, the exponent, or both change.**
 
@@ -867,7 +884,7 @@ The expressions $x^3$, $3^x$, and $x^x$ all look like powers. In the first the b
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能根据底数、指数各自是否变化来选择求导公式。**
 
@@ -877,7 +894,7 @@ $x^3$、$3^x$ 和 $x^x$ 看起来都像幂。第一式变的是底数，第二�
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 At points where the respective functions are differentiable, use
 $$
@@ -898,7 +915,7 @@ Angles use radians. Exclude zeros of the defining trigonometric denominators. Th
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 在各自可导的范围内，使用
 $$
@@ -920,7 +937,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $x^3$, the exponent is fixed, so the derivative is $3x^2$. For $3^x$, the base is fixed, and writing it as $e^{x\ln3}$ shows why the derivative is $3^x\ln3$. If $y=u(x)^{v(x)}$ with $u(x)>0$, set $\ln y=v\ln u$ before differentiating both sides. The product and chain rules give
 $$
@@ -931,7 +948,7 @@ Thus for $x^x$ on $x>0$, the answer is $x^x(\ln x+1)$. The logarithm puts the tw
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $x^3$，指数固定，所以导数为 $3x^2$。对 $3^x$，底数固定，写成 $e^{x\ln3}$ 后可看出导数为何是 $3^x\ln3$。若 $y=u(x)^{v(x)}$ 且 $u(x)>0$，先令 $\ln y=v\ln u$，再对两边求导。由乘积和链式法则，
 $$
@@ -943,7 +960,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 The value $\arcsin 1$ exists. Does the derivative formula for $\arcsin x$ also apply at $x=1$?
 
@@ -988,7 +1005,7 @@ No. The formula requires $|x|<1$. As $x\to1^-$, the derivative in the interior g
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to tell what changes at each order of differentiation and what variable you differentiate with respect to.**
 
@@ -997,7 +1014,7 @@ Suppose a moving object has position $s(t)=t^3$ meters at time $t$ seconds. From
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能说出每一阶导数描述的是哪个量的变化，以及每一次对哪个变量求导。**
 
@@ -1007,7 +1024,7 @@ Suppose a moving object has position $s(t)=t^3$ meters at time $t$ seconds. From
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Definitions and notation
 
 Start with $f^{(0)}=f$. For an integer $n\ge1$, wherever the derivative exists define
 $$
@@ -1018,7 +1035,7 @@ In particular, $f''=(f')'$ is the derivative of the first derivative function. F
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**定义与记号**
 
 从 $f^{(0)}=f$ 开始。对整数 $n\ge1$，在相应导数存在的地方定义
 $$
@@ -1030,22 +1047,22 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
-1. Differentiate position to obtain velocity, $v(t)=s'(t)=3t^2$. For example, $v(1)=3$ and $v(2)=12$, in meters per second.
-2. To ask how fast the velocity is changing at a single instant, apply the derivative to $v(t)$. This gives acceleration $a(t)=v'(t)=6t$, in meters per second squared. In particular, $a(2)=12$. The average velocity change per second from $t=1$ to $t=2$ is $9$, which is a rate over an interval.
-3. If the next question is about how the acceleration changes, differentiate again. Here $s'''(t)=6$. Keep the derivative as a function until you finish the requested order, then plug in the desired input.
+1. Differentiating position gives the velocity $v(t)=s'(t)=3t^2$. Thus $v(1)=3\ \mathrm{m/s}$ and $v(2)=12\ \mathrm{m/s}$.
+2. The average acceleration on $[1,2]$ is $(v(2)-v(1))/(2-1)=9\ \mathrm{m/s^2}$. The instantaneous acceleration is $a(t)=v'(t)=6t$, so $a(2)=12\ \mathrm{m/s^2}$. These two values answer different questions about the same motion.
+3. Differentiating once more gives the rate of change of acceleration, $s'''(t)=6\ \mathrm{m/s^3}$. To evaluate a higher derivative at a point, carry out the differentiations before substituting the time.
 
 In [implicit differentiation](#derivative-implicit-second), the slope may depend on both $x$ and $y(x)$. In [parametric differentiation](#derivative-parametric-second), you may first obtain the slope as a function of $t$. In both cases, the second derivative of $y$ with respect to $x$ still asks for slope change **per unit of $x$**.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
-1. 对位置求导得到速度 $v(t)=s'(t)=3t^2$。例如 $v(1)=3$、$v(2)=12$，单位为米每秒。
-2. 若想知道某一瞬间速度变得多快，就对 $v(t)$ 求导。得到加速度 $a(t)=v'(t)=6t$，单位为米每二次方秒。特别地，$a(2)=12$。从 $t=1$ 到 $t=2$，速度每秒平均改变 $9$，这是整个区间上的变化率。
-3. 如果还要研究加速度如何变化，就再求导。本例有 $s'''(t)=6$。求到指定阶数之前，先保留导函数，再代入指定的输入。
+1. 对位置函数求导得速度 $v(t)=s'(t)=3t^2$，故 $v(1)=3\ \mathrm{m/s}$，$v(2)=12\ \mathrm{m/s}$。
+2. 区间 $[1,2]$ 上的平均加速度为 $(v(2)-v(1))/(2-1)=9\ \mathrm{m/s^2}$。瞬时加速度为 $a(t)=v'(t)=6t$，故 $a(2)=12\ \mathrm{m/s^2}$。前者反映这一秒内速度的平均变化率，后者反映 $t=2$ 时的变化率。
+3. 再求一次导数，得加速度的变化率 $s'''(t)=6\ \mathrm{m/s^3}$。求指定时刻的高阶导数时，应先完成各阶求导，再代入时间。
 
 在[隐函数求导](#derivative-implicit-second)中，斜率可能同时含有 $x$ 和 $y(x)$。在[参数方程求导](#derivative-parametric-second)中，可能先算出以 $t$ 表示的斜率。在这两种情况下，$y$ 对 $x$ 的二阶导数仍然问的是**每单位 $x$** 对应多少斜率变化。
 
@@ -1053,7 +1070,7 @@ In [implicit differentiation](#derivative-implicit-second), the slope may depend
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 A learner substitutes $t=2$ into $v(t)$, obtaining $12$, then differentiates that constant and says the acceleration is zero. Should the velocity be differentiated before or after evaluating it at $t=2$? Explain.
 
@@ -1087,13 +1104,13 @@ Differentiate the function $v(t)=3t^2$ before substituting. Its derivative is $6
 
 <a id="derivative-higher-patterns"></a>
 
-#### Patterns for repeated differentiation / 反复求导的规律
+#### Higher derivatives of exponential and trigonometric functions / 指数函数与三角函数的高阶导数
 
-<!-- site:lesson {"id":"derivative-higher-patterns","status":"deep","phase":3,"prerequisites":["derivative-higher-order","derivative-chain-rule","derivative-arithmetic"]} -->
+<!-- site:lesson {"id":"derivative-higher-patterns","status":"deep","phase":3,"prerequisites":["derivative-higher-order","derivative-chain-rule","derivative-arithmetic"],"aliases":["Patterns for repeated differentiation","反复求导的规律"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to predict the next derivative without repeating all previous steps.**
 
@@ -1102,7 +1119,7 @@ Repeatedly differentiating an exponential leaves the same function shape and add
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能用规律预测下一阶导数，无需重做前面所有步骤。**
 
@@ -1112,7 +1129,7 @@ Repeatedly differentiating an exponential leaves the same function shape and add
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 For $k\ne0$ and integer $n\ge0$,
 $$
@@ -1124,7 +1141,7 @@ The first gains a factor $k$ on each differentiation. The second also shifts the
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 对 $k\ne0$ 与整数 $n\ge0$，
 $$
@@ -1137,7 +1154,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $\sin(2x)$, the first two derivatives are $2\cos(2x)$ and $-4\sin(2x)$. The second also follows from the phase formula with $n=2$. With a non-linear inner function, differentiating the first derivative $f'(g)g'$ requires the product rule:
 $$
@@ -1148,7 +1165,7 @@ The first term differentiates the outer slope, and the second differentiates the
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $\sin(2x)$，前两阶导数为 $2\cos(2x)$ 和 $-4\sin(2x)$。把 $n=2$ 代入相位公式也能得到后一式。若内层不是线性的，对一阶导 $f'(g)g'$ 求导时需要乘积法则：
 $$
@@ -1160,7 +1177,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Find the fifth derivative of $e^{-2x}$ using the formula for repeated differentiation.
 
@@ -1196,7 +1213,7 @@ Each step multiplies by $-2$, so the fifth derivative is $(-2)^5e^{-2x}=-32e^{-2
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to count the contributions when differentiating a product repeatedly.**
 
@@ -1205,7 +1222,7 @@ On each differentiation of a product, one derivative lands on one of the factors
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能数清一个乘积反复求导时各项的来源。**
 
@@ -1215,7 +1232,7 @@ On each differentiation of a product, one derivative lands on one of the factors
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Formula and hypotheses
 
 If $u,v$ have derivatives through order $n$, then
 $$
@@ -1226,7 +1243,7 @@ The binomial coefficient counts the ways to choose the $k$ differentiations assi
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**公式及其条件**
 
 若 $u,v$ 都有直到 $n$ 阶的导数，则
 $$
@@ -1238,7 +1255,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $u=x^2$ and $v=e^x$, the derivatives $u^{(k)}$ vanish for $k\ge3$, while each derivative of $v$ is still $e^x$. For $n\ge2$, keep just the three terms:
 $$
@@ -1249,7 +1266,7 @@ The middle term uses $\binom n1=n$. The last term uses $u''=2$ and $2\binom n2=n
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 取 $u=x^2$、$v=e^x$。$k\ge3$ 时 $u^{(k)}$ 为零，而 $v$ 的各阶导数仍为 $e^x$。所以对 $n\ge2$，只保留三项：
 $$
@@ -1261,7 +1278,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 For $(xe^x)^{(4)}$, how many nonzero terms do you need from the general formula?
 
@@ -1306,7 +1323,7 @@ Only two. The function $x$ and its first derivative can contribute, since every 
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to differentiate a constraint and explain when it determines a finite slope.**
 
@@ -1315,7 +1332,7 @@ The equation $x^2+y^2=1$ describes a circle. If a point on the upper half moves 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能对约束方程求导，并解释它在哪些地方能确定有限斜率。**
 
@@ -1325,30 +1342,30 @@ The equation $x^2+y^2=1$ describes a circle. If a point on the upper half moves 
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Method and conditions
 
-When a relation determines a differentiable local branch $y=y(x)$, differentiate both sides with respect to $x$. Treat every occurrence of $y$ as a function of $x$. In particular the chain rule gives
+Suppose a relation $F(x,y)=0$ defines a differentiable branch $y=y(x)$ near the point of interest. Differentiate the identity $F(x,y(x))=0$ with respect to $x$. Each occurrence of $y$ contributes through the chain rule. For example,
 $$
 \frac{d}{dx}\bigl(y(x)^2\bigr)=2y(x)y'(x).
 $$
-The factor $y'(x)$ is the derivative of the inner function $y(x)$ with respect to $x$. After differentiating, collect the terms containing $y'$ and divide only if their total coefficient is nonzero at the point.
+Collect the terms containing $y'$ before dividing. For the circle $x^2+y^2=r^2$, differentiation gives $2x+2yy'=0$. It follows that $y'=-x/y$ wherever $y\ne0$. At $(r,0)$ with $r>0$ the differentiated identity would require $2r=0$, so no differentiable branch $y(x)$ with finite slope passes through that point.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**方法与适用条件**
 
-当关系式确定了一个可导的局部分支 $y=y(x)$ 时，对等式两边按 $x$ 求导。每次遇到 $y$，都把它视为 $x$ 的函数。特别地，链式法则给出
+设关系式 $F(x,y)=0$ 在所考察点附近确定可导分支 $y=y(x)$。对恒等式 $F(x,y(x))=0$ 两边关于 $x$ 求导。含 $y$ 的项须按链式法则求导，例如
 $$
 \frac{d}{dx}\bigl(y(x)^2\bigr)=2y(x)y'(x).
 $$
-因子 $y'(x)$ 反映内层量 $y(x)$ 怎样变化。求导后，把含 $y'$ 的项收在一起。只有它们的总系数在该点非零时才能相除。
+先合并含 $y'$ 的项，再判断能否相除。以圆 $x^2+y^2=r^2$ 为例，求导得 $2x+2yy'=0$。在 $y\ne0$ 的点可解得 $y'=-x/y$。在 $(r,0)$ 处，若 $r>0$ 且存在有限导数，上式将给出 $2r=0$，矛盾。因此圆在此处没有具有有限斜率的可导分支 $y(x)$。
 
 </details>
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For the circle, differentiate $x^2$ directly and $y^2$ by the chain rule. The constant on the right has derivative zero:
 $$
@@ -1363,7 +1380,7 @@ With $x=3/5$ and $y=4/5$, the slope is $-3/4$. It is negative, as expected for t
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对圆方程，直接对 $x^2$ 求导，对 $y^2$ 用链式法则。右边是常数，导数为零：
 $$
@@ -1375,14 +1392,14 @@ $$
 
 <!-- site:block boundary -->
 
-##### Where the rule changes
+##### Scope and cautions
 
 At $(1,0)$, the coefficient $2y$ vanishes, so this calculation cannot solve for a finite $y'$. For this particular circle, you can switch roles and write $x=\sqrt{1-y^2}$ near $y=0$. Then $dx/dy=0$ there, so using $y$ as the parameter gives a tangent direction with zero horizontal component. The tangent is vertical. A vanishing coefficient alerts you to investigate the curve. It does not give a universal conclusion that every such tangent is vertical.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**条件变化时怎么办**
+**适用范围与易错点**
 
 在 $(1,0)$，系数 $2y$ 为零，因此这一步解不出有限的 $y'$。对于这个圆，可以互换角色，在 $y=0$ 附近写成 $x=\sqrt{1-y^2}$，此处有 $dx/dy=0$。所以用 $y$ 参数化得到的切线方向横向分量为零，切线竖直。系数为零提醒你要另行检查曲线，并不能推出任何同类情形的切线都竖直。
 
@@ -1390,7 +1407,7 @@ At $(1,0)$, the coefficient $2y$ vanishes, so this calculation cannot solve for 
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Why would the differentiated equation $2x+2y=0$ give the wrong result on the upper branch at $x=0$?
 
@@ -1426,7 +1443,7 @@ At $x=0$ on the upper branch, $y=1$, so $2x+2y=2$. The chain rule requires $2yy'
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to differentiate a first-slope relation again and account for every product-rule term.**
 
@@ -1435,7 +1452,7 @@ On the circle $x^2+y^2=1$, you already have $x+yy'=0$ on a smooth branch. Now as
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能对一阶斜率关系再求一次导数，并说明乘积法则的每一项从何而来。**
 
@@ -1445,7 +1462,7 @@ On the circle $x^2+y^2=1$, you already have $x+yy'=0$ on a smooth branch. Now as
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 On a twice differentiable branch $y=y(x)$, differentiate the first-derivative relation with respect to $x$ and solve for $y''$ when its coefficient is nonzero. In particular
 $$
@@ -1456,7 +1473,7 @@ The square term comes from differentiating the first factor, $y$. The second ter
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 在二阶可导分支 $y=y(x)$ 上，对一阶导数关系继续按 $x$ 求导，并在 $y''$ 的系数非零时解出它。特别地，
 $$
@@ -1468,7 +1485,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 1. Start with $x+yy'=0$ and differentiate. The result is $1+(y')^2+yy''=0$. This route keeps the expression simple and saves differentiating the quotient for $y'$.
 2. Solve before evaluating at a point. On a branch where $y\ne0$,
@@ -1483,7 +1500,7 @@ $$
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 1. 从 $x+yy'=0$ 出发再求导，得到 $1+(y')^2+yy''=0$。这样保留的式子简单，无需对已经解出的 $y'$ 再用商法则。
 2. 先解出表达式，再代点。在 $y\ne0$ 的分支上，
@@ -1499,7 +1516,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 If the radius changes to $R>0$, you have $x^2+y^2=R^2$. Which step in the calculation changes, and what is $y''$ where $y\ne0$?
 
@@ -1533,13 +1550,13 @@ The first slope and the product-rule step stay the same because the right side i
 
 <a id="derivative-parametric"></a>
 
-#### First derivatives of parametric curves / 参数方程的一阶导数
+#### First derivatives of functions defined parametrically / 参数方程所确定函数的一阶导数
 
-<!-- site:lesson {"id":"derivative-parametric","status":"deep","phase":1,"prerequisites":["derivative-chain-rule","derivative-tangent"]} -->
+<!-- site:lesson {"id":"derivative-parametric","status":"deep","phase":1,"prerequisites":["derivative-chain-rule","derivative-tangent"],"aliases":["First derivatives of parametric curves","参数方程的一阶导数"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to turn the rates of two coordinates into a slope and decide whether the division is allowed.**
 
@@ -1548,7 +1565,7 @@ Imagine plotting a moving point whose coordinates follow $x=t^2$ and $y=t^3$ for
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能把两个坐标各自的变化率换算成曲线斜率，并判断什么时候允许相除。**
 
@@ -1558,7 +1575,7 @@ Imagine plotting a moving point whose coordinates follow $x=t^2$ and $y=t^3$ for
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Formula and hypotheses
 
 Suppose $x(t),y(t)$ are continuously differentiable near $t_0$ and $x'(t_0)\ne0$. Then $x$ can be used as a local coordinate near that point. The chain rule says $dy/dt=(dy/dx)(dx/dt)$. Thus
 $$
@@ -1569,7 +1586,7 @@ The primes in the numerator and denominator denote derivatives with respect to $
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**公式及其条件**
 
 设 $x(t),y(t)$ 在 $t_0$ 附近连续可导，且 $x'(t_0)\ne0$，那么在这一点附近可以用 $x$ 作为局部坐标。链式法则给出 $dy/dt=(dy/dx)(dx/dt)$。所以
 $$
@@ -1581,7 +1598,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 With $x=t^2$, $y=t^3$ and $t>0$, first calculate $dx/dt=2t$ and $dy/dt=3t^2$. Because $2t>0$, the division is valid. The slope as a function of the parameter is
 $$
@@ -1604,7 +1621,7 @@ As $h\to0$, the numerator after cancellation tends to the vertical rate and the 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $x=t^2$、$y=t^3$ 且 $t>0$，先求 $dx/dt=2t$ 和 $dy/dt=3t^2$。因为 $2t>0$，所以可以相除。以参数表示的斜率是
 $$
@@ -1624,14 +1641,14 @@ $$
 
 <!-- site:block boundary -->
 
-##### Where the rule changes
+##### Scope and cautions
 
 If $x'(t_0)=0$ but $y'(t_0)\ne0$, the velocity vector at the point is vertical, so the regular parametric curve has a vertical tangent there. If both rates vanish, the velocity vector gives no direction and you have to inspect nearby points or rewrite the relation. For example, $x=t^3$ and $y=t^3$ trace $y=x$ with slope $1$, even though both rates vanish at $t=0$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**条件变化时怎么办**
+**适用范围与易错点**
 
 若 $x'(t_0)=0$，但 $y'(t_0)\ne0$，点的速度向量竖直，这条在该处正则的参数曲线有竖直切线。若两个变化率都为零，速度向量就不给出方向，需要考察附近的点或改写关系。例如 $x=t^3$、$y=t^3$ 描出斜率为 $1$ 的直线 $y=x$，尽管两个变化率在 $t=0$ 都为零。
 
@@ -1639,7 +1656,7 @@ If $x'(t_0)=0$ but $y'(t_0)\ne0$, the velocity vector at the point is vertical, 
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 For $x=2t+1$ and $y=t^2$, at $t=2$ is the slope $4$, $2$, or $1/2$? Explain the units of the two rates you combine.
 
@@ -1669,13 +1686,13 @@ The slope is $2$. At $t=2$, the instantaneous vertical rate is $dy/dt=4$ and the
 
 <a id="derivative-parametric-second"></a>
 
-#### Second derivatives of parametric curves / 参数方程的二阶导数
+#### Second derivatives of functions defined parametrically / 参数方程所确定函数的二阶导数
 
-<!-- site:lesson {"id":"derivative-parametric-second","status":"deep","phase":1,"prerequisites":["derivative-parametric","derivative-higher-order"]} -->
+<!-- site:lesson {"id":"derivative-parametric-second","status":"deep","phase":1,"prerequisites":["derivative-parametric","derivative-higher-order"],"aliases":["Second derivatives of parametric curves","参数方程的二阶导数"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to find how quickly the slope changes with respect to $x$, even when that slope is first written in terms of $t$.**
 
@@ -1684,7 +1701,7 @@ On $x=t^2$, $y=t^3$ with $t>0$, the first slope is $m(t)=3t/2$. Its derivative w
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，即使斜率先用 $t$ 表示，你也能求出斜率相对于 $x$ 的变化率。**
 
@@ -1694,7 +1711,7 @@ On $x=t^2$, $y=t^3$ with $t>0$, the first slope is $m(t)=3t/2$. Its derivative w
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Formula and hypotheses
 
 By definition, $d^2y/dx^2$ is the derivative of the slope $m=dy/dx$ with respect to $x$, written $dm/dx$. On an interval where $x(t),y(t)$ are twice continuously differentiable and $x'(t)\ne0$, apply the first-derivative conversion to $m$:
 $$
@@ -1707,7 +1724,7 @@ Compute in that order. Find the first slope, differentiate the entire slope with
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**公式及其条件**
 
 按定义，$d^2y/dx^2$ 是斜率 $m=dy/dx$ 对 $x$ 的导数 $dm/dx$。在 $x(t),y(t)$ 二阶连续可导且 $x'(t)\ne0$ 的区间上，对 $m$ 再使用一次一阶导数的换算：
 $$
@@ -1721,7 +1738,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For this example, $dm/dt=3/2$ and $dx/dt=2t$. Therefore $d^2y/dx^2=3/(4t)$, which is $3/8$ at $t=2$.
 
@@ -1740,7 +1757,7 @@ Dividing by $h$ alone would give the rate per unit of $t$. As a separate check, 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 本例中，$dm/dt=3/2$，$dx/dt=2t$。因此 $d^2y/dx^2=3/(4t)$，在 $t=2$ 时等于 $3/8$。
 
@@ -1756,7 +1773,7 @@ $$
 
 <!-- site:block boundary -->
 
-##### Where the rule changes
+##### Scope and cautions
 
 In expanded form the quotient rule gives
 $$
@@ -1769,7 +1786,7 @@ When $x'(t)=0$, the formula itself cannot be evaluated. For $x=t^3$ and $y=t^6$,
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**条件变化时怎么办**
+**适用范围与易错点**
 
 若展开，商法则给出
 $$
@@ -1783,7 +1800,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Take $x=3t$, $y=t^3$. At $t=1$, the parameter derivative of the first slope is $2$. Find $d^2y/dx^2$ at this point and justify the conversion from $t$ to $x$.
 
@@ -1813,13 +1830,13 @@ The first slope is $m(t)=t^2$. Its derivative is $2t$, giving $2$ at $t=1$. Sinc
 
 <a id="derivative-polar"></a>
 
-#### Derivatives of polar curves / 极坐标曲线的导数
+#### Tangent slopes and second derivatives of polar curves / 极坐标曲线的切线斜率与二阶导数
 
-<!-- site:lesson {"id":"derivative-polar","status":"deep","phase":1,"prerequisites":["derivative-parametric","derivative-parametric-second"]} -->
+<!-- site:lesson {"id":"derivative-polar","status":"deep","phase":1,"prerequisites":["derivative-parametric","derivative-parametric-second"],"aliases":["Derivatives of polar curves","极坐标曲线的导数"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to turn a polar description into a Cartesian slope and interpret a zero denominator.**
 
@@ -1828,7 +1845,7 @@ In polar coordinates, $r$ is distance from the origin when $r\ge0$, and $\theta$
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能把极坐标描述转化为直角坐标斜率，并解释分母为零时的含义。**
 
@@ -1838,7 +1855,7 @@ In polar coordinates, $r$ is distance from the origin when $r\ge0$, and $\theta$
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Formula and hypotheses
 
 Use the angle as a parameter, measured in radians, and turn the polar formula $r=r(\theta)$ into
 $$
@@ -1853,7 +1870,7 @@ Here $r'=dr/d\theta$. The denominator is the horizontal rate, and the numerator 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**公式及其条件**
 
 以弧度制下的角度为参数，将极坐标式 $r=r(\theta)$ 改写成
 $$
@@ -1869,7 +1886,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $r=2$, the derivative $r'$ is zero, but the derivatives of the coordinates still include the changing sine and cosine. Thus $dx/d\theta=-2\sin\theta$ and $dy/d\theta=2\cos\theta$. At $\theta=\pi/4$, their ratio is $-1$, at the point $(\sqrt2,\sqrt2)$. The sign is reasonable because the point moves left and upward as the angle increases there.
 
@@ -1882,7 +1899,7 @@ At $\theta=0$, the horizontal derivative is $0$ and the vertical derivative is $
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $r=2$，导数 $r'$ 为零，但坐标的导数里还有变化的正弦和余弦。因此 $dx/d\theta=-2\sin\theta$，$dy/d\theta=2\cos\theta$。当 $\theta=\pi/4$，点为 $(\sqrt2,\sqrt2)$，两率之比是 $-1$。角度在这里增大时，点向左上方移动，所以负号和图形一致。
 
@@ -1892,7 +1909,7 @@ At $\theta=0$, the horizontal derivative is $0$ and the vertical derivative is $
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 For $r=2$ at $\theta=\pi/2$, predict whether the tangent is horizontal or vertical. Which coordinate rate verifies your answer?
 
@@ -1932,7 +1949,7 @@ The tangent is horizontal. At $\theta=\pi/2$, $dx/d\theta=-2$ is nonzero while $
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to relate two rates at the same instant, without treating a changing length as constant.**
 
@@ -1941,7 +1958,7 @@ As a spherical balloon expands, its radius and volume both depend on time. A for
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能在同一时刻联系两个变化率，并避免把仍在变化的长度当成常数。**
 
@@ -1951,14 +1968,14 @@ As a spherical balloon expands, its radius and volume both depend on time. A for
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Method and conditions
 
 Write an equation relating the quantities as functions of time $t$. Differentiate both sides with respect to $t$ and apply the chain rule as needed. Substitute the values and known rates at the specified instant, then solve and check units and sign.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**方法与适用条件**
 
 先写出各量作为时间 $t$ 的函数所满足的关系式。对两边按 $t$ 求导，必要时用链式法则。再代入指定时刻的数值和已知变化率，解出目标量，并检查单位与符号。
 
@@ -1966,7 +1983,7 @@ Write an equation relating the quantities as functions of time $t$. Differentiat
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For a sphere $V=4\pi r^3/3$, differentiate while $r$ still varies:
 $$
@@ -1977,7 +1994,7 @@ At $r=2\,\mathrm{cm}$ and $dr/dt=0.5\,\mathrm{cm/s}$, the result is $8\pi\,\math
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 球体有 $V=4\pi r^3/3$。保持 $r$ 为变量并求导：
 $$
@@ -1989,7 +2006,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 If the radius of the sphere increases from $2\,\mathrm{cm}$ to $4\,\mathrm{cm}$ while $dr/dt$ stays the same, by what factor does $dV/dt$ increase?
 
@@ -2028,13 +2045,13 @@ It is four times as large, since $dr/dt$ stays the same and the area factor vari
 
 <a id="differential-definition"></a>
 
-#### The differential as the linear part of an increment / 微分是增量的线性部分
+#### The differential as the linear part of an increment / 微分与函数增量的线性主部
 
-<!-- site:lesson {"id":"differential-definition","status":"deep","phase":3,"prerequisites":["derivative-definition","limit-infinitesimal-order"]} -->
+<!-- site:lesson {"id":"differential-definition","status":"deep","phase":3,"prerequisites":["derivative-definition","limit-infinitesimal-order"],"aliases":["The differential as the linear part of an increment","微分是增量的线性部分"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to separate the linear part of an increment from the error left over.**
 
@@ -2043,7 +2060,7 @@ For a smooth graph, a small horizontal move leads to a vertical change. A tangen
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能把函数增量拆成线性部分与剩余误差。**
 
@@ -2053,37 +2070,37 @@ For a smooth graph, a small horizontal move leads to a vertical change. A tangen
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Differentiability and the differential
 
-Set $dx=h$ and $\Delta y=f(a+h)-f(a)$. A function is differentiable at the interior point $a$ exactly when
+Let $a$ be an interior point. For an input increment $h$, write $\Delta y=f(a+h)-f(a)$. The function is **differentiable at $a$** if there is a number $A$ and a remainder $r$ such that
 $$
-\Delta y=A h+o(h),\qquad dy=A\,dx,\qquad A=f'(a).
+\Delta y=Ah+r(h),\qquad \lim_{h\to0}\frac{r(h)}{h}=0.
 $$
-The notation $o(h)$ means that the error divided by $h$ tends to zero as $h\to0$. Dividing the increment by $h$ proves the equivalence with the derivative definition, and identifies the only possible coefficient $A$.
+The notation $r(h)=o(h)$ expresses this remainder condition. For $h\ne0$ the difference quotient equals $A+r(h)/h$, so its limit is $A$. Conversely, if $f'(a)$ exists, take $A=f'(a)$ and $r(h)=\Delta y-f'(a)h$. The definition of the derivative then gives $r(h)/h\to0$. Thus $A$ is unique. Writing $dx=h$, the **differential** at $a$ is the linear part $dy=f'(a)\,dx$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**可微性与微分**
 
-设 $dx=h$、$\Delta y=f(a+h)-f(a)$。函数在内点 $a$ 可导当且仅当
+设 $a$ 为定义域的内点。自变量改变 $h$ 时，记函数增量为 $\Delta y=f(a+h)-f(a)$。若存在常数 $A$ 和余项 $r$，使
 $$
-\Delta y=A h+o(h),\qquad dy=A\,dx,\qquad A=f'(a).
+\Delta y=Ah+r(h),\qquad \lim_{h\to0}\frac{r(h)}{h}=0,
 $$
-$o(h)$ 表示当 $h\to0$ 时误差除以 $h$ 趋于零。把增量除以 $h$，就能与导数定义互相推出，并确定唯一可能的系数 $A$。
+则称函数在 $a$ 处**可微**。余项条件也记作 $r(h)=o(h)$。对 $h\ne0$，差商等于 $A+r(h)/h$，因此其极限为 $A$。反过来，若导数 $f'(a)$ 存在，取 $A=f'(a)$、$r(h)=\Delta y-f'(a)h$，由导数定义即得 $r(h)/h\to0$。由此可见，一元函数在内点可微与可导等价，且 $A$ 唯一。记 $dx=h$，增量的线性部分 $dy=f'(a)\,dx$ 称为在 $a$ 处的**微分**。
 
 </details>
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $f(x)=x^2$ at $a=2$, the exact increment is $(2+h)^2-4=4h+h^2$. The part proportional to $h$ is $dy=4h$. The remainder $h^2$ divided by $h$ is $h$, which tends to zero. Although the remainder also vanishes on its own, its smaller order is what makes the linear prediction valid.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $f(x)=x^2$ 在 $a=2$，精确增量为 $(2+h)^2-4=4h+h^2$。与 $h$ 成正比的部分是 $dy=4h$。余项 $h^2$ 除以 $h$ 等于 $h$，趋于零。余项本身趋于零还不够，关键在于它相对输入增量是更小的量。
 
@@ -2091,7 +2108,7 @@ For $f(x)=x^2$ at $a=2$, the exact increment is $(2+h)^2-4=4h+h^2$. The part pro
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 In this example, could $3h$ be the linear part of the increment merely because the remainder tends to zero?
 
@@ -2131,7 +2148,7 @@ No. Subtracting $3h$ leaves $h+h^2$. Dividing that by $h$ gives $1+h$, whose lim
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to identify three vertical distances at the same new input.**
 
@@ -2140,7 +2157,7 @@ Start on the curve and take one horizontal step. At the new input, the curve and
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能在同一个新输入处辨认三段竖直距离。**
 
@@ -2150,14 +2167,14 @@ Start on the curve and take one horizontal step. At the new input, the curve and
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 The actual curve increment is $\Delta y=f(a+h)-f(a)$. The tangent increment is $dy=f'(a)h$. Thus $\Delta y-dy$ is the signed vertical gap from the tangent to the curve at $x=a+h$. It is $o(h)$ when $f$ is differentiable at $a$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 曲线的实际增量为 $\Delta y=f(a+h)-f(a)$，切线的增量为 $dy=f'(a)h$。因此 $\Delta y-dy$ 是在 $x=a+h$ 处从切线到曲线的带符号竖直差。若 $f$ 在 $a$ 可导，它就是 $o(h)$。
 
@@ -2165,7 +2182,7 @@ The actual curve increment is $\Delta y=f(a+h)-f(a)$. The tangent increment is $
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $f(x)=x^2$ at $a=1$, the tangent equation is $y=1+2(x-1)$. At $x=1+h$, the curve height is $1+2h+h^2$ and the tangent height is $1+2h$. Subtract the original height $1$ from both to obtain $\Delta y=2h+h^2$ and $dy=2h$. Subtracting the two changes leaves $h^2$, which is positive even for negative $h$.
 
@@ -2176,7 +2193,7 @@ For $f(x)=x^2$ at $a=1$, the tangent equation is $y=1+2(x-1)$. At $x=1+h$, the c
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $f(x)=x^2$ 在 $a=1$，切线方程是 $y=1+2(x-1)$。在 $x=1+h$，曲线高度为 $1+2h+h^2$，切线高度为 $1+2h$。分别减去起点高度 $1$，得到 $\Delta y=2h+h^2$ 和 $dy=2h$。再把两个增量相减，余下 $h^2$，即使 $h$ 为负也为正。
 
@@ -2184,7 +2201,7 @@ For $f(x)=x^2$ at $a=1$, the tangent equation is $y=1+2(x-1)$. At $x=1+h$, the c
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 If the base point for $f(x)=x^2$ is $a=0$, does the horizontal tangent mean the curve has no change at all?
 
@@ -2224,7 +2241,7 @@ No. The differential is zero because the tangent is horizontal, but the actual i
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to use differential notation while keeping track of which quantity is the input.**
 
@@ -2233,7 +2250,7 @@ The derivative gives a rate and a differential gives the linear change associate
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能使用微分记号，并始终知道各项对应哪个输入。**
 
@@ -2243,7 +2260,7 @@ The derivative gives a rate and a differential gives the linear change associate
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 For differentiable quantities $u$ and $v$ depending on the same input,
 $$
@@ -2255,7 +2272,7 @@ These follow by multiplying the derivative rules by the input differential. In t
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 设可微量 $u$、$v$ 依赖于同一个输入，则
 $$
@@ -2268,14 +2285,14 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $u=x^2$, first write $d(e^u)=e^u\,du$. If the underlying input is $x$, substitute $du=2x\,dx$, giving $d(e^{x^2})=2xe^{x^2}\,dx$. You may work in terms of $du$ temporarily, but replace it only once. Multiplying by another inner derivative after this replacement would count the same change twice.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $u=x^2$，先写 $d(e^u)=e^u\,du$。若底层输入为 $x$，再代入 $du=2x\,dx$，得到 $d(e^{x^2})=2xe^{x^2}\,dx$。可以暂时保留 $du$，但只需替换一次。替换后再乘一个内层导数，就把同一个变化算了两次。
 
@@ -2283,7 +2300,7 @@ For $u=x^2$, first write $d(e^u)=e^u\,du$. If the underlying input is $x$, subst
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 With $u=1+x^2$, express $d(\ln u)$ entirely in terms of $x$ and $dx$.
 
@@ -2323,7 +2340,7 @@ Since $d(\ln u)=du/u$ and $du=2x\,dx$, the result is $2x\,dx/(1+x^2)$. The denom
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to choose an easy base input, estimate a nearby value, and check the direction of the error.**
 
@@ -2332,7 +2349,7 @@ A square root such as $\sqrt{4.04}$ is close to the exact value $\sqrt4$. Find t
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能选一个容易计算的基点，估计附近值，再检查误差的方向。**
 
@@ -2342,7 +2359,7 @@ $\sqrt{4.04}$ 这样的平方根接近精确值 $\sqrt4$。在容易计算的输
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Method and conditions
 
 When $f$ is differentiable at $a$ and $h$ is small,
 $$
@@ -2353,7 +2370,7 @@ The exact error divided by $h$ tends to zero. This local statement does not, by 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**方法与适用条件**
 
 当 $f$ 在 $a$ 可导且 $h$ 较小时，
 $$
@@ -2365,7 +2382,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Use $f(x)=\sqrt x$, $a=4$ and $h=0.04$. Because $f'(4)=1/4$, the estimated change is $0.01$, giving $2.01$. To check the direction, square this positive estimate: $2.01^2=4.0401>4.04$, so it is an overestimate. Its absolute error equals $0.0001/(2.01+\sqrt{4.04})$, by the difference-of-squares identity.
 
@@ -2374,7 +2391,7 @@ Since $\sqrt{4.04}>2$, the denominator in this error is greater than $4$. Thus $
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 取 $f(x)=\sqrt x$、$a=4$、$h=0.04$。由 $f'(4)=1/4$，估计变化为 $0.01$，得到 $2.01$。判断方向时，把这个正估计值平方：$2.01^2=4.0401>4.04$，所以偏高。利用平方差恒等式，绝对误差等于 $0.0001/(2.01+\sqrt{4.04})$。
 
@@ -2384,7 +2401,7 @@ Since $\sqrt{4.04}>2$, the denominator in this error is greater than $4$. Thus $
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 For $\sqrt{3.96}$, the same method gives $1.99$. Is it higher or lower than the actual value? Use the same check.
 

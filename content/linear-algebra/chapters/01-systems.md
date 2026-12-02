@@ -2,32 +2,32 @@
 
 [Course outline / 课程目录](../outline.md)
 
-How can you tell whether a set of constraints has no solution, one solution, or a whole family? Each row operation below preserves the answer while making it easier to read.
+A system of real linear equations may have no solution, one solution, or infinitely many. Writing the system as an augmented matrix makes each elimination step visible. The pivot positions in its echelon form determine consistency and identify the variables that can be chosen freely.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-若干条件摆在一起，怎样判断无解、唯一解或一整族解？从两张购物清单开始，每做一次行变换，方程逐渐好读，解集始终相同。
+实线性方程组可能无解、有唯一解或有无穷多解。本章将方程组写成增广矩阵，用初等行变换消元。化为行阶梯形后，主元的位置可以用来判断方程组是否相容，并确定哪些未知量可以自由取值。
 
 </details>
 
 ## Topics / 本章知识点
 
 - **1.1 Systems of Linear Equations / 线性方程组**
-  - [From a counting board to elimination / 从算筹表到消元](#la-fangcheng)
-  - [What counts as a solution? / 怎样判断一组数是解？](#la-solution-set)
-  - [Work upward through a triangular system / 从末行向上回代](#la-back-substitution)
+  - [Elimination in the Nine Chapters and Cayley’s matrix algebra / 《九章算术》的消元法与凯利的矩阵代数](#la-fangcheng)
+  - [Solutions and solution sets of linear systems / 线性方程组的解与解集](#la-solution-set)
+  - [Back substitution in upper triangular systems / 上三角方程组的回代法](#la-back-substitution)
 - **1.2 Linear Systems in Matrix Form / 线性方程组的矩阵表示**
-  - [Translate between equations and an augmented matrix / 方程与增广矩阵的互译](#la-augmented-matrix)
-  - [Why row operations preserve solutions / 初等行变换为什么保解](#la-row-operations)
+  - [Coefficient matrices and augmented matrices / 系数矩阵与增广矩阵](#la-augmented-matrix)
+  - [Elementary row operations and equivalence of linear systems / 初等行变换与方程组的同解性](#la-row-operations)
 - **1.3 Reduced Row Echelon Form / 简化行阶梯形**
-  - [Read the staircase of pivots / 读出阶梯形中的主元](#la-echelon-pivots)
-  - [Choose a pivot and eliminate below it / 选择主元并向下消元](#la-gaussian-elimination)
-  - [Read the whole solution from reduced row echelon form / 从简化行阶梯形读出全部解](#la-rref)
+  - [Row echelon form, pivots, and free variables / 行阶梯形、主元与自由变量](#la-echelon-pivots)
+  - [Gaussian elimination and pivot selection / 高斯消元法与主元选取](#la-gaussian-elimination)
+  - [Parametric solutions from reduced row echelon form / 由简化行阶梯形求方程组的参数解](#la-rref)
 - **1.4 Consistency of Linear Systems / 线性方程组的相容性**
-  - [When an extra equation adds a contradiction / 多一条方程何时产生矛盾](#la-overdetermined)
-  - [Count the free parameters of a consistent system / 数出相容系统的自由参数](#la-underdetermined)
-  - [Separate a particular solution from homogeneous directions / 把特解与齐次解方向分开](#la-homogeneous)
+  - [Consistency of overdetermined linear systems / 超定线性方程组的相容性](#la-overdetermined)
+  - [Free parameters in underdetermined linear systems / 欠定线性方程组的自由参数](#la-underdetermined)
+  - [The general solution of a nonhomogeneous linear system / 非齐次线性方程组通解的结构](#la-homogeneous)
 
 <a id="section-1-1"></a>
 
@@ -40,20 +40,20 @@ How can you tell whether a set of constraints has no solution, one solution, or 
 
 <a id="la-fangcheng"></a>
 
-#### From a counting board to elimination / 从算筹表到消元
+#### Elimination in the Nine Chapters and Cayley’s matrix algebra / 《九章算术》的消元法与凯利的矩阵代数
 
-<!-- site:lesson {"id":"la-fangcheng","status":"deep","phase":1,"prerequisites":[]} -->
+<!-- site:lesson {"id":"la-fangcheng","status":"deep","phase":1,"prerequisites":[],"aliases":["From a counting board to elimination","从算筹表到消元"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 What calculation survives a change in notation? Imagine two purchases of the same two goods. You know the totals and want the prices.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**从问题出发**
+**问题引入**
 
 同样两种货物买了两次，只知道两次的总价，怎样分别求出单价？先想想哪些计算与记号的写法无关。
 
@@ -61,7 +61,7 @@ What calculation survives a change in notation? Imagine two purchases of the sam
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Historical background
 
 The fangcheng chapter of the Nine Chapters describes arranging quantities with counting rods and combining them to eliminate unknowns. A modern row of coefficients preserves the order of the unknowns. [Roger Hart, The Chinese Roots of Linear Algebra](https://www.press.jhu.edu/books/title/10232/chinese-roots-linear-algebra)
 
@@ -70,7 +70,7 @@ In 1858 Arthur Cayley studied matrices as objects with their own arithmetic. Thi
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**概念与条件**
+**方程术与矩阵记法的历史背景**
 
 《九章算术》的方程术把数量用算筹排成阵列，通过成组运算消去未知量。今天写成一行系数，同样需要固定未知量的次序。[罗格·哈特关于方程术的研究](https://www.press.jhu.edu/books/title/10232/chinese-roots-linear-algebra)
 
@@ -87,7 +87,7 @@ In modern notation let $2x+y=7$ and $x+y=5$. Take the second purchase away from 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着算一遍**
+**例题分析**
 
 用今天的记号写成 $2x+y=7$ 和 $x+y=5$。第一单比第二单多一件第一种货物，单价就是差额 $x=2$。代回得 $y=3$。想到相减，依据是两单里第二种货物的数量相同。
 
@@ -95,14 +95,14 @@ In modern notation let $2x+y=7$ and $x+y=5$. Take the second purchase away from 
 
 <!-- site:block boundary -->
 
-##### Where the rule changes
+##### Scope and cautions
 
 Keep one original equation as well as the difference. The difference alone tells you the price of only one item.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**边界与易错点**
+**适用范围与易错点**
 
 写下差式时，还要保留一条原式。单凭两单的差额只能确定一种货物的单价。
 
@@ -110,7 +110,7 @@ Keep one original equation as well as the difference. The difference alone tells
 
 <!-- site:block check -->
 
-##### Check your understanding
+##### Self-check
 
 The totals change to $2x+y=8$ and $x+y=5$. Which price stays fixed if either does?
 
@@ -144,20 +144,20 @@ Subtracting gives $x=3$ and substitution gives $y=2$. Both prices change althoug
 
 <a id="la-solution-set"></a>
 
-#### What counts as a solution? / 怎样判断一组数是解？
+#### Solutions and solution sets of linear systems / 线性方程组的解与解集
 
-<!-- site:lesson {"id":"la-solution-set","status":"deep","phase":1,"prerequisites":["la-fangcheng"]} -->
+<!-- site:lesson {"id":"la-solution-set","status":"deep","phase":1,"prerequisites":["la-fangcheng"],"aliases":["What counts as a solution?","怎样判断一组数是解？"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 If two lines meet in a drawing, how can you certify the point without relying on the picture?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**从问题出发**
+**问题引入**
 
 在图上看见两条直线相交，如何用算式确认交点？
 
@@ -165,14 +165,14 @@ If two lines meet in a drawing, how can you certify the point without relying on
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Definitions and notation
 
 A linear equation has the form $a_1x_1+\cdots+a_nx_n=b$ with fixed coefficients. A solution of a system is one ordered tuple satisfying every equation simultaneously. Over the reals a system can have zero, one, or infinitely many solutions.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**概念与条件**
+**定义与记号**
 
 线性方程可写成 $a_1x_1+\cdots+a_nx_n=b$，系数给定。一组数要按约定的未知量顺序，同时满足所有方程，才是方程组的解。实数域上的线性方程组可能无解、有唯一解或有无穷多解。
 
@@ -187,7 +187,7 @@ For $x+y=3$ and $x-y=1$, adding gives $2x=4$ and then $y=1$. Check both $2+1=3$ 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着算一遍**
+**例题分析**
 
 对 $x+y=3$ 和 $x-y=1$，两式相加得 $2x=4$，进而得 $y=1$。验算 $2+1=3$、$2-1=1$ 均成立。交换两坐标后，第二个等式就不成立了。
 
@@ -195,14 +195,14 @@ For $x+y=3$ and $x-y=1$, adding gives $2x=4$ and then $y=1$. Check both $2+1=3$ 
 
 <!-- site:block boundary -->
 
-##### Where the rule changes
+##### Scope and cautions
 
 A term such as $xy$ or $x^2$ changes the type of equation. A variable may have coefficient zero and the equation can still be linear.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**边界与易错点**
+**适用范围与易错点**
 
 出现 $xy$ 或 $x^2$ 这样的项会改变方程的类型。某个未知量的系数为零仍符合线性方程的定义。
 
@@ -210,7 +210,7 @@ A term such as $xy$ or $x^2$ changes the type of equation. A variable may have c
 
 <!-- site:block check -->
 
-##### Check your understanding
+##### Self-check
 
 Can two distinct points solve $x+y=3$ and $2x+2y=6$? What follows about all the other solutions?
 
@@ -244,20 +244,20 @@ The second equation doubles the first. Both $(0,3)$ and $(1,2)$ work, and every 
 
 <a id="la-back-substitution"></a>
 
-#### Work upward through a triangular system / 从末行向上回代
+#### Back substitution in upper triangular systems / 上三角方程组的回代法
 
-<!-- site:lesson {"id":"la-back-substitution","status":"deep","phase":1,"prerequisites":["la-solution-set"]} -->
+<!-- site:lesson {"id":"la-back-substitution","status":"deep","phase":1,"prerequisites":["la-solution-set"],"aliases":["Work upward through a triangular system","从末行向上回代"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 Which variable can you determine before knowing any others? In an upper triangular system the last row isolates one variable if its diagonal coefficient is nonzero.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**从问题出发**
+**问题引入**
 
 哪个未知量可以最先确定？上三角方程组的末行只有最后一个未知量，只要相应对角系数非零，就能先求它。
 
@@ -265,14 +265,14 @@ Which variable can you determine before knowing any others? In an upper triangul
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Method and conditions
 
 With all diagonal entries nonzero, solve $x_i=(b_i-\sum_{j=i+1}^n a_{ij}x_j)/a_{ii}$ in the order $i=n,n-1,\ldots,1$. Each sum uses values already known.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**概念与条件**
+**方法与适用条件**
 
 当对角元均非零，按 $i=n,n-1,\ldots,1$ 的次序应用 $x_i=(b_i-\sum_{j=i+1}^n a_{ij}x_j)/a_{ii}$。求和中出现的量在这一步都已经算出。
 
@@ -291,7 +291,7 @@ $$
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着算一遍**
+**例题分析**
 
 取 $x+2y-z=4$、$3y+z=7$、$z=1$。由末行知 $z=1$，中间一行化为 $3y=6$，得 $y=2$。第一行给出 $x=4-4+1=1$。
 
@@ -303,14 +303,14 @@ $$
 
 <!-- site:block boundary -->
 
-##### Where the rule changes
+##### Scope and cautions
 
 A zero diagonal entry blocks division. Inspect the row and possible pivots. In standard **matrix** terminology a strictly upper triangular matrix has a zero diagonal. Back substitution for a unique solution uses a triangular matrix with nonzero diagonal.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**边界与易错点**
+**适用范围与易错点**
 
 对角元为零时先检查该行与主元位置，不能直接相除。矩阵术语中的“严格上三角”指主对角线全为零。用回代求唯一解的条件是三角矩阵的对角元均非零。
 
@@ -318,7 +318,7 @@ A zero diagonal entry blocks division. Inspect the row and possible pivots. In s
 
 <!-- site:block check -->
 
-##### Check your understanding
+##### Self-check
 
 If the last row above becomes $0z=0$, what remains free?
 
@@ -357,20 +357,20 @@ Choose $z=t$. Then $y=(7-t)/3$ and $x=4-2(7-t)/3+t$. Every choice gives a soluti
 
 <a id="la-augmented-matrix"></a>
 
-#### Translate between equations and an augmented matrix / 方程与增广矩阵的互译
+#### Coefficient matrices and augmented matrices / 系数矩阵与增广矩阵
 
-<!-- site:lesson {"id":"la-augmented-matrix","status":"deep","phase":1,"prerequisites":["la-solution-set"]} -->
+<!-- site:lesson {"id":"la-augmented-matrix","status":"deep","phase":1,"prerequisites":["la-solution-set"],"aliases":["Translate between equations and an augmented matrix","方程与增广矩阵的互译"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 What information must survive when variable names disappear from the page? Record one fixed column for each variable and another for the right-hand side.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**从问题出发**
+**问题引入**
 
 隐去未知量的名字后，怎样保留原方程的全部信息？给每个未知量固定一列，再用一列记录右端常数。
 
@@ -378,14 +378,14 @@ What information must survive when variable names disappear from the page? Recor
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Definitions and notation
 
 For $m$ equations in $n$ unknowns, $Ax=b$ has $A$ of size $m\times n$, a column $x$ of length $n$, and a column $b$ of length $m$. The augmented matrix is $[A\mid b]$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**概念与条件**
+**定义与记号**
 
 $m$ 个方程、$n$ 个未知量组成的系统写成 $Ax=b$，其中 $A$ 的大小为 $m\times n$，未知列 $x$ 的长度为 $n$，右端列 $b$ 的长度为 $m$。增广矩阵记为 $[A\mid b]$。
 
@@ -404,7 +404,7 @@ $$
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着算一遍**
+**例题分析**
 
 对 $x-z=2$ 与 $2y+z=1$，固定顺序 $(x,y,z)$，增广矩阵的两行是 $(1,0,-1\mid2)$ 和 $(0,2,1\mid1)$。把第二行读回方程时，$x$ 的系数是零。
 
@@ -416,14 +416,14 @@ $$
 
 <!-- site:block boundary -->
 
-##### Where the rule changes
+##### Scope and cautions
 
 Dropping a zero placeholder shifts every entry to its right into the wrong column.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**边界与易错点**
+**适用范围与易错点**
 
 省掉占位的零，会使它右侧的所有数错列。
 
@@ -431,7 +431,7 @@ Dropping a zero placeholder shifts every entry to its right into the wrong colum
 
 <!-- site:block check -->
 
-##### Check your understanding
+##### Self-check
 
 In the order $(u,v,w)$, which equation has row $(0,-2,1\mid5)$?
 
@@ -465,20 +465,20 @@ It gives $-2v+w=5$. The first zero multiplies $u$, and the entry after the bar i
 
 <a id="la-row-operations"></a>
 
-#### Why row operations preserve solutions / 初等行变换为什么保解
+#### Elementary row operations and equivalence of linear systems / 初等行变换与方程组的同解性
 
-<!-- site:lesson {"id":"la-row-operations","status":"deep","phase":1,"prerequisites":["la-augmented-matrix"]} -->
+<!-- site:lesson {"id":"la-row-operations","status":"deep","phase":1,"prerequisites":["la-augmented-matrix"],"aliases":["Why row operations preserve solutions","初等行变换为什么保解"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 You want to remove a variable without losing any possible solution. Which changes can you undo?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**从问题出发**
+**问题引入**
 
 想消去一个未知量，又要保留所有解。原来每个方程能从变换后的方程恢复吗？
 
@@ -486,14 +486,14 @@ You want to remove a variable without losing any possible solution. Which change
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 Swap two rows, multiply a row by a nonzero scalar, or add a multiple of one row to a different row. Apply each operation to the entire augmented row. The inverse operation recovers the old system, so the solution sets agree.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**概念与条件**
+**概念与结论**
 
 三种初等行变换是交换两行、一行乘非零常数、给一行加上另一行的倍数。每次都对整条增广行操作。每步都有逆操作，故新旧方程组同解。
 
@@ -508,7 +508,7 @@ For $x+y=3$ and $2x+3y=8$, replace the second row by $R_2-2R_1$. The right side 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着算一遍**
+**例题分析**
 
 对 $x+y=3$ 与 $2x+3y=8$，把第二行换成 $R_2-2R_1$。右端同时变为 $8-2\cdot3=2$，于是 $y=2$、$x=1$。要恢复原方程，只需再加回第一行的两倍。
 
@@ -516,14 +516,14 @@ For $x+y=3$ and $2x+3y=8$, replace the second row by $R_2-2R_1$. The right side 
 
 <!-- site:block boundary -->
 
-##### Where the rule changes
+##### Scope and cautions
 
 Multiplying a row by zero may erase a constraint. Swapping coefficient columns exchanges the roles of variables and requires tracking their names.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**边界与易错点**
+**适用范围与易错点**
 
 将一行乘零可能抹去约束。交换系数列会调换未知量的角色，需要同时记录变量次序。
 
@@ -531,7 +531,7 @@ Multiplying a row by zero may erase a constraint. Swapping coefficient columns e
 
 <!-- site:block check -->
 
-##### Check your understanding
+##### Self-check
 
 Which row operation reverses $R_3\leftarrow R_3+4R_1$ if the other rows were kept?
 
@@ -570,20 +570,20 @@ Use $R_3\leftarrow R_3-4R_1$. Each old and new solution then satisfies the other
 
 <a id="la-echelon-pivots"></a>
 
-#### Read the staircase of pivots / 读出阶梯形中的主元
+#### Row echelon form, pivots, and free variables / 行阶梯形、主元与自由变量
 
-<!-- site:lesson {"id":"la-echelon-pivots","status":"deep","phase":1,"prerequisites":["la-row-operations"]} -->
+<!-- site:lesson {"id":"la-echelon-pivots","status":"deep","phase":1,"prerequisites":["la-row-operations"],"aliases":["Read the staircase of pivots","读出阶梯形中的主元"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 After elimination, what tells you where each new constraint begins? Look for the first nonzero entry of each nonzero row.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**从问题出发**
+**问题引入**
 
 消元之后，怎样一眼看出每条新约束从哪里开始？找每个非零行的第一个非零元。
 
@@ -591,14 +591,14 @@ After elimination, what tells you where each new constraint begins? Look for the
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 In row echelon form, zero rows come last, each successive leading entry is strictly farther right, and entries below each leading entry are zero. These leading entries are pivots. In a consistent system, nonpivot variable columns give free variables.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**概念与条件**
+**概念与结论**
 
 行阶梯形要求零行在底部，下一非零行的首非零元严格右移，各首非零元下方均为零。这些首非零元称为主元。在相容系统中，无主元的未知量列对应自由变量。
 
@@ -606,29 +606,29 @@ In row echelon form, zero rows come last, each successive leading entry is stric
 
 <!-- site:block steps -->
 
-##### Worked example
+##### Reading a free variable from echelon form
 
-The rows $(2,1,0\mid4)$, $(0,0,3\mid6)$, $(0,0,0\mid0)$ have pivots in columns one and three. Reading from the bottom gives $z=2$. Set $y=t$ to get $x=(4-t)/2$.
+In the augmented rows $(2,1,0\mid4)$, $(0,0,3\mid6)$, and $(0,0,0\mid0)$, the pivots belong to the $x$- and $z$-columns. The last row imposes no constraint. The second row gives $3z=6$. Letting the free variable $y=t$ in the first row gives $2x+t=4$. Thus the entire solution set is $((4-t)/2,t,2)$ with $t\in\mathbb R$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着算一遍**
+**由行阶梯形读出自由变量**
 
-行 $(2,1,0\mid4)$、$(0,0,3\mid6)$、$(0,0,0\mid0)$ 的主元在第一、第三列。自下往上读得 $z=2$。令 $y=t$，则 $x=(4-t)/2$。
+增广矩阵的三行依次为 $(2,1,0\mid4)$、$(0,0,3\mid6)$ 和 $(0,0,0\mid0)$。主元分别在 $x$ 列和 $z$ 列。末行是恒等式，第二行给出 $3z=6$。令自由变量 $y=t$，第一行便是 $2x+t=4$。因此全部解为 $((4-t)/2,t,2)$，其中 $t\in\mathbb R$。
 
 </details>
 
 <!-- site:block boundary -->
 
-##### Where the rule changes
+##### Scope and cautions
 
 A leading entry need not be one in ordinary echelon form. A pivot in the augmented column encodes a contradiction.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**边界与易错点**
+**适用范围与易错点**
 
 普通阶梯形允许主元取任意非零值。若增广列出现主元，该行就表示矛盾。
 
@@ -636,7 +636,7 @@ A leading entry need not be one in ordinary echelon form. A pivot in the augment
 
 <!-- site:block check -->
 
-##### Check your understanding
+##### Self-check
 
 Do rows $(0,1,2)$ and $(1,0,0)$ in that order form an echelon matrix?
 
@@ -670,20 +670,20 @@ The leading positions are columns two then one. Interchanging the rows makes the
 
 <a id="la-gaussian-elimination"></a>
 
-#### Choose a pivot and eliminate below it / 选择主元并向下消元
+#### Gaussian elimination and pivot selection / 高斯消元法与主元选取
 
-<!-- site:lesson {"id":"la-gaussian-elimination","status":"deep","phase":1,"prerequisites":["la-echelon-pivots","la-back-substitution"]} -->
+<!-- site:lesson {"id":"la-gaussian-elimination","status":"deep","phase":1,"prerequisites":["la-echelon-pivots","la-back-substitution"],"aliases":["Choose a pivot and eliminate below it","选择主元并向下消元"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 What should you do when the first number in a proposed pivot column is zero? Scan the unused rows in that column before you divide.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**从问题出发**
+**问题引入**
 
 准备用来消元的位置是零，该怎么办？先向下检查同一列剩余的行，再决定是否相除。
 
@@ -691,24 +691,24 @@ What should you do when the first number in a proposed pivot column is zero? Sca
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Method and conditions
 
-Work from left to right. Exchange a row with a nonzero candidate into the pivot position. If the remaining column is zero, skip it. Subtract suitable multiples to clear entries below, then continue on the smaller trailing array.
+Work from left to right in the coefficient block of $[A\mid b]$. In the current column, choose a nonzero entry at or below the next pivot position and interchange rows if necessary. If all these entries are zero, pass to the next column without advancing the row. With pivot $a_{pj}\ne0$, replace each lower row by $R_i-(a_{ij}/a_{pj})R_p$, including its right-hand side. Each new pivot advances both the row and the column.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**概念与条件**
+**方法与适用条件**
 
-从左向右处理各列。找到非零候选就换到当前主元行。若剩余部分全为零就跳过这一列。用主元行的适当倍数消去下方各项，再处理右下方较小的阵列。
+在增广矩阵 $[A\mid b]$ 的系数部分从左向右选取主元。考察当前列，从待处理行开始向下寻找非零元，必要时换行。若这一段全为零，行号保持不变，改查下一列。确定主元 $a_{pj}\ne0$ 后，对其下方各行作 $R_i\leftarrow R_i-(a_{ij}/a_{pj})R_p$，右端项也参与运算。每确定一个主元，再向下移一行、向右移一列。
 
 </details>
 
 <!-- site:block steps -->
 
-##### Worked example
+##### Elimination and back substitution
 
-Take $y+z=3$, $x+y=2$, $2x+y+z=5$. Swap the first two rows. Subtract twice the new first row from the third to obtain $-y+z=1$. Add the second row to it to get $2z=4$. Back substitution gives $(x,y,z)=(1,1,2)$.
+For $y+z=3$, $x+y=2$, and $2x+y+z=5$, the first coefficient of $x$ is zero. Interchange $R_1$ and $R_2$ to put $1$ in the pivot position. The operation $R_3\leftarrow R_3-2R_1$ gives $-y+z=1$. Then $R_3\leftarrow R_3+R_2$ gives $2z=4$. Back substitution yields $z=2$, $y=3-z=1$, and $x=2-y=1$. All three variable columns contain pivots, so the solution is unique.
 
 $$
 \left[\begin{array}{rrr|r}0&1&1&3\\1&1&0&2\\2&1&1&5\end{array}\right]\ \longrightarrow\ \left[\begin{array}{rrr|r}1&1&0&2\\0&1&1&3\\0&0&2&4\end{array}\right]
@@ -723,9 +723,9 @@ $$
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着算一遍**
+**消元与回代**
 
-取 $y+z=3$、$x+y=2$、$2x+y+z=5$。交换前两行，第三行减去新第一行的两倍得 $-y+z=1$。第三行再加第二行得 $2z=4$。回代得 $(x,y,z)=(1,1,2)$。
+对方程组 $y+z=3$、$x+y=2$、$2x+y+z=5$，第一行的 $x$ 系数为零。交换 $R_1$ 与 $R_2$，首个主元便为 $1$。作 $R_3\leftarrow R_3-2R_1$ 得 $-y+z=1$，再作 $R_3\leftarrow R_3+R_2$ 得 $2z=4$。从最后一个非零行回代，依次得 $z=2$、$y=3-z=1$ 和 $x=2-y=1$。三个未知量列都有主元，因此这组解唯一。
 
 $$
 \left[\begin{array}{rrr|r}0&1&1&3\\1&1&0&2\\2&1&1&5\end{array}\right]\ \longrightarrow\ \left[\begin{array}{rrr|r}1&1&0&2\\0&1&1&3\\0&0&2&4\end{array}\right]
@@ -737,14 +737,14 @@ $$
 
 <!-- site:block proof -->
 
-##### Why it works
+##### Justification
 
 One elimination step changes $a_{ij}$ to $a_{ij}-(a_{ij}/a_{pj})a_{pj}=0$ using pivot $a_{pj}\ne0$. Subtracting the same multiple of the entire pivot row preserves the equation. Leaving all earlier pivot columns at zero is what makes the staircase grow.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**为什么成立**
+**论证**
 
 选定非零主元 $a_{pj}\ne0$，消去它下方的 $a_{ij}$ 时，该元素变为 $a_{ij}-(a_{ij}/a_{pj})a_{pj}=0$。减去的是整条主元行的相应倍数，所以方程仍同解。先前主元列下方的零不会被破坏，阶梯形便能逐步延伸。
 
@@ -752,14 +752,14 @@ One elimination step changes $a_{ij}$ to $a_{ij}-(a_{ij}/a_{pj})a_{pj}=0$ using 
 
 <!-- site:block boundary -->
 
-##### Where the rule changes
+##### Scope and cautions
 
 With a parameter, a proposed pivot may vanish for a special value. Split off that value before dividing.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**边界与易错点**
+**适用范围与易错点**
 
 主元含参数时，先把使它为零的参数值单独讨论，再作除法。
 
@@ -767,7 +767,7 @@ With a parameter, a proposed pivot may vanish for a special value. Split off tha
 
 <!-- site:block check -->
 
-##### Check your understanding
+##### Self-check
 
 For $x+y=2$ and $x+ay=3$, what does the second row become, and when is the system inconsistent?
 
@@ -801,20 +801,20 @@ Subtract the first equation to get $(a-1)y=1$. At $a=1$ this is impossible. Othe
 
 <a id="la-rref"></a>
 
-#### Read the whole solution from reduced row echelon form / 从简化行阶梯形读出全部解
+#### Parametric solutions from reduced row echelon form / 由简化行阶梯形求方程组的参数解
 
-<!-- site:lesson {"id":"la-rref","status":"deep","phase":1,"prerequisites":["la-gaussian-elimination"]} -->
+<!-- site:lesson {"id":"la-rref","status":"deep","phase":1,"prerequisites":["la-gaussian-elimination"],"aliases":["Read the whole solution from reduced row echelon form","从简化行阶梯形读出全部解"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 Can you read the answer without back substitution? Clear the entries above each pivot as well as those below it.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**从问题出发**
+**问题引入**
 
 能把结果整理到不用回代就能读出解吗？把每个主元上方也消成零。
 
@@ -822,14 +822,14 @@ Can you read the answer without back substitution? Clear the entries above each 
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Method and conditions
 
 In reduced row echelon form (RREF), each pivot is one and is the only nonzero entry in its column. Every matrix has a unique RREF. For a consistent augmented matrix, assign independent parameters to the free variables and read off the pivot variables.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**概念与条件**
+**方法与适用条件**
 
 在简化行阶梯形（RREF）中，每个主元为一，并且是所在列唯一的非零元。给定矩阵的 RREF 唯一。相容时，每个自由变量取一个独立参数，再由各行读出主元变量。
 
@@ -848,7 +848,7 @@ $$
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着算一遍**
+**例题分析**
 
 从 $(1,2\mid5)$、$(0,3\mid6)$ 出发，第二行除以 $3$，再由第一行减去新第二行的两倍。得到 $(1,0\mid1)$、$(0,1\mid2)$，可直接读出解。
 
@@ -860,14 +860,14 @@ $$
 
 <!-- site:block boundary -->
 
-##### Where the rule changes
+##### Scope and cautions
 
 For a rectangular matrix, the pivot columns can form an identity pattern while entries in the free columns remain nonzero.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**边界与易错点**
+**适用范围与易错点**
 
 长方形矩阵的主元列可以呈单位阵的样子，自由变量列仍可含非零元。
 
@@ -875,7 +875,7 @@ For a rectangular matrix, the pivot columns can form an identity pattern while e
 
 <!-- site:block check -->
 
-##### Check your understanding
+##### Self-check
 
 A reduced matrix has rows $(1,0,-2\mid3)$ and $(0,1,4\mid1)$. Parameterize the solutions.
 
@@ -914,20 +914,20 @@ Let $z=t$. Then $x=3+2t$, $y=1-4t$, so the solution is $(3,1,0)+t(2,-4,1)$. The 
 
 <a id="la-overdetermined"></a>
 
-#### When an extra equation adds a contradiction / 多一条方程何时产生矛盾
+#### Consistency of overdetermined linear systems / 超定线性方程组的相容性
 
-<!-- site:lesson {"id":"la-overdetermined","status":"deep","phase":1,"prerequisites":["la-rref"]} -->
+<!-- site:lesson {"id":"la-overdetermined","status":"deep","phase":1,"prerequisites":["la-rref"],"aliases":["When an extra equation adds a contradiction","多一条方程何时产生矛盾"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 Three measurements concern only two unknowns. Does the third measurement agree with the first two?
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**从问题出发**
+**问题引入**
 
 三次测量只涉及两个未知量。第三次测量是否与前两次吻合？
 
@@ -935,14 +935,14 @@ Three measurements concern only two unknowns. Does the third measurement agree w
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 A system is overdetermined when $m>n$. It is consistent exactly when elimination produces no row $[0\ \cdots\ 0\mid c]$ with $c\ne0$. Equivalently the coefficient matrix and augmented matrix have equal ranks, meaning equal numbers of pivots.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**概念与条件**
+**概念与结论**
 
 方程数多于未知量数，即 $m>n$，称为超定。消元后不出现 $[0\ \cdots\ 0\mid c]$ 且 $c\ne0$ 的行，系统就相容。等价地说，系数矩阵与增广矩阵的秩相等，也就是主元数相等。
 
@@ -963,7 +963,7 @@ Take $x+y=3$, $x-y=1$, $2x=4$. The first two require $(x,y)=(2,1)$. The third is
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着算一遍**
+**例题分析**
 
 取 $x+y=3$、$x-y=1$、$2x=4$。前两式确定 $(x,y)=(2,1)$。第三式是前两式之和，只起核对作用。若右端改成 $5$，第三式减去前两式便得 $0=1$。
 
@@ -973,14 +973,14 @@ Take $x+y=3$, $x-y=1$, $2x=4$. The first two require $(x,y)=(2,1)$. The third is
 
 <!-- site:block boundary -->
 
-##### Where the rule changes
+##### Scope and cautions
 
 Counting equations alone cannot detect duplicates or conflicting right sides. Three multiples of the same equation in two unknowns can leave an entire line of solutions.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**边界与易错点**
+**适用范围与易错点**
 
 只数方程条数无法识别重复条件或右端冲突。一个二元方程的三个倍式仍可能留下一整条解直线。
 
@@ -988,7 +988,7 @@ Counting equations alone cannot detect duplicates or conflicting right sides. Th
 
 <!-- site:block check -->
 
-##### Check your understanding
+##### Self-check
 
 For $x=1$, $y=2$, $x+2y=c$, find all values of $c$ giving consistency.
 
@@ -1022,20 +1022,20 @@ The first two fix the only candidate. Substitution gives $c=1+2\cdot2=5$. Every 
 
 <a id="la-underdetermined"></a>
 
-#### Count the free parameters of a consistent system / 数出相容系统的自由参数
+#### Free parameters in underdetermined linear systems / 欠定线性方程组的自由参数
 
-<!-- site:lesson {"id":"la-underdetermined","status":"deep","phase":1,"prerequisites":["la-echelon-pivots","la-overdetermined"]} -->
+<!-- site:lesson {"id":"la-underdetermined","status":"deep","phase":1,"prerequisites":["la-echelon-pivots","la-overdetermined"],"aliases":["Count the free parameters of a consistent system","数出相容系统的自由参数"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 Can two independent constraints determine three real unknowns uniquely? Track how many columns can hold pivots.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**从问题出发**
+**问题引入**
 
 两个独立条件能唯一确定三个实未知量吗？数一数最多有几个主元列。
 
@@ -1043,14 +1043,14 @@ Can two independent constraints determine three real unknowns uniquely? Track ho
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 When $m<n$, at most $m$ variable columns can contain pivots. If the system is consistent and has $r$ pivots, its $n-r$ free variables are independent parameters. Selecting their values determines all pivot variables.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**概念与条件**
+**概念与结论**
 
 当 $m<n$，未知量列中最多有 $m$ 列含主元。若系统相容且有 $r$ 个主元，则有 $n-r$ 个自由变量。分别给它们赋值后，主元变量才随之确定。
 
@@ -1065,7 +1065,7 @@ For $x+y+z=4$ and $y-z=0$, choose $z=t$. The second equation gives $y=t$, and th
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着算一遍**
+**例题分析**
 
 对 $x+y+z=4$ 与 $y-z=0$，令 $z=t$。第二式给出 $y=t$，第一式给出 $x=4-2t$。解集是一条过 $(4,0,0)$、方向为 $(-2,1,1)$ 的直线。
 
@@ -1073,14 +1073,14 @@ For $x+y+z=4$ and $y-z=0$, choose $z=t$. The second equation gives $y=t$, and th
 
 <!-- site:block boundary -->
 
-##### Where the rule changes
+##### Scope and cautions
 
 An underdetermined system may still be inconsistent, for example $x+y+z=1$ and $x+y+z=2$. Check consistency before counting parameters.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**边界与易错点**
+**适用范围与易错点**
 
 欠定系统仍可无解，例如 $x+y+z=1$ 与 $x+y+z=2$。应先检查相容性，再数自由参数。
 
@@ -1088,7 +1088,7 @@ An underdetermined system may still be inconsistent, for example $x+y+z=1$ and $
 
 <!-- site:block check -->
 
-##### Check your understanding
+##### Self-check
 
 A consistent system has five unknowns, three equations, and only two pivots. How many parameters are needed?
 
@@ -1122,20 +1122,20 @@ There are $5-2=3$ free variables. One of the three rows imposes no independent c
 
 <a id="la-homogeneous"></a>
 
-#### Separate a particular solution from homogeneous directions / 把特解与齐次解方向分开
+#### The general solution of a nonhomogeneous linear system / 非齐次线性方程组通解的结构
 
-<!-- site:lesson {"id":"la-homogeneous","status":"deep","phase":1,"prerequisites":["la-underdetermined"]} -->
+<!-- site:lesson {"id":"la-homogeneous","status":"deep","phase":1,"prerequisites":["la-underdetermined"],"aliases":["Separate a particular solution from homogeneous directions","把特解与齐次解方向分开"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 If two inputs produce the same right-hand side, where does their difference go? Subtract their equations.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**从问题出发**
+**问题引入**
 
 两组输入得到相同的右端，输入之差会被送到哪里？将它们满足的等式相减。
 
@@ -1143,16 +1143,16 @@ If two inputs produce the same right-hand side, where does their difference go? 
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Structure of the solution set
 
-$Ax=0$ always has the zero solution. A nonzero solution exists exactly when there is a free variable. If $Ap=b$, every solution of $Ax=b$ is $p+h$ with $Ah=0$.
+Let $A\in\mathbb R^{m\times n}$. The homogeneous system $Ax=0$ always has the solution $x=0$. Its solution set is the null space $\ker A$. It contains a nonzero vector precisely when the echelon form has a free variable. If $Ap=b$, the solution set of $Ax=b$ is the translate $p+\ker A=\{p+h:h\in\ker A\}$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**概念与条件**
+**线性方程组解集的结构**
 
-$Ax=0$ 总有零解。有自由变量当且仅当存在非零解。若 $Ap=b$，则 $Ax=b$ 的全部解可写成 $p+h$，其中 $Ah=0$。
+设 $A\in\mathbb R^{m\times n}$。齐次方程组 $Ax=0$ 总有零解，其解集称为 $A$ 的零空间，记作 $\ker A$。它含有非零向量，当且仅当阶梯形中存在自由变量。若 $p$ 满足 $Ap=b$，则非齐次方程组 $Ax=b$ 的解集是零空间的平移，即 $p+\ker A=\{p+h:h\in\ker A\}$。
 
 </details>
 
@@ -1165,7 +1165,7 @@ For $x+y=3$, take $p=(3,0)$. The associated homogeneous equation is $x+y=0$, who
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着算一遍**
+**例题分析**
 
 对 $x+y=3$，取特解 $p=(3,0)$。相应齐次方程为 $x+y=0$，解为 $t(-1,1)$。沿这些方向平移得到 $(3-t,t)$，恰好是原来的解直线。
 
@@ -1173,14 +1173,14 @@ For $x+y=3$, take $p=(3,0)$. The associated homogeneous equation is $x+y=0$, who
 
 <!-- site:block proof -->
 
-##### Why it works
+##### Justification
 
 If $Ax=b$ and $Ap=b$, then $A(x-p)=0$. Conversely $A(p+h)=b+0$ for every homogeneous solution $h$. The two implications give the entire set.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**为什么成立**
+**论证**
 
 由 $Ax=b$ 与 $Ap=b$ 得 $A(x-p)=0$。反过来，对每个齐次解 $h$ 都有 $A(p+h)=b+0$。两个方向一起保证已写出全部解。
 
@@ -1188,14 +1188,14 @@ If $Ax=b$ and $Ap=b$, then $A(x-p)=0$. Conversely $A(p+h)=b+0$ for every homogen
 
 <!-- site:block boundary -->
 
-##### Where the rule changes
+##### Scope and cautions
 
 Adding two solutions of a nonhomogeneous system usually doubles the right-hand side. Subtracting cancels it.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**边界与易错点**
+**适用范围与易错点**
 
 把两个非齐次解相加，右端会变成原来的两倍。把它们相减，右端相消。
 
@@ -1203,7 +1203,7 @@ Adding two solutions of a nonhomogeneous system usually doubles the right-hand s
 
 <!-- site:block check -->
 
-##### Check your understanding
+##### Self-check
 
 The only solution of $Ah=0$ is zero and one solution of $Ax=b$ is known. How many solutions does $Ax=b$ have?
 

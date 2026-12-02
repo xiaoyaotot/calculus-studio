@@ -194,9 +194,13 @@ function parseChapter(source, chapter, file, componentIds) {
     if (lesson.id !== id || lesson.status !== 'deep' || !Number.isInteger(lesson.phase) || !Array.isArray(lesson.prerequisites)) {
       throw new Error('Invalid lesson metadata for ' + id);
     }
+    if (lesson.aliases !== undefined && (!Array.isArray(lesson.aliases) ||
+        lesson.aliases.some((name) => typeof name !== 'string' || !name.trim()))) {
+      throw new Error('Invalid former topic title for ' + id);
+    }
     const lecture = parseBlocks(body.slice(directive.index + directive[0].length), id, componentIds);
     tasks.push({ id, sectionNumber, outlineNumber, title: titles(heading[1], heading[2]), lecture,
-      prerequisites: lesson.prerequisites });
+      prerequisites: lesson.prerequisites, ...(lesson.aliases?.length ? { aliases: lesson.aliases } : {}) });
   }
   if (seenSections.size !== positions.size || tasks.length !== linkedTopics.length ||
       tasks.some((task, index) => task.id !== linkedTopics[index])) {

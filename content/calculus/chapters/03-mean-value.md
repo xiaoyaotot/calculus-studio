@@ -2,6 +2,15 @@
 
 [Course index / 课程总目录](../outline.md)
 
+How much can a function change between two points if its derivative is known? The mean value theorems relate the net change on an interval to a derivative at an interior point. Their applications include limits of indeterminate forms, Taylor approximations with error estimates, and derivative tests for monotonicity, extrema, and the shape of a graph.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+已知导数，怎样判断函数在两点之间的变化？微分中值定理把区间上的函数增量与某个内点处的导数联系起来。在此基础上，可以用洛必达法则求未定式的极限，用泰勒公式估计近似误差，也可以通过导数的符号判断单调性、极值和曲线的凹凸性。
+
+</details>
+
 ## Topics / 本章知识点
 
 - **3.1 The Mean Value Theorem / 微分中值定理**
@@ -9,18 +18,18 @@
   - [Lagrange’s mean value theorem and its proof / 拉格朗日中值定理及证明](#mvt-lagrange)
   - [Cauchy’s mean value theorem and its proof / 柯西中值定理及证明](#mvt-cauchy)
 - **3.2 L’Hôpital’s Rule / 洛必达法则**
-  - [L’Hôpital’s rule for the $0/0$ indeterminate form / 洛必达法则的零比零型](#lhospital-zero-over-zero)
-  - [L’Hôpital’s rule for the $\infty/\infty$ indeterminate form / 洛必达法则的无穷比无穷型](#lhospital-infinity-over-infinity)
+  - [L’Hôpital’s rule for the $0/0$ indeterminate form / $0/0$ 型未定式的洛必达法则](#lhospital-zero-over-zero)
+  - [L’Hôpital’s rule for the $\infty/\infty$ indeterminate form / $\infty/\infty$ 型未定式的洛必达法则](#lhospital-infinity-over-infinity)
   - [Rewriting other indeterminate forms / 其他未定式的转化](#lhospital-rewrite)
 - **3.3 Taylor’s Theorem and Its Applications / 泰勒公式及其应用**
   - [Taylor polynomials and the Peano form of the remainder / 泰勒多项式与佩亚诺余项](#taylor-peano)
   - [Taylor’s theorem with the Lagrange form of the remainder / 带拉格朗日余项的泰勒定理](#taylor-lagrange-remainder)
-  - [Maclaurin expansions and cancellation / 常用麦克劳林展开与消去](#taylor-common-expansions)
+  - [Maclaurin expansions for evaluating limits / 常用麦克劳林展开及其在极限计算中的应用](#taylor-common-expansions)
   - [Bounding the Taylor approximation error / 估计泰勒近似误差](#taylor-error-bound)
 - **3.4 Monotonicity, Local Extrema, and Absolute Extrema / 函数的单调性、局部极值与最值**
   - [Monotonicity from the derivative / 用导数判断单调性](#derivative-monotonicity-test)
-  - [Stationary points and the first derivative test for local extrema / 驻点与极值的第一判别法](#extrema-first-derivative)
-  - [Second and higher derivative tests / 极值的二阶与高阶判别法](#extrema-higher-derivative)
+  - [Critical points and the first derivative test for local extrema / 临界点与局部极值的一阶导数判别法](#extrema-first-derivative)
+  - [Second and higher derivative tests for local extrema / 局部极值的二阶与高阶导数判别法](#extrema-higher-derivative)
   - [Global maxima and minima / 全局最大值与最小值](#extrema-global)
 - **3.5 Concavity and Inflection Points / 曲线的凹凸性与拐点**
   - [Convexity and concavity of a function / 函数的凹凸性](#curve-convexity)
@@ -46,7 +55,7 @@
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **Explain why a continuous function with equal endpoint values and a derivative at every interior point must have a horizontal tangent somewhere in the interior.**
 
@@ -57,7 +66,7 @@ The slope of a secant from $c$ to $c+h$ is $[f(c+h)-f(c)]/h$. The derivative is 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **解释为什么在闭区间上连续、在开区间内处处可导且两端函数值相等的函数，必在某个内点有水平切线。**
 
@@ -69,7 +78,7 @@ The slope of a secant from $c$ to $c+h$ is $[f(c+h)-f(c)]/h$. The derivative is 
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Theorem and hypotheses
 
 **Rolle’s theorem.** Let $a<b$. If $f$ is continuous on $[a,b]$, differentiable on $(a,b)$, and $f(a)=f(b)$, then
 $$
@@ -80,7 +89,7 @@ Continuity includes the endpoints. Differentiability is needed at the interior p
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**定理及其条件**
 
 **罗尔中值定理。** 设 $a<b$。若 $f$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，且 $f(a)=f(b)$，则
 $$
@@ -92,7 +101,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Return to $f(x)=x(2-x)$. Check the three conditions before you look for $c$. As a polynomial it is continuous on $[0,2]$ and differentiable on $(0,2)$. Substitution gives $f(0)=f(2)=0$. Now differentiate and solve $f'(x)=2-2x=0$, giving $c=1$. Finally check that $1\in(0,2)$. The theorem guarantees a point exists, while solving the derivative equation locates it for this function.
 
@@ -103,7 +112,7 @@ Return to $f(x)=x(2-x)$. Check the three conditions before you look for $c$. As 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 回到 $f(x)=x(2-x)$。寻找 $c$ 前，先核对三个条件。它是多项式，因此在 $[0,2]$ 上连续，在 $(0,2)$ 内可导。代入得 $f(0)=f(2)=0$。现在才求导并解 $f'(x)=2-2x=0$，得到 $c=1$。最后核对 $1\in(0,2)$。定理保证有这样一个点，解导数方程则在本例中找出了它的位置。
 
@@ -111,7 +120,7 @@ Return to $f(x)=x(2-x)$. Check the three conditions before you look for $c$. As 
 
 <!-- site:block proof -->
 
-##### Why it works
+##### Justification
 
 **First find an interior extremum.** By the extreme value theorem, continuity on $[a,b]$ guarantees that the maximum and minimum are attained. If $f$ is constant, any interior point works. Otherwise some value differs from the common endpoint height. A value above that height forces an interior maximum. A value below it forces an interior minimum.
 
@@ -120,7 +129,7 @@ Return to $f(x)=x(2-x)$. Check the three conditions before you look for $c$. As 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**为什么成立**
+**论证**
 
 **先找内部的最值点。** 由最值定理，在 $[a,b]$ 上连续就能保证最大值、最小值都取得。若 $f$ 是常函数，任意内点都可以。否则，总有某个值不同于两端的共同高度。有值更高，就必有内部最大值点。有值更低，就必有内部最小值点。
 
@@ -130,7 +139,7 @@ Return to $f(x)=x(2-x)$. Check the three conditions before you look for $c$. As 
 
 <!-- site:block boundary -->
 
-##### Where the rule changes
+##### Scope and cautions
 
 Each hypothesis has a job. Try removing them individually.
 
@@ -141,7 +150,7 @@ Each hypothesis has a job. Try removing them individually.
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**条件变化时怎么办**
+**适用范围与易错点**
 
 每个条件都在起作用。可以分别拿掉一个看看。
 
@@ -153,7 +162,7 @@ Each hypothesis has a job. Try removing them individually.
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Suppose $f$ is continuous on $[0,2]$, differentiable on $(0,2)$, and $f'(x)>0$ for every $x\in(0,2)$. Could $f(0)=f(2)$ hold? Use Rolle’s theorem to explain.
 
@@ -193,7 +202,7 @@ No. If $f(0)=f(2)$, Rolle’s theorem would give an interior point with $f'(c)=0
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to explain why the secant line appears in the proof, construct the auxiliary function, and check the scope of the conclusion.**
 
@@ -204,7 +213,7 @@ A tangent slope comes from the derivative at one point. The secant slope comes f
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能解释证明中为何会出现割线，构造辅助函数，并核对结论说到了哪里。**
 
@@ -216,7 +225,7 @@ A tangent slope comes from the derivative at one point. The secant slope comes f
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Theorem and hypotheses
 
 **Lagrange’s mean value theorem.** Let $a<b$. If $f$ is continuous on $[a,b]$ and differentiable on $(a,b)$, there is at least one $c\in(a,b)$ such that
 $$
@@ -227,7 +236,7 @@ The right-hand side is the slope of the secant line through the two endpoints of
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**定理及其条件**
 
 **拉格朗日中值定理。** 设 $a<b$。若 $f$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，则至少存在一个 $c\in(a,b)$，使得
 $$
@@ -239,13 +248,13 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Constructing the auxiliary function for a parabola
 
-**Start with what you can already prove.** Rolle’s theorem finds slope zero if the two endpoint heights are equal. Here the endpoints have different heights, so look for a way to measure height that makes them equal.
+For $f(x)=x^2$ on $[0,2]$, find an interior point where the tangent is parallel to the secant through the endpoints. The secant slope is $(4-0)/(2-0)=2$. Since $f(2)\ne f(0)$, Rolle’s theorem cannot be applied directly to $f$.
 
-**Use the secant as the new reference.** The secant through $(0,0)$ and $(2,4)$ is $y=2x$. At each input, subtract the height of this line. The resulting difference is $h(x)=x^2-2x$, and $h(0)=h(2)=0$ because the curve and line meet at the endpoints. You have created the condition Rolle’s theorem needs.
+The secant has equation $\ell(x)=2x$. Form the vertical difference $h(x)=f(x)-\ell(x)=x^2-2x$. The two graphs meet at both endpoints, so $h(0)=h(2)=0$. The polynomial $h$ is continuous on $[0,2]$ and differentiable on $(0,2)$, so Rolle’s theorem gives $h'(c)=0$ at some interior point.
 
-**Translate the result back.** Subtracting a line of slope $2$ subtracts $2$ from every derivative. Hence a horizontal tangent of $h$ is a tangent of slope $2$ for $f$. Here $h'(x)=2x-2$, so the point is $c=1$.
+Solving $h'(c)=2c-2=0$ gives $c=1$. In terms of the original function, $h'(1)=0$ says $f'(1)=\ell'(1)=2$. The tangent passes through $(1,1)$ and has equation $y-1=2(x-1)$, which verifies the claimed parallelism.
 
 <!-- site:component
 {"id":"mvt-secant-flatten","kind":"interactive-plot","mount":"after-current-paragraph","prototype":"work/mean-value-theorem.html","data":{"domain":[0,2],"original":"x*x","secant":"2*x","difference":"x*x-2*x","tangentPosition":{"min":0.05,"max":1.95,"step":0.05,"initial":0.6}},"behavior":["Use one keyboard-accessible slider for the tangent point and one original/difference toggle. Toggling preserves the chosen x value.","Original view reads out secant slope 2 and tangent slope 2*x. Difference view reads out 0 and 2*x-2.","At x=1 both slopes agree in either view. Endpoints in difference view are (0,0) and (2,0). Draw curve, secant and tangent with different line patterns as well as color."],"a11y":{"en":"Switching views subtracts the same slope from the secant and tangent. Their match at x=1 persists.","zh":"切换视图会从割线和切线的斜率上减去同一个数。在 x=1 处，斜率相等的关系依然成立。"},"fallback":"Two shared labeled plots, f(x)=x^2 with secant y=2x and tangent at x=1, and h(x)=x^2-2x with horizontal secant and tangent at x=1."}
@@ -254,19 +263,19 @@ $$
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**抛物线上的辅助函数构造**
 
-**从你已经会证明的情况出发。** 若两端等高，罗尔定理能找到斜率为零的地方。这里端点不等高，需要换一种度量高度的方式，让它们相等。
+考察 $[0,2]$ 上的 $f(x)=x^2$，求一处与两端点割线平行的切线。割线斜率为 $(4-0)/(2-0)=2$。由于 $f(2)\ne f(0)$，不能直接对 $f$ 应用罗尔定理。
 
-**用割线作新的参照。** 经过 $(0,0)$ 和 $(2,4)$ 的割线是 $y=2x$。在每个输入处，把这条线的高度减掉。得到高度差 $h(x)=x^2-2x$。因为曲线和直线在两个端点相遇，所以 $h(0)=h(2)=0$。这就造出了罗尔定理需要的条件。
+割线的方程为 $\ell(x)=2x$。令 $h(x)=f(x)-\ell(x)=x^2-2x$，表示曲线与割线的纵坐标之差。两条图线在两端重合，故 $h(0)=h(2)=0$。多项式 $h$ 在 $[0,2]$ 上连续，在 $(0,2)$ 内可导，依罗尔定理存在内点 $c$ 使 $h'(c)=0$。
 
-**把结论换回原函数。** 减掉一条斜率为 $2$ 的直线，会使各点的导数都减去 $2$。所以 $h$ 的一条水平切线，对应 $f$ 的一条斜率为 $2$ 的切线。本例 $h'(x)=2x-2$，因此所求点是 $c=1$。
+由 $h'(c)=2c-2=0$ 得 $c=1$。回到原函数，$h'(1)=0$ 即 $f'(1)=\ell'(1)=2$。过 $(1,1)$ 的切线为 $y-1=2(x-1)$，与割线 $y=2x$ 的斜率相同。
 
 </details>
 
 <!-- site:block proof -->
 
-##### Why it works
+##### Justification
 
 The same construction works for any function satisfying the hypotheses. Set $m=(f(b)-f(a))/(b-a)$, let $\ell(x)=f(a)+m(x-a)$ be the secant line, and define $h(x)=f(x)-\ell(x)$. Subtracting a line preserves continuity and differentiability. Since $\ell(a)=f(a)$ and $\ell(b)=f(b)$, we have $h(a)=h(b)=0$. Rolle’s theorem gives $h'(c)=0$. Now $h'(c)=f'(c)-m$, so $f'(c)=m$.
 
@@ -275,7 +284,7 @@ One consequence is that a differentiable function with $f'=0$ throughout an inte
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**为什么成立**
+**论证**
 
 同样的构造适用于任何满足条件的函数。设 $m=(f(b)-f(a))/(b-a)$，令 $\ell(x)=f(a)+m(x-a)$ 为割线，并定义 $h(x)=f(x)-\ell(x)$。减去直线会保留连续性和可导性。因为 $\ell(a)=f(a)$ 且 $\ell(b)=f(b)$，所以 $h(a)=h(b)=0$。罗尔定理给出 $h'(c)=0$。又因为 $h'(c)=f'(c)-m$，于是 $f'(c)=m$。
 
@@ -285,7 +294,7 @@ One consequence is that a differentiable function with $f'=0$ throughout an inte
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Let $f(x)=x^3$ on $[0,2]$. Find the slope of the secant line through the endpoints. Does $x=1$ satisfy the conclusion of the mean value theorem?
 
@@ -325,7 +334,7 @@ The secant slope is $(8-0)/(2-0)=4$. The midpoint has derivative $f'(1)=3$, so i
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to compare two changing quantities, build the auxiliary function, and decide when a ratio is legitimate.**
 
@@ -336,7 +345,7 @@ When $g(x)=x$, this is exactly the question answered by Lagrange’s mean value 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能比较两个变化量，构造辅助函数，并判断什么时候可以写成比值。**
 
@@ -348,7 +357,7 @@ When $g(x)=x$, this is exactly the question answered by Lagrange’s mean value 
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Theorem and hypotheses
 
 **Cauchy’s mean value theorem.** Let $a<b$. If $f,g$ are continuous on $[a,b]$ and differentiable on $(a,b)$, write $\Delta f=f(b)-f(a)$ and $\Delta g=g(b)-g(a)$. Some $c\in(a,b)$ satisfies
 $$
@@ -363,7 +372,7 @@ The nonzero derivative assumption is a convenient sufficient condition for the r
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**定理及其条件**
 
 **柯西中值定理。** 设 $a<b$。若 $f,g$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，记 $\Delta f=f(b)-f(a)$、$\Delta g=g(b)-g(a)$。则存在 $c\in(a,b)$，使
 $$
@@ -379,7 +388,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Take $f(x)=x^2$ and $g(x)=x^3$ on $[0,2]$. The functions meet the continuity and differentiability hypotheses. Although $g'$ vanishes at the endpoint $0$, it is positive throughout the interior, which is the interval required for the ratio form.
 
@@ -392,7 +401,7 @@ The vertical displacement is $\Delta f=4$ and the horizontal displacement is $\D
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 取 $[0,2]$ 上的 $f(x)=x^2$、$g(x)=x^3$。两者都满足连续与可导的条件。虽然端点 $0$ 处的 $g'$ 为零，但它在内部处处为正，而比值形式要求的正是内部区间。
 
@@ -402,7 +411,7 @@ The vertical displacement is $\Delta f=4$ and the horizontal displacement is $\D
 
 <!-- site:block proof -->
 
-##### Why it works
+##### Justification
 
 With Lagrange’s mean value theorem we removed the contribution of the horizontal input by subtracting a multiple of $x-a$. Here the horizontal coordinate is $g(x)$, so start with its change $g(x)-g(a)$ instead. We want an auxiliary function whose total change is zero. The two endpoint changes $\Delta f$ and $\Delta g$ cancel when you cross-multiply:
 $$
@@ -413,7 +422,7 @@ At $a$ both bracketed changes vanish. At $b$ the two terms are equal, so $H(a)=H
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**为什么成立**
+**论证**
 
 证明拉格朗日中值定理时，我们减去 $x-a$ 的一个倍数，以消去横向变化对端点高度差的影响。这里的横坐标是 $g(x)$，所以从它的变化量 $g(x)-g(a)$ 出发。我们想让辅助函数的总变化量为零。用端点变化量 $\Delta f$ 和 $\Delta g$ 交叉相乘，就能让两项抵消：
 $$
@@ -425,7 +434,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Let $f(x)=x$ and $g(x)=(x-1)^2$ on $[0,2]$. Does the conclusion of Cauchy’s mean value theorem hold in product form? Can it also be written as an equality of quotients in this example?
 
@@ -464,13 +473,13 @@ The identity applies because both functions are polynomials. Here $\Delta g=0$ a
 
 <a id="lhospital-zero-over-zero"></a>
 
-#### L’Hôpital’s rule for the $0/0$ indeterminate form / 洛必达法则的零比零型
+#### L’Hôpital’s rule for the $0/0$ indeterminate form / $0/0$ 型未定式的洛必达法则
 
-<!-- site:lesson {"id":"lhospital-zero-over-zero","status":"deep","phase":3,"prerequisites":["mvt-cauchy","limit-function-arithmetic"]} -->
+<!-- site:lesson {"id":"lhospital-zero-over-zero","status":"deep","phase":3,"prerequisites":["mvt-cauchy","limit-function-arithmetic"],"aliases":["L’Hôpital’s rule for the $0/0$ indeterminate form","洛必达法则的零比零型"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to recognize a zero-over-zero form and check the hypotheses before differentiating.**
 
@@ -479,7 +488,7 @@ For $\ln(1+x)/x$ near zero, the numerator and denominator both vanish. Their val
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能识别零比零型，并在求导前核对适用条件。**
 
@@ -489,7 +498,7 @@ For $\ln(1+x)/x$ near zero, the numerator and denominator both vanish. Their val
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Method and conditions
 
 Let $x$ approach an endpoint $a$ from within an open interval $I$, allowing $a=+\infty$ or $a=-\infty$. Suppose $f$ and $g$ are differentiable there, $g'(x)\ne0$, and both $f(x)$ and $g(x)$ tend to zero. If $f'(x)/g'(x)$ tends to $L$, where $L$ is real, $+\infty$, or $-\infty$, then along the same approach
 $$
@@ -500,7 +509,7 @@ For a two-sided limit, check the corresponding hypotheses and results on both si
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**方法与适用条件**
 
 设 $x$ 从开区间 $I$ 内趋于其端点 $a$，其中允许 $a=+\infty$ 或 $a=-\infty$。设 $f,g$ 在该区间内可导，$g'(x)\ne0$，且 $f(x),g(x)$ 均趋于零。若 $f'(x)/g'(x)$ 趋于 $L$（$L$ 为实数、$+\infty$ 或 $-\infty$），则沿同一趋近方向有
 $$
@@ -512,22 +521,30 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $\ln(1+x)/x$ near zero, both pieces tend to zero and the derivative of the denominator is $1$. The quotient of the derivatives is $1/(1+x)$, which tends to $1$. These checks give the original limit $1$.
 
-At a finite approach point $a$, the proof assigns the common limiting value $0$ to each function at $a$. The extensions are continuous at that endpoint. Cauchy’s mean value theorem on the interval between $a$ and $x$ writes $f(x)/g(x)=f'(c)/g'(c)$ for some intermediate $c$. As $x$ approaches $a$, the point $c$ also approaches $a$. This is why the derivative comparison controls the result. A zero-over-zero limit at infinity can be reduced to a finite one-sided approach with the reciprocal input.
+For a finite endpoint $a$, extend both functions by $f(a)=g(a)=0$. Their limits make these extensions continuous at $a$. On the segment between $a$ and a nearby $x$, the functions now satisfy Cauchy’s mean value theorem. If $g(x)=0$, Rolle’s theorem on that same segment would give an interior zero of $g'$, contrary to the hypothesis. We may therefore divide to obtain
+$$
+\frac{f(x)}{g(x)}=\frac{f'(c_x)}{g'(c_x)},\qquad 0<|c_x-a|<|x-a|.
+$$
+The last inequality ensures that $c_x$ tends to $a$ from the same side as $x$. The assumed limit of the derivative quotient gives the asserted limit of $f/g$. At infinity, the change of variable $t=1/x$ reduces the argument to a one-sided limit at zero.
 
 What if the quotient of the derivatives oscillates? Take $f(x)=x+x^2\sin(1/x)$ and $g(x)=x$ as $x\to0$. Then $f'(x)/g'(x)=1+2x\sin(1/x)-\cos(1/x)$. This equals $0$ for $1/x=2n\pi$ and $2$ for $1/x=(2n+1)\pi$. Both sequences of inputs approach zero. The original quotient simplifies to $f(x)/g(x)=1+x\sin(1/x)$. Its limit is $1$ because $|x\sin(1/x)|\le|x|$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对零附近的 $\ln(1+x)/x$，两部分都趋于零，且分母导数为 $1$。导数的商为 $1/(1+x)$，趋于 $1$。核对这些条件后，得到原极限为 $1$。
 
-对有限趋近点 $a$，证明时给两函数在 $a$ 处都赋极限值 $0$，延拓后在端点连续。在 $a$ 与 $x$ 之间应用柯西中值定理，商恰能写成某一中间点 $c$ 的导数比 $f(x)/g(x)=f'(c)/g'(c)$。当 $x$ 靠近 $a$，$c$ 也靠近 $a$，导数的比较因而能决定结果。无穷远处的零比零型可通过输入取倒数，转为有限点的单侧趋近。
+当 $a$ 为有限端点时，补定义 $f(a)=g(a)=0$。由两函数在 $a$ 处的极限知，延拓后的函数均在该端点连续。在 $a$ 与邻近点 $x$ 之间的闭区间上，两函数满足柯西中值定理的条件。若 $g(x)=0$，则由罗尔定理，区间内将有一点满足 $g'=0$，与假设矛盾。因此可以相除，得到
+$$
+\frac{f(x)}{g(x)}=\frac{f'(c_x)}{g'(c_x)},\qquad 0<|c_x-a|<|x-a|.
+$$
+后一个不等式及 $c_x$ 的位置表明，$c_x$ 与 $x$ 从同一侧趋于 $a$。取导数之商的极限即得原商的极限。若趋近点为无穷远，可用 $t=1/x$ 化为零点处的单侧极限。
 
 导数之比振荡时怎么办？取 $f(x)=x+x^2\sin(1/x)$、$g(x)=x$，让 $x\to0$。此时 $f'(x)/g'(x)=1+2x\sin(1/x)-\cos(1/x)$。当 $1/x=2n\pi$ 时它等于 $0$，当 $1/x=(2n+1)\pi$ 时它等于 $2$，两列输入都趋于零。回到原来的商，$f(x)/g(x)=1+x\sin(1/x)$。由 $|x\sin(1/x)|\le |x|$，原商的极限仍是 $1$。
 
@@ -535,7 +552,7 @@ What if the quotient of the derivatives oscillates? Take $f(x)=x+x^2\sin(1/x)$ a
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 For $(2+x)/(1+3x)$ at zero, differentiating numerator and denominator would give $1/3$. Is that justified?
 
@@ -569,13 +586,13 @@ No. The denominator tends to $1$, so the quotient law already gives the limit $2
 
 <a id="lhospital-infinity-over-infinity"></a>
 
-#### L’Hôpital’s rule for the $\infty/\infty$ indeterminate form / 洛必达法则的无穷比无穷型
+#### L’Hôpital’s rule for the $\infty/\infty$ indeterminate form / $\infty/\infty$ 型未定式的洛必达法则
 
-<!-- site:lesson {"id":"lhospital-infinity-over-infinity","status":"deep","phase":3,"prerequisites":["mvt-cauchy","limit-infinite-quantity"]} -->
+<!-- site:lesson {"id":"lhospital-infinity-over-infinity","status":"deep","phase":3,"prerequisites":["mvt-cauchy","limit-infinite-quantity"],"aliases":["L’Hôpital’s rule for the $\\infty/\\infty$ indeterminate form","洛必达法则的无穷比无穷型"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to compare two unbounded magnitudes through their rates of growth.**
 
@@ -584,7 +601,7 @@ The logarithm and the identity function both grow at positive infinity. Asking w
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能利用变化率比较两个无界增长的量。**
 
@@ -594,14 +611,14 @@ The logarithm and the identity function both grow at positive infinity. Asking w
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Method and conditions
 
 Suppose $|f|,|g|\to\infty$ along the given approach, both functions are differentiable on the relevant punctured interval or tail, and $g'\ne0$ there. If $f'/g'\to L$, where $L$ is a finite number or a signed infinity, then $f/g\to L$. Each repeated use requires checking the form and the hypotheses again.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**方法与适用条件**
 
 设沿给定趋近方式有 $|f|,|g|\to\infty$，两函数在相应的去心区间或尾部可导，且 $g'\ne0$。若 $f'/g'\to L$，其中 $L$ 有限或为带符号的无穷，则 $f/g\to L$。若要继续使用一次，需要重新核对形式与条件。
 
@@ -609,7 +626,7 @@ Suppose $|f|,|g|\to\infty$ along the given approach, both functions are differen
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $\ln x/x$ as $x\to+\infty$, both magnitudes grow without bound, the derivative of the denominator is $1$, and the quotient of the derivatives $1/x$ tends to zero. Thus $\ln x/x\to0$.
 
@@ -622,7 +639,7 @@ The multiplier tends to one and the last term to zero. If the quotient of the de
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 当 $x\to+\infty$，$\ln x/x$ 的两部分都无界增大，分母导数为 $1$，导数之商 $1/x$ 趋于零。因此 $\ln x/x\to0$。
 
@@ -636,7 +653,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 For $x^2/e^x$ as $x\to+\infty$, after one application you see $2x/e^x$. What do you check before applying the rule again?
 
@@ -676,7 +693,7 @@ The new numerator and denominator still tend to $+\infty$. Both are differentiab
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to change an indeterminate form into a useful quotient, checking whether the new expression qualifies.**
 
@@ -685,7 +702,7 @@ A factor tending to zero can be written as the reciprocal of a large factor. A d
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能将未定式转化成便于处理的商，并检查转化后是否可用法则。**
 
@@ -695,14 +712,14 @@ A factor tending to zero can be written as the reciprocal of a large factor. A d
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Method and conditions
 
 For $0\cdot\infty$, try moving a factor to the denominator as its reciprocal. For $\infty-\infty$, try combining fractions or rationalizing. For positive-base powers of type $0^0$, $1^\infty$, or $\infty^0$, write the logarithm as exponent times log of base, find its limit, and exponentiate if the log limit exists in the extended sense. Apply L’Hôpital’s rule only after the transformed quotient meets its hypotheses.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**方法与适用条件**
 
 遇到 $0\cdot\infty$，可尝试把一个因子的倒数移到分母。遇到 $\infty-\infty$，可尝试通分或有理化。对底数为正的 $0^0$、$1^\infty$、$\infty^0$，先取对数，写成指数乘底数的对数；若这一步得到有限或带符号无穷的极限，再取指数。只有变形后的商满足条件，才用洛必达法则。
 
@@ -710,7 +727,7 @@ For $0\cdot\infty$, try moving a factor to the denominator as its reciprocal. Fo
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $x\to0^+$, $x\ln x$ has the first form. Rewrite it as $\ln x/(1/x)$. The magnitudes of both pieces now tend to infinity. The quotient of the derivatives is $(1/x)/(-1/x^2)=-x\to0$, so the product tends to zero. This also settles $x^x$ near the same endpoint, because $\ln(x^x)=x\ln x$ and hence $x^x\to e^0=1$.
 
@@ -719,7 +736,7 @@ For $x\to+\infty$, rationalizing $\sqrt{x^2+x}-x$ gives $1/(\sqrt{1+1/x}+1)$. Di
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 当 $x\to0^+$，$x\ln x$ 是第一种形式。改写为 $\ln x/(1/x)$，两部分绝对值都趋于无穷。导数的商是 $(1/x)/(-1/x^2)=-x\to0$，所以原乘积趋于零。这同样解决了该端点附近的 $x^x$：因为 $\ln(x^x)=x\ln x$，所以 $x^x\to e^0=1$。
 
@@ -729,7 +746,7 @@ For $x\to+\infty$, rationalizing $\sqrt{x^2+x}-x$ gives $1/(\sqrt{1+1/x}+1)$. Di
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Before differentiating anything, how would you rewrite $x\sin(1/x)$ as $x\to+\infty$?
 
@@ -774,7 +791,7 @@ Set $u=1/x$. The product becomes $\sin u/u$ with $u\to0^+$. The important sine r
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to decide how many local derivative values a polynomial should match.**
 
@@ -783,7 +800,7 @@ A tangent line matches the value and slope of a curve at one point. To reproduce
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能判断近似多项式需要匹配到第几阶导数。**
 
@@ -793,7 +810,7 @@ A tangent line matches the value and slope of a curve at one point. To reproduce
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Formula and hypotheses
 
 If $f$ has derivatives through order $n$ in a neighborhood of $a$, with integer $n\ge1$, then as $h\to0$,
 $$
@@ -804,7 +821,7 @@ The remainder divided by $h^n$ tends to zero. The constant term matches the valu
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**公式及其条件**
 
 设 $n\ge1$ 为整数，且 $f$ 在 $a$ 的邻域内有直到 $n$ 阶的导数。当 $h\to0$，
 $$
@@ -816,14 +833,14 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $\sin h$ at center zero, the value and the first three derivatives at zero are $0,1,0,-1$. Hence $\sin h=h-h^3/6+o(h^3)$. The zero second derivative explains the missing quadratic term. At first order, the same construction is the differential approximation, with remainder $o(h)$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 以零为中心展开 $\sin h$。函数值和前三阶导数在零处依次为 $0,1,0,-1$，所以 $\sin h=h-h^3/6+o(h^3)$。二阶导数为零，解释了为什么没有二次项。只取一阶时，同样的构造就是微分近似，余项为 $o(h)$。
 
@@ -831,7 +848,7 @@ For $\sin h$ at center zero, the value and the first three derivatives at zero a
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Is the approximation $\sin h=h+o(h)$ enough to determine $\lim_{h\to0}(\sin h-h)/h^3$?
 
@@ -867,7 +884,7 @@ No. It only controls the remainder relative to $h$. The cubic expansion gives a 
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to interpret the remainder as one higher derivative evaluated at an intermediate point.**
 
@@ -876,7 +893,7 @@ The polynomial gives the local prediction. To bound the error at a particular in
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能把余项理解为在中间某点计算的高一阶导数。**
 
@@ -886,7 +903,7 @@ The polynomial gives the local prediction. To bound the error at a particular in
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Formula and hypotheses
 
 Suppose $f$ has derivatives through order $n+1$ on an open interval containing $a$ and $x$. If $P_n$ is the Taylor polynomial at $a$ and $x\ne a$, then
 $$
@@ -897,7 +914,7 @@ for some $\xi$ strictly between $a$ and $x$. The theorem guarantees a point but 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**公式及其条件**
 
 设 $f$ 在包含 $a$ 与 $x$ 的开区间上有直到 $n+1$ 阶的导数。若 $P_n$ 是以 $a$ 为中心的泰勒多项式且 $x\ne a$，则
 $$
@@ -909,14 +926,14 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Let $R(t)=f(t)-P_n(t)$. At $a$, $R$ and its derivatives through order $n$ vanish. To force another zero at $x$, set $K=R(x)/(x-a)^{n+1}$ and $H(t)=R(t)-K(t-a)^{n+1}$. This gives $H(a)=H(x)=0$ while preserving the zero derivatives through order $n$ at $a$. Apply Rolle’s theorem between the endpoints to find a zero of $H'$ inside. Repeat between that new zero and $a$, using the corresponding derivative zero at $a$ on each step. After $n+1$ applications, $H^{(n+1)}(\xi)=0$, which gives $f^{(n+1)}(\xi)=K(n+1)!$. Solving for $R(x)$ gives the formula.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 令 $R(t)=f(t)-P_n(t)$。在 $a$，$R$ 和直到 $n$ 阶的导数都为零。为了让 $x$ 处也出现一个零点，令 $K=R(x)/(x-a)^{n+1}$，再构造 $H(t)=R(t)-K(t-a)^{n+1}$。于是 $H(a)=H(x)=0$，而 $a$ 处直到 $n$ 阶的导数仍为零。先在两端之间用罗尔定理，得到内部一个 $H'$ 的零点。再在这个新零点与 $a$ 之间反复应用，每一步都用到 $a$ 处对应阶导数为零。用 $n+1$ 次后，得到 $H^{(n+1)}(\xi)=0$，即 $f^{(n+1)}(\xi)=K(n+1)!$。解回 $R(x)$ 就是余项公式。
 
@@ -924,7 +941,7 @@ Let $R(t)=f(t)-P_n(t)$. At $a$, $R$ and its derivatives through order $n$ vanish
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 If $n=0$, what does the remainder identity say?
 
@@ -958,13 +975,13 @@ Now $P_0(x)=f(a)$. The identity gives $f(x)-f(a)=f'(\xi)(x-a)$, the usual mean v
 
 <a id="taylor-common-expansions"></a>
 
-#### Maclaurin expansions and cancellation / 常用麦克劳林展开与消去
+#### Maclaurin expansions for evaluating limits / 常用麦克劳林展开及其在极限计算中的应用
 
-<!-- site:lesson {"id":"taylor-common-expansions","status":"deep","phase":3,"prerequisites":["taylor-peano","limit-function-arithmetic"]} -->
+<!-- site:lesson {"id":"taylor-common-expansions","status":"deep","phase":3,"prerequisites":["taylor-peano","limit-function-arithmetic"],"aliases":["Maclaurin expansions and cancellation","常用麦克劳林展开与消去"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to choose an expansion order that survives cancellation.**
 
@@ -973,7 +990,7 @@ In a difference of two near-equal functions, the first terms can cancel. Read th
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能在有抵消的表达式中选对展开阶数。**
 
@@ -983,7 +1000,7 @@ In a difference of two near-equal functions, the first terms can cancel. Read th
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 As $x\to0$, useful Maclaurin expansions are
 $$
@@ -1000,7 +1017,7 @@ Use radians for the trigonometric functions. The logarithm and real power expans
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 当 $x\to0$，常用的麦克劳林展开有
 $$
@@ -1018,14 +1035,14 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 To evaluate $(\cos x-1+x^2/2)/x^4$, look at the denominator $x^4$ and predict that the constant and quadratic terms in the numerator cancel. Keep cosine through order four. The numerator becomes $x^4/24+o(x^4)$, so division gives $1/24+o(1)$. Thus the limit is $1/24$. Stopping after the quadratic term would leave an error too large to control after division.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 求 $(\cos x-1+x^2/2)/x^4$ 时，先看分母 $x^4$，并预见分子中的常数项和二次项会抵消。余弦保留到四次项，分子成为 $x^4/24+o(x^4)$，相除得到 $1/24+o(1)$，故极限为 $1/24$。若只展开到二次项，剩余量相除后就无法判定。
 
@@ -1033,7 +1050,7 @@ To evaluate $(\cos x-1+x^2/2)/x^4$, look at the denominator $x^4$ and predict th
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 What is the limit of $(e^x-1-x)/x^2$? Which is the first surviving term?
 
@@ -1069,7 +1086,7 @@ The constant and linear terms cancel. The first surviving term is $x^2/2$, so th
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to give a numerical guarantee for a Taylor approximation.**
 
@@ -1078,7 +1095,7 @@ Writing that an error has a smaller order describes what happens near the center
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能为泰勒近似给出具体的误差保证。**
 
@@ -1088,7 +1105,7 @@ Writing that an error has a smaller order describes what happens near the center
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Formula and hypotheses
 
 If $|f^{(n+1)}|\le M$ between $a$ and $x$, the Lagrange remainder yields
 $$
@@ -1099,7 +1116,7 @@ Use a bound valid on the whole interval because the intermediate point is unknow
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**公式及其条件**
 
 若 $a$ 与 $x$ 之间满足 $|f^{(n+1)}|\le M$，拉格朗日余项给出
 $$
@@ -1111,22 +1128,36 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Certifying the error in a sine approximation
 
-Approximate $\sin(0.2)$ with the cubic polynomial $x-x^3/6$ at zero. The fourth derivative is $\sin x$, so $M=1$ works. The error is bounded by $0.2^4/24=1/15000$. If the required error is below $0.00001$, that guarantee is insufficient. The degree-four Taylor polynomial is still the same expression, since the fourth coefficient is zero. Using the fifth derivative $\cos x$ with bound $1$ now gives $0.2^5/120<0.00001$.
+Approximate $\sin(0.2)$ with absolute error less than $10^{-5}$. At $a=0$ the cubic Taylor polynomial is $P_3(x)=x-x^3/6$. Since $f^{(4)}(t)=\sin t$ has magnitude at most $1$ on $[0,0.2]$, the order-three remainder bound is $0.2^4/24=1/15000$. This bound alone exceeds the prescribed tolerance.
+
+The fourth Taylor coefficient is zero, so the order-four Taylor polynomial $P_4$ is the same cubic. Applying the remainder theorem at order four uses $f^{(5)}(t)=\cos t$, again bounded in magnitude by $1$. Hence
+$$
+\left|\sin(0.2)-\left(0.2-\frac{0.2^3}{6}\right)\right|
+\le \frac{0.2^5}{120}=\frac{1}{375000}<10^{-5}.
+$$
+The additional zero coefficient improves the error guarantee without changing the approximation.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**正弦近似值的误差估计**
 
-用以零为中心的三次多项式 $x-x^3/6$ 近似 $\sin(0.2)$。四阶导为 $\sin x$，故可取 $M=1$，误差不超过 $0.2^4/24=1/15000$。若要求误差低于 $0.00001$，这个保证还不够。由于四次项系数为零，四阶泰勒多项式仍是同一个式子。改用五阶导 $\cos x$ 的界 $1$，就得到 $0.2^5/120<0.00001$。
+用泰勒多项式近似计算 $\sin(0.2)$，要求绝对误差小于 $10^{-5}$。在 $a=0$ 处，三阶泰勒多项式为 $P_3(x)=x-x^3/6$。四阶导数 $f^{(4)}(t)=\sin t$ 在 $[0,0.2]$ 上的绝对值不超过 $1$，故由三阶公式得到的误差上界为 $0.2^4/24=1/15000$，尚不足以保证所需精度。
+
+四次项系数为零，所以四阶泰勒多项式 $P_4$ 与 $P_3$ 是同一个三次多项式。按四阶公式估计余项时，要用五阶导数 $f^{(5)}(t)=\cos t$，其绝对值也不超过 $1$。于是
+$$
+\left|\sin(0.2)-\left(0.2-\frac{0.2^3}{6}\right)\right|
+\le \frac{0.2^5}{120}=\frac{1}{375000}<10^{-5}.
+$$
+利用四次项系数为零这一信息，无需改变近似值便可给出满足要求的误差上界。
 
 </details>
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Why does replacing the unknown intermediate point by the center usually fail to give a valid bound?
 
@@ -1171,7 +1202,7 @@ The absolute value of the relevant derivative can be larger elsewhere in the int
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to justify the direction of an entire interval from the signs of its derivatives.**
 
@@ -1180,7 +1211,7 @@ A positive derivative describes a local slope. Monotonicity asks a different que
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能用导数符号论证整个区间上的单调方向。**
 
@@ -1190,7 +1221,7 @@ A positive derivative describes a local slope. Monotonicity asks a different que
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Criterion and hypotheses
 
 Suppose $f$ is continuous on $[a,b]$ and differentiable on $(a,b)$. If $f'\ge0$ on the interior, $f$ is nondecreasing. If $f'>0$ throughout the interior, $f$ is strictly increasing. Reverse the signs for decrease. For any $x_1<x_2$ within the interval, the mean value theorem gives
 $$
@@ -1201,7 +1232,7 @@ for some $c$ strictly between the inputs, so the sign on the right determines th
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**判据及其条件**
 
 设 $f$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导。若内部 $f'\ge0$，则 $f$ 单调不减。若内部恒有 $f'>0$，则 $f$ 严格递增。反转符号得到递减结论。对区间内任意 $x_1<x_2$，中值定理给出
 $$
@@ -1213,14 +1244,14 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $f(x)=x^2$, the derivative $2x$ changes sign at zero. Apply the criterion on intervals contained in either side. On the positive side the function increases, and on the negative side it decreases. Continuity includes the endpoint $0$ when reporting the increasing interval $[0,+\infty)$ or the decreasing interval $(-\infty,0]$. A single derivative sign cannot describe the entire real line in this example.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $f(x)=x^2$，导数 $2x$ 在零处变号。分别在两侧的区间上使用准则，正侧递增，负侧递减。报告递增区间 $[0,+\infty)$ 与递减区间 $(-\infty,0]$ 时，由于连续，可以包含端点 $0$。本例无法用一个导数符号描述整个实轴。
 
@@ -1228,7 +1259,7 @@ For $f(x)=x^2$, the derivative $2x$ changes sign at zero. Apply the criterion on
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 For $f(x)=x^3$, we have $f'(0)=0$. Does this single zero prevent strict increase?
 
@@ -1262,13 +1293,13 @@ No. The derivative is positive on each open half, so the function strictly incre
 
 <a id="extrema-first-derivative"></a>
 
-#### Stationary points and the first derivative test for local extrema / 驻点与极值的第一判别法
+#### Critical points and the first derivative test for local extrema / 临界点与局部极值的一阶导数判别法
 
-<!-- site:lesson {"id":"extrema-first-derivative","status":"deep","phase":3,"prerequisites":["derivative-monotonicity-test","derivative-one-sided"]} -->
+<!-- site:lesson {"id":"extrema-first-derivative","status":"deep","phase":3,"prerequisites":["derivative-monotonicity-test","derivative-one-sided"],"aliases":["Stationary points and the first derivative test for local extrema","驻点与极值的第一判别法"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to distinguish an extremum from a stationary point by inspecting both sides.**
 
@@ -1277,7 +1308,7 @@ An interior point where the derivative is zero is a candidate for a local extrem
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能通过两侧走势区分极值点与仅仅斜率为零的驻点。**
 
@@ -1287,14 +1318,14 @@ An interior point where the derivative is zero is a candidate for a local extrem
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Criterion and hypotheses
 
 By Fermat’s theorem, a differentiable function has derivative zero at any interior point where it attains a local extremum. An interior critical point can be a stationary point or a point in the domain where the derivative does not exist. If $f$ is continuous at $c$, differentiable on both nearby sides, and $f'$ changes from positive to negative, there is a strict local maximum at $c$. A negative-to-positive change gives a strict local minimum. This conclusion follows from monotonicity on both sides.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**判据及其条件**
 
 由费马定理，若函数在内点取得局部极值且在该点可导，则该点的导数为零。内点处的临界点既包括驻点，也包括属于定义域但导数不存在的点。若 $f$ 在 $c$ 连续、在两侧邻近处可导，且 $f'$ 由正变负，则 $c$ 是严格局部极大值点。由负变正得到严格局部极小值点。结论来自两侧的单调性。
 
@@ -1302,7 +1333,7 @@ By Fermat’s theorem, a differentiable function has derivative zero at any inte
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $f(x)=x^3-3x$, factor $f'(x)=3(x-1)(x+1)$. The derivative is positive on $(-\infty,-1)$, negative on $(-1,1)$, and positive on $(1,+\infty)$. Thus the graph goes up, down, and up. At $x=-1$ it has a local maximum of $2$, and at $x=1$ a local minimum of $-2$. The change of sign makes the decision. The equation $f'=0$ only supplied the candidates.
 
@@ -1313,7 +1344,7 @@ For $f(x)=x^3-3x$, factor $f'(x)=3(x-1)(x+1)$. The derivative is positive on $(-
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $f(x)=x^3-3x$，分解得 $f'(x)=3(x-1)(x+1)$。导数在 $(-\infty,-1)$ 上为正，在 $(-1,1)$ 上为负，在 $(1,+\infty)$ 上为正，所以图形上升、下降、再上升。在 $x=-1$ 取局部极大值 $2$，在 $x=1$ 取局部极小值 $-2$。真正作出判断的是符号变化，而方程 $f'=0$ 只提供了候选。
 
@@ -1321,7 +1352,7 @@ For $f(x)=x^3-3x$, factor $f'(x)=3(x-1)(x+1)$. The derivative is positive on $(-
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 For $f(x)=x^3$, why is the stationary point at zero neither type of local extremum?
 
@@ -1351,13 +1382,13 @@ The sign of $3x^2$ is positive on both open sides of zero. The graph increases t
 
 <a id="extrema-higher-derivative"></a>
 
-#### Second and higher derivative tests / 极值的二阶与高阶判别法
+#### Second and higher derivative tests for local extrema / 局部极值的二阶与高阶导数判别法
 
-<!-- site:lesson {"id":"extrema-higher-derivative","status":"deep","phase":3,"prerequisites":["extrema-first-derivative","taylor-peano"]} -->
+<!-- site:lesson {"id":"extrema-higher-derivative","status":"deep","phase":3,"prerequisites":["extrema-first-derivative","taylor-peano"],"aliases":["Second and higher derivative tests","极值的二阶与高阶判别法"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to interpret the first nonzero term near a stationary point.**
 
@@ -1366,7 +1397,7 @@ At a stationary point, the linear term disappears. The next surviving term tells
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能读懂驻点附近第一个非零项所表达的走势。**
 
@@ -1376,7 +1407,7 @@ At a stationary point, the linear term disappears. The next surviving term tells
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Criterion and hypotheses
 
 Suppose the Peano expansion applies through order $k$ at an interior point $c$, and $f^{(k)}(c)$ is the first nonzero derivative of positive order at $c$. Then
 $$
@@ -1387,7 +1418,7 @@ For even $k$, a positive coefficient gives a strict local minimum and a negative
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**判据及其条件**
 
 设内点 $c$ 可用直到 $k$ 阶的佩亚诺展开，且各正阶导数中第一个非零的为 $f^{(k)}(c)$。则
 $$
@@ -1399,22 +1430,26 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
-At zero, $x^4$, $-x^4$, and $x^3$ all have zero first and second derivatives. In the first two cases the leading order is even, and the signs give a minimum and a maximum respectively. In the third case it is odd, giving neither. The Taylor remainder has smaller size than the leading term for sufficiently small nonzero inputs, so it cannot change these local sign conclusions.
+At $0$, the functions $x^4$, $-x^4$ and $x^3$ all have zero first and second derivatives. Their increments from $0$ are $h^4$, $-h^4$ and $h^3$. For $h\ne0$ the first is positive on both sides and the second is negative on both sides, giving a strict local minimum and maximum respectively. The third changes sign, so $x^3$ has neither extremum at $0$.
+
+For a general Taylor expansion write $A=f^{(k)}(c)/k!\ne0$ and factor the increment as $h^k(A+\eta(h))$ with $\eta(h)\to0$. For sufficiently small nonzero $h$, $|\eta(h)|<|A|/2$, so $A+\eta(h)$ has the sign of $A$. The parity of $k$ now determines whether the factor $h^k$ changes sign across $c$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
-在零处，$x^4$、$-x^4$、$x^3$ 的一阶和二阶导数全为零。前两例主项为偶次，根据符号分别得到极小值与极大值。第三例为奇次，两种极值都没有。足够靠近时，泰勒余项的大小比主项小，不会改写这些局部符号判断。
+在 $0$ 处，$x^4$、$-x^4$ 与 $x^3$ 的一阶和二阶导数均为零。它们从 $0$ 出发的增量依次为 $h^4$、$-h^4$、$h^3$。当 $h\ne0$ 时，第一式在两侧皆正，第二式在两侧皆负，因而分别给出严格局部极小值与严格局部极大值。第三式在两侧异号，故 $x^3$ 在 $0$ 处无极值。
+
+对一般的泰勒展开，记 $A=f^{(k)}(c)/k!\ne0$，则函数增量可写成 $h^k(A+\eta(h))$，其中 $\eta(h)\to0$。当非零的 $h$ 足够小时，有 $|\eta(h)|<|A|/2$，从而 $A+\eta(h)$ 与 $A$ 同号。此时增量在 $c$ 两侧是否变号，就由 $h^k$ 的奇偶次幂决定。
 
 </details>
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 What should you conclude from $f'(c)=f''(c)=0$ alone?
 
@@ -1454,7 +1489,7 @@ The second-derivative test is inconclusive. Look for a higher-order nonzero term
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to distinguish the winner on an entire interval from a local turning point.**
 
@@ -1463,7 +1498,7 @@ A local peak compares only with nearby points. A global maximum must compete wit
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能区分整个区间上的最值与局部转向点。**
 
@@ -1473,14 +1508,14 @@ A local peak compares only with nearby points. A global maximum must compete wit
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 For $f$ continuous on a closed bounded interval, both global extrema are attained. Evaluate both endpoints and all interior critical points, where the derivative is zero or absent. A differentiable interior extremum necessarily has zero derivative, so these candidates cover the possibilities. In an application, derive the feasible interval before comparing values.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 $f$ 在有界闭区间上连续时，全局最大值和最小值都会取得。计算左右端点及所有内部临界点的函数值，临界点包括导数为零或不存在的点。可导内点若为极值，导数必为零，所以这些候选覆盖所有可能。在实际问题中，先从约束得到可行区间，再计算比较。
 
@@ -1488,14 +1523,14 @@ $f$ 在有界闭区间上连续时，全局最大值和最小值都会取得。�
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Take $f(x)=x^3-3x$ on $[-2,2]$. The endpoints give $f(-2)=-2$ and $f(2)=2$. The derivative vanishes at $x=-1$ and $x=1$, with values $2$ and $-2$. Comparing all four, the maximum is $2$ and the minimum is $-2$, each attained at two inputs. The local maximum at $-1$ ties an endpoint.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 取 $[-2,2]$ 上的 $f(x)=x^3-3x$。端点值为 $f(-2)=-2$、$f(2)=2$。导数在 $x=-1$ 和 $x=1$ 为零，函数值分别为 $2$、$-2$。比较四个候选，最大值为 $2$，最小值为 $-2$，两者各由两个输入取得。$-1$ 处的局部极大值与一个端点并列。
 
@@ -1503,7 +1538,7 @@ Take $f(x)=x^3-3x$ on $[-2,2]$. The endpoints give $f(-2)=-2$ and $f(2)=2$. The 
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 For $f(x)=x^3-3x$, extend the interval from $[-2,2]$ to $[-2,3]$. Does $f$ still attain an absolute maximum at $x=-1$?
 
@@ -1548,7 +1583,7 @@ No. The new endpoint gives $f(3)=18$, greater than the earlier peak value $2$. C
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to distinguish bending from simply moving up or down.**
 
@@ -1557,7 +1592,7 @@ On the left half of $y=x^2$, move from $x=-2$ to $x=-1$. The height falls from $
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能把曲线的弯曲方向与单纯的升降方向分开。**
 
@@ -1567,7 +1602,7 @@ On the left half of $y=x^2$, move from $x=-2$ to $x=-1$. The height falls from $
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 A function is convex on an interval if for every $x_1,x_2$ in it and $0\le\lambda\le1$,
 $$
@@ -1578,7 +1613,7 @@ Its graph lies on or below every chord and is called **concave up**. Reversing t
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 若对区间内任意 $x_1,x_2$ 及 $0\le\lambda\le1$，
 $$
@@ -1590,14 +1625,14 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $f(x)=x^2$, $f''=2$ everywhere, so the graph is strictly convex, including on its decreasing half. For intuition behind the general test, when $f''\ge0$ the first derivative is nondecreasing. Cut a chord at any interior input. Apply the mean value theorem to its left and right subintervals. The left chord slope is no greater than the right chord slope because the two intermediate derivative points occur in order. Rearranging this slope comparison places the chosen graph point at or below the original chord.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $f(x)=x^2$，处处有 $f''=2$，所以图形严格下凸，即使在下降的那一半也是如此。要理解一般准则，先看 $f''\ge0$ 时一阶导数单调不减。在弦所对应区间任选一个内点，分成左右两段，各用一次中值定理。因为两个中间求导点有先后顺序，左段弦斜率不大于右段。整理这项斜率比较，就知道所选图点在原弦上或弦下。
 
@@ -1605,7 +1640,7 @@ For $f(x)=x^2$, $f''=2$ everywhere, so the graph is strictly convex, including o
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Suppose $f'(x)<0$ and $f''(x)>0$ throughout an interval. As $x$ increases, how do the function values and the slopes of the tangents change?
 
@@ -1645,7 +1680,7 @@ The function values decrease. The tangent slopes increase while remaining negati
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to check whether a point actually changes the direction of bending.**
 
@@ -1654,7 +1689,7 @@ A zero second derivative can tell you where to look. A change of bending is a co
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能判断一个点是否真的改变了弯曲方向。**
 
@@ -1664,14 +1699,14 @@ A zero second derivative can tell you where to look. A change of bending is a co
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 For a continuous graph, $(c,f(c))$ is an inflection point if it changes between strictly convex and strictly concave across $c$. A convenient sufficient test is that $f''$ exists and has opposite strict signs on the two neighboring open intervals. The value $f''(c)=0$ alone does not settle the result, and $f''(c)$ need not exist.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 对连续图形，若跨过 $c$ 时曲线在严格凸与严格凹之间转换，$(c,f(c))$ 就是拐点。一个方便的充分条件是 $f''$ 在两侧开邻域分别存在且严格异号。单有 $f''(c)=0$ 不能定论，$f''(c)$ 也不一定存在。
 
@@ -1679,14 +1714,14 @@ For a continuous graph, $(c,f(c))$ is an inflection point if it changes between 
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $x^3$, the second derivative $6x$ changes from negative to positive at zero. The point $(0,0)$ is an inflection. For $x^4$, the second derivative $12x^2$ is positive on both open sides of zero, so the same equation $f''(0)=0$ gives no inflection. For $x|x|$, the left expression is $-x^2$ and the right is $x^2$. The second derivatives on the sides are $-2$ and $2$. The graph changes bending at zero even though the second derivative there does not exist.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $x^3$，二阶导数 $6x$ 在零处由负变正，$(0,0)$ 是拐点。对 $x^4$，二阶导数 $12x^2$ 在两个开侧都为正，虽然同样满足 $f''(0)=0$，却不是拐点。对 $x|x|$，左式为 $-x^2$，右式为 $x^2$，两侧二阶导数分别是 $-2$、$2$。因此零处虽然没有二阶导数，图形仍然改变了弯曲方向。
 
@@ -1694,7 +1729,7 @@ For $x^3$, the second derivative $6x$ changes from negative to positive at zero.
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Suppose $f$ is undefined at $c$ and the graph has opposite concavities on the two sides of $c$. Can the original graph have an inflection point at $x=c$?
 
@@ -1734,7 +1769,7 @@ No. The definition refers to an actual point of a continuous graph. You would fi
 
 <!-- site:block why -->
 
-#### Start here
+#### Motivation
 
 **You will be able to test whether a line describes the limiting position of a branch.**
 
@@ -1743,7 +1778,7 @@ Near a vertical asymptote the input approaches a finite line while the height be
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能用相应极限检验一条直线是否描述某段图线的趋近位置。**
 
@@ -1753,14 +1788,14 @@ Near a vertical asymptote the input approaches a finite line while the height be
 
 <!-- site:block rule -->
 
-#### Definition or rule
+#### Concepts and results
 
 The line $x=a$ is a vertical asymptote if at least one one-sided limit at $a$ is a signed infinity. For a tail $x\to+\infty$ or $x\to-\infty$, $y=mx+b$ is an asymptote if $f(x)-(mx+b)\to0$. That forces $f(x)/x\to m$ and then $f(x)-mx\to b$. Conversely, these two finite limits give the line. A slope of $m=0$ gives a horizontal asymptote. Examine the two tails separately.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 若 $a$ 处至少一个单侧极限为带符号无穷，则 $x=a$ 是竖直渐近线。对 $x\to+\infty$ 或 $x\to-\infty$ 的一端，若 $f(x)-(mx+b)\to0$，则 $y=mx+b$ 是渐近线。这会推出 $f(x)/x\to m$，再推出 $f(x)-mx\to b$。反过来，两个有限极限也给出这条线。$m=0$ 对应水平渐近线。两端分别检查。
 
@@ -1768,14 +1803,14 @@ The line $x=a$ is a vertical asymptote if at least one one-sided limit at $a$ is
 
 <!-- site:block steps -->
 
-#### Walkthrough
+#### Worked example
 
 For $f(x)=x+1+1/(x-1)$, start with the denominator zero at $1$. The last term diverges with opposite signs on the two sides, while the other terms stay finite. Thus $x=1$ is vertical. At either infinite end, subtract $x+1$ to obtain $1/(x-1)\to0$. The line $y=x+1$ is the oblique asymptote on both tails. The sign of the small difference also tells which side of the line a distant branch lies on.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $f(x)=x+1+1/(x-1)$，先看分母在 $1$ 为零。末项从两侧趋于异号无穷，其他各项保持有限，所以 $x=1$ 是竖直渐近线。两端无穷远处减去 $x+1$，得到 $1/(x-1)\to0$，因此两端都有斜渐近线 $y=x+1$。这个小差的符号还会告诉你远端图线位于斜线的哪一侧。
 
@@ -1783,7 +1818,7 @@ For $f(x)=x+1+1/(x-1)$, start with the denominator zero at $1$. The last term di
 
 <!-- site:block check -->
 
-#### Quick check
+#### Self-check
 
 The quotient $(x^2-1)/(x-1)$ is undefined at $1$. Does this force a vertical asymptote?
 
@@ -1819,7 +1854,7 @@ No. For $x\ne1$, it reduces to $x+1$, whose limit at $1$ is the finite value $2$
 
 <!-- site:block why -->
 
-#### Start here
+#### Motivation
 
 **You will be able to assemble a graph from constraints that must agree with one another.**
 
@@ -1828,7 +1863,7 @@ A sketch is a record of where a graph can exist, how it moves, and how it bends.
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能从相互一致的限制出发拼出一张函数图像。**
 
@@ -1838,14 +1873,14 @@ A sketch is a record of where a graph can exist, how it moves, and how it bends.
 
 <!-- site:block rule -->
 
-#### Definition or rule
+#### Concepts and results
 
 Find the domain and any symmetry first. Mark intercepts, limits and asymptotes. Use the sign of $f'$ to determine intervals of increase and decrease, and the sign of $f''$ to determine concavity. Check each candidate for a local extremum or an inflection point. Connecting two parts across an excluded input is not justified by a sign change alone.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 先找定义域和可能的对称性，再确定截距、极限与渐近线。用 $f'$ 的符号判断升降，用 $f''$ 的符号判断凹凸，并分别核对极值与拐点候选。仅有符号变化，不能把图形跨过一个排除的输入连起来。
 
@@ -1853,7 +1888,7 @@ Find the domain and any symmetry first. Mark intercepts, limits and asymptotes. 
 
 <!-- site:block steps -->
 
-#### Walkthrough
+#### Worked example
 
 For $f(x)=x+1/x$, exclude zero and use odd symmetry. There are no intercepts because $x+1/x=0$ would give $x^2+1=0$. The asymptotes are $x=0$ and $y=x$. The derivative $f'=1-1/x^2$ is positive for $|x|>1$ and negative for $0<|x|<1$. Thus the local maximum value is $f(-1)=-2$ and the local minimum value is $f(1)=2$. The second derivative $f''=2/x^3$ gives concavity on the negative branch and convexity on the positive branch. Draw them separately, with the left branch tending to negative infinity and the right branch tending to positive infinity near zero.
 
@@ -1864,7 +1899,7 @@ For $f(x)=x+1/x$, exclude zero and use odd symmetry. There are no intercepts bec
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 对 $f(x)=x+1/x$，排除零并利用奇对称。因为 $x+1/x=0$ 会给出 $x^2+1=0$，图形没有截距。渐近线是 $x=0$ 与 $y=x$。导数 $f'=1-1/x^2$ 在 $|x|>1$ 为正，在 $0<|x|<1$ 为负，因此 $(-1,-2)$ 是局部极大值点，$(1,2)$ 是局部极小值点。二阶导 $f''=2/x^3$ 表明负分支上凸、正分支下凸。分别画两段，在零附近左分支趋于负无穷，右分支趋于正无穷。
 
@@ -1872,7 +1907,7 @@ For $f(x)=x+1/x$, exclude zero and use odd symmetry. There are no intercepts bec
 
 <!-- site:block check -->
 
-#### Quick check
+#### Self-check
 
 For $f(x)=x+1/x$, why does the change in concavity across $x=0$ fail to give an inflection point?
 

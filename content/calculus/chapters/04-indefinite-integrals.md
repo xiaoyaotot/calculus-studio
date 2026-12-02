@@ -2,12 +2,21 @@
 
 [Course index / 课程总目录](../outline.md)
 
+Given a derivative, which functions could have produced it? On an interval, any two antiderivatives differ by a constant. Reading the chain rule and the product rule in reverse gives substitution and integration by parts. For rational integrands, partial fractions reduce the calculation to simpler terms. Each proposed antiderivative can be checked by differentiation on its stated interval.
+
+<details class="lesson-chinese">
+<summary>Show Chinese / 显示中文</summary>
+
+给定导数，如何找回原函数？在同一个区间上，任意两个原函数只相差一个常数。逆用链式法则与乘积求导法则，可以分别得到换元积分法和分部积分法。对于有理函数，部分分式分解把积分化为若干较简单的项。所得原函数可在相应区间上通过求导验证。
+
+</details>
+
 ## Topics / 本章知识点
 
 - **4.1 Concepts and Properties of Indefinite Integrals / 不定积分的概念与性质**
   - [Antiderivatives and the constant of integration / 原函数与积分常数](#integral-antiderivative)
   - [Basic power, exponential, and trigonometric integrals / 幂、指数与三角函数的基本积分](#integral-basic-formulas)
-  - [Integrals involving inverse trigonometric functions as antiderivatives / 反三角函数型积分](#integral-inverse-trig-forms)
+  - [Arctangent and arcsine integration formulas / 反正切型与反正弦型积分公式](#integral-inverse-trig-forms)
   - [Linearity of indefinite integration / 不定积分的线性](#integral-linearity)
 - **4.2 Integration by Substitution / 换元积分法**
   - [Integration by substitution with $u=g(x)$ / 第一类换元法](#integral-first-substitution)
@@ -19,8 +28,8 @@
 - **4.4 Integration of Rational Functions / 有理函数及其不定积分**
   - [Rational functions and partial fractions / 有理函数与部分分式](#rational-partial-fractions)
   - [Term-by-term integration of partial fractions / 逐项积分部分分式](#rational-integrate-fractions)
-  - [A reduction formula for powers of a quadratic denominator / 重二次分母的降幂公式](#rational-quadratic-reduction)
-  - [The tangent half-angle substitution for rational trigonometric integrands / 三角有理式的有理化](#rational-tangent-half-angle)
+  - [A reduction formula for integrals of $(x^2+a^2)^{-n}$ / $(x^2+a^2)^{-n}$ 型积分的递推公式](#rational-quadratic-reduction)
+  - [The tangent half-angle substitution for rational trigonometric integrands / 三角有理式积分的正切半角代换](#rational-tangent-half-angle)
   - [Antiderivatives beyond elementary functions / 不能用初等函数表示的原函数](#integral-nonelementary)
 
 <a id="section-4-1"></a>
@@ -40,7 +49,7 @@
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to recover a family of antiderivatives on an interval and select the member that satisfies an initial value.**
 
@@ -49,7 +58,7 @@ Suppose you know that a particle has velocity $2t$ throughout an interval. Its p
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能在一个区间上求出所有原函数，并用初值选出符合条件的那个。**
 
@@ -59,7 +68,7 @@ Suppose you know that a particle has velocity $2t$ throughout an interval. Its p
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Definitions and notation
 
 On an interval $I$, a function $F$ is an **antiderivative** of $f$ if $F'(x)=f(x)$ throughout $I$ (at interior points, with one-sided interpretation at included endpoints when relevant). The **indefinite integral** denotes the family
 $$
@@ -70,7 +79,7 @@ The integrand is $f(x)$, $dx$ specifies the variable of integration, and $C$ is 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**定义与记号**
 
 在区间 $I$ 上，若 $F'(x)=f(x)$ 在 $I$ 的内部处处成立，$F$ 就是 $f$ 的一个**原函数**。涉及区间端点时，导数按相应单侧理解。**不定积分**表示这一族函数：
 $$
@@ -82,7 +91,7 @@ $f(x)$ 是被积函数，$dx$ 指明积分变量，$C$ 是任意常数。
 
 <!-- site:block proof -->
 
-##### Why it works
+##### Justification
 
 Why does one constant describe **every** answer? If $F$ and $G$ are antiderivatives, put $H=F-G$. For any two interior points $a<b$ in the same interval, apply the Mean Value Theorem to $H$ on $[a,b]$. It gives a point $c$ with
 $$
@@ -93,7 +102,7 @@ Thus $H$ is constant on the interior. Continuity extends the same value to each 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**为什么成立**
+**论证**
 
 为什么一个常数就能描述**所有**答案？如果 $F$ 和 $G$ 都是原函数，令 $H=F-G$。在同一个区间的内部任取两点 $a<b$，对 $H$ 在 $[a,b]$ 上应用拉格朗日中值定理，得到某个点 $c$，使得
 $$
@@ -105,14 +114,14 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Suppose $F'(x)=x^2$ and $F(1)=3$. Start by asking what differentiates to $x^2$. Differentiating $x^3$ introduces a factor of $3$, so use $F(x)=x^3/3+C$. Substitute the initial value to get $C=8/3$. Check both requirements: the derivative is $x^2$, and $1/3+8/3=3$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 设 $F'(x)=x^2$ 且 $F(1)=3$。先找求导后得到 $x^2$ 的函数。$x^3$ 的导数会多出一个因子 $3$，所以写成 $F(x)=x^3/3+C$。代入初值求得 $C=8/3$。最后核对两个要求：导数是 $x^2$，且 $1/3+8/3=3$。
 
@@ -120,7 +129,7 @@ Suppose $F'(x)=x^2$ and $F(1)=3$. Start by asking what differentiates to $x^2$. 
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 If $G'(x)=2x$ for every real $x$ and $G(0)=4$, what is $G$? Which condition tells you the constant?
 
@@ -160,7 +169,7 @@ As $(x^2)'=2x$, we have $G(x)=x^2+C$. The initial value $G(0)=4$ gives $C=4$, so
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to choose a basic integral formula, state its domain, and check the result by differentiation.**
 
@@ -169,7 +178,7 @@ When differentiating a power, the exponent drops by one. Run that reasoning back
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能选用基本积分公式，说明定义范围，并用求导检验结果。**
 
@@ -179,7 +188,7 @@ When differentiating a power, the exponent drops by one. Run that reasoning back
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 On an interval where the expressions are defined, the following pairs reverse familiar derivative formulas. For arbitrary real exponents use $x>0$. For integer powers, the formulas also apply on other intervals where both expressions are defined.
 $$
@@ -199,7 +208,7 @@ For the last row, work between the points where the trigonometric functions are 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 在式子有定义的同一区间内，下列积分公式由常用求导公式反向得到。任意实指数的情形取 $x>0$。整数指数的公式也可在左右两边都有定义的其他区间使用。
 $$
@@ -220,14 +229,14 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $\int \sqrt{x}\,dx$ on $x>0$, write the integrand as $x^{1/2}$. Raising the exponent gives $3/2$ and dividing by it gives $(2/3)x^{3/2}+C$. Differentiating verifies the coefficient. For $\int dx/x$, raising the exponent would give $0$, and a constant differentiates to zero. Use the logarithm instead. On $x<0$, differentiating $\ln(-x)$ by the chain rule gives $(-1)/(-x)=1/x$, which explains the absolute value.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 在 $x>0$ 上求 $\int \sqrt{x}\,dx$ 时，先写成 $x^{1/2}$。指数提高到 $3/2$，再除以这个指数，得到 $(2/3)x^{3/2}+C$。求导即可核对系数。对于 $\int dx/x$，提高指数会得到 $0$，而常数的导数为零，因此应使用对数。在 $x<0$ 上，用链式法则对 $\ln(-x)$ 求导得到 $(-1)/(-x)=1/x$，这解释了绝对值的作用。
 
@@ -235,7 +244,7 @@ For $\int \sqrt{x}\,dx$ on $x>0$, write the integrand as $x^{1/2}$. Raising the 
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Evaluate $\int x^{-2}\,dx$ on $x<0$. Explain why the logarithm formula does or does not apply.
 
@@ -265,13 +274,13 @@ The exponent is $-2$, so raising it gives $-1$. The power rule gives $-x^{-1}+C$
 
 <a id="integral-inverse-trig-forms"></a>
 
-#### Integrals involving inverse trigonometric functions as antiderivatives / 反三角函数型积分
+#### Arctangent and arcsine integration formulas / 反正切型与反正弦型积分公式
 
-<!-- site:lesson {"id":"integral-inverse-trig-forms","status":"deep","phase":3,"prerequisites":["integral-basic-formulas","derivative-basic-formulas"]} -->
+<!-- site:lesson {"id":"integral-inverse-trig-forms","status":"deep","phase":3,"prerequisites":["integral-basic-formulas","derivative-basic-formulas"],"aliases":["Integrals involving inverse trigonometric functions as antiderivatives","反三角函数型积分"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to recognize two inverse trigonometric integral forms and normalize a denominator to use the right one.**
 
@@ -280,7 +289,7 @@ Compare $1+x^2$ with $\sqrt{1-x^2}$. In the first case the denominator is positi
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能辨认两类反三角函数型积分，并把分母化成所需的形式。**
 
@@ -290,7 +299,7 @@ Compare $1+x^2$ with $\sqrt{1-x^2}$. In the first case the denominator is positi
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 For $a>0$, the chain rule applied to $\arctan(x/a)$ and $\arcsin(x/a)$ gives
 $$
@@ -302,7 +311,7 @@ When verifying the second antiderivative by differentiation, $\sqrt{1-(x/a)^2}=\
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 取 $a>0$。对 $\arctan(x/a)$ 和 $\arcsin(x/a)$ 应用链式法则并反向读取，得到
 $$
@@ -315,14 +324,14 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $\int dx/(x^2+4x+8)$, first complete the square: $x^2+4x+8=(x+2)^2+4$. The shifted expression $x+2$ has derivative $1$, and $a=2$. Thus the result is $(1/2)\arctan((x+2)/2)+C$. In the derivative check, the outer factor $1/2$ and the inner factor $1/2$ restore the $4$ in the denominator.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 求 $\int dx/(x^2+4x+8)$ 时先配方：$x^2+4x+8=(x+2)^2+4$。平移后的式子 $x+2$ 的导数是 $1$，且 $a=2$，因此结果是 $(1/2)\arctan((x+2)/2)+C$。求导检验时，外部的 $1/2$ 和内层求导的 $1/2$ 一起把分母中的 $4$ 还原出来。
 
@@ -330,7 +339,7 @@ For $\int dx/(x^2+4x+8)$, first complete the square: $x^2+4x+8=(x+2)^2+4$. The s
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Evaluate $\int dx/\sqrt{9-x^2}$ and state the largest open interval on which this formula applies.
 
@@ -370,7 +379,7 @@ The denominator has the square-root form with $a=3$. The result is $\arcsin(x/3)
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to integrate a weighted sum term by term and identify products that need another method.**
 
@@ -379,7 +388,7 @@ A long integrand often becomes manageable once you identify its top-level operat
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能对带系数的和逐项积分，并识别需要改用其他方法的乘积。**
 
@@ -389,7 +398,7 @@ A long integrand often becomes manageable once you identify its top-level operat
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Algebraic properties
 
 If $F'=f$ and $G'=g$ on the same interval, and $a,b$ are constants, then
 $$
@@ -400,7 +409,7 @@ This follows from $(aF+bG)'=af+bg$. If you attached constants to the individual 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**代数性质**
 
 若在同一区间上 $F'=f$ 且 $G'=g$，并且 $a,b$ 都是常数，则
 $$
@@ -412,14 +421,14 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 In $\int(3x^2-4\cos x)\,dx$, integrate $x^2$ to $x^3/3$ and $\cos x$ to $\sin x$. Keep their coefficients to obtain $x^3-4\sin x+C$. A factor containing $x$ cannot be pulled outside in the same way. For instance, the product rule gives $(x\sin x)'=\sin x+x\cos x$, so $x\sin x$ would introduce an extra term when used for $\int x\cos x\,dx$. Integration by parts will show how to account for that extra term.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 求 $\int(3x^2-4\cos x)\,dx$ 时，$x^2$ 积分得 $x^3/3$，$\cos x$ 积分得 $\sin x$。带回原有系数，得到 $x^3-4\sin x+C$。含 $x$ 的因子无法这样移到积分号外。例如乘积法则给出 $(x\sin x)'=\sin x+x\cos x$。如果把 $x\sin x$ 当成 $\int x\cos x\,dx$ 的结果，求导会多出一项。分部积分法会说明怎样处理这一项。
 
@@ -427,7 +436,7 @@ In $\int(3x^2-4\cos x)\,dx$, integrate $x^2$ to $x^3/3$ and $\cos x$ to $\sin x$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Evaluate $\int (2e^x-3\sin x)\,dx$. Which derivative checks the sign of the trigonometric term?
 
@@ -472,7 +481,7 @@ The result is $2e^x+3\cos x+C$. Since $(\cos x)'=-\sin x$, the positive coeffici
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to spot an inner expression and a matching derivative, then evaluate the integral by substitution.**
 
@@ -481,7 +490,7 @@ The derivative of $\sin(x^2+1)$ is $2x\cos(x^2+1)$. If the integrand contains th
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能识别内层式子及其配套导数，并据此用换元法求积分。**
 
@@ -491,30 +500,30 @@ $\sin(x^2+1)$ 的导数是 $2x\cos(x^2+1)$。如果被积函数里有同一个�
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Substitution as the reverse chain rule
 
-If $g$ is differentiable on the working interval, takes values in the domain of $F$, and $F'=f$ there, the chain rule gives
+Let $I$ be an interval, let $g$ be differentiable on $I$, and suppose $F'=f$ on an interval containing $g(I)$. The chain rule gives $(F\circ g)'(x)=f(g(x))g'(x)$, hence
 $$
-\int f(g(x))g'(x)\,dx=F(g(x))+C.
+\int f(g(x))g'(x)\,dx=F(g(x))+C\quad (x\in I).
 $$
-Setting $u=g(x)$ and writing $du=g'(x)\,dx$ records exactly which factor the chain rule contributes. A constant multiple of $g'(x)$ can be corrected by a constant outside the integral.
+Writing $u=g(x)$ and $du=g'(x)\,dx$ identifies the factor supplied by the chain rule. We never solve for $x$ in terms of $u$, so $g$ need not be one-to-one on $I$. Any constant factor that remains must be retained.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**由链式法则得到第一类换元公式**
 
-如果 $g$ 在所取区间上可导，且其取值都在 $F$ 的定义区间内，那里满足 $F'=f$，链式法则给出
+设 $I$ 为区间，$g$ 在 $I$ 上可导，且 $F'=f$ 在包含 $g(I)$ 的区间上成立。由链式法则有 $(F\circ g)'(x)=f(g(x))g'(x)$，因此
 $$
-\int f(g(x))g'(x)\,dx=F(g(x))+C.
+\int f(g(x))g'(x)\,dx=F(g(x))+C\quad (x\in I).
 $$
-令 $u=g(x)$ 并写成 $du=g'(x)\,dx$，就清楚记录了链式法则给出的因子。如果被积函数含有的是 $g'(x)$ 的常数倍，可以在积分号外补偿这一常数。
+写作 $u=g(x)$、$du=g'(x)\,dx$，是为了辨认链式法则产生的因子。推导中无须由 $u$ 反解 $x$，所以此处不要求 $g$ 在 $I$ 上一一对应。匹配后若剩有常数因子，应保留在积分式中。
 
 </details>
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Evaluate $\int x\cos(x^2+1)\,dx$. Let $u=x^2+1$, so $du=2x\,dx$ and $x\,dx=du/2$.
 $$
@@ -527,7 +536,7 @@ Differentiating the answer returns the starting integrand. If the integrand were
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 求 $\int x\cos(x^2+1)\,dx$。令 $u=x^2+1$，则 $du=2x\,dx$，所以 $x\,dx=du/2$。
 $$
@@ -541,7 +550,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Evaluate $\int x(1+x^2)^4\,dx$. Identify the factor that must go outside the integral.
 
@@ -581,7 +590,7 @@ For $u=1+x^2$, we have $x\,dx=du/2$. Thus use $1/2$ outside the integral and obt
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to choose a new parameter that simplifies the original variable, carry out the integration, and return to the original variable.**
 
@@ -590,7 +599,7 @@ A square root of the original variable can make several parts of an integrand aw
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能引入新参数简化原变量，完成积分，再换回原变量。**
 
@@ -600,7 +609,7 @@ A square root of the original variable can make several parts of an integrand aw
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Method and conditions
 
 Choose $x=\phi(t)$ to map a working interval of $t$ one-to-one onto the relevant interval of $x$, with $\phi$ continuously differentiable and $\phi'(t)\ne0$. If $H'(t)=f(\phi(t))\phi'(t)$, then
 $$
@@ -611,7 +620,7 @@ This follows from the chain rule: differentiating the right side multiplies $H'(
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**方法与适用条件**
 
 选取 $x=\phi(t)$，使所取的 $t$ 区间一一映射到相应的 $x$ 区间。要求 $\phi$ 连续可导且 $\phi'(t)\ne0$。若 $H'(t)=f(\phi(t))\phi'(t)$，则
 $$
@@ -623,7 +632,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Evaluate $\int dx/(\sqrt{x}(1+\sqrt{x}))$ on $x>0$. Set $x=t^2$ with $t>0$. Now $\sqrt{x}=t$ and $dx=2t\,dt$.
 $$
@@ -637,7 +646,7 @@ The cancellation works because the substitution changes $dx$ as well as the squa
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 在 $x>0$ 上求 $\int dx/(\sqrt{x}(1+\sqrt{x}))$。取 $x=t^2$ 且 $t>0$，于是 $\sqrt{x}=t$，$dx=2t\,dt$。
 $$
@@ -652,7 +661,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 If you instead choose $x=t^2$ with $t<0$, what expressions replace $\sqrt{x}$ and $dx$? What is the inverse substitution on that branch?
 
@@ -688,7 +697,7 @@ Now $\sqrt{x}=|t|=-t$ while $dx=2t\,dt$ still holds. The inverse on this branch 
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to select a trigonometric substitution for a radical, check its sign on a chosen branch, and convert the result back to $x$.**
 
@@ -697,7 +706,7 @@ In $\sqrt{a^2-x^2}$, the two squared terms suggest the identity $1-\sin^2t=\cos^
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能按根式的形式选择三角换元，判断所选分支上的符号，并把答案换回 $x$。**
 
@@ -707,7 +716,7 @@ In $\sqrt{a^2-x^2}$, the two squared terms suggest the identity $1-\sin^2t=\cos^
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Method and conditions
 
 Take $a>0$ and use a branch on which the substitution is invertible.
 
@@ -720,7 +729,7 @@ In each case $\sqrt{q^2}=|q|$. For example, at $x=-2a$ use the negative branch $
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**方法与适用条件**
 
 取 $a>0$，并选取换元关系可逆的分支。
 
@@ -734,7 +743,7 @@ In each case $\sqrt{q^2}=|q|$. For example, at $x=-2a$ use the negative branch $
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Evaluate $\int\sqrt{a^2-x^2}\,dx$ for $|x|<a$. Use $x=a\sin t$, so $dx=a\cos t\,dt$. The product gives $a^2\cos^2t\,dt$. From $\cos^2t=(1+\cos 2t)/2$, its integral is $a^2(t+\sin t\cos t)/2+C$. Return using $t=\arcsin(x/a)$, $\sin t=x/a$, and $\cos t=\sqrt{a^2-x^2}/a$.
 $$
@@ -748,7 +757,7 @@ $$
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 在 $|x|<a$ 上求 $\int\sqrt{a^2-x^2}\,dx$。令 $x=a\sin t$，则 $dx=a\cos t\,dt$。两部分相乘得 $a^2\cos^2t\,dt$。由 $\cos^2t=(1+\cos 2t)/2$，积分得到 $a^2(t+\sin t\cos t)/2+C$。换回时用到 $t=\arcsin(x/a)$、$\sin t=x/a$ 和 $\cos t=\sqrt{a^2-x^2}/a$。
 $$
@@ -760,7 +769,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 You set $x=3\sin t$ in $\int dx/\sqrt{9-x^2}$. Why is the transformed denominator $3\cos t$ on the chosen branch? What integral remains?
 
@@ -800,7 +809,7 @@ On $-\pi/2<t<\pi/2$, $\cos t>0$, so $3|\cos t|=3\cos t$. The numerator $dx=3\cos
 
 <!-- site:block why -->
 
-#### Start here
+#### Motivation
 
 **You will be able to choose $u$ and $dv$, use integration by parts, and test whether the remaining integral is simpler.**
 
@@ -809,7 +818,7 @@ In $\int xe^x\,dx$, differentiating the factor $x$ gives $1$, and integrating $e
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能选择 $u$ 和 $dv$，完成分部积分，并判断剩余积分是否变得更简单。**
 
@@ -819,30 +828,30 @@ In $\int xe^x\,dx$, differentiating the factor $x$ gives $1$, and integrating $e
 
 <!-- site:block rule -->
 
-#### Definition or rule
+#### Formula and hypotheses
 
-For continuously differentiable functions $u$ and $v$ on an interval, the product rule gives $d(uv)=u\,dv+v\,du$. Rearranging and integrating yields
+Let $u$ and $v$ have continuous derivatives on an interval $I$. The product rule gives $uv'=(uv)'-u'v$. If $G$ is any antiderivative of $u'v$ on $I$, then $(uv-G)'=uv'$ throughout $I$. In differential notation, with $du=u'(x)\,dx$ and $dv=v'(x)\,dx$, this identity is
 $$
 \int u\,dv=uv-\int v\,du.
 $$
-A practical choice is to take $dv$ from a part you can integrate immediately and take $u$ from a part whose derivative makes the new integrand easier. Take a single antiderivative when finding $v$ and add the arbitrary constant at the end.
+Choose $dv$ so that a primitive $v$ is available, and check whether $v\,du$ is easier to integrate. One choice of $v$ suffices because the arbitrary constant is included in the final family of antiderivatives.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**公式及其条件**
 
-若 $u$ 和 $v$ 在一个区间上连续可导，乘积法则给出 $d(uv)=u\,dv+v\,du$。移项后积分，得到
+设 $u,v$ 在区间 $I$ 上连续可导。由乘积求导法则得 $uv'=(uv)'-u'v$。若 $G$ 是 $u'v$ 在 $I$ 上的一个原函数，则在 $I$ 上恒有 $(uv-G)'=uv'$。记 $du=u'(x)\,dx$、$dv=v'(x)\,dx$，上式即
 $$
 \int u\,dv=uv-\int v\,du.
 $$
-实际选取时，从能直接积分的部分取 $dv$，从求导后会让新被积函数更简单的部分取 $u$。求 $v$ 时只需取一个原函数，最后再加任意常数。
+选取 $dv$ 时，应能求出它的一个原函数 $v$，再判断 $v\,du$ 是否更易积分。求 $v$ 时选定一个原函数即可，最后用任意常数表示所得的原函数族。
 
 </details>
 
 <!-- site:block steps -->
 
-#### Walkthrough
+#### Worked example
 
 For $\int xe^x\,dx$, let $u=x$ and $dv=e^x\,dx$. Then $du=dx$ and $v=e^x$, so
 $$
@@ -853,7 +862,7 @@ Check with the product rule: the derivative of $xe^x$ includes an extra $e^x$, w
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 求 $\int xe^x\,dx$ 时，取 $u=x$、$dv=e^x\,dx$。于是 $du=dx$，$v=e^x$，从而
 $$
@@ -865,7 +874,7 @@ $$
 
 <!-- site:block check -->
 
-#### Quick check
+#### Self-check
 
 Evaluate $\int\ln x\,dx$ on $x>0$. Which factor can you include to make the product structure visible?
 
@@ -901,7 +910,7 @@ Write the integrand as $\ln x\cdot1$. With $u=\ln x$ and $dv=dx$, we get $du=dx/
 
 <!-- site:block why -->
 
-#### Start here
+#### Motivation
 
 **You will be able to handle repeated integration by parts by either reducing a degree or solving for a returning integral.**
 
@@ -910,7 +919,7 @@ With a polynomial times an exponential, each round can lower the polynomial degr
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能处理反复分部积分，既能逐次降低次数，也能在原积分再次出现时用方程求解。**
 
@@ -920,7 +929,7 @@ With a polynomial times an exponential, each round can lower the polynomial degr
 
 <!-- site:block rule -->
 
-#### Definition or rule
+#### Concepts and results
 
 When tracking a recurrence, work with representatives of the antiderivatives up to additive constants and add $C$ in the final result. For $I_n=\int x^n e^x\,dx$ and positive integers $n$, choosing $u=x^n$ gives the recurrence, up to a constant,
 $$
@@ -931,7 +940,7 @@ Start from $I_0=e^x$ and stop when you have reduced to this known case.
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 追踪递推式时，可以先用只相差常数的原函数代表进行计算，最终结果再加 $C$。设 $I_n=\int x^n e^x\,dx$，其中 $n$ 为正整数。取 $u=x^n$，得到忽略加法常数时的递推式
 $$
@@ -943,30 +952,38 @@ $$
 
 <!-- site:block steps -->
 
-#### Walkthrough
+#### Worked example
 
-Let $I=\int e^x\cos x\,dx$ and $J=\int e^x\sin x\,dx$. Each time integrate $e^x$ and differentiate the trigonometric factor. In the first round, $(\cos x)'=-\sin x$, so the two minus signs give a plus. In the second round, $(\sin x)'=\cos x$.
+Find an antiderivative of $e^x\cos x$. Let $I$ and $J$ be antiderivatives of $e^x\cos x$ and $e^x\sin x$, respectively. Integrating the exponential factor by parts twice gives
 $$
-I=e^x\cos x+J,\qquad J=e^x\sin x-I.
+I=e^x\cos x+J+C_1,\qquad J=e^x\sin x-I+C_2.
 $$
-Substitute the expression for $J$ into the first equation. This yields $2I=e^x(\cos x+\sin x)$, hence $\int e^x\cos x\,dx=e^x(\cos x+\sin x)/2+C$. A derivative check confirms the sine terms cancel.
+The plus sign before $J$ comes from $(\cos x)'=-\sin x$. Substitute the second identity into the first and collect the two occurrences of $I$. The constants combine into a single arbitrary constant, giving
+$$
+\int e^x\cos x\,dx=\frac{e^x}{2}(\cos x+\sin x)+C.
+$$
+Differentiating the proposed antiderivative gives $e^x[(\cos x+\sin x)+(-\sin x+\cos x)]/2=e^x\cos x$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
-设 $I=\int e^x\cos x\,dx$、$J=\int e^x\sin x\,dx$。每次都积分 $e^x$，并对三角函数求导。第一轮中 $(\cos x)'=-\sin x$，所以负负得正。第二轮中 $(\sin x)'=\cos x$。
+求 $e^x\cos x$ 的原函数。分别记 $I,J$ 为 $e^x\cos x$ 与 $e^x\sin x$ 的原函数。两次分部积分都对指数因子积分，得到
 $$
-I=e^x\cos x+J,\qquad J=e^x\sin x-I.
+I=e^x\cos x+J+C_1,\qquad J=e^x\sin x-I+C_2.
 $$
-将 $J$ 的式子代入第一个等式，得到 $2I=e^x(\cos x+\sin x)$，从而 $\int e^x\cos x\,dx=e^x(\cos x+\sin x)/2+C$。用求导核对，可看到正弦项正好抵消。
+第一式中 $J$ 前的正号来自 $(\cos x)'=-\sin x$。把第二式代入第一式，移项合并两个 $I$，并将积分常数合并，得
+$$
+\int e^x\cos x\,dx=\frac{e^x}{2}(\cos x+\sin x)+C.
+$$
+对结果求导得到 $e^x[(\cos x+\sin x)+(-\sin x+\cos x)]/2=e^x\cos x$，与被积函数一致。
 
 </details>
 
 <!-- site:block check -->
 
-#### Quick check
+#### Self-check
 
 Apply the reduction formula twice to obtain an antiderivative of $x^2 e^x$.
 
@@ -1011,7 +1028,7 @@ The base case gives $I_1=xe^x-e^x$. Then $I_2=x^2e^x-2I_1=e^x(x^2-2x+2)$. Add $C
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to choose the partial fraction form for a real rational function and determine its coefficients by matching numerators.**
 
@@ -1020,7 +1037,7 @@ One large denominator can hide several simpler ones. If you can recombine fracti
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能为实系数有理函数写出部分分式的形式，并通过比较分子确定系数。**
 
@@ -1030,14 +1047,14 @@ One large denominator can hide several simpler ones. If you can recombine fracti
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Method and conditions
 
 For a rational function $P(x)/Q(x)$ where $P$ and $Q$ are real polynomials and $Q$ is not identically zero, polynomial division gives a polynomial quotient and a remainder $R$, with $R=0$ or $\deg R<\deg Q$. If $R\ne0$, decompose the proper rational function $R/Q$ into partial fractions. Factor its denominator over the reals. For a linear factor $x-r$ of multiplicity $m$, include $A_k/(x-r)^k$ for each $k=1,\ldots,m$. For an irreducible quadratic factor $Q_2(x)$ of multiplicity $m$, include $(B_kx+C_k)/Q_2(x)^k$ for each $k=1,\ldots,m$. Multiply by the common denominator to get a polynomial identity. Solve by substituting special values and comparing coefficients. If you simplified by canceling a factor, keep any excluded points from the original domain.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**方法与适用条件**
 
 设 $P,Q$ 是实系数多项式且 $Q$ 不是零多项式。对有理函数 $P(x)/Q(x)$ 先做多项式除法，设所得余式为 $R$，则 $R=0$ 或 $\deg R<\deg Q$。若 $R\ne0$，对真分式 $R/Q$ 作部分分式分解，将分母在实数范围内因式分解。若一次因子 $x-r$ 的重数为 $m$，对每个 $k=1,\ldots,m$ 写一项 $A_k/(x-r)^k$。若不可约二次因子 $Q_2(x)$ 的重数为 $m$，对每个 $k=1,\ldots,m$ 写一项 $(B_kx+C_k)/Q_2(x)^k$。乘以公分母，得到多项式恒等式，再用代入特殊值和比较系数求解。如果化简时约去了因子，要保留原定义域所排除的点。
 
@@ -1045,30 +1062,30 @@ For a rational function $P(x)/Q(x)$ where $P$ and $Q$ are real polynomials and $
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
-For $\frac{3x+1}{x(x+1)}$, the fraction is already proper and the denominator has two distinct linear factors. Write $A/x+B/(x+1)$. Clearing denominators gives
+Decompose $(3x+1)/(x(x+1))$ on its domain $x\notin\{0,-1\}$. The denominator has two distinct linear factors and the numerator has lower degree, so seek $A/x+B/(x+1)$. After clearing denominators,
 $$
 3x+1=A(x+1)+Bx.
 $$
-Use $x=0$ to get $A=1$ and $x=-1$ to get $B=2$. These values can be substituted into the polynomial identity even though they are excluded from the original fraction. Recombining $1/x+2/(x+1)$ confirms the original numerator.
+The two sides are polynomials. If they agree wherever the original fraction is defined, their difference has infinitely many zeros and is therefore the zero polynomial. We may now use $x=0$ in the polynomial identity to get $A=1$, and $x=-1$ to get $B=2$. Recombining the fractions verifies the coefficients, since the resulting numerator is $(x+1)+2x=3x+1$ on the original domain.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
-对于 $\frac{3x+1}{x(x+1)}$，它已是真分式，分母有两个不同的一次因子。写成 $A/x+B/(x+1)$，去分母得到
+在原定义域 $x\notin\{0,-1\}$ 上分解 $(3x+1)/(x(x+1))$。分母有两个不同的一次因子，且分子次数低于分母次数，因此设分解式为 $A/x+B/(x+1)$。通分并比较分子，得
 $$
 3x+1=A(x+1)+Bx.
 $$
-代 $x=0$ 得 $A=1$，代 $x=-1$ 得 $B=2$。虽然原分式排除了这两个值，仍可把它们代入多项式恒等式。最后对 $1/x+2/(x+1)$ 通分，核对分子是否还原。
+等式两端均为多项式。若它们在原分式的定义域上相等，两者之差便有无穷多个零点，因而只能是零多项式。故可在这个多项式恒等式中代入 $x=0$ 得 $A=1$，代入 $x=-1$ 得 $B=2$。把两项重新通分，分子为 $(x+1)+2x=3x+1$，验证了分解式在原定义域上成立。
 
 </details>
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Write the form of the partial fraction decomposition of $1/[x^2(x^2+1)]$ with undetermined coefficients. Which factor contributes terms with two different powers in their denominators?
 
@@ -1108,7 +1125,7 @@ The factor $x$ occurs with multiplicity two, while $x^2+1$ is irreducible over t
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to integrate simple partial fractions and split a quadratic numerator into parts with recognizable antiderivatives.**
 
@@ -1117,7 +1134,7 @@ A term with denominator $x-r$ gives a logarithm. For a positive quadratic denomi
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能逐项积分常见的部分分式，并把二次分母上的分子拆成能辨认原函数的几部分。**
 
@@ -1127,7 +1144,7 @@ A term with denominator $x-r$ gives a logarithm. For a positive quadratic denomi
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 On any interval excluding $r$, a simple pole at $x=r$ gives $\int dx/(x-r)=\ln|x-r|+C$. For an integer $k>1$, use the power form
 $$
@@ -1138,7 +1155,7 @@ With a monic irreducible quadratic $Q(x)$ and linear numerator $Bx+C_0$, match t
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 在任何不含 $r$ 的区间上，分母是一次因子的简单分式给出 $\int dx/(x-r)=\ln|x-r|+C$。指数为整数 $k>1$ 时，使用幂函数型
 $$
@@ -1150,7 +1167,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Evaluate $\int(2x+3)/(x^2+2x+2)\,dx$. Put $Q=x^2+2x+2$, so $Q'=2x+2$ and $2x+3=Q'+1$. This gives one derivative-over-function term and one constant-over-quadratic term. Since $Q=(x+1)^2+1$, the result is
 $$
@@ -1161,7 +1178,7 @@ Both terms are defined for every real $x$. After differentiation their numerator
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 求 $\int(2x+3)/(x^2+2x+2)\,dx$。记 $Q=x^2+2x+2$，则 $Q'=2x+2$，且 $2x+3=Q'+1$。于是拆出一项导数除以原式，以及一项常数除以二次式。由 $Q=(x+1)^2+1$，结果为
 $$
@@ -1173,7 +1190,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Evaluate $\int[1/(x-1)+1/(x-1)^2]\,dx$. Do both terms produce logarithms?
 
@@ -1203,13 +1220,13 @@ The first term gives $\ln|x-1|$. The second gives $-1/(x-1)$ by the power rule. 
 
 <a id="rational-quadratic-reduction"></a>
 
-#### A reduction formula for powers of a quadratic denominator / 重二次分母的降幂公式
+#### A reduction formula for integrals of $(x^2+a^2)^{-n}$ / $(x^2+a^2)^{-n}$ 型积分的递推公式
 
-<!-- site:lesson {"id":"rational-quadratic-reduction","status":"deep","phase":3,"prerequisites":["rational-integrate-fractions","derivative-arithmetic","derivative-chain-rule"]} -->
+<!-- site:lesson {"id":"rational-quadratic-reduction","status":"deep","phase":3,"prerequisites":["rational-integrate-fractions","derivative-arithmetic","derivative-chain-rule"],"aliases":["A reduction formula for powers of a quadratic denominator","重二次分母的降幂公式"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to reduce an integral with a repeated positive quadratic denominator to a smaller power and eventually to an arctangent.**
 
@@ -1218,7 +1235,7 @@ The formula for $1/(x^2+a^2)$ gives a starting point. With its square or cube in
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能把分母为恒正二次式高次幂的积分逐次降幂，最后归到反正切形式。**
 
@@ -1228,7 +1245,7 @@ $1/(x^2+a^2)$ 的积分公式是一个起点。如果分母变成这个二次式
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 Let $a>0$ and $I_n=\int dx/(x^2+a^2)^n$. For integers $n\ge2$, with constants combined at the end,
 $$
@@ -1239,7 +1256,7 @@ The base case is $I_1=a^{-1}\arctan(x/a)$ up to an additive constant. For a shif
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 取 $a>0$，记 $I_n=\int dx/(x^2+a^2)^n$。当 $n\ge2$ 为整数时，暂将积分常数留到最后合并，有
 $$
@@ -1251,7 +1268,7 @@ $$
 
 <!-- site:block proof -->
 
-##### Why it works
+##### Justification
 
 Write $Q=x^2+a^2$. We want a derivative that produces both powers, so differentiate $xQ^{1-n}$.
 $$
@@ -1263,7 +1280,7 @@ The last step uses $x^2=Q-a^2$. Isolate $Q^{-n}$ and integrate. The derivative i
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**为什么成立**
+**论证**
 
 记 $Q=x^2+a^2$。为了让一个导数同时产生相邻两种幂次，对 $xQ^{1-n}$ 求导。
 $$
@@ -1276,7 +1293,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 For $\int dx/(1+x^2)^2$, use $a=1$ and $n=2$. Both coefficients in the recurrence become $1/2$, so
 $$
@@ -1287,7 +1304,7 @@ In the derivative check, the two terms have numerators $1-x^2$ and $1+x^2$ over 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 求 $\int dx/(1+x^2)^2$ 时，取 $a=1$ 和 $n=2$。递推式的两个系数都变为 $1/2$，因此
 $$
@@ -1299,7 +1316,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 With $a=1$ and $n=3$, what multiple of $I_2$ appears? What tells you that repeating the formula will end?
 
@@ -1329,13 +1346,13 @@ The coefficient is $(2\cdot3-3)/(2(3-1))=3/4$. Each step decreases the positive 
 
 <a id="rational-tangent-half-angle"></a>
 
-#### The tangent half-angle substitution for rational trigonometric integrands / 三角有理式的有理化
+#### The tangent half-angle substitution for rational trigonometric integrands / 三角有理式积分的正切半角代换
 
-<!-- site:lesson {"id":"rational-tangent-half-angle","status":"deep","phase":3,"prerequisites":["integral-second-substitution","rational-integrate-fractions"]} -->
+<!-- site:lesson {"id":"rational-tangent-half-angle","status":"deep","phase":3,"prerequisites":["integral-second-substitution","rational-integrate-fractions"],"aliases":["The tangent half-angle substitution for rational trigonometric integrands","三角有理式的有理化"]} -->
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to turn a rational expression in sine and cosine into a rational function of one variable and identify where the substitution is valid.**
 
@@ -1344,7 +1361,7 @@ If a quotient mixes $\sin x$ and $\cos x$, a substitution for just one may leave
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能把正弦和余弦的有理式化为一个变量的有理函数，并确定换元在哪些区间上成立。**
 
@@ -1354,7 +1371,7 @@ If a quotient mixes $\sin x$ and $\cos x$, a substitution for just one may leave
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Method and conditions
 
 On an interval between successive odd multiples of $\pi$, let $t=\tan(x/2)$. The double-angle formulas and differentiation give
 $$
@@ -1367,7 +1384,7 @@ For instance, the formula for $\cos x$ follows by dividing $\cos^2(x/2)-\sin^2(x
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**方法与适用条件**
 
 在相邻的两个 $\pi$ 的奇数倍之间，令 $t=\tan(x/2)$。由二倍角公式和求导得到
 $$
@@ -1381,7 +1398,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 In $\int dx/(1+\cos x)$, the denominator becomes $2/(1+t^2)$, which is also the factor relating $dx$ to $dt$. Hence
 $$
@@ -1392,7 +1409,7 @@ Both the original integrand and this substitution exclude $x=(2k+1)\pi$ for inte
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 在 $\int dx/(1+\cos x)$ 中，分母化为 $2/(1+t^2)$，也正好是联系 $dx$ 与 $dt$ 的因子。因此
 $$
@@ -1404,7 +1421,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 Under the substitution $t=\tan(x/2)$, express $dx/(1-\cos x)$ in terms of $t$ and $dt$. Which value of $t$ must be excluded because the original denominator vanishes?
 
@@ -1444,7 +1461,7 @@ Here $1-\cos x=2t^2/(1+t^2)$, so the expression becomes $dt/t^2$. The denominato
 
 <!-- site:block why -->
 
-##### Start here
+##### Motivation
 
 **You will be able to explain how an antiderivative can exist without a formula in elementary functions and verify one using the accumulated area.**
 
@@ -1453,7 +1470,7 @@ For $e^{x^2}$, the factor $2x$ would let you reverse the chain rule. What can yo
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**先想一想**
+**问题引入**
 
 **学完后，你能说明原函数可以存在而无法用初等函数写出，并用累积面积验证这样的一个原函数。**
 
@@ -1463,7 +1480,7 @@ For $e^{x^2}$, the factor $2x$ would let you reverse the chain rule. What can yo
 
 <!-- site:block rule -->
 
-##### Definition or rule
+##### Concepts and results
 
 Every continuous function on an interval has an antiderivative, as the next chapter shows. The standard example $e^{-x^2}$ has antiderivatives that cannot be expressed using elementary functions. Establishing that fact requires tools beyond this course. An unsuccessful attempt at substitution alone cannot establish it. One exact way to define an antiderivative satisfying $F(0)=0$ is
 $$
@@ -1474,7 +1491,7 @@ The variable $t$ runs through the interval inside the integral, while $x$ tells 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**定义与规则**
+**概念与结论**
 
 每个在区间上连续的函数都有原函数，下一章会证明这一点。$e^{-x^2}$ 是一个经典例子，它的原函数不能用初等函数表示。这一结论需要本课程之外的工具才能证明，单靠一次换元尝试失败并不能证明它。可以用下面的方式精确定义满足 $F(0)=0$ 的原函数：
 $$
@@ -1486,7 +1503,7 @@ $$
 
 <!-- site:block steps -->
 
-##### Walkthrough
+##### Worked example
 
 Why is $F'(x)=e^{-x^2}$? For $h\ne0$, the difference quotient is the average of $e^{-t^2}$ over the interval with endpoints $x$ and $x+h$:
 $$
@@ -1497,7 +1514,7 @@ For a negative $h$, reversing the integral and changing the sign of the denomina
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
 
-**跟着推一遍**
+**例题分析**
 
 为什么 $F'(x)=e^{-x^2}$？当 $h\ne0$ 时，差商是 $e^{-t^2}$ 在以 $x$ 和 $x+h$ 为端点的区间上的平均值：
 $$
@@ -1509,7 +1526,7 @@ $$
 
 <!-- site:block check -->
 
-##### Quick check
+##### Self-check
 
 How would you change $F$ so that its derivative is still $e^{-x^2}$ and its value at $0$ is $2$?
 
