@@ -5,6 +5,7 @@ import '../src/components.js';
 import '../src/linear-visuals.js';
 import { buildPractice } from './practice.mjs';
 import { searchPassages } from './search-passages.mjs';
+import { renderDerivation } from './derivation.mjs';
 
 const contentRoot = new URL('../content/', import.meta.url);
 const output = new URL('../dist/', import.meta.url);
@@ -38,16 +39,16 @@ const languageLabels = {
   answer: ['解析语言', '中文解析', '英文解析'],
 };
 
-function solutionBody(source) {
+function solutionBody(source, lang) {
   const sections = /^\s*\*\*(思路|Approach)\*\*\s*([\s\S]*?)\s*^\*\*(解答|证明|Solution|Proof)\*\*\s*([\s\S]+)$/mu.exec(source);
-  if (!sections) return markdownBody(source);
+  if (!sections) return '<div class="solution-steps derivation-flow">' + renderDerivation(source, lang, markdownBody) + '</div>';
   const [, hintTitle, hint, title, steps] = sections;
   return '<div class="solution-guidance"><strong>' + hintTitle + '</strong>' + markdownBody(hint) + '</div>' +
-    '<details class="solution-derivation" open><summary>' + title + '</summary><div class="solution-steps">' +
-    markdownBody(steps) + '</div></details>';
+    '<details class="solution-derivation" open><summary>' + title + '</summary><div class="solution-steps derivation-flow">' +
+    renderDerivation(steps, lang, markdownBody) + '</div></details>';
 }
 
-function bilingualPanels({ chinese, english }, id, type, initial = 'zh') {
+function bilingualPanels({ chinese, english }, id, type, initial = 'zh', body = markdownBody) {
   const [group, zhLabel, enLabel] = languageLabels[type];
   const languages = [
     { code: 'zh', lang: 'zh-CN', label: zhLabel, source: chinese },
@@ -59,7 +60,7 @@ function bilingualPanels({ chinese, english }, id, type, initial = 'zh') {
         data-toggle-lesson-language aria-expanded="${code === initial}" aria-controls="${id}-${code}">${label}</button>`).join('')}
     </div>
     <div class="lesson-language-panels">${languages.map(({ code, lang, source }) =>
-      `<div class="lesson-language-panel" id="${id}-${code}" lang="${lang}"${code === initial ? '' : ' hidden'}>${type === 'answer' ? solutionBody(source) : markdownBody(source)}</div>`).join('')}
+      `<div class="lesson-language-panel" id="${id}-${code}" lang="${lang}"${code === initial ? '' : ' hidden'}>${type === 'answer' ? solutionBody(source, code) : body(source, code)}</div>`).join('')}
     </div></div>`;
 }
 
@@ -125,10 +126,13 @@ function parseBlocks(source, id, componentIds) {
     } else if (tail) {
       throw new Error('Unexpected content after Chinese explanation in ' + id + '/' + kind);
     }
+    const body = kind === 'steps' || kind === 'proof'
+      ? (source, lang) => '<div class="derivation-flow">' + renderDerivation(source, lang, markdownBody) + '</div>'
+      : markdownBody;
     return `<section class="lesson-block lesson-${kind}" aria-labelledby="${blockId}-title">
       <h2 class="lesson-block-title" id="${blockId}-title"><span lang="zh-CN">${inlineMarkdown(chineseTitle[1])}</span>
         <span class="title-en" lang="en">${inlineMarkdown(heading[1])}</span></h2>
-      ${bilingualPanels({ english, chinese: chinese.slice(chineseTitle[0].length) }, blockId, kind === 'check' ? 'question' : 'lesson')}
+      ${bilingualPanels({ english, chinese: chinese.slice(chineseTitle[0].length) }, blockId, kind === 'check' ? 'question' : 'lesson', 'zh', body)}
       ${figures.join('\n')}${answer}</section>`;
   }).join('\n');
   if (checks !== 1) throw new Error('Expected one self-check for ' + id);
