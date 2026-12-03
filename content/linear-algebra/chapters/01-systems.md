@@ -126,10 +126,30 @@ The totals change to $2x+y=8$ and $x+y=5$. Which price stays fixed if either doe
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Subtract the purchases to eliminate the equally represented item, then compare each price with the original.
+
+**Solution**
+
+$$
+(2x+y)-(x+y)=8-5,\qquad (x,y)_{\rm old}=(2,3),\quad (x,y)_{\rm new}=(3,2)
+$$
+
 Subtracting gives $x=3$ and substitution gives $y=2$. Both prices change although the second total stays at $5$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+两笔购买的第二种商品数量相同，可作差消去它，然后与原单价逐项比较。
+
+**解答**
+
+$$
+(2x+y)-(x+y)=8-5,\qquad (x,y)_{\rm old}=(2,3),\quad (x,y)_{\rm new}=(3,2)
+$$
 
 相减得 $x=3$，代入得 $y=2$。第二单总价仍是 $5$，两种单价却都变了。
 
@@ -226,10 +246,30 @@ $x+y=3$ 与 $2x+2y=6$ 能有两个不同的公共解吗？其余的解如何描�
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Check whether the second equation adds a constraint, then choose a coordinate as the parameter.
+
+**Solution**
+
+$$
+2x+2y=2(x+y),\qquad x=t\ \Longleftrightarrow\ (x,y)=(t,3-t)\quad(x+y=3)
+$$
+
 The second equation doubles the first. Both $(0,3)$ and $(1,2)$ work, and every solution is $(t,3-t)$ for a real $t$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+判断第二式是否提供独立约束，再把一个坐标作为自由参数。
+
+**解答**
+
+$$
+2x+2y=2(x+y),\qquad x=t\ \Longleftrightarrow\ (x,y)=(t,3-t)\quad(x+y=3)
+$$
 
 第二式是第一式的两倍。$(0,3)$ 和 $(1,2)$ 都满足，两式的全部解为 $(t,3-t)$，其中 $t$ 是任意实数。
 
@@ -334,10 +374,26 @@ If the last row above becomes $0z=0$, what remains free?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+With the last variable unconstrained, solve for the pivot variables from bottom to top.
+
+**Solution**
+
+$z=t,\quad 3y=7-t,\quad x=4-2y+t=\frac{5t-2}{3}.$
+
 Choose $z=t$. Then $y=(7-t)/3$ and $x=4-2(7-t)/3+t$. Every choice gives a solution. Replacing the last right-hand side by $1$ would instead give a contradiction.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+末行不再限制最后一个变量；从倒数第二行向上逐一解出主元变量。
+
+**解答**
+
+$z=t,\quad 3y=7-t,\quad x=4-2y+t=\frac{5t-2}{3}.$
 
 令 $z=t$，回代得 $y=(7-t)/3$、$x=4-2(7-t)/3+t$。每个参数值都给出一个解。若将末行右端改成 $1$，就会出现矛盾。
 
@@ -447,10 +503,26 @@ In the order $(u,v,w)$, which equation has row $(0,-2,1\mid5)$?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Multiply each coefficient by the variable in its column and read the augmented entry as the constant.
+
+**Solution**
+
+$\begin{pmatrix}0&-2&1\end{pmatrix}(u,v,w)^T=0u-2v+w=5.$
+
 It gives $-2v+w=5$. The first zero multiplies $u$, and the entry after the bar is the prescribed total.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+依次用每个系数乘以其对应变量，竖线右侧单独作为常数。
+
+**解答**
+
+$\begin{pmatrix}0&-2&1\end{pmatrix}(u,v,w)^T=0u-2v+w=5.$
 
 得到 $-2v+w=5$。第一个零是 $u$ 的系数，竖线后的数是给定的右端。
 
@@ -547,10 +619,30 @@ Which row operation reverses $R_3\leftarrow R_3+4R_1$ if the other rows were kep
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Since the first row stays fixed, subtract the multiple just added to the third row.
+
+**Solution**
+
+$$
+R_3^{\rm new}=R_3^{\rm old}+4R_1,\qquad R_3^{\rm new}-4R_1=R_3^{\rm old}
+$$
+
 Use $R_3\leftarrow R_3-4R_1$. Each old and new solution then satisfies the other system because the replacement follows by adding or subtracting a valid equality.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+只要第一行没有改变，就能用同一行减去刚才加上的倍数。
+
+**解答**
+
+$$
+R_3^{\rm new}=R_3^{\rm old}+4R_1,\qquad R_3^{\rm new}-4R_1=R_3^{\rm old}
+$$
 
 用 $R_3\leftarrow R_3-4R_1$。加减成立的等式仍给出成立的等式，因此旧解与新解可双向验证。
 
@@ -652,10 +744,30 @@ Do rows $(0,1,2)$ and $(1,0,0)$ in that order form an echelon matrix?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Mark each row’s leading nonzero entry and test whether its column index strictly increases.
+
+**Solution**
+
+$$
+\begin{pmatrix}0&1&2\\1&0&0\end{pmatrix}\xrightarrow{R_1\leftrightarrow R_2}\begin{pmatrix}1&0&0\\0&1&2\end{pmatrix}
+$$
+
 The leading positions are columns two then one. Interchanging the rows makes the leading positions move to the right as required.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+逐行标出首个非零元，以列号检查严格右移的条件。
+
+**解答**
+
+$$
+\begin{pmatrix}0&1&2\\1&0&0\end{pmatrix}\xrightarrow{R_1\leftrightarrow R_2}\begin{pmatrix}1&0&0\\0&1&2\end{pmatrix}
+$$
 
 首非零元依次在第二列、第一列，未逐行右移。交换两行便满足阶梯形条件。
 
@@ -714,7 +826,7 @@ $$
 \left[\begin{array}{rrr|r}0&1&1&3\\1&1&0&2\\2&1&1&5\end{array}\right]\ \longrightarrow\ \left[\begin{array}{rrr|r}1&1&0&2\\0&1&1&3\\0&0&2&4\end{array}\right]
 $$
 
-**Compare the values.** After the row swap the constants are (2, 3, 5). The next two operations change the third constant to 1 and then to 4.
+After the row swap, compare the last entries in the new $R_1$ and $R_3$. Before advancing, work out the right-hand side of $R_3-2R_1$. In the next frame, read the coefficient of $y$ and the right-hand side together to recover the new third equation.
 
 <!-- site:visual
 {"id":"la-visual-gaussian-elimination","lessonId":"la-gaussian-elimination","kind":"row-operation-player","mountBlock":"steps","data":{"columnNames":["x","y","z","b"],"initial":[[0,1,1,3],[1,1,0,2],[2,1,1,5]],"steps":["swap(1,2)","R3 = R3 - 2 R1","R3 = R3 + R2"],"states":[[[1,1,0,2],[0,1,1,3],[2,1,1,5]],[[1,1,0,2],[0,1,1,3],[0,-1,1,1]],[[1,1,0,2],[0,1,1,3],[0,0,2,4]]],"solution":[1,1,2]},"behavior":"按步前进、后退和复位。变换前标出两行及倍数，变换后同时更新系数列与常数列。","staticText":{"en":"After the row swap the constants are (2, 3, 5). The next two operations change the third constant to 1 and then to 4.","zh":"换行后，常数列从上到下是 (2, 3, 5)。接下来的两步使第三个常数先变为 1，再变为 4。"},"a11y":{"en":"After the row swap the constants are (2, 3, 5). The next two operations change the third constant to 1 and then to 4.","zh":"换行后，常数列从上到下是 (2, 3, 5)。接下来的两步使第三个常数先变为 1，再变为 4。"}}
@@ -731,7 +843,7 @@ $$
 \left[\begin{array}{rrr|r}0&1&1&3\\1&1&0&2\\2&1&1&5\end{array}\right]\ \longrightarrow\ \left[\begin{array}{rrr|r}1&1&0&2\\0&1&1&3\\0&0&2&4\end{array}\right]
 $$
 
-**数值对照。** 换行后，常数列从上到下是 (2, 3, 5)。接下来的两步使第三个常数先变为 1，再变为 4。
+先在图中交换前两行，观察新 $R_1$ 和 $R_3$ 的右端项。进入下一步前，算一算 $R_3-2R_1$ 的右端项。再把新行的 $y$ 系数与右端项一起读回方程，核对你得到的第三个方程。
 
 </details>
 
@@ -783,10 +895,26 @@ For $x+y=2$ and $x+ay=3$, what does the second row become, and when is the syste
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Eliminate the variable with matching unit coefficients and branch on whether the remaining coefficient vanishes.
+
+**Solution**
+
+$(1,a\mid3)-(1,1\mid2)=(0,a-1\mid1),\qquad a=1\Rightarrow 0=1.$
+
 Subtract the first equation to get $(a-1)y=1$. At $a=1$ this is impossible. Otherwise $y=1/(a-1)$ and $x=2-y$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先消去两个方程中系数都为一的变量，再按第二个系数是否为零分类。
+
+**解答**
+
+$(1,a\mid3)-(1,1\mid2)=(0,a-1\mid1),\qquad a=1\Rightarrow 0=1.$
 
 第二式减第一式得 $(a-1)y=1$。若 $a=1$，则出现矛盾。其余情形下 $y=1/(a-1)$，$x=2-y$。
 
@@ -891,10 +1019,26 @@ A reduced matrix has rows $(1,0,-2\mid3)$ and $(0,1,4\mid1)$. Parameterize the s
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Separate pivot columns from the free column and collect constant and parameter coefficients.
+
+**Solution**
+
+$x-2z=3,\quad y+4z=1,\quad z=t\in\mathbb R.$
+
 Let $z=t$. Then $x=3+2t$, $y=1-4t$, so the solution is $(3,1,0)+t(2,-4,1)$. The vector multiplying $t$ records what changes when $z$ increases by one.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+识别主元列与自由列，将自由变量的系数和常数项分别收集。
+
+**解答**
+
+$x-2z=3,\quad y+4z=1,\quad z=t\in\mathbb R.$
 
 令 $z=t$，则 $x=3+2t$、$y=1-4t$。解为 $(3,1,0)+t(2,-4,1)$。$t$ 的系数向量记录了 $z$ 增加一时各分量的改变量。
 
@@ -1004,10 +1148,26 @@ For $x=1$, $y=2$, $x+2y=c$, find all values of $c$ giving consistency.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+The first two constraints fix a candidate point; test it in the remaining constraint.
+
+**Solution**
+
+$(x+2y)-x-2y=0=c-1-2(2)\quad\Longleftrightarrow\quad c=5.$
+
 The first two fix the only candidate. Substitution gives $c=1+2\cdot2=5$. Every other value contradicts that candidate.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+由前两条独立约束锁定候选点，再检验剩余约束。
+
+**解答**
+
+$(x+2y)-x-2y=0=c-1-2(2)\quad\Longleftrightarrow\quad c=5.$
 
 前两式固定了唯一候选解，代入得 $c=1+2\cdot2=5$。其余取值均与这个候选解矛盾。
 
@@ -1104,10 +1264,30 @@ A consistent system has five unknowns, three equations, and only two pivots. How
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Consistency permits back substitution, with one independent parameter per nonpivot column.
+
+**Solution**
+
+$$
+\dim\ker A=n-\operatorname{rank}A=5-2=3,\qquad x=x_p+h,\quad h\in\ker A
+$$
+
 There are $5-2=3$ free variables. One of the three rows imposes no independent constraint after elimination.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+每个非主元列给一个独立参数，先确认相容性保证可以回代。
+
+**解答**
+
+$$
+\dim\ker A=n-\operatorname{rank}A=5-2=3,\qquad x=x_p+h,\quad h\in\ker A
+$$
 
 有 $5-2=3$ 个自由变量。消元后，三个方程中有一个没有提供独立约束。
 
@@ -1219,10 +1399,26 @@ The only solution of $Ah=0$ is zero and one solution of $Ax=b$ is known. How man
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Use the homogeneous equation to test whether two solutions to the inhomogeneous equation can differ.
+
+**Solution**
+
+$Ax_1=Ax_2=b\Rightarrow A(x_1-x_2)=0\Rightarrow x_1-x_2=0.$
+
 It has exactly one. The difference of any second candidate and the known solution would have to be a homogeneous solution, hence zero.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+用齐次方程检验两个非齐次解是否可能不同。
+
+**解答**
+
+$Ax_1=Ax_2=b\Rightarrow A(x_1-x_2)=0\Rightarrow x_1-x_2=0.$
 
 恰有一组。任取另一候选解，它与已知解之差必为齐次解，只能是零。
 

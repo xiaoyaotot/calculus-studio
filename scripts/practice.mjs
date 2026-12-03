@@ -6,7 +6,7 @@ const sourceNotes = new Map([
   ['证明略', '原书省略了证明。'],
   ['证明略（附提示）', '原书仅给出证明提示。'],
 ]);
-const numerals = ['一', '二', '三', '四', '五', '六'];
+const numerals = ['一', '二', '三', '四', '五', '六', '七'];
 const escapeHtml = (value) => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
 function examSheet(chapter, title, sections, isSupplement, course) {
@@ -18,9 +18,9 @@ function examSheet(chapter, title, sections, isSupplement, course) {
       <div class="exam-actions"><button type="button" data-exam-tools aria-pressed="false">解析与出处</button>
         <button type="button" data-print-exam>打印本卷</button></div>
     </div>
-    <article class="exam-paper"${isSupplement ? ' data-supplement' : ''} aria-labelledby="exam-title-${chapter}">
+    <article class="exam-paper"${course.id === 'linear-algebra' ? ' data-linear-algebra' : ''}${isSupplement ? ' data-supplement' : ''} aria-labelledby="exam-title-${chapter}">
       <header class="exam-header">
-        <div class="exam-running-head"><span>${escapeHtml(course.name)}</span><span>${escapeHtml(course.title.zh)}（${escapeHtml(course.volume.zh)}）</span></div>
+        <div class="exam-running-head"><span>${escapeHtml(course.name === course.title.zh ? '数学学习站' : course.name)}</span><span>${escapeHtml(course.title.zh)}（${escapeHtml(course.volume.zh)}）</span></div>
         <h2 id="exam-title-${chapter}">第${numerals[Number(chapter) - 1] ?? chapter}章<span class="exam-title-gap"> </span>${title.zh}</h2>
         <p class="exam-subtitle">${isSupplement ? '补充训练卷' : '章节训练卷'}</p>
       </header>
@@ -71,18 +71,25 @@ async function buildSheet({ number: chapter, title }, isSupplement, { papers, ta
       const blank = (text) => kind === '填空题' ? text.replaceAll('\\underline{\\qquad}', '\\underline{\\hspace{3.5em}}') : text;
       const promptPanels = bilingualPanels({ chinese: blank(prompt), english: blank(promptEn) }, id + '-q', 'question');
       const solutionPanels = bilingualPanels({ chinese: answer, english: answerEn }, id + '-a', 'answer', null);
-      const sourceLabel = `${escapeHtml(source.title)} · ${escapeHtml(number)} · 书内第 ${page} 页`;
-      if (isSupplement && (entry.solutionOrigin !== '本站编写' ||
+      const concepts = topics.map(topicId => {
+        const title = tasks.get(topicId).title;
+        return `<a data-exercise-topic href="#/course/${course.id}/topic/${topicId}?from=${id}">${title.zh} <span lang="en">${title.en}</span></a>`;
+      }).join('');
+      const adaptation = entry.adaptation ? escapeHtml(entry.adaptation) + ' · ' : '';
+      const sourceLabel = `${adaptation}${escapeHtml(source.title)} · ${escapeHtml(number)} · 书内第 ${page} 页`;
+      if ((isSupplement || course.id === 'linear-algebra') && (entry.solutionOrigin !== '本站编写' ||
           (entry.sourceSolution && !sourceNotes.has(entry.sourceSolution)))) {
         throw new Error('Invalid solution credit for ' + paper + ' ' + number);
       }
-      const credit = isSupplement ? '<p class="solution-credit">' +
-        (sourceNotes.get(entry.sourceSolution) ?? '') + '本题解析由本站编写。</p>' : '';
+      const credit = entry.solutionOrigin === '本站编写' ? '<p class="solution-credit">' +
+        (sourceNotes.get(entry.sourceSolution) ?? '') + '本题解析由本站编写。' +
+        (entry.adaptationNote ? escapeHtml(entry.adaptationNote) : '') + '</p>' : '<p class="solution-credit">本题解析由本站编写。</p>';
       exercises.push(`<article class="exam-question" id="${id}" aria-labelledby="${id}-heading">
           <h4 class="exam-number" data-question-number id="${id}-heading" tabindex="-1" aria-label="第 ${ids.length} 题">${ids.length}.</h4>
           <div class="exam-prompt">${promptPanels}</div>
           <div class="exam-question-tools">
-            <details class="exam-solution lesson-answer"><summary>查看解析 / Show solution</summary>${credit}${solutionPanels}</details>
+            <details class="exam-solution lesson-answer"><summary>查看解析 / Show solution</summary>${solutionPanels}
+              <nav class="exercise-concepts" aria-label="关联知识点"><strong>关联知识点</strong>${concepts}</nav>${credit}</details>
             <a class="exercise-source" href="https://pub.fa-555.com/bump-1.5.0#page=${page + 14}" target="_blank" rel="noopener noreferrer">${sourceLabel} ↗</a>
           </div>
           ${sections.length ? '<div class="exam-workspace" aria-hidden="true"></div>' : ''}

@@ -11,8 +11,8 @@
     "title": "绝对值的折点何时消失",
     "prompt": "若 $g$ 在 $0$ 处连续，则 $f(x)=|\\sin x|g(x)$ 在 $0$ 处可导的充要条件为 $\\underline{\\qquad}$。",
     "promptEn": "Suppose $g$ is continuous at $0$. The necessary and sufficient condition for $f(x)=\\lvert\\sin x\\rvert g(x)$ to be differentiable at $0$ is $\\underline{\\qquad}$.",
-    "answer": "$g(0)=0$。右、左导数分别为 $g(0)$ 和 $-g(0)$，两者相等恰好等价于此条件。",
-    "answerEn": "$g(0)=0$. The right-hand derivative is $g(0)$ and the left-hand derivative is $-g(0)$. They agree if and only if $g(0)=0$."
+    "answer": "**思路** 先观察 $f(0)=0$，再把差商分成左右两侧，以连续性确定 $g(x)$ 的极限。\n\n**解答**\n\n$$\n\\frac{f(h)-f(0)}h=\\frac{|\\sin h|}{|h|}\\operatorname{sgn}(h)\\,g(h),\\qquad \\frac{|\\sin h|}{|h|}\\to1.\n$$\n\n$g(0)=0$。右、左导数分别为 $g(0)$ 和 $-g(0)$，两者相等恰好等价于此条件。",
+    "answerEn": "**Approach** Use $f(0)=0$ and compare the two one-sided difference quotients, using continuity of $g$.\n\n**Solution**\n\n$$\n\\frac{f(h)-f(0)}h=\\frac{|\\sin h|}{|h|}\\operatorname{sgn}(h)\\,g(h),\\qquad \\frac{|\\sin h|}{|h|}\\to1.\n$$\n\n$g(0)=0$. The right-hand derivative is $g(0)$ and the left-hand derivative is $-g(0)$. They agree if and only if $g(0)=0$."
   },
   {
     "paper": 20,
@@ -25,8 +25,8 @@
     "title": "从一列增量恢复导数",
     "prompt": "设 $f$ 在 $x_0$ 可导，且 $n\\to\\infty$ 时 $f(x_0-1/n)-f(x_0)+2/n=o(1/n)$。则 $f'(x_0)=\\underline{\\qquad}$。",
     "promptEn": "Suppose $f$ is differentiable at $x_0$ and $f(x_0-1/n)-f(x_0)+2/n=o(1/n)$ as $n\\to\\infty$. Then $f'(x_0)=\\underline{\\qquad}$.",
-    "answer": "$2$。将增量 $-2/n+o(1/n)$ 除以自变量增量 $-1/n$，由导数定义可得。",
-    "answerEn": "$2$. Divide the increment $f(x_0-1/n)-f(x_0)=-2/n+o(1/n)$ by $-1/n$."
+    "answer": "**思路** 可导性已知，所以沿任一非零增量序列计算出的差商都趋于同一导数。\n\n**解答**\n\n$$\nh_n=-1/n,\\qquad \\frac{f(x_0+h_n)-f(x_0)}{h_n}=\\frac{-2/n+o(1/n)}{-1/n}=2+o(1).\n$$\n\n$2$。将增量 $-2/n+o(1/n)$ 除以自变量增量 $-1/n$，由导数定义可得。",
+    "answerEn": "**Approach** Differentiability is given, so the difference quotients along this particular sequence determine the derivative.\n\n**Solution**\n\n$$\nh_n=-1/n,\\qquad \\frac{f(x_0+h_n)-f(x_0)}{h_n}=\\frac{-2/n+o(1/n)}{-1/n}=2+o(1).\n$$\n\n$2$. Divide the increment $f(x_0-1/n)-f(x_0)=-2/n+o(1/n)$ by $-1/n$."
   },
   {
     "paper": 11,
@@ -40,8 +40,8 @@
     "title": "先找原像再求反函数的斜率",
     "prompt": "设 $\\varphi$ 是 $y=\\ln(1+x)+e^{2x}$ 的反函数，则 $\\varphi'(1)=\\underline{\\qquad}$。",
     "promptEn": "Let $\\varphi$ be the inverse of $x\\mapsto\\ln(1+x)+e^{2x}$. Then $\\varphi'(1)=\\underline{\\qquad}$.",
-    "answer": "$\\frac13$。原函数在 $x=0$ 取值 $1$，在该处的导数是 $3$。",
-    "answerEn": "$1/3$. The original function takes the value $1$ at $x=0$, where its derivative is $3$."
+    "answer": "**思路** 反函数的导数要在原像处求倒数。先找到 $1$ 的原像，再检查原函数导数非零。\n\n**解答**\n\n$$\nF(0)=1,\\qquad F'(x)=\\frac1{1+x}+2e^{2x}>0\\quad(x>-1),\\qquad \\varphi'(1)=1/F'(0).\n$$\n\n$\\frac13$。原函数在 $x=0$ 取值 $1$，在该处的导数是 $3$。",
+    "answerEn": "**Approach** Locate the preimage of one and check that the derivative there is nonzero before taking its reciprocal.\n\n**Solution**\n\n$$\nF(0)=1,\\qquad F'(x)=\\frac1{1+x}+2e^{2x}>0\\quad(x>-1),\\qquad \\varphi'(1)=1/F'(0).\n$$\n\n$1/3$. The original function takes the value $1$ at $x=0$, where its derivative is $3$."
   },
   {
     "paper": 3,
@@ -55,8 +55,8 @@
     "title": "乘积的第 2024 阶导数",
     "prompt": "若 $y=xe^{2x}$，则 $y^{(2024)}(x)=\\underline{\\qquad}$。",
     "promptEn": "If $y=xe^{2x}$, then $y^{(2024)}(x)=\\underline{\\qquad}$.",
-    "answer": "$2^{2024}e^{2x}(x+1012)$。乘积求高阶导时只有 $x$ 不求导与求一次导两项。",
-    "answerEn": "$2^{2024}e^{2x}(x+1012)$. In the general Leibniz rule for a product, the only nonzero terms are those in which $x$ is differentiated zero times or once."
+    "answer": "**思路** 用莱布尼茨公式，线性因子的二阶及以上导数均为零。\n\n**解答**\n\n$$\n(xe^{2x})^{(n)}=x\\,2^ne^{2x}+n\\,2^{n-1}e^{2x}\\quad(n\\ge1).\n$$\n\n$2^{2024}e^{2x}(x+1012)$。乘积求高阶导时只有 $x$ 不求导与求一次导两项。",
+    "answerEn": "**Approach** In the Leibniz formula all terms differentiating the linear factor more than once vanish.\n\n**Solution**\n\n$$\n(xe^{2x})^{(n)}=x\\,2^ne^{2x}+n\\,2^{n-1}e^{2x}\\quad(n\\ge1).\n$$\n\n$2^{2024}e^{2x}(x+1012)$. In the general Leibniz rule for a product, the only nonzero terms are those in which $x$ is differentiated zero times or once."
   },
   {
     "paper": 14,
@@ -70,8 +70,8 @@
     "title": "用参数计算指定横坐标处的二阶导数",
     "prompt": "设 $x=\\arctan t,\\ y=\\ln(1+t^2)$。在 $x=\\pi/4$ 处，$d^2y/dx^2=\\underline{\\qquad}$。",
     "promptEn": "A curve is given by $x=\\arctan t$, $y=\\ln(1+t^2)$. At $x=\\pi/4$, $d^2y/dx^2=\\underline{\\qquad}$.",
-    "answer": "$4$。先得 $dy/dx=2t$，再对 $x$ 求导得 $2(1+t^2)$。横坐标给出 $t=1$。",
-    "answerEn": "$4$. Here $t=1$, $dy/dx=2t$, and $d^2y/dx^2=2(1+t^2)$."
+    "answer": "**思路** 参数曲线每对 $x$ 求导一次，都要将对 $t$ 的导数再除以 $x'(t)$。\n\n**解答**\n\n$$\nx_t=(1+t^2)^{-1},\\quad y_t=2t(1+t^2)^{-1},\\quad \\frac{d^2y}{dx^2}=\\frac1{x_t}\\frac d{dt}\\left(\\frac{y_t}{x_t}\\right).\n$$\n\n$4$。先得 $dy/dx=2t$，再对 $x$ 求导得 $2(1+t^2)$。横坐标给出 $t=1$。",
+    "answerEn": "**Approach** Each differentiation with respect to $x$ requires division by the nonzero derivative of the parameterized abscissa.\n\n**Solution**\n\n$$\nx_t=(1+t^2)^{-1},\\quad y_t=2t(1+t^2)^{-1},\\quad \\frac{d^2y}{dx^2}=\\frac1{x_t}\\frac d{dt}\\left(\\frac{y_t}{x_t}\\right).\n$$\n\n$4$. Here $t=1$, $dy/dx=2t$, and $d^2y/dx^2=2(1+t^2)$."
   },
   {
     "paper": 6,
@@ -85,8 +85,8 @@
     "title": "把复合函数的变化写成微分",
     "prompt": "已知 $f$ 可导，$y=f(x^2+e^x)$，则 $dy=\\underline{\\qquad}$。",
     "promptEn": "If $f$ is differentiable and $y=f(x^2+e^x)$, then $dy=\\underline{\\qquad}$.",
-    "answer": "$dy=f'(x^2+e^x)(2x+e^x)\\,dx$。",
-    "answerEn": "By the chain rule, $dy=f'(x^2+e^x)(2x+e^x)\\,dx$."
+    "answer": "**思路** 把内层表达式设为 $u$，先求 $du$，再代入外函数微分。\n\n**解答**\n\n$$\nu=x^2+e^x,\\qquad du=(2x+e^x)\\,dx,\\qquad dy=f'(u)\\,du.\n$$\n\n$dy=f'(x^2+e^x)(2x+e^x)\\,dx$。",
+    "answerEn": "**Approach** Introduce the inner variable and compute its differential before applying the outer one.\n\n**Solution**\n\n$$\nu=x^2+e^x,\\qquad du=(2x+e^x)\\,dx,\\qquad dy=f'(u)\\,du.\n$$\n\nBy the chain rule, $dy=f'(x^2+e^x)(2x+e^x)\\,dx$."
   },
   {
     "paper": 18,
@@ -100,8 +100,8 @@
     "title": "把相切条件换成导数",
     "prompt": "已知 $y=f(x)$ 与 $y=\\sin x$ 在原点相切。求 $\\lim_{n\\to\\infty}\\sqrt{n f(2/n)}$。",
     "promptEn": "At the origin the graphs of $y=f(x)$ and $y=\\sin x$ share a tangent. Evaluate $\\displaystyle\\lim_{n\\to\\infty}\\sqrt{n f(2/n)}$.",
-    "answer": "$\\sqrt2$。相切给出 $f(0)=0$ 和 $f'(0)=1$，于是 $n f(2/n)=2 f(2/n)/(2/n)\\to2$，再利用平方根的连续性。",
-    "answerEn": "The graphs share the point $(0,0)$ and have the same tangent slope there. Thus $f(0)=0$ and $f'(0)=1$. Since $nf(2/n)=2f(2/n)/(2/n)\\to2$, continuity of the square root gives the limit $\\sqrt2$."
+    "answer": "**思路** 同一点相切给出相同函数值与切线斜率，因而可以用一阶近似恢复极限。\n\n**解答**\n\n$$\nf(h)=h+o(h),\\qquad nf(2/n)=2+o(1)>0\\quad(n\\ge N).\n$$\n\n$\\sqrt2$。相切给出 $f(0)=0$ 和 $f'(0)=1$，于是 $n f(2/n)=2 f(2/n)/(2/n)\\to2$，再利用平方根的连续性。",
+    "answerEn": "**Approach** Tangency supplies both the value and first derivative, hence a first-order expansion.\n\n**Solution**\n\n$$\nf(h)=h+o(h),\\qquad nf(2/n)=2+o(1)>0\\quad(n\\ge N).\n$$\n\nThe graphs share the point $(0,0)$ and have the same tangent slope there. Thus $f(0)=0$ and $f'(0)=1$. Since $nf(2/n)=2f(2/n)/(2/n)\\to2$, continuity of the square root gives the limit $\\sqrt2$."
   },
   {
     "paper": 18,
@@ -115,8 +115,8 @@
     "title": "由一点导数计算两个平方之差",
     "prompt": "已知 $f(a)=2,\\ f'(a)=3$。计算 $\\lim_{x\\to0}\\frac{[f(a+2x)]^2-[f(a+x)]^2}{x}$。",
     "promptEn": "Given $f(a)=2$ and $f'(a)=3$, evaluate $\\displaystyle\\lim_{x\\to0}\\frac{[f(a+2x)]^2-[f(a+x)]^2}{x}$.",
-    "answer": "设 $g=f^2$，有 $g'(a)=2f(a)f'(a)=12$。分别减去 $g(a)$，两个增量除以 $x$ 的极限为 $2g'(a)$ 和 $g'(a)$，相减为 $12$。",
-    "answerEn": "Let $g(x)=[f(x)]^2$. Then $g'(a)=2f(a)f'(a)=12$. Write the numerator as $[g(a+2x)-g(a)]-[g(a+x)-g(a)]$. After division by $x$, these two increments tend to $2g'(a)$ and $g'(a)$, respectively. Their difference tends to $12$."
+    "answer": "**思路** 两个平方差对应同一函数在两个不同增量处的变化。以共同的 $a$ 为基点。\n\n**解答**\n\n$$\ng=f^2,\\qquad \\frac{g(a+2x)-g(a+x)}x=2\\frac{g(a+2x)-g(a)}{2x}-\\frac{g(a+x)-g(a)}x.\n$$\n\n设 $g=f^2$，有 $g'(a)=2f(a)f'(a)=12$。分别减去 $g(a)$，两个增量除以 $x$ 的极限为 $2g'(a)$ 和 $g'(a)$，相减为 $12$。",
+    "answerEn": "**Approach** Use a common base point for the increments of the squared function.\n\n**Solution**\n\n$$\ng=f^2,\\qquad \\frac{g(a+2x)-g(a+x)}x=2\\frac{g(a+2x)-g(a)}{2x}-\\frac{g(a+x)-g(a)}x.\n$$\n\nLet $g(x)=[f(x)]^2$. Then $g'(a)=2f(a)f'(a)=12$. Write the numerator as $[g(a+2x)-g(a)]-[g(a+x)-g(a)]$. After division by $x$, these two increments tend to $2g'(a)$ and $g'(a)$, respectively. Their difference tends to $12$."
   },
   {
     "paper": 5,
@@ -130,8 +130,8 @@
     "title": "给变量同时出现在底和指数的幂求导",
     "prompt": "$x>0$，$y=x^{\\sin x}$。求 $dy/dx$。",
     "promptEn": "For $x>0$, differentiate $y=x^{\\sin x}$.",
-    "answer": "$y'=x^{\\sin x}\\left(\\cos x\\ln x+\\frac{\\sin x}{x}\\right)$。",
-    "answerEn": "Taking logarithms gives $\\ln y=\\sin x\\ln x$. Differentiating with respect to $x$ gives $y'/y=\\cos x\\ln x+\\sin x/x$. Hence $y'=x^{\\sin x}(\\cos x\\ln x+\\sin x/x)$."
+    "answer": "**思路** 底和指数都变化；利用 $x>0$ 将幂变成对数乘积。\n\n**解答**\n\n$$\n\\ln y=\\sin x\\ln x,\\qquad \\frac{y'}y=\\cos x\\ln x+\\frac{\\sin x}{x}.\n$$\n\n$y'=x^{\\sin x}\\left(\\cos x\\ln x+\\frac{\\sin x}{x}\\right)$。",
+    "answerEn": "**Approach** Both the base and exponent vary. Positivity allows logarithmic differentiation.\n\n**Solution**\n\n$$\n\\ln y=\\sin x\\ln x,\\qquad \\frac{y'}y=\\cos x\\ln x+\\frac{\\sin x}{x}.\n$$\n\nTaking logarithms gives $\\ln y=\\sin x\\ln x$. Differentiating with respect to $x$ gives $y'/y=\\cos x\\ln x+\\sin x/x$. Hence $y'=x^{\\sin x}(\\cos x\\ln x+\\sin x/x)$."
   },
   {
     "paper": 14,
@@ -145,8 +145,8 @@
     "title": "由一点的导数数据求反函数二阶导数",
     "prompt": "严格单调且二阶可导的 $f$ 满足 $f(1)=3,\\ f'(1)=4,\\ f''(1)=1$，记其反函数为 $\\varphi$。求 $\\varphi''(3)$。",
     "promptEn": "A strictly monotone, twice differentiable function $f$ satisfies $f(1)=3$, $f'(1)=4$, and $f''(1)=1$. For its inverse $\\varphi$, find $\\varphi''(3)$.",
-    "answer": "$-\\frac1{64}$。将 $f(\\varphi(y))=y$ 求两次导，得 $\\varphi''(3)=-f''(1)/(f'(1))^3$。",
-    "answerEn": "$-1/64$. Differentiate $f(\\varphi(y))=y$ twice to get $\\varphi''(3)=-f''(1)/[f'(1)]^3$."
+    "answer": "**思路** 从复合恒等式先求反函数的一阶导数，再对该恒等式求第二次导数。\n\n**解答**\n\n$$\nf'(\\varphi)\\varphi'=1,\\qquad f''(\\varphi)(\\varphi')^2+f'(\\varphi)\\varphi''=0,\\qquad \\varphi(3)=1.\n$$\n\n$-\\frac1{64}$。将 $f(\\varphi(y))=y$ 求两次导，得 $\\varphi''(3)=-f''(1)/(f'(1))^3$。",
+    "answerEn": "**Approach** Differentiate the inverse identity twice, retaining the chain-rule factor in the second differentiation.\n\n**Solution**\n\n$$\nf'(\\varphi)\\varphi'=1,\\qquad f''(\\varphi)(\\varphi')^2+f'(\\varphi)\\varphi''=0,\\qquad \\varphi(3)=1.\n$$\n\n$-1/64$. Differentiate $f(\\varphi(y))=y$ twice to get $\\varphi''(3)=-f''(1)/[f'(1)]^3$."
   },
   {
     "paper": 1,
@@ -160,8 +160,8 @@
     "title": "先化简三角函数再求高阶导",
     "prompt": "设 $f(x)=\\cos^4x-\\sin^4x$，求其 $n$ 阶导数，$n$ 为正整数。",
     "promptEn": "For a positive integer $n$, find the $n$th derivative of $f(x)=\\cos^4x-\\sin^4x$.",
-    "answer": "$f(x)=(\\cos^2x+\\sin^2x)(\\cos^2x-\\sin^2x)=\\cos(2x)$。因此 $f^{(n)}(x)=2^n\\cos(2x+n\\pi/2)$。",
-    "answerEn": "$2^n\\cos(2x+n\\pi/2)$. Factoring the difference gives $f(x)=(\\cos^2x+\\sin^2x)(\\cos^2x-\\sin^2x)=\\cos(2x)$."
+    "answer": "**思路** 用平方差化简，然后利用余弦导数的相位周期。\n\n**解答**\n\n$$\n\\frac d{dx}\\cos(2x+\\theta)=2\\cos(2x+\\theta+\\pi/2).\n$$\n\n$f(x)=(\\cos^2x+\\sin^2x)(\\cos^2x-\\sin^2x)=\\cos(2x)$。因此 $f^{(n)}(x)=2^n\\cos(2x+n\\pi/2)$。",
+    "answerEn": "**Approach** Factor the difference of squares, then use the phase shift associated with each derivative of cosine.\n\n**Solution**\n\n$$\n\\frac d{dx}\\cos(2x+\\theta)=2\\cos(2x+\\theta+\\pi/2).\n$$\n\n$2^n\\cos(2x+n\\pi/2)$. Factoring the difference gives $f(x)=(\\cos^2x+\\sin^2x)(\\cos^2x-\\sin^2x)=\\cos(2x)$."
   },
   {
     "paper": 6,
@@ -175,8 +175,8 @@
     "title": "显式复合与隐式依赖同时求导",
     "prompt": "设 $u=f(\\varphi(x)+y^2)$，其中 $f,\\varphi$ 可导，$y$ 由 $y+e^y=x$ 确定。求 $du/dx$。",
     "promptEn": "Let $u=f(\\varphi(x)+y^2)$, where $f$ and $\\varphi$ are differentiable and $y$ satisfies $y+e^y=x$. Find $du/dx$.",
-    "answer": "$\\frac{du}{dx}=f'(\\varphi(x)+y^2)\\left(\\varphi'(x)+\\frac{2y}{1+e^y}\\right)$。",
-    "answerEn": "Implicit differentiation gives $y'=1/(1+e^y)$. Thus $du/dx=f'(\\varphi(x)+y^2)(\\varphi'(x)+2y/(1+e^y))$."
+    "answer": "**思路** 先隐式求出 $y'$，这样内层自变量中显式和隐式两种依赖都能计入。\n\n**解答**\n\n$$\n(1+e^y)y'=1,\\qquad \\frac d{dx}\\bigl(\\varphi(x)+y^2\\bigr)=\\varphi'(x)+2yy'.\n$$\n\n$\\frac{du}{dx}=f'(\\varphi(x)+y^2)\\left(\\varphi'(x)+\\frac{2y}{1+e^y}\\right)$。",
+    "answerEn": "**Approach** First determine the implicit derivative of $y$, then differentiate both parts of the inner argument.\n\n**Solution**\n\n$$\n(1+e^y)y'=1,\\qquad \\frac d{dx}\\bigl(\\varphi(x)+y^2\\bigr)=\\varphi'(x)+2yy'.\n$$\n\nImplicit differentiation gives $y'=1/(1+e^y)$. Thus $du/dx=f'(\\varphi(x)+y^2)(\\varphi'(x)+2y/(1+e^y))$."
   },
   {
     "paper": 18,
@@ -190,8 +190,8 @@
     "title": "含未知函数的参数曲线",
     "prompt": "已知 $f''(t)$ 存在且非零。曲线参数式为 $x=f'(t),\\ y=tf'(t)-f(t)$。用 $f$ 的导数表示 $d^2y/dx^2$。",
     "promptEn": "Suppose $f''(t)$ exists and is nonzero. A curve is parametrized by $x=f'(t)$ and $y=tf'(t)-f(t)$. Express $d^2y/dx^2$ in terms of derivatives of $f$.",
-    "answer": "$1/f''(t)$。因 $dy/dt=tf''(t)$，第一次求导得 $dy/dx=t$，再对 $x$ 求导即得结果。",
-    "answerEn": "Since $dy/dt=tf''(t)$ and $dx/dt=f''(t)\\ne0$, we have $dy/dx=t$. Differentiating once more with respect to $x$ gives $d^2y/dx^2=dt/dx=1/f''(t)$."
+    "answer": "**思路** 在 $y_t$ 中利用乘积法则的抵消，再用 $f''(t)\\ne0$ 转换导数。\n\n**解答**\n\n$$\nx_t=f''(t),\\qquad y_t=f'(t)+tf''(t)-f'(t),\\qquad \\frac d{dx}=\\frac1{f''(t)}\\frac d{dt}.\n$$\n\n$1/f''(t)$。因 $dy/dt=tf''(t)$，第一次求导得 $dy/dx=t$，再对 $x$ 求导即得结果。",
+    "answerEn": "**Approach** Cancellation in the product derivative simplifies $y_t$; the nonzero $x_t$ permits reparameterization.\n\n**Solution**\n\n$$\nx_t=f''(t),\\qquad y_t=f'(t)+tf''(t)-f'(t),\\qquad \\frac d{dx}=\\frac1{f''(t)}\\frac d{dt}.\n$$\n\nSince $dy/dt=tf''(t)$ and $dx/dt=f''(t)\\ne0$, we have $dy/dx=t$. Differentiating once more with respect to $x$ gives $d^2y/dx^2=dt/dx=1/f''(t)$."
   },
   {
     "paper": 4,
@@ -205,8 +205,8 @@
     "title": "对数螺线的切线",
     "prompt": "极坐标曲线 $r=e^\\theta$ 在 $\\theta=\\pi/2$ 处的切线是什么？用直角坐标写出方程。",
     "promptEn": "Find the Cartesian equation of the tangent to the polar curve $r=e^\\theta$ at $\\theta=\\pi/2$.",
-    "answer": "$x+y=e^{\\pi/2}$。该点为 $(0,e^{\\pi/2})$，以 $\\theta$ 为参数求得切线斜率为 $-1$。",
-    "answerEn": "$x+y=e^{\\pi/2}$. Writing $x=r\\cos\\theta$, $y=r\\sin\\theta$ gives slope $-1$ at $(0,e^{\\pi/2})$."
+    "answer": "**思路** 用直角坐标参数式求切向量，并用指定参数的点确定直线。\n\n**解答**\n\n$$\nx_\\theta=e^\\theta(\\cos\\theta-\\sin\\theta),\\qquad y_\\theta=e^\\theta(\\sin\\theta+\\cos\\theta),\\qquad (x_\\theta,y_\\theta)_{\\pi/2}=e^{\\pi/2}(-1,1).\n$$\n\n$x+y=e^{\\pi/2}$。该点为 $(0,e^{\\pi/2})$，以 $\\theta$ 为参数求得切线斜率为 $-1$。",
+    "answerEn": "**Approach** Differentiate the Cartesian parameterization and pass the line through the specified point.\n\n**Solution**\n\n$$\nx_\\theta=e^\\theta(\\cos\\theta-\\sin\\theta),\\qquad y_\\theta=e^\\theta(\\sin\\theta+\\cos\\theta),\\qquad (x_\\theta,y_\\theta)_{\\pi/2}=e^{\\pi/2}(-1,1).\n$$\n\n$x+y=e^{\\pi/2}$. Writing $x=r\\cos\\theta$, $y=r\\sin\\theta$ gives slope $-1$ at $(0,e^{\\pi/2})$."
   },
   {
     "paper": 22,
@@ -220,8 +220,8 @@
     "title": "由隐函数方程求一点的微分",
     "prompt": "设 $y=y(x)$ 由 $x^3+y^3-\\sin(3x)+6y=0$ 确定。求 $x=0$ 处的微分 $dy$。",
     "promptEn": "Suppose $x^3+y^3-\\sin(3x)+6y=0$ defines $y$ implicitly. Find the differential $dy$ at $x=0$.",
-    "answer": "$x=0$ 时 $y^3+6y=0$，所以 $y=0$。两边求导得 $(3y^2+6)y'=3\\cos(3x)-3x^2$，故此处 $dy=\\tfrac12\\,dx$。",
-    "answerEn": "$dy=\\tfrac12 dx$. At $x=0$, $y^3+6y=0$ forces $y=0$. Differentiation gives $(3y^2+6)y'=3\\cos(3x)-3x^2$."
+    "answer": "**思路** 先由原方程求出纵坐标，确认可以局部解出 $y$ 后再代入导数。\n\n**解答**\n\n$$\nF_y=3y^2+6>0,\\qquad y'=-F_x/F_y,\\qquad F_x=3x^2-3\\cos(3x).\n$$\n\n$x=0$ 时 $y^3+6y=0$，所以 $y=0$。两边求导得 $(3y^2+6)y'=3\\cos(3x)-3x^2$，故此处 $dy=\\tfrac12\\,dx$。",
+    "answerEn": "**Approach** Find the ordinate and verify the local implicit-function condition before substituting in the derivative.\n\n**Solution**\n\n$$\nF_y=3y^2+6>0,\\qquad y'=-F_x/F_y,\\qquad F_x=3x^2-3\\cos(3x).\n$$\n\n$dy=\\tfrac12 dx$. At $x=0$, $y^3+6y=0$ forces $y=0$. Differentiation gives $(3y^2+6)y'=3\\cos(3x)-3x^2$."
   },
   {
     "paper": 15,
@@ -236,8 +236,8 @@
     "title": "从对称增量读出微分",
     "prompt": "可微函数满足 $f(x+h)-f(x-h)=\\dfrac{x}{\\sqrt{1+x^2}}\\sin h+o(h)$，其中 $h\\to0$。求 $y=f(x)$ 在 $x=1$ 时的微分。",
     "promptEn": "A differentiable function satisfies $f(x+h)-f(x-h)=\\dfrac{x}{\\sqrt{1+x^2}}\\sin h+o(h)$ as $h\\to0$. Compute $dy$ at $x=1$ for $y=f(x)$.",
-    "answer": "等式同除以 $h$。左侧在中间加减 $f(x)$，极限为 $2f'(x)$；右侧极限为 $x/\\sqrt{1+x^2}$。因此所求为 $dy=dx/(2\\sqrt2)$。",
-    "answerEn": "$dy=dx/(2\\sqrt2)$. The symmetric difference divided by $h$ tends to $2f'(x)$, while the right-hand side divided by $h$ tends to $x/\\sqrt{1+x^2}$."
+    "answer": "**思路** 左右两个增量各贡献一次 $f'(x)$，所以不能把对称差直接当成单侧差商。\n\n**解答**\n\n$$\n\\frac{f(x+h)-f(x-h)}h=\\frac{f(x+h)-f(x)}h+\\frac{f(x-h)-f(x)}{-h}.\n$$\n\n等式同除以 $h$。左侧在中间加减 $f(x)$，极限为 $2f'(x)$；右侧极限为 $x/\\sqrt{1+x^2}$。因此所求为 $dy=dx/(2\\sqrt2)$。",
+    "answerEn": "**Approach** The symmetric difference contains two first-order increments; account for both.\n\n**Solution**\n\n$$\n\\frac{f(x+h)-f(x-h)}h=\\frac{f(x+h)-f(x)}h+\\frac{f(x-h)-f(x)}{-h}.\n$$\n\n$dy=dx/(2\\sqrt2)$. The symmetric difference divided by $h$ tends to $2f'(x)$, while the right-hand side divided by $h$ tends to $x/\\sqrt{1+x^2}$."
   },
   {
     "paper": 6,
@@ -251,8 +251,8 @@
     "title": "在拼接点同时匹配函数值与斜率",
     "prompt": "设 $x>0$ 时 $f(x)=a+be^x$，$x\\le0$ 时 $f(x)=1+\\ln(1-2x)$。确定使 $f$ 在 $0$ 可导的 $a,b$，并写出导函数。",
     "promptEn": "Let $f(x)=a+be^x$ for $x>0$ and $f(x)=1+\\ln(1-2x)$ for $x\\le0$. Find $a,b$ so that $f$ is differentiable at $0$, then find $f'$ everywhere.",
-    "answer": "$a=3,\\ b=-2$。$x>0$ 时 $f'(x)=-2e^x$，$x\\le0$ 时 $f'(x)=-2/(1-2x)$。原点的导数为 $-2$。",
-    "answerEn": "Continuity at $0$ gives $a+b=1$. The one-sided derivatives at $0$ agree precisely when $b=-2$, so $a=3$. The derivative is $f'(x)=-2e^x$ for $x>0$ and $f'(x)=-2/(1-2x)$ for $x\\le0$. In particular, $f'(0)=-2$."
+    "answer": "**思路** 拼接点可导必须先连续，再比较左右差商；分支内部可按普通公式求导。\n\n**解答**\n\n在 $0$ 处可导必先连续，故 $a+b=f(0)=1$。满足此条件时，右支延伸至 $0$ 的函数值与 $f(0)$ 一致，可以用两个单侧差商比较斜率。\n\n$$\nf'_-(0)=\\lim_{h\\to0^-}\\frac{\\ln(1-2h)}h=-2,\\qquad f'_+(0)=\\lim_{h\\to0^+}b\\,\\frac{e^h-1}h=b.\n$$\n\n两式相等给出 $b=-2$，再由 $a+b=1$ 得 $a=3$。这些值反过来保证连续和两侧导数相等，故充分。逐支求导得 $f'(x)=-2/(1-2x)$（$x\\le0$），$f'(x)=-2e^x$（$x>0$）。",
+    "answerEn": "**Approach** Enforce continuity before matching slopes at the join, then differentiate each open branch.\n\n**Solution**\n\nDifferentiability requires continuity at zero, hence $a+b=f(0)=1$. Under this condition the right branch extends to the value $f(0)$, so we can compare the two one-sided difference quotients.\n\n$$\nf'_-(0)=\\lim_{h\\to0^-}\\frac{\\ln(1-2h)}h=-2,\\qquad f'_+(0)=\\lim_{h\\to0^+}b\\,\\frac{e^h-1}h=b.\n$$\n\nEquating slopes gives $b=-2$, and then $a=3$. These values conversely ensure continuity and matching derivatives. Differentiation on each branch gives $f'(x)=-2/(1-2x)$ for $x\\le0$ and $f'(x)=-2e^x$ for $x>0$."
   },
   {
     "paper": 2,
@@ -267,8 +267,8 @@
     "title": "隐函数的二阶导数、切线与法线",
     "prompt": "设 $\\ln(x^2+y^2)=2\\arctan(x/y)$ 在所考察的区间确定隐函数 $y=y(x)$。（1）求一阶与二阶导数。（2）写出曲线在 $(0,1)$ 处的切线和法线。",
     "promptEn": "Suppose $\\ln(x^2+y^2)=2\\arctan(x/y)$ defines $y$ implicitly as a function of $x$ on the interval under consideration. (i) Find $dy/dx$ and $d^2y/dx^2$. (ii) Give equations of the tangent and normal lines at $(0,1)$.",
-    "answer": "在导数公式分母非零处，$y'=\\frac{y-x}{x+y}$，$y''=-\\frac{2(x^2+y^2)}{(x+y)^3}$。在 $(0,1)$ 斜率为 $1$，切线为 $y=x+1$，法线为 $y=1-x$。",
-    "answerEn": "Differentiation gives $(x+y)y'=y-x$. Where $x+y\\ne0$, $y'=(y-x)/(x+y)$ and $y''=-2(x^2+y^2)/(x+y)^3$. At $(0,1)$ the slope is $1$, so the tangent is $y=x+1$ and the normal is $y=1-x$."
+    "answer": "**思路** 隐式求导后两边有相同分母；消去它并收集 $y'$，再用商法则求二阶导数。\n\n**解答**\n\n**导数。** 在原式有定义的地方 $y\\ne0$。对等式两边求导，得到 $2(x+yy')/(x^2+y^2)=2(y-xy')/(x^2+y^2)$。消去共同因子并移项，在 $x+y\\ne0$ 处得 $y'=(y-x)/(x+y)$。继续使用商法则，\n\n$$\n\\begin{aligned}y''&=\\frac{(y'-1)(x+y)-(y-x)(1+y')}{(x+y)^2}\\\\&=\\frac{2xy'-2y}{(x+y)^2}=-\\frac{2(x^2+y^2)}{(x+y)^3}.\\end{aligned}\n$$\n\n**切线与法线。** 点 $(0,1)$ 满足原式，且在该点 $x+y=1$。代入得切线斜率 $1$，法线斜率 $-1$。用点斜式分别得 $y=x+1$ 和 $y=1-x$。",
+    "answerEn": "**Approach** The two implicit derivatives have a common denominator. Collect the terms in $y'$ before differentiating the quotient.\n\n**Solution**\n\n**Derivatives.** The original expression requires $y\\ne0$. Differentiating gives $2(x+yy')/(x^2+y^2)=2(y-xy')/(x^2+y^2)$. Cancel the common factor and rearrange to obtain $y'=(y-x)/(x+y)$ where $x+y\\ne0$. The quotient rule now gives\n\n$$\n\\begin{aligned}y''&=\\frac{(y'-1)(x+y)-(y-x)(1+y')}{(x+y)^2}\\\\&=\\frac{2xy'-2y}{(x+y)^2}=-\\frac{2(x^2+y^2)}{(x+y)^3}.\\end{aligned}\n$$\n\n**Tangent and normal.** The point $(0,1)$ satisfies the original equation and $x+y=1$ there. The tangent slope is one and the normal slope is minus one. Their point-slope equations reduce to $y=x+1$ and $y=1-x$, respectively."
   },
   {
     "paper": 16,
@@ -282,8 +282,8 @@
     "title": "倒圆锥水箱中的水位上升速度",
     "prompt": "一个顶点朝下的圆锥容器深 $8\\,\\mathrm{m}$，上口直径 $8\\,\\mathrm{m}$。水以 $4\\,\\mathrm{m^3/min}$ 的速度流入。当水深达到 $5\\,\\mathrm{m}$ 时，水面每分钟上升多少米？",
     "promptEn": "A conical tank with its vertex at the bottom is $8\\,\\mathrm m$ deep and has a top diameter of $8\\,\\mathrm m$. Water flows into it at $4\\,\\mathrm{m^3/min}$. At what rate, in meters per minute, is the water level rising when the water is $5\\,\\mathrm m$ deep?",
-    "answer": "$\\frac{16}{25\\pi}\\,\\mathrm{m/min}$。由相似关系 $r=h/2$，有 $V=\\pi h^3/12$，从而 $dV/dt=(\\pi h^2/4)\\,dh/dt$。",
-    "answerEn": "Similar triangles give $r=h/2$, so $V=\\pi h^3/12$. Thus $4=(\\pi h^2/4)\\,dh/dt$ and $dh/dt=16/(25\\pi)\\,\\mathrm{m/min}$ at $h=5$."
+    "answer": "**思路** 半径随水深变化，先用相似三角形消去半径，再对时间求导。\n\n**解答**\n\n记 $r,h,V$ 为水面的半径、水深和水体积。容器的半径为 $4\\,\\mathrm m$，深度为 $8\\,\\mathrm m$。由相似三角形，$r/h=4/8$，故 $V=\\pi r^2h/3=\\pi h^3/12$。\n\n对随时间变化的水深用链式法则。先求导，再代入当时的水深和流量，得\n\n$$\n\\frac{dV}{dt}=\\frac{\\pi h^2}{4}\\frac{dh}{dt},\\qquad \\left.\\frac{dh}{dt}\\right|_{h=5}=\\frac{4}{25\\pi}\\cdot4=\\frac{16}{25\\pi}\\,\\mathrm{m/min}.\n$$",
+    "answerEn": "**Approach** The radius changes with the height. Eliminate it by similar triangles before taking a time derivative.\n\n**Solution**\n\nLet $r,h,V$ denote the water-surface radius, depth and volume. The container has radius $4\\,\\mathrm m$ and depth $8\\,\\mathrm m$. Similar triangles give $r/h=4/8$, so $V=\\pi r^2h/3=\\pi h^3/12$.\n\nDifferentiate with respect to time before substituting the depth and inflow rate at the specified instant. This yields\n\n$$\n\\frac{dV}{dt}=\\frac{\\pi h^2}{4}\\frac{dh}{dt},\\qquad \\left.\\frac{dh}{dt}\\right|_{h=5}=\\frac{4}{25\\pi}\\cdot4=\\frac{16}{25\\pi}\\,\\mathrm{m/min}.\n$$"
   },
   {
     "paper": 2,
@@ -297,7 +297,7 @@
     "title": "用端点的单侧导数证明中间有零点",
     "prompt": "设 $a<b$，$f$ 在 $[a,b]$ 上二阶可导，$f(a)=f(b)=0$，且 $f'_+(a)f'_-(b)>0$。证明开区间 $(a,b)$ 内有 $f$ 的零点。",
     "promptEn": "Let $a<b$. Suppose $f$ is twice differentiable on $[a,b]$, with derivatives at the endpoints interpreted one-sidedly. If $f(a)=f(b)=0$ and $f'_+(a)f'_-(b)>0$, prove that $f$ has a zero in $(a,b)$.",
-    "answer": "端点处的单侧导数同号且均非零。在 $a$ 右侧充分靠近 $a$ 时，$f(x)/(x-a)$ 与 $f'_+(a)$ 同号。在 $b$ 左侧充分靠近 $b$ 时，$f(x)/(x-b)$ 与 $f'_-(b)$ 同号。因 $x-a>0$ 而 $x-b<0$，两端附近可各取一个区间内的点，使函数值异号。由连续性和介值定理，这两点之间存在零点。",
-    "answerEn": "The endpoint derivatives have the same nonzero sign. For $x$ sufficiently close to $a$ from the right, $f(x)/(x-a)$ has that sign. For $x$ sufficiently close to $b$ from the left, $f(x)/(x-b)$ has the same sign. The denominators have opposite signs, so there are two interior points at which the values of $f$ have opposite signs. The intermediate value theorem gives a zero between them."
+    "answer": "**思路** 同号的端点导数配上符号相反的横向增量，可得到开区间内两个异号的函数值。\n\n**证明**\n\n两端的单侧导数均非零且同号。取 $h>0$，由 $f(a)=f(b)=0$ 和单侧导数的定义，\n\n$$\nf(a+h)=h\\bigl(f'_+(a)+o(1)\\bigr),\\qquad f(b-h)=-h\\bigl(f'_-(b)+o(1)\\bigr)\\qquad(h\\downarrow0).\n$$\n\n当 $h$ 足够小时，两个括号内的量仍同号，因括号外分别为 $h$ 和 $-h$，可知 $f(a+h)$ 与 $f(b-h)$ 异号。再要求 $h<(b-a)/2$，就有 $a<a+h<b-h<b$。\n\n函数在 $[a+h,b-h]$ 连续。由介值定理，存在 $\\xi\\in(a+h,b-h)\\subset(a,b)$ 使 $f(\\xi)=0$。",
+    "answerEn": "**Approach** The endpoint derivatives have the same sign but the inward increments have opposite signs. Produce an interior sign change.\n\n**Proof**\n\nThe one-sided endpoint derivatives are nonzero and have the same sign. For $h>0$, the definition of each derivative and $f(a)=f(b)=0$ give\n\n$$\nf(a+h)=h\\bigl(f'_+(a)+o(1)\\bigr),\\qquad f(b-h)=-h\\bigl(f'_-(b)+o(1)\\bigr)\\qquad(h\\downarrow0).\n$$\n\nFor all sufficiently small $h$ the two parenthesized factors retain the same sign. The outside factors $h$ and $-h$ have opposite signs, so $f(a+h)$ and $f(b-h)$ have opposite signs. Also choose $h<(b-a)/2$ to ensure $a<a+h<b-h<b$.\n\nContinuity on $[a+h,b-h]$ and the intermediate value theorem give $\\xi\\in(a+h,b-h)\\subset(a,b)$ such that $f(\\xi)=0$."
   }
 ]

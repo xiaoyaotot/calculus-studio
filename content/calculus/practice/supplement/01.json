@@ -11,8 +11,8 @@
     "title": "二次复合一个只取两个值的函数",
     "prompt": "设 $f(x)=1$（$|x|\\le1$），$f(x)=0$（$|x|>1$）。对任意实数 $x$，有 $f(f(x))=$ $\\underline{\\qquad}$。",
     "promptEn": "Let $f(x)=1$ for $|x|\\le1$ and $f(x)=0$ otherwise. For every real $x$, $f(f(x))=$ $\\underline{\\qquad}$.",
-    "answer": "$1$。内层函数只取 $0$ 或 $1$，而 $f(0)=f(1)=1$。",
-    "answerEn": "$1$. The inner value is either $0$ or $1$, and both inputs give $f(0)=f(1)=1$.",
+    "answer": "**思路** 将内层输出代回外层的分段条件，而不是沿用原来的 $x$ 所在区间。\n\n**解答**\n\n$$\nf(x)\\in\\{0,1\\}\\subset [-1,1].\n$$\n\n$1$。内层函数只取 $0$ 或 $1$，而 $f(0)=f(1)=1$。",
+    "answerEn": "**Approach** Apply the outer branch test to the inner output. Both possible output values satisfy the same test.\n\n**Solution**\n\n$$\nf(x)\\in\\{0,1\\}\\subset [-1,1].\n$$\n\n$1$. The inner value is either $0$ or $1$, and both inputs give $f(0)=f(1)=1$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -27,8 +27,8 @@
     "title": "嵌套根式中逐层比较主项",
     "prompt": "当 $x\\to0^+$ 时，$\\sqrt{x+\\sqrt{x+\\sqrt[3]{x}}}$ 是关于 $x$ 的 $\\underline{\\qquad}$ 阶无穷小。",
     "promptEn": "As $x\\to0^+$, the order of $\\sqrt{x+\\sqrt{x+\\sqrt[3]{x}}}$ relative to $x$ is $\\underline{\\qquad}$.",
-    "answer": "$\\tfrac1{12}$。先有 $x+x^{1/3}\\sim x^{1/3}$，故内层平方根等价于 $x^{1/6}$。再用 $x=o(x^{1/6})$，最外层根式便等价于 $x^{1/12}$。",
-    "answerEn": "$\\tfrac1{12}$. Since $x+x^{1/3}\\sim x^{1/3}$, the inner square root is asymptotic to $x^{1/6}$. Adding $x=o(x^{1/6})$ does not change this leading term, so the outer square root is asymptotic to $x^{1/12}$.",
+    "answer": "**思路** 从最内层向外比较幂次；在正半轴上，较小的正指数给出较大的主项。\n\n**解答**\n\n$$\n\\frac{x+x^{1/3}}{x^{1/3}}=1+x^{2/3}\\to1,\\qquad \\frac{x+\\sqrt{x+x^{1/3}}}{x^{1/6}}\\to1.\n$$\n\n$\\tfrac1{12}$。先有 $x+x^{1/3}\\sim x^{1/3}$，故内层平方根等价于 $x^{1/6}$。再用 $x=o(x^{1/6})$，最外层根式便等价于 $x^{1/12}$。",
+    "answerEn": "**Approach** Work outward. For small positive inputs, the term with the smaller positive exponent dominates.\n\n**Solution**\n\n$$\n\\frac{x+x^{1/3}}{x^{1/3}}=1+x^{2/3}\\to1,\\qquad \\frac{x+\\sqrt{x+x^{1/3}}}{x^{1/6}}\\to1.\n$$\n\n$\\tfrac1{12}$. Since $x+x^{1/3}\\sim x^{1/3}$, the inner square root is asymptotic to $x^{1/6}$. Adding $x=o(x^{1/6})$ does not change this leading term, so the outer square root is asymptotic to $x^{1/12}$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -44,8 +44,8 @@
     "title": "由内层极限确定函数取值",
     "prompt": "已知 $f$ 处处连续且 $f(2)=5$，则 $\\displaystyle\\lim_{x\\to0}\\frac{\\tan(3x)}x\\,f\\!\\left(\\frac{e^{2x}-1}{x}\\right)=$ $\\underline{\\qquad}$。",
     "promptEn": "Suppose $f$ is continuous and $f(2)=5$. Then $\\displaystyle\\lim_{x\\to0}\\frac{\\tan(3x)}x\\,f\\!\\left(\\frac{e^{2x}-1}{x}\\right)=$ $\\underline{\\qquad}$.",
-    "answer": "$15$。第一个因子趋于 $3$。函数的自变量 $(e^{2x}-1)/x$ 趋于 $2$，连续性使第二个因子趋于 $f(2)=5$。",
-    "answerEn": "$15$. The first factor tends to $3$. The argument $(e^{2x}-1)/x$ tends to $2$, so continuity makes the second factor tend to $f(2)=5$.",
+    "answer": "**思路** 把正切和指数两个标准极限还原为自变量趋零的标准形式。\n\n**解答**\n\n$$\n\\frac{\\tan(3x)}x=3\\frac{\\tan(3x)}{3x},\\qquad \\frac{e^{2x}-1}{x}=2\\frac{e^{2x}-1}{2x}.\n$$\n\n$15$。第一个因子趋于 $3$。函数的自变量 $(e^{2x}-1)/x$ 趋于 $2$，连续性使第二个因子趋于 $f(2)=5$。",
+    "answerEn": "**Approach** Normalize the two inner quotients before applying continuity of the outer function.\n\n**Solution**\n\n$$\n\\frac{\\tan(3x)}x=3\\frac{\\tan(3x)}{3x},\\qquad \\frac{e^{2x}-1}{x}=2\\frac{e^{2x}-1}{2x}.\n$$\n\n$15$. The first factor tends to $3$. The argument $(e^{2x}-1)/x$ tends to $2$, so continuity makes the second factor tend to $f(2)=5$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -60,8 +60,8 @@
     "title": "从参数幂的差中提取增量",
     "prompt": "给定 $0<\\alpha<1$，求 $\\displaystyle\\lim_{n\\to\\infty}\\bigl[(n+n^\\alpha)^{1-\\alpha}-n^{1-\\alpha}\\bigr]$。",
     "promptEn": "For $0<\\alpha<1$, evaluate $\\displaystyle\\lim_{n\\to\\infty}\\bigl[(n+n^\\alpha)^{1-\\alpha}-n^{1-\\alpha}\\bigr]$.",
-    "answer": "令 $u=n^{\\alpha-1}\\to0^+$，则 $n^{1-\\alpha}=1/u$。原式化为 $[(1+u)^{1-\\alpha}-1]/u$，由 $(1+u)^r-1\\sim ru$ 得极限 $1-\\alpha$。",
-    "answerEn": "Set $u=n^{\\alpha-1}\\to0^+$. Since $n^{1-\\alpha}=1/u$, the expression becomes $[(1+u)^{1-\\alpha}-1]/u$, whose limit is $1-\\alpha$ by the standard power limit.",
+    "answer": "**思路** 先提出 $n^{1-\\alpha}$；剩余小量与这一因子互为倒数，正好构成导数。\n\n**解答**\n\n$$\n\\left.\\frac{d}{du}(1+u)^{1-\\alpha}\\right|_{u=0}=1-\\alpha.\n$$\n\n令 $u=n^{\\alpha-1}\\to0^+$，则 $n^{1-\\alpha}=1/u$。原式化为 $[(1+u)^{1-\\alpha}-1]/u$，由 $(1+u)^r-1\\sim ru$ 得极限 $1-\\alpha$。",
+    "answerEn": "**Approach** Factor out the large power. Its reciprocal is the small increment in a difference quotient.\n\n**Solution**\n\n$$\n\\left.\\frac{d}{du}(1+u)^{1-\\alpha}\\right|_{u=0}=1-\\alpha.\n$$\n\nSet $u=n^{\\alpha-1}\\to0^+$. Since $n^{1-\\alpha}=1/u$, the expression becomes $[(1+u)^{1-\\alpha}-1]/u$, whose limit is $1-\\alpha$ by the standard power limit.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -76,8 +76,8 @@
     "title": "把不同的分母夹在同一对界之间",
     "prompt": "求 $\\displaystyle\\lim_{n\\to\\infty}\\sum_{k=1}^{n}\\frac{2^k}{2^n+k}$。",
     "promptEn": "Find $\\displaystyle\\lim_{n\\to\\infty}\\sum_{k=1}^{n}\\frac{2^k}{2^n+k}$.",
-    "answer": "由 $2^n\\le 2^n+k\\le 2^n+n$ 及 $\\sum_{k=1}^n2^k=2^{n+1}-2$，原和不小于 $(2^{n+1}-2)/(2^n+n)$，不大于 $(2^{n+1}-2)/2^n$。两界都趋于 $2$。",
-    "answerEn": "Using $2^n\\le 2^n+k\\le 2^n+n$ and $\\sum_{k=1}^n2^k=2^{n+1}-2$, bound the sum between $(2^{n+1}-2)/(2^n+n)$ and $(2^{n+1}-2)/2^n$. Both bounds tend to $2$.",
+    "answer": "**思路** 分母随 $k$ 变化，分子却能用等比求和。用两个与 $k$ 无关的分母夹住原和。\n\n**解答**\n\n$$\n\\frac{2-2^{1-n}}{1+n/2^n}\\le\\sum_{k=1}^n\\frac{2^k}{2^n+k}\\le 2-2^{1-n},\\qquad n/2^n\\to0.\n$$\n\n由 $2^n\\le 2^n+k\\le 2^n+n$ 及 $\\sum_{k=1}^n2^k=2^{n+1}-2$，原和不小于 $(2^{n+1}-2)/(2^n+n)$，不大于 $(2^{n+1}-2)/2^n$。两界都趋于 $2$。",
+    "answerEn": "**Approach** Bound the varying denominators uniformly, leaving a geometric numerator sum.\n\n**Solution**\n\n$$\n\\frac{2-2^{1-n}}{1+n/2^n}\\le\\sum_{k=1}^n\\frac{2^k}{2^n+k}\\le 2-2^{1-n},\\qquad n/2^n\\to0.\n$$\n\nUsing $2^n\\le 2^n+k\\le 2^n+n$ and $\\sum_{k=1}^n2^k=2^{n+1}-2$, bound the sum between $(2^{n+1}-2)/(2^n+n)$ and $(2^{n+1}-2)/2^n$. Both bounds tend to $2$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -92,8 +92,8 @@
     "title": "无界对数与有界振荡量",
     "prompt": "求 $\\displaystyle\\lim_{x\\to0^+}\\frac{\\ln x+\\cos(1/x)}{\\ln x+\\sin(1/x)}$。",
     "promptEn": "Evaluate $\\displaystyle\\lim_{x\\to0^+}\\frac{\\ln x+\\cos(1/x)}{\\ln x+\\sin(1/x)}$.",
-    "answer": "分子、分母同时除以 $\\ln x$。由于 $\\ln x\\to-\\infty$，两个有界三角函数分别除以 $\\ln x$ 都趋于 $0$，所以极限为 $1$。",
-    "answerEn": "Divide numerator and denominator by $\\ln x$. Each bounded trigonometric term divided by $\\ln x\\to-\\infty$ tends to $0$, leaving the limit $1$.",
+    "answer": "**思路** 振荡项没有极限但一致有界，与无界对数相比可忽略。\n\n**解答**\n\n$$\n\\left|\\frac{\\sin(1/x)}{\\ln x}\\right|,\\ \\left|\\frac{\\cos(1/x)}{\\ln x}\\right|\\le\\frac1{|\\ln x|}\\to0.\n$$\n\n分子、分母同时除以 $\\ln x$。由于 $\\ln x\\to-\\infty$，两个有界三角函数分别除以 $\\ln x$ 都趋于 $0$，所以极限为 $1$。",
+    "answerEn": "**Approach** The oscillatory terms have no limit but are uniformly bounded relative to the diverging logarithm.\n\n**Solution**\n\n$$\n\\left|\\frac{\\sin(1/x)}{\\ln x}\\right|,\\ \\left|\\frac{\\cos(1/x)}{\\ln x}\\right|\\le\\frac1{|\\ln x|}\\to0.\n$$\n\nDivide numerator and denominator by $\\ln x$. Each bounded trigonometric term divided by $\\ln x\\to-\\infty$ tends to $0$, leaving the limit $1$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -108,8 +108,8 @@
     "title": "正切底数趋于一的幂极限",
     "prompt": "求 $\\displaystyle\\lim_{x\\to+\\infty}\\left[\\tan\\!\\left(\\frac{\\pi}{4}+\\frac1x\\right)\\right]^x$。",
     "promptEn": "Find $\\displaystyle\\lim_{x\\to+\\infty}\\left[\\tan\\!\\left(\\frac{\\pi}{4}+\\frac1x\\right)\\right]^x$.",
-    "answer": "令 $u=1/x$。由正切加法公式，$\\tan(\\pi/4+u)-1=2\\tan u/(1-\\tan u)\\sim 2u$。底数在极限附近为正，取对数后有 $\\ln(\\tan(\\pi/4+u))/u\\to2$，故原极限为 $e^2$。",
-    "answerEn": "Put $u=1/x$. The addition formula gives $\\tan(\\pi/4+u)-1=2\\tan u/(1-\\tan u)\\sim2u$. The base is positive near the limit and $\\ln(\\tan(\\pi/4+u))/u\\to2$. Exponentiating gives $e^2$.",
+    "answer": "**思路** 先求底数减一的主项，再用对数处理指数趋于无穷的情形。\n\n**解答**\n\n$$\n\\frac{\\ln\\tan(\\pi/4+u)}u=\\frac{\\ln(1+v)}v\\frac vu,\\qquad v=\\tan(\\pi/4+u)-1\\to0.\n$$\n\n令 $u=1/x$。由正切加法公式，$\\tan(\\pi/4+u)-1=2\\tan u/(1-\\tan u)\\sim 2u$。底数在极限附近为正，取对数后有 $\\ln(\\tan(\\pi/4+u))/u\\to2$，故原极限为 $e^2$。",
+    "answerEn": "**Approach** Find the leading increment of the base, then take logarithms to handle the increasing exponent.\n\n**Solution**\n\n$$\n\\frac{\\ln\\tan(\\pi/4+u)}u=\\frac{\\ln(1+v)}v\\frac vu,\\qquad v=\\tan(\\pi/4+u)-1\\to0.\n$$\n\nPut $u=1/x$. The addition formula gives $\\tan(\\pi/4+u)-1=2\\tan u/(1-\\tan u)\\sim2u$. The base is positive near the limit and $\\ln(\\tan(\\pi/4+u))/u\\to2$. Exponentiating gives $e^2$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -124,8 +124,8 @@
     "title": "从幂极限反求二阶比值",
     "prompt": "若 $\\displaystyle\\lim_{x\\to0}\\left(1+\\frac{f(2x)}x\\right)^{1/x}=e$，求 $\\displaystyle\\lim_{x\\to0}\\frac{f(x)}{x^2}$。",
     "promptEn": "Given $\\displaystyle\\lim_{x\\to0}\\left(1+\\frac{f(2x)}x\\right)^{1/x}=e$, find $\\displaystyle\\lim_{x\\to0}\\frac{f(x)}{x^2}$.",
-    "answer": "设 $L(x)=\\ln(1+f(2x)/x)$。取对数得 $L(x)/x\\to1$，特别地 $L(x)\\to0$。于是 $f(2x)/x=e^{L(x)}-1\\sim L(x)\\sim x$，再把 $2x$ 改记为 $t$，得到 $f(t)/t^2\\to1/4$。",
-    "answerEn": "Set $L(x)=\\ln(1+f(2x)/x)$. Taking logarithms yields $L(x)/x\\to1$, so $L(x)\\to0$. Thus $f(2x)/x=e^{L(x)}-1\\sim L(x)\\sim x$. Substituting $t=2x$ gives $f(t)/t^2\\to1/4$.",
+    "answer": "**思路** 从已知的幂极限取对数，先证明底数趋于一，再恢复指数小量。\n\n**解答**\n\n按实幂的通常定义 $a^t=e^{t\\ln a}$，底数在所讨论的去心邻域内为正。先设 $L(x)=\\ln(1+f(2x)/x)$，由已知极限得 $L(x)/x\\to1$。\n\n$$\n\\frac{f(2x)}{4x^2}=\\frac14\\frac{e^{L(x)}-1}{L(x)}\\frac{L(x)}x\\longrightarrow\\frac14.\n$$\n\n特别地 $L(x)\\to0$。由指数函数在原点的导数，$(e^{L(x)}-1)/L(x)\\to1$。令 $t=2x$，上式即给出 $\\lim_{t\\to0}f(t)/t^2=1/4$。",
+    "answerEn": "**Approach** Take logarithms and establish that the base approaches one before replacing its increment by the logarithm.\n\n**Solution**\n\nWith the usual real-power convention $a^t=e^{t\\ln a}$, the base is positive in the punctured neighborhood under consideration. Put $L(x)=\\ln(1+f(2x)/x)$. Taking logarithms of the given limit gives $L(x)/x\\to1$.\n\n$$\n\\frac{f(2x)}{4x^2}=\\frac14\\frac{e^{L(x)}-1}{L(x)}\\frac{L(x)}x\\longrightarrow\\frac14.\n$$\n\nIn particular $L(x)\\to0$. The derivative of the exponential at zero gives $(e^{L(x)}-1)/L(x)\\to1$. Writing $t=2x$ in the displayed limit yields $\\lim_{t\\to0}f(t)/t^2=1/4$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -141,8 +141,8 @@
     "title": "逐一判断四个数列的收敛性",
     "prompt": "判断下列四个数列中有几个收敛，并分别说明理由：$a_n=(2^n+(-2)^n)^{1/n}$，$b_n=\\sum_{k=1}^n(1+2^k)^{-1}$，$c_n=(1+1/n)^{n^2}$，$d_n=(n+2^n)/3^n$。",
     "promptEn": "How many of the following four sequences converge? Justify each classification: $a_n=(2^n+(-2)^n)^{1/n}$, $b_n=\\sum_{k=1}^n(1+2^k)^{-1}$, $c_n=(1+1/n)^{n^2}$, and $d_n=(n+2^n)/3^n$.",
-    "answer": "共 $2$ 个。$a_n$ 在奇数项取 $0$，偶数项趋于 $2$，故不收敛。$b_n$ 递增且小于 $\\sum_{k=1}^n2^{-k}<1$，故收敛。因 $(1+1/n)^n\\to e>2$，$c_n$ 最终大于 $2^n$，发散至正无穷。$d_n=n/3^n+(2/3)^n\\to0$，故收敛。",
-    "answerEn": "Two converge. The odd terms of $a_n$ are zero and its even terms tend to $2$. The positive partial sums $b_n$ increase and are bounded by $\\sum_{k=1}^n2^{-k}<1$. Since $(1+1/n)^n\\to e>2$, eventually $c_n>2^n$. Finally $d_n=n/3^n+(2/3)^n\\to0$. Thus exactly $b_n$ and $d_n$ converge.",
+    "answer": "**思路** 四项依次适用奇偶子列、单调有界、指数下界以及指数衰减。\n\n**解答**\n\n**第一列。** 奇数项恒为 $0$，偶数项为 $a_{2m}=2\\cdot 2^{1/(2m)}\\to2$。两子列极限不同，故发散。\n\n**第二列。** 每个增量为正，并且 $b_n<\\sum_{k=1}^n2^{-k}<1$，故单调有界而收敛。\n\n**第三列。** 因 $(1+1/n)^n\\to e>2$，对充分大的 $n$ 有 $c_n=[(1+1/n)^n]^n>2^n$，故趋于正无穷。\n\n**第四列。** 写成 $d_n=n/3^n+(2/3)^n$。令 $u_n=n/3^n$，则\n\n$$\n\\frac{u_{n+1}}{u_n}=\\frac{n+1}{3n}\\le\\frac23\\quad(n\\ge1),\n$$\n\n故它也被趋零的等比数列控制。于是 $d_n\\to0$。\n\n综上，第二列与第四列收敛，共两列。",
+    "answerEn": "**Approach** Use odd and even subsequences, monotone boundedness, an exponential lower bound and geometric decay, respectively.\n\n**Solution**\n\n**First sequence.** Odd terms are zero, while even terms satisfy $a_{2m}=2\\cdot 2^{1/(2m)}\\to2$. The distinct subsequential limits imply divergence.\n\n**Second sequence.** All increments are positive and $b_n<\\sum_{k=1}^n2^{-k}<1$. Hence it converges by monotone boundedness.\n\n**Third sequence.** Since $(1+1/n)^n\\to e>2$, eventually $c_n=[(1+1/n)^n]^n>2^n$. Therefore it diverges to positive infinity.\n\n**Fourth sequence.** Write $d_n=n/3^n+(2/3)^n$. Put $u_n=n/3^n$. Since\n\n$$\n\\frac{u_{n+1}}{u_n}=\\frac{n+1}{3n}\\le\\frac23\\quad(n\\ge1),\n$$\n\nit too is bounded by a geometric sequence tending to zero. Thus $d_n\\to0$.\n\nThus precisely two sequences converge, the second and the fourth.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -158,8 +158,8 @@
     "title": "同时检查拼接点和正切的极点",
     "prompt": "设 $f(x)=\\tan x/x$（$x>0$），$f(x)=x/(\\sqrt{1-x}-1)$（$x<0$）。讨论其连续性，指出全部间断点及类型。",
     "promptEn": "Let $f(x)=\\tan x/x$ for $x>0$ and $f(x)=x/(\\sqrt{1-x}-1)$ for $x<0$. Describe its continuity and classify all discontinuities.",
-    "answer": "左支有理化后为 $-(\\sqrt{1-x}+1)$，故 $f(0^-)=-2$，而 $f(0^+)=1$，原点为跳跃间断点。正半轴上 $x=\\pi/2+k\\pi$（$k=0,1,2,\\ldots$）处左右无界，是无穷间断点。除此以外各点均连续。",
-    "answerEn": "Rationalization gives $-(\\sqrt{1-x}+1)$ on the negative half-line. The one-sided limits at zero are $-2$ and $1$, so zero is a jump. At $x=\\pi/2+k\\pi$ for $k=0,1,2,\\ldots$, the positive branch has vertical asymptotes and hence infinite discontinuities. The function is continuous everywhere else.",
+    "answer": "**思路** 先找拼接点，再找正半轴上全部余弦零点；负半轴的根式可直接有理化。\n\n**解答**\n\n在 $x<0$ 时，分母不为零。乘以共轭式得到\n\n$$\n\\frac{x}{\\sqrt{1-x}-1}=\\frac{x(\\sqrt{1-x}+1)}{-x}=-(\\sqrt{1-x}+1).\n$$\n\n故左支连续且 $f(0^-)=-2$。正支可写为 $(\\sin x/x)/\\cos x$，给出 $f(0^+)=1$。两个有限单侧极限不同，$0$ 为跳跃间断点。\n\n正半轴上还需除去 $x_k=\\pi/2+k\\pi$，$k=0,1,\\ldots$。在那里 $\\sin x/x$ 的极限非零，而 $\\cos x$ 过零变号，故两侧无界，均为无穷间断点。其余各点连续。",
+    "answerEn": "**Approach** Check the join separately from the positive poles of the tangent; rationalize the negative branch.\n\n**Solution**\n\nFor $x<0$ the denominator is nonzero. Multiplying by the conjugate gives\n\n$$\n\\frac{x}{\\sqrt{1-x}-1}=\\frac{x(\\sqrt{1-x}+1)}{-x}=-(\\sqrt{1-x}+1).\n$$\n\nThe left branch is continuous and $f(0^-)=-2$. On the right, $(\\sin x/x)/\\cos x$ tends to one. The unequal finite one-sided limits make zero a jump discontinuity.\n\nAlso exclude $x_k=\\pi/2+k\\pi$, $k=0,1,\\ldots$, on the positive axis. There $\\sin x/x$ has a nonzero limit, while $\\cos x$ crosses zero; the quotient is unbounded on both sides. These are infinite discontinuities. The function is continuous everywhere else in its domain.",
     "solutionOrigin": "本站编写"
   }
 ]

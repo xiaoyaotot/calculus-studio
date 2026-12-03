@@ -1,0 +1,166 @@
+[
+  {
+    "paper": 114,
+    "number": "一（1）",
+    "page": 315,
+    "kind": "填空题",
+    "topics": [
+      "la-det-rules",
+      "la-det-equal-rows"
+    ],
+    "title": "两矩阵只有中间一列不同",
+    "prompt": "设三阶矩阵 $A=(b,x,c)$、$B=(b,y,c)$，此处字母代表列向量。若 $\\det A=-2,\\det B=3$，则 $\\det(A+B)=$ $\\underline{\\qquad}$。",
+    "promptEn": "Two matrices $A=[b,x,c]$ and $B=[b,y,c]$ are given by their three columns. If $\\det A=-2$ and $\\det B=3$, find $\\det(A+B)=$ $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n先提出第一、三列的公因子，再对仅剩的和列用多线性。\n\n**解答**\n\n$$\n \\det[2u,v+w,2z]=4\\{\\det[u,v,z]+\\det[u,w,z]\\}.\n$$\n\n$4$。第一、三列分别提出 $2$，再按第二列的线性性展开，得 $4(\\det A+\\det B)=4$。",
+    "answerEn": "**Approach**\n\nFactor out the two shared column multipliers and use linearity in the remaining sum column.\n\n**Solution**\n\n$$\n \\det[2u,v+w,2z]=4\\{\\det[u,v,z]+\\det[u,w,z]\\}.\n$$\n\n$4$. Factor two out of columns one and three, then use linearity in column two: $4(\\det A+\\det B)=4$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 107,
+    "number": "一（2）",
+    "page": 293,
+    "kind": "填空题",
+    "topics": [
+      "la-inverse",
+      "la-matrix-laws"
+    ],
+    "title": "从双边矩阵方程求中间矩阵",
+    "prompt": "已知 $B=\\begin{pmatrix}5&3\\\\4&2\\end{pmatrix}$，$C=\\begin{pmatrix}2&2\\\\3&4\\end{pmatrix}$，且 $BAC=I$。则 $A=$ $\\underline{\\qquad}$。",
+    "promptEn": "Given $B=\\begin{pmatrix}5&3\\\\4&2\\end{pmatrix}$, $C=\\begin{pmatrix}2&2\\\\3&4\\end{pmatrix}$ and $BAC=I$, find $A=$ $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n左右乘逆阵时次序不可调换。计算 $CB$ 后只需作一次二阶求逆。\n\n**解答**\n\n$$\nCB=\\begin{pmatrix}18&10\\\\31&17\\end{pmatrix},\\qquad18\\cdot17-10\\cdot31=-4.\n$$\n\n左乘 $B^{-1}$、右乘 $C^{-1}$，得 $A=B^{-1}C^{-1}=(CB)^{-1}=\\begin{pmatrix}-\\frac{17}{4}&\\frac{5}{2}\\\\\\frac{31}{4}&-\\frac{9}{2}\\end{pmatrix}$。",
+    "answerEn": "**Approach**\n\nPreserve multiplication order by forming $CB$ and inverting this one two-by-two matrix.\n\n**Solution**\n\n$$\nCB=\\begin{pmatrix}18&10\\\\31&17\\end{pmatrix},\\qquad18\\cdot17-10\\cdot31=-4.\n$$\n\nMultiplying on the left by $B^{-1}$ and on the right by $C^{-1}$ yields $A=(CB)^{-1}=\\begin{pmatrix}-\\frac{17}{4}&\\frac{5}{2}\\\\\\frac{31}{4}&-\\frac{9}{2}\\end{pmatrix}$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 115,
+    "number": "一（1）",
+    "page": 318,
+    "kind": "填空题",
+    "topics": [
+      "la-laplace",
+      "la-det-equal-rows"
+    ],
+    "title": "一行代数余子式之和",
+    "prompt": "对矩阵 $A=\\begin{pmatrix}3&0&4&0\\\\2&2&2&2\\\\0&-7&0&0\\\\5&3&-2&2\\end{pmatrix}$，第四行各元素的代数余子式之和为 $\\underline{\\qquad}$。",
+    "promptEn": "For $A=\\begin{pmatrix}3&0&4&0\\\\2&2&2&2\\\\0&-7&0&0\\\\5&3&-2&2\\end{pmatrix}$, the sum of the cofactors of row four is $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n沿第四行展开时，每个余子式都与第四行自身的数值无关。\n\n**解答**\n\n$$\n \\sum_j C_{4j}=\\sum_j 1\\cdot C_{4j}.\n$$\n\n$0$。把第四行换成全 $1$ 后沿该行展开，所得恰为所求之和。\n\n但新的第四行是第二行的一半，行列式为零。",
+    "answerEn": "**Approach**\n\nCofactors of row four are independent of every entry in that row, so choose replacement entries equal to one.\n\n**Solution**\n\n$$\n \\sum_j C_{4j}=\\sum_j 1\\cdot C_{4j}.\n$$\n\n$0$. Replace row four by ones and expand there. This gives precisely the cofactor sum, but the new row is half of row two, so the determinant vanishes.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 102,
+    "number": "一（1）",
+    "page": 278,
+    "kind": "计算题",
+    "topics": [
+      "la-matrix-laws",
+      "la-matrix-arithmetic"
+    ],
+    "title": "把外积的幂化成标量倍",
+    "prompt": "行向量 $\\alpha=(1,5,3),\\ \\beta=(1,1,1)$，设 $A=\\alpha^{\\mathsf T}\\beta$。求 $A^n$，其中 $n\\ge1$。",
+    "promptEn": "Let row vectors $\\alpha=(1,5,3)$ and $\\beta=(1,1,1)$ define $A=\\alpha^{\\mathsf T}\\beta$. Find $A^n$ for $n\\ge1$.",
+    "answer": "**思路**\n\n在连续两个外积之间完成一次内积，再用归纳保留一个外积因子。\n\n**解答**\n\n$$\n A^{k}=9^{k-1}A\\quad\\Longrightarrow\\quad A^{k+1}=9^{k-1}A^2=9^kA.\n$$\n\n标量 $\\beta\\alpha^{\\mathsf T}=9$，故 $A^2=\\alpha^{\\mathsf T}(\\beta\\alpha^{\\mathsf T})\\beta=9A$。归纳得 $A^n=9^{n-1}A$。",
+    "answerEn": "**Approach**\n\nContract adjacent factors to a scalar and use induction to leave one copy of the outer product.\n\n**Solution**\n\n$$\n A^{k}=9^{k-1}A\\quad\\Longrightarrow\\quad A^{k+1}=9^{k-1}A^2=9^kA.\n$$\n\nThe middle product $\\beta\\alpha^{\\mathsf T}=9$ is a scalar. Thus $A^2=9A$, and induction gives $A^n=9^{n-1}A$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 106,
+    "number": "一（2）",
+    "page": 290,
+    "kind": "计算题",
+    "topics": [
+      "la-adjugate",
+      "la-det-rules"
+    ],
+    "title": "逆阵与伴随矩阵组合的行列式",
+    "prompt": "$A$ 为三阶方阵，$\\det A=1/2$。计算 $\\det((3A)^{-1}-2\\operatorname{adj}(A))$。",
+    "promptEn": "For a $3\\times3$ matrix with $\\det A=1/2$, compute $\\det((3A)^{-1}-2\\operatorname{adj}(A))$.",
+    "answer": "**思路**\n\n将逆与伴随都表示成 $A^{-1}$ 的标量倍。行列式中该倍数须取三次方。\n\n**解答**\n\n$\\operatorname{adj}(A)=A^{-1}/2$，故括号内为 $-2A^{-1}/3$。\n\n$$\n (3A)^{-1}-2\\operatorname{adj}(A)=\\bigl(\\tfrac13-2\\cdot\\tfrac12\\bigr)A^{-1}.\n$$\n\n取行列式得 $(-2/3)^3(\\det A)^{-1}=-16/27$。",
+    "answerEn": "**Approach**\n\nExpress both terms as multiples of $A^{-1}$, then cube the common scalar when taking the determinant.\n\n**Solution**\n\nUse $\\operatorname{adj}(A)=A^{-1}/2$.\n\n$$\n (3A)^{-1}-2\\operatorname{adj}(A)=\\bigl(\\tfrac13-2\\cdot\\tfrac12\\bigr)A^{-1}.\n$$\n\nThe matrix reduces to $-2A^{-1}/3$, with determinant $(-2/3)^3/(\\det A)=-16/27$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 107,
+    "number": "一（1）",
+    "page": 293,
+    "kind": "计算题",
+    "topics": [
+      "la-det-transpose",
+      "la-det-rules"
+    ],
+    "title": "利用转置和列线性性",
+    "prompt": "设 $a,b,c$ 为三维列向量，$\\det\\begin{pmatrix}a^{\\mathsf T}\\\\b^{\\mathsf T}\\\\c^{\\mathsf T}\\end{pmatrix}=m$。求以 $a-3b,\\,2c,\\,b+c$ 为三列的行列式。",
+    "promptEn": "For three column vectors $a,b,c$, the determinant with rows $a^{\\mathsf T},b^{\\mathsf T},c^{\\mathsf T}$ equals $m$. Compute the determinant with columns $a-3b,\\,2c,\\,b+c$.",
+    "answer": "**思路**\n\n先从第二列提出 $2$，用此列消去第三列中的 $c$，再用第三列还原第一列。\n\n**解答**\n\n$$\n2\\det[a-3b,c,b+c]=2\\det[a-3b,c,b]=2\\det[a,c,b].\n$$\n\n转置不改变行列式，故 $\\det[a,b,c]=m$。第二列提出 $2$，第三列减 $c$ 后成为 $b$，第一列加 $3b$ 还原为 $a$，故结果是 $2\\det[a,c,b]=-2m$。",
+    "answerEn": "**Approach**\n\nFactor out $2$ from column two and use the resulting column $c$ to eliminate $c$ in column three.\n\n**Solution**\n\n$$\n2\\det[a-3b,c,b+c]=2\\det[a-3b,c,b]=2\\det[a,c,b].\n$$\n\nTransposition preserves the determinant, so $\\det[a,b,c]=m$. Factor two from column two, subtract $c$ from the last column, then add three times that column to the first.\n\nThe result is $2\\det[a,c,b]=-2m$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 119,
+    "number": "一（5）",
+    "page": 330,
+    "kind": "计算题",
+    "topics": [
+      "la-elementary-matrix",
+      "la-inverse"
+    ],
+    "title": "行变换在逆矩阵上作用于哪一列",
+    "prompt": "将可逆三阶矩阵 $A$ 的第一行乘 $-2$ 加到第二行，得到 $B$。设 $B^{-1}$ 的列依次为 $c_1,c_2,c_3$，用这些列表示 $A^{-1}$。",
+    "promptEn": "Add $-2$ times row one of an invertible $3\\times3$ matrix $A$ to row two to obtain $B$. Write $A^{-1}$ using the columns $c_1,c_2,c_3$ of $B^{-1}$.",
+    "answer": "**思路**\n\n把行操作看成左乘初等矩阵，再对乘积求逆以确定它在右边如何作用。\n\n**解答**\n\n记 $P=I-2e_2e_1^{\\mathsf T}$，则 $B=PA$，故 $A^{-1}=B^{-1}P$。\n\n$$\n A^{-1}e_1=B^{-1}(e_1-2e_2)=c_1-2c_2.\n$$\n\n右乘 $P$ 只把第一列改为第一列减去两倍第二列，答案为 $(c_1-2c_2,c_2,c_3)$。",
+    "answerEn": "**Approach**\n\nRepresent the row operation by left multiplication and invert the product to transfer the factor to the right.\n\n**Solution**\n\nWith $P=I-2e_2e_1^{\\mathsf T}$ we have $B=PA$ and $A^{-1}=B^{-1}P$.\n\n$$\n A^{-1}e_1=B^{-1}(e_1-2e_2)=c_1-2c_2.\n$$\n\nRight multiplication changes only column one, giving $[c_1-2c_2,c_2,c_3]$.",
+    "solutionOrigin": "本站编写",
+    "adaptation": "原选择题改为写出列向量"
+  },
+  {
+    "paper": 112,
+    "number": "三（2）",
+    "page": 309,
+    "kind": "计算题",
+    "topics": [
+      "la-elementary-matrix",
+      "la-matrix-laws"
+    ],
+    "title": "识别两侧的置换矩阵",
+    "prompt": "计算 $\\begin{pmatrix}0&1&0\\\\1&0&0\\\\0&0&1\\end{pmatrix}^{2011}\\begin{pmatrix}1&2&3\\\\4&5&6\\\\7&8&9\\end{pmatrix}\\begin{pmatrix}0&0&1\\\\0&1&0\\\\1&0&0\\end{pmatrix}^{2010}$。",
+    "promptEn": "Compute $\\begin{pmatrix}0&1&0\\\\1&0&0\\\\0&0&1\\end{pmatrix}^{2011}\\begin{pmatrix}1&2&3\\\\4&5&6\\\\7&8&9\\end{pmatrix}\\begin{pmatrix}0&0&1\\\\0&1&0\\\\1&0&0\\end{pmatrix}^{2010}$.",
+    "answer": "**思路**\n\n交换两行或两列做两次都是恒等变换，先判断幂的奇偶性。\n\n**解答**\n\n左右两个置换矩阵的平方都是 $I$；左侧奇次幂不变，右侧偶次幂成为 $I$。\n\n只需互换中间矩阵的第一、二行，结果为 $\\begin{pmatrix}4&5&6\\\\1&2&3\\\\7&8&9\\end{pmatrix}$。",
+    "answerEn": "**Approach**\n\nSquare each transposition matrix to the identity and reduce its exponent modulo two.\n\n**Solution**\n\nBoth permutation matrices square to $I$. The odd power on the left remains and the even power on the right is $I$, so swap the first two rows.\n\nThis gives $\\begin{pmatrix}4&5&6\\\\1&2&3\\\\7&8&9\\end{pmatrix}$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 108,
+    "number": "一（3）",
+    "page": 296,
+    "kind": "综合解答题",
+    "topics": [
+      "la-matrix-laws",
+      "la-inverse",
+      "la-block-product"
+    ],
+    "title": "核验秩一修正的逆矩阵",
+    "prompt": "设 $A$ 可逆，$x,y$ 为列向量，$y^{\\mathsf T}A^{-1}x\\ne-1$。计算并化简 $(A+xy^{\\mathsf T})\\left(A^{-1}-\\frac{A^{-1}xy^{\\mathsf T}A^{-1}}{1+y^{\\mathsf T}A^{-1}x}\\right)$。",
+    "promptEn": "Let $A$ be invertible with column vectors $x,y$ such that $y^{\\mathsf T}A^{-1}x\\ne-1$. Simplify $(A+xy^{\\mathsf T})\\left(A^{-1}-\\frac{A^{-1}xy^{\\mathsf T}A^{-1}}{1+y^{\\mathsf T}A^{-1}x}\\right)$.",
+    "answer": "**思路**\n\n将秩一修正的二次项折回一次项，务必把标量内积保留在分母中。\n\n**解答**\n\n令 $s=y^{\\mathsf T}A^{-1}x$，$K=xy^{\\mathsf T}A^{-1}$。\n\n$$\n K^2=x(y^{\\mathsf T}A^{-1}x)y^{\\mathsf T}A^{-1}=sK.\n$$\n\n展开乘积得 $I+K-(K+sK)/(1+s)=I$。\n\n其中 $s$ 是标量，且题设保证分母非零。",
+    "answerEn": "**Approach**\n\nReduce the square of the rank-one correction to a scalar multiple of itself and retain the scalar denominator.\n\n**Solution**\n\nPut $s=y^{\\mathsf T}A^{-1}x$ and $K=xy^{\\mathsf T}A^{-1}$.\n\n$$\n K^2=x(y^{\\mathsf T}A^{-1}x)y^{\\mathsf T}A^{-1}=sK.\n$$\n\nMultiplication gives $I+K-(K+sK)/(1+s)=I$.\n\nThe middle contraction is a scalar and $1+s\\ne0$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 119,
+    "number": "二（2）",
+    "page": 331,
+    "kind": "综合解答题",
+    "topics": [
+      "la-column-combination",
+      "la-identity",
+      "la-matrix-laws"
+    ],
+    "title": "矩形矩阵左逆推出列无关",
+    "prompt": "设 $A$ 为 $n\\times m$ 矩阵，$B$ 为 $m\\times n$ 矩阵，$n<m$，且 $AB=I_n$。证明 $B$ 的列向量线性无关。",
+    "promptEn": "Let $A$ be $n\\times m$ and $B$ be $m\\times n$, with $n<m$ and $AB=I_n$. Prove that the columns of $B$ are linearly independent.",
+    "answer": "**思路**\n\n用任意系数构造一个零列组合，再把左逆作用到等式两边。\n\n**解答**\n\n任取满足列关系 $Bc=0$ 的系数列向量 $c\\in\\mathbb R^n$。两边左乘 $A$，有 $0=A(Bc)=(AB)c=I_nc=c$。\n\n因而只有零系数组合能给出零向量，列向量线性无关。",
+    "answerEn": "**Approach**\n\nApply the left inverse to an arbitrary relation among the columns and recover its entire coefficient vector.\n\n**Solution**\n\nFor any linear relation $Bc=0$ with $c\\in\\mathbb R^n$, multiply by $A$. Then $0=A(Bc)=(AB)c=c$. Hence the only column relation is the trivial one.",
+    "solutionOrigin": "本站编写",
+    "sourceSolution": "证明略（附提示）"
+  }
+]

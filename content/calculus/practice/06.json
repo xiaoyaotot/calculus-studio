@@ -11,8 +11,8 @@
     "title": "在初始点选择反正弦分支",
     "prompt": "$y'\\cos y=xe^x$ 且 $y(1)=0$，则 $x=1$ 附近的解为 $y=\\underline{\\qquad}$。",
     "promptEn": "If $y'\\cos y=xe^x$ and $y(1)=0$, then near $x=1$ the solution is $y=\\underline{\\qquad}$.",
-    "answer": "积分给出 $\\sin y=(x-1)e^x$，初始点附近取 $y=\\arcsin((x-1)e^x)$。",
-    "answerEn": "Integration and the initial condition give $\\sin y=(x-1)e^x$. The branch through $y=0$ is $y=\\arcsin((x-1)e^x)$."
+    "answer": "**思路** 左端为 $\\sin y$ 的导数。积分后用初值同时确定常数和反正弦分支。\n\n**解答**\n\n$$\n(\\sin y)'=xe^x,\\quad \\int xe^x\\,dx=(x-1)e^x+C,\\quad \\sin y(1)=0\\Longrightarrow C=0.\n$$\n\n积分给出 $\\sin y=(x-1)e^x$，初始点附近取 $y=\\arcsin((x-1)e^x)$。",
+    "answerEn": "**Approach** Recognize the derivative of $\\sin y$. Use the initial value to select both the constant and the local inverse-sine branch.\n\n**Solution**\n\n$$\n(\\sin y)'=xe^x,\\quad \\int xe^x\\,dx=(x-1)e^x+C,\\quad \\sin y(1)=0\\Longrightarrow C=0.\n$$\n\nIntegration and the initial condition give $\\sin y=(x-1)e^x$. The branch through $y=0$ is $y=\\arcsin((x-1)e^x)$."
   },
   {
     "paper": 20,
@@ -26,8 +26,8 @@
     "title": "只以自变量与因变量之和为参数",
     "prompt": "方程 $\\displaystyle y'=\\frac1{(x+y)^2}$ 在 $x+y\\ne0$ 处的通解为 $\\underline{\\qquad}$（可用隐式表示）。",
     "promptEn": "Where $x+y\\ne0$, the general solution of $\\displaystyle y'=\\frac1{(x+y)^2}$ is $\\underline{\\qquad}$. An implicit equation is acceptable.",
-    "answer": "通解可写作 $\\arctan(x+y)-y=C$。令 $u=x+y$ 后，$\\displaystyle dx/du=u^2/(1+u^2)$。",
-    "answerEn": "With $u=x+y$, we have $dx/du=u^2/(1+u^2)$. Integrating gives $\\arctan(x+y)-y=C$."
+    "answer": "**思路** 取等式右侧反复出现的和 $x+y$ 作新变量，换元后的方程可以分离。\n\n**解答**\n\n$$\nu'=1+u^{-2}>0,\\quad x=\\int\\left(1-\\frac1{1+u^2}\\right)du=u-\\arctan u+C,\\quad u=x+y\\ne0.\n$$\n\n通解可写作 $\\arctan(x+y)-y=C$。令 $u=x+y$ 后，$\\displaystyle dx/du=u^2/(1+u^2)$。",
+    "answerEn": "**Approach** Substitute the sum $x+y$ appearing in the denominator to obtain a separable equation.\n\n**Solution**\n\n$$\nu'=1+u^{-2}>0,\\quad x=\\int\\left(1-\\frac1{1+u^2}\\right)du=u-\\arctan u+C,\\quad u=x+y\\ne0.\n$$\n\nWith $u=x+y$, we have $dx/du=u^2/(1+u^2)$. Integrating gives $\\arctan(x+y)-y=C$."
   },
   {
     "paper": 21,
@@ -41,8 +41,8 @@
     "title": "初始横坐标为零的齐次型方程",
     "prompt": "$\\displaystyle y'=\\frac{y}{x+y}$ 经过 $(0,1)$ 的局部解满足 $x=\\underline{\\qquad}$（用 $y$ 表示）。",
     "promptEn": "The solution curve of $\\displaystyle y'=\\frac{y}{x+y}$ through $(0,1)$ can be written locally as $x=\\underline{\\qquad}$ in terms of $y$.",
-    "answer": "所求解满足 $x=y\\ln y$，取通过 $y=1$ 的局部分支。由 $\\displaystyle dx/dy-x/y=1$ 可得 $(x/y)'_y=1/y$。",
-    "answerEn": "At $(0,1)$, $dy/dx=1$, so locally $x$ can be treated as a function of $y$. The resulting equation $dx/dy-x/y=1$ gives $d(x/y)/dy=1/y$. Using $x(1)=0$ yields $x=y\\ln y$ on the branch near $y=1$."
+    "answer": "**思路** 初始点处斜率非零，可以把 $x$ 看作 $y$ 的函数。倒写后识别 $x/y$ 的导数。\n\n**解答**\n\n$$\ny'(0)=1,\\quad \\frac{d}{dy}\\frac{x}{y}=\\frac{y(dx/dy)-x}{y^2}=\\frac1y,\\quad \\frac{x}{y}=\\ln y+C,\\quad x(1)=0.\n$$\n\n所求解满足 $x=y\\ln y$，取通过 $y=1$ 的局部分支。由 $\\displaystyle dx/dy-x/y=1$ 可得 $(x/y)'_y=1/y$。",
+    "answerEn": "**Approach** The slope is nonzero at the initial point, so treat $x$ as a function of $y$. Taking reciprocals reveals the derivative of $x/y$.\n\n**Solution**\n\n$$\ny'(0)=1,\\quad \\frac{d}{dy}\\frac{x}{y}=\\frac{y(dx/dy)-x}{y^2}=\\frac1y,\\quad \\frac{x}{y}=\\ln y+C,\\quad x(1)=0.\n$$\n\nAt $(0,1)$, $dy/dx=1$, so locally $x$ can be treated as a function of $y$. The resulting equation $dx/dy-x/y=1$ gives $d(x/y)/dy=1/y$. Using $x(1)=0$ yields $x=y\\ln y$ on the branch near $y=1$."
   },
   {
     "paper": 39,
@@ -55,8 +55,8 @@
     "title": "识别商的导数",
     "prompt": "在不含 $0$ 的区间上，$xy'-y=x^2\\cos x$ 的通解为 $y=\\underline{\\qquad}$。",
     "promptEn": "On any interval that does not contain $0$, the general solution of $xy'-y=x^2\\cos x$ is $y=\\underline{\\qquad}$.",
-    "answer": "$\\displaystyle y=x(\\sin x+C)$，其中 $C$ 为任意常数。",
-    "answerEn": "Division by $x^2$ gives $(y/x)'=\\cos x$. Thus $y=x(\\sin x+C)$."
+    "answer": "**思路** 除以 $x^2$ 即可得到商函数的导数，适用于每个不跨越零点的区间。\n\n**解答**\n\n$$\n\\left(\\frac{y}{x}\\right)'=\\frac{xy'-y}{x^2}=\\cos x,\\qquad \\frac{y}{x}=\\sin x+C.\n$$\n\n$\\displaystyle y=x(\\sin x+C)$，其中 $C$ 为任意常数。",
+    "answerEn": "**Approach** Divide by $x^2$ to recognize a quotient derivative on each interval that avoids zero.\n\n**Solution**\n\n$$\n\\left(\\frac{y}{x}\\right)'=\\frac{xy'-y}{x^2}=\\cos x,\\qquad \\frac{y}{x}=\\sin x+C.\n$$\n\nDivision by $x^2$ gives $(y/x)'=\\cos x$. Thus $y=x(\\sin x+C)$."
   },
   {
     "paper": 38,
@@ -70,8 +70,8 @@
     "title": "非线性二次项与倒数代换",
     "prompt": "设 $y'-2xy=2x^3y^2$ 且 $y(0)=1/2$。在 $0$ 的邻域内，$y=\\underline{\\qquad}$。",
     "promptEn": "If $y'-2xy=2x^3y^2$ and $y(0)=1/2$, then near $0$ the solution is $y=\\underline{\\qquad}$.",
-    "answer": "取 $v=1/y$ 得 $v'+2xv=-2x^3$，$v(0)=2$。解为 $\\displaystyle y=\\frac1{1-x^2+e^{-x^2}}$，取包含零且分母非零的区间。",
-    "answerEn": "Set $v=1/y$. Then $v'+2xv=-2x^3$ and $v(0)=2$. The integrating factor $e^{x^2}$ gives $v=1-x^2+e^{-x^2}$. Hence $y=1/(1-x^2+e^{-x^2})$ on the interval containing $0$ where the denominator is nonzero."
+    "answer": "**思路** 初值保证局部可取倒数。伯努利方程化为线性方程后，用积分因子处理右端的三次幂。\n\n**解答**\n\n$$\n(e^{x^2}v)'=-2x^3 e^{x^2},\\quad e^{x^2}v=(1-x^2)e^{x^2}+C,\\quad v(0)=2\\Longrightarrow C=1.\n$$\n\n取 $v=1/y$ 得 $v'+2xv=-2x^3$，$v(0)=2$。解为 $\\displaystyle y=\\frac1{1-x^2+e^{-x^2}}$，取包含零且分母非零的区间。",
+    "answerEn": "**Approach** The initial value permits a local reciprocal. Reduce the Bernoulli equation to a linear equation and integrate the cubic forcing with an integrating factor.\n\n**Solution**\n\n$$\n(e^{x^2}v)'=-2x^3 e^{x^2},\\quad e^{x^2}v=(1-x^2)e^{x^2}+C,\\quad v(0)=2\\Longrightarrow C=1.\n$$\n\nSet $v=1/y$. Then $v'+2xv=-2x^3$ and $v(0)=2$. The integrating factor $e^{x^2}$ gives $v=1-x^2+e^{-x^2}$. Hence $y=1/(1-x^2+e^{-x^2})$ on the interval containing $0$ where the denominator is nonzero."
   },
   {
     "paper": 29,
@@ -85,8 +85,8 @@
     "title": "方程中缺少因变量",
     "prompt": "在不含 $0$ 的区间上，$xy''+3y'=0$ 的通解为 $y=\\underline{\\qquad}$。",
     "promptEn": "On any interval that does not contain $0$, the general solution of $xy''+3y'=0$ is $y=\\underline{\\qquad}$.",
-    "answer": "令 $p=y'$ 后有 $(x^3p)'=0$，故 $\\displaystyle y=C_1+C_2/x^2$。",
-    "answerEn": "Set $p=y'$ to get $(x^3p)'=0$. Integrate twice to obtain $y=C_1+C_2/x^2$."
+    "answer": "**思路** 方程不显含 $y$，用 $p=y'$ 降阶。将方程乘以 $x^2$ 可直接配出乘积导数。\n\n**解答**\n\n$$\nx^3p'+3x^2p=0,\\quad p=Kx^{-3},\\quad \\int Kx^{-3}\\,dx=-\\frac{K}{2x^2}+C_1.\n$$\n\n令 $p=y'$ 后有 $(x^3p)'=0$，故 $\\displaystyle y=C_1+C_2/x^2$。",
+    "answerEn": "**Approach** The dependent variable is absent explicitly. Set $p=y'$ and multiply by $x^2$ to obtain a product derivative.\n\n**Solution**\n\n$$\nx^3p'+3x^2p=0,\\quad p=Kx^{-3},\\quad \\int Kx^{-3}\\,dx=-\\frac{K}{2x^2}+C_1.\n$$\n\nSet $p=y'$ to get $(x^3p)'=0$. Integrate twice to obtain $y=C_1+C_2/x^2$."
   },
   {
     "paper": 26,
@@ -100,8 +100,8 @@
     "title": "初值直接给出的二阶信息",
     "prompt": "设常数 $p,q$ 给定，$y$ 满足 $y''+py'+qy=e^{3x}$，且 $y(0)=y'(0)=0$。求 $\\displaystyle\\lim_{x\\to0}\\frac{\\ln(1+x^2)}{y(x)}$。",
     "promptEn": "Let $p$ and $q$ be constants. Suppose $y$ satisfies $y''+py'+qy=e^{3x}$ with $y(0)=y'(0)=0$. Evaluate $\\displaystyle\\lim_{x\\to0}\\frac{\\ln(1+x^2)}{y(x)}$.",
-    "answer": "原方程给出 $y''(0)=1$，于是 $y(x)=x^2/2+o(x^2)$。极限为 $2$。",
-    "answerEn": "At $x=0$ the equation gives $y''(0)=1$, hence $y(x)=x^2/2+o(x^2)$. Since $\\ln(1+x^2)\\sim x^2$, the limit is $2$."
+    "answer": "**思路** 极限只依赖解在原点的首个非零泰勒系数，直接由方程和初值读出，无需求整个解。\n\n**解答**\n\n$$\ny''(0)=e^0-py'(0)-qy(0)=1,\\quad \\frac{\\ln(1+x^2)}{y(x)}=\\frac{1+O(x^2)}{1/2+o(1)}.\n$$\n\n原方程给出 $y''(0)=1$，于是 $y(x)=x^2/2+o(x^2)$。极限为 $2$。",
+    "answerEn": "**Approach** Only the leading Taylor coefficient of the solution at zero is needed. Obtain it from the differential equation and initial data.\n\n**Solution**\n\n$$\ny''(0)=e^0-py'(0)-qy(0)=1,\\quad \\frac{\\ln(1+x^2)}{y(x)}=\\frac{1+O(x^2)}{1/2+o(1)}.\n$$\n\nAt $x=0$ the equation gives $y''(0)=1$, hence $y(x)=x^2/2+o(x^2)$. Since $\\ln(1+x^2)\\sim x^2$, the limit is $2$."
   },
   {
     "paper": 40,
@@ -114,8 +114,8 @@
     "title": "含两个对数的可分离方程",
     "prompt": "在 $(1,e)$ 附近，求 $y\\ln x\\,dx+x\\ln y\\,dy=0$ 的解，初值为 $y(1)=e$。",
     "promptEn": "Solve $y\\ln x\\,dx+x\\ln y\\,dy=0$ near $(1,e)$, with $y(1)=e$.",
-    "answer": "初值确定 $(\\ln x)^2+(\\ln y)^2=1$；相应局部分支为 $y=\\exp\\!\\sqrt{1-(\\ln x)^2}$。",
-    "answerEn": "Divide by $xy$ and integrate to get $(\\ln x)^2+(\\ln y)^2=1$. At $x=1$ the positive square root applies, so $y=\\exp\\!\\bigl(\\sqrt{1-(\\ln x)^2}\\bigr)$."
+    "answer": "**思路** 初始点附近两个变量均为正。除以 $xy$ 后对两个变量分别积分，使用 $\\ln e$ 的符号选取分支。\n\n**解答**\n\n$$\n\\frac{\\ln x}{x}\\,dx+\\frac{\\ln y}{y}\\,dy=0,\\quad \\tfrac12\\bigl((\\ln x)^2+(\\ln y)^2\\bigr)=C,\\quad C=\\tfrac12,\\quad \\ln y(1)=1.\n$$\n\n初值确定 $(\\ln x)^2+(\\ln y)^2=1$；相应局部分支为 $y=\\exp\\!\\sqrt{1-(\\ln x)^2}$。",
+    "answerEn": "**Approach** Both variables are positive near the initial point. Divide by $xy$ and integrate each variable, choosing the branch with the sign of $\\ln e$.\n\n**Solution**\n\n$$\n\\frac{\\ln x}{x}\\,dx+\\frac{\\ln y}{y}\\,dy=0,\\quad \\tfrac12\\bigl((\\ln x)^2+(\\ln y)^2\\bigr)=C,\\quad C=\\tfrac12,\\quad \\ln y(1)=1.\n$$\n\nDivide by $xy$ and integrate to get $(\\ln x)^2+(\\ln y)^2=1$. At $x=1$ the positive square root applies, so $y=\\exp\\!\\bigl(\\sqrt{1-(\\ln x)^2}\\bigr)$."
   },
   {
     "paper": 26,
@@ -129,8 +129,8 @@
     "title": "把横坐标视作纵坐标的函数",
     "prompt": "设 $\\displaystyle\\frac{dy}{dx}=\\frac{y}{y^3+x}$，$y(0)=1$。写出 $x$ 关于 $y$ 的微分方程，再求通过初始点的解，可用隐式表示。",
     "promptEn": "Suppose $\\displaystyle\\frac{dy}{dx}=\\frac{y}{y^3+x}$ and $y(0)=1$. Express the differential equation in terms of $x(y)$, then find the solution through the initial point. You may give it implicitly.",
-    "answer": "解为 $\\displaystyle x=\\frac12y(y^2-1)$ 中通过 $(0,1)$ 的分支。倒写之后有 $dx/dy-x/y=y^2$，故 $(x/y)'_y=y$。",
-    "answerEn": "Near $(0,1)$ the inverse satisfies $dx/dy-x/y=y^2$. Thus $d(x/y)/dy=y$. With $x(1)=0$, the local solution is $x=y(y^2-1)/2$, using the branch through $y=1$."
+    "answer": "**思路** 先由初值确认导数可逆，再把非线性方程倒写为关于 $x(y)$ 的线性方程。\n\n**解答**\n\n$$\ny'(0)=1,\\quad \\frac{dx}{dy}=y^2+\\frac{x}{y},\\quad \\frac{x}{y}=\\int y\\,dy=\\tfrac12y^2+C,\\quad x(1)=0\\Longrightarrow C=-\\tfrac12.\n$$\n\n解为 $\\displaystyle x=\\frac12y(y^2-1)$ 中通过 $(0,1)$ 的分支。倒写之后有 $dx/dy-x/y=y^2$，故 $(x/y)'_y=y$。",
+    "answerEn": "**Approach** Check that the derivative is invertible at the initial point, then reverse the nonlinear equation to obtain a linear equation for $x(y)$.\n\n**Solution**\n\n$$\ny'(0)=1,\\quad \\frac{dx}{dy}=y^2+\\frac{x}{y},\\quad \\frac{x}{y}=\\int y\\,dy=\\tfrac12y^2+C,\\quad x(1)=0\\Longrightarrow C=-\\tfrac12.\n$$\n\nNear $(0,1)$ the inverse satisfies $dx/dy-x/y=y^2$. Thus $d(x/y)/dy=y$. With $x(1)=0$, the local solution is $x=y(y^2-1)/2$, using the branch through $y=1$."
   },
   {
     "paper": 25,
@@ -144,8 +144,8 @@
     "title": "从变上限积分方程恢复函数",
     "prompt": "连续函数 $f$ 对每个 $x$ 满足 $\\displaystyle f(x)=\\int_0^{3x}f(t/3)\\,dt+e^{2x}$。从积分等式导出初值问题，并求 $f(x)$。",
     "promptEn": "A continuous function $f$ satisfies $\\displaystyle f(x)=\\int_0^{3x}f(t/3)\\,dt+e^{2x}$ for every $x$. Derive an initial value problem and solve for $f$.",
-    "answer": "求导得到 $f'-3f=2e^{2x}$，原式给出 $f(0)=1$，解得 $f(x)=3e^{3x}-2e^{2x}$。",
-    "answerEn": "Differentiation gives $f'-3f=2e^{2x}$ and evaluation at zero gives $f(0)=1$. Multiplying by $e^{-3x}$ and integrating gives $f(x)=3e^{3x}-2e^{2x}$."
+    "answer": "**思路** 变上限求导产生因子 $3$。用初值解线性方程，再利用同一初值恢复积分关系。\n\n**解答**\n\n将所得函数代入原式，两边之差的导数恒为零，且在 $x=0$ 两边都等于 $1$。\n\n$$\n(e^{-3x}f)'=2e^{-x},\\quad e^{-3x}f=1+\\int_0^x2e^{-s}\\,ds=3-2e^{-x}.\n$$\n\n求导得到 $f'-3f=2e^{2x}$，原式给出 $f(0)=1$，解得 $f(x)=3e^{3x}-2e^{2x}$。",
+    "answerEn": "**Approach** Differentiation of the moving upper limit contributes a factor of three. Solve the resulting initial-value problem and recover the integral identity using its value at zero.\n\n**Solution**\n\nAfter substitution the difference of the two sides has derivative zero, and both sides equal one at zero.\n\n$$\n(e^{-3x}f)'=2e^{-x},\\quad e^{-3x}f=1+\\int_0^x2e^{-s}\\,ds=3-2e^{-x}.\n$$\n\nDifferentiation gives $f'-3f=2e^{2x}$ and evaluation at zero gives $f(0)=1$. Multiplying by $e^{-3x}$ and integrating gives $f(x)=3e^{3x}-2e^{2x}$."
   },
   {
     "paper": 36,
@@ -158,8 +158,8 @@
     "title": "将斜率写成纵坐标的函数",
     "prompt": "求 $yy''-(y')^2+y'=0$ 满足 $y(0)=1,\\ y'(0)=2$ 的解。",
     "promptEn": "Solve $yy''-(y')^2+y'=0$ with $y(0)=1$ and $y'(0)=2$.",
-    "answer": "令 $p(y)=y'$，初始点附近有 $y\\,dp/dy-p+1=0$。由 $p(1)=2$ 得 $p=y+1$，再解得 $y=2e^x-1$。",
-    "answerEn": "Near the initial point, let $p(y)=y'$. Substituting $y''=p\\,dp/dy$ gives $y\\,dp/dy-p+1=0$. Since $p(1)=2$, we obtain $p=y+1$. Solving $y'=y+1$ yields $y=2e^x-1$."
+    "answer": "**思路** 初始导数非零，所以局部可用 $y$ 作为自变量降阶。令 $p=y'$ 后在求 $y''$ 时乘回 $p$。\n\n**解答**\n\n解出 $y'=y+1$ 后有 $(y+1)e^{-x}=2$。所得表达式对所有实数直接满足原方程。\n\n$$\ny''=p\\frac{dp}{dy},\\quad p\\left(y\\frac{dp}{dy}-p+1\\right)=0,\\quad \\frac{d}{dy}\\frac{p-1}{y}=0,\\quad p(1)=2.\n$$\n\n令 $p(y)=y'$，初始点附近有 $y\\,dp/dy-p+1=0$。由 $p(1)=2$ 得 $p=y+1$，再解得 $y=2e^x-1$。",
+    "answerEn": "**Approach** The nonzero initial derivative allows a local change of independent variable to $y$. In differentiating $p=y'$, include the factor $p$ from the chain rule.\n\n**Solution**\n\nThe reduced equation gives $(y+1)e^{-x}=2$. The resulting expression satisfies the original differential equation on the entire real line.\n\n$$\ny''=p\\frac{dp}{dy},\\quad p\\left(y\\frac{dp}{dy}-p+1\\right)=0,\\quad \\frac{d}{dy}\\frac{p-1}{y}=0,\\quad p(1)=2.\n$$\n\nNear the initial point, let $p(y)=y'$. Substituting $y''=p\\,dp/dy$ gives $y\\,dp/dy-p+1=0$. Since $p(1)=2$, we obtain $p=y+1$. Solving $y'=y+1$ yields $y=2e^x-1$."
   },
   {
     "paper": 37,
@@ -173,8 +173,8 @@
     "title": "降阶后再做一次倒数代换",
     "prompt": "设 $y(2)=2,\\ y'(2)=1$，求方程 $xy''+x(y')^2-y'=0$ 的解。",
     "promptEn": "Solve $xy''+x(y')^2-y'=0$, subject to $y(2)=2$ and $y'(2)=1$.",
-    "answer": "令 $p=y'$，再写 $v=1/p$，得 $v'+v/x=1$。由 $v(2)=1$ 得 $v=x/2$，于是 $y=2+2\\ln(x/2)$，$x>0$。",
-    "answerEn": "Put $p=y'$ and $v=1/p$. Then $v'+v/x=1$, with $v(2)=1$, so $v=x/2$. Integrating $y'=2/x$ gives $y=2+2\\ln(x/2)$ for $x>0$."
+    "answer": "**思路** 方程不含 $y$，先降一阶；由于初始斜率为 $1$，再用导数的倒数线性化。\n\n**解答**\n\n$$\np'+p^2-p/x=0,\\quad v=1/p,\\quad (xv)'=x,\\quad xv=\\tfrac12x^2+C,\\quad 2v(2)=2\\Longrightarrow C=0.\n$$\n\n令 $p=y'$，再写 $v=1/p$，得 $v'+v/x=1$。由 $v(2)=1$ 得 $v=x/2$，于是 $y=2+2\\ln(x/2)$，$x>0$。",
+    "answerEn": "**Approach** First reduce the order because $y$ is absent. The initial slope equals one, so taking its reciprocal then linearizes the equation.\n\n**Solution**\n\n$$\np'+p^2-p/x=0,\\quad v=1/p,\\quad (xv)'=x,\\quad xv=\\tfrac12x^2+C,\\quad 2v(2)=2\\Longrightarrow C=0.\n$$\n\nPut $p=y'$ and $v=1/p$. Then $v'+v/x=1$, with $v(2)=1$, so $v=x/2$. Integrating $y'=2/x$ gives $y=2+2\\ln(x/2)$ for $x>0$."
   },
   {
     "paper": 26,
@@ -188,8 +188,8 @@
     "title": "三阶方程中的零特征根",
     "prompt": "对常数 $a>0$，求 $y'''+6y''+(9+a^2)y'=1$ 的通解。",
     "promptEn": "For a constant $a>0$, find the general solution to $y'''+6y''+(9+a^2)y'=1$.",
-    "answer": "$\\displaystyle y=C_1+e^{-3x}\\bigl(C_2\\cos(ax)+C_3\\sin(ax)\\bigr)+\\frac{x}{9+a^2}$。特征根为 $0,-3\\pm ai$。",
-    "answerEn": "The characteristic roots are $0,-3\\pm ai$, and $x/(9+a^2)$ is a particular solution. Thus $y=C_1+e^{-3x}(C_2\\cos(ax)+C_3\\sin(ax))+x/(9+a^2)$."
+    "answer": "**思路** 齐次方程有零特征根，常数强迫项因此试取一次多项式作特解。\n\n**解答**\n\n$$\nr^3+6r^2+(9+a^2)r=r((r+3)^2+a^2),\\quad y_p=kx\\Longrightarrow (9+a^2)k=1.\n$$\n\n$\\displaystyle y=C_1+e^{-3x}\\bigl(C_2\\cos(ax)+C_3\\sin(ax)\\bigr)+\\frac{x}{9+a^2}$。特征根为 $0,-3\\pm ai$。",
+    "answerEn": "**Approach** A zero characteristic root rules out a constant trial for the constant forcing. Use a linear particular solution.\n\n**Solution**\n\n$$\nr^3+6r^2+(9+a^2)r=r((r+3)^2+a^2),\\quad y_p=kx\\Longrightarrow (9+a^2)k=1.\n$$\n\nThe characteristic roots are $0,-3\\pm ai$, and $x/(9+a^2)$ is a particular solution. Thus $y=C_1+e^{-3x}(C_2\\cos(ax)+C_3\\sin(ax))+x/(9+a^2)$."
   },
   {
     "paper": 22,
@@ -204,8 +204,8 @@
     "title": "指数驱动遇上二重特征根",
     "prompt": "求 $y''-2y'+y=6xe^x$ 的通解。",
     "promptEn": "Find the general solution to $y''-2y'+y=6xe^x$.",
-    "answer": "$\\displaystyle y=e^x(C_1+C_2x+x^3)$。写成 $y=e^xu$ 后，左侧化为 $e^xu''$。",
-    "answerEn": "Set $y=e^xu$. The left side becomes $e^xu''$, so $u''=6x$. Integrate twice to obtain $y=e^x(C_1+C_2x+x^3)$."
+    "answer": "**思路** 左端算子为 $(D-1)^2$。提取 $e^x$ 会同时消去两个一阶因子中的常数项。\n\n**解答**\n\n$$\n(D-1)(e^x u)=e^x u',\\quad u''=6x,\\quad u'=3x^2+C_2,\\quad u=x^3+C_2x+C_1.\n$$\n\n$\\displaystyle y=e^x(C_1+C_2x+x^3)$。写成 $y=e^xu$ 后，左侧化为 $e^xu''$。",
+    "answerEn": "**Approach** The operator on the left is $(D-1)^2$. Factoring out $e^x$ cancels the shift in both first-order factors.\n\n**Solution**\n\n$$\n(D-1)(e^x u)=e^x u',\\quad u''=6x,\\quad u'=3x^2+C_2,\\quad u=x^3+C_2x+C_1.\n$$\n\nSet $y=e^xu$. The left side becomes $e^xu''$, so $u''=6x$. Integrate twice to obtain $y=e^x(C_1+C_2x+x^3)$."
   },
   {
     "paper": 21,
@@ -220,8 +220,8 @@
     "title": "多项式与三角函数同时驱动",
     "prompt": "求 $y''+y=x^2+\\cos x$ 的通解。",
     "promptEn": "Find the general solution to $y''+y=x^2+\\cos x$.",
-    "answer": "$\\displaystyle y=C_1\\cos x+C_2\\sin x+x^2-2+\\tfrac12x\\sin x$。其中 $x^2-2$ 和 $\\tfrac12x\\sin x$ 分别产生右端的两项。",
-    "answerEn": "The functions $\\cos x$ and $\\sin x$ form a fundamental set of solutions of the homogeneous equation. Particular solutions for the forcing terms $x^2$ and $\\cos x$ are $x^2-2$ and $x\\sin x/2$, respectively. Thus the general solution is $y=C_1\\cos x+C_2\\sin x+x^2-2+x\\sin x/2$."
+    "answer": "**思路** 对两种强迫项分别试解。余弦是齐次解，三角特解必须额外乘 $x$。\n\n**解答**\n\n$$\n(D^2+1)(Ax^2+Bx+C)=Ax^2+Bx+C+2A,\\qquad (D^2+1)(x\\sin x)=2\\cos x.\n$$\n\n$\\displaystyle y=C_1\\cos x+C_2\\sin x+x^2-2+\\tfrac12x\\sin x$。其中 $x^2-2$ 和 $\\tfrac12x\\sin x$ 分别产生右端的两项。",
+    "answerEn": "**Approach** Treat the two forcing terms separately. Cosine belongs to the homogeneous solution space, so multiply the trigonometric trial by $x$.\n\n**Solution**\n\n$$\n(D^2+1)(Ax^2+Bx+C)=Ax^2+Bx+C+2A,\\qquad (D^2+1)(x\\sin x)=2\\cos x.\n$$\n\nThe functions $\\cos x$ and $\\sin x$ form a fundamental set of solutions of the homogeneous equation. Particular solutions for the forcing terms $x^2$ and $\\cos x$ are $x^2-2$ and $x\\sin x/2$, respectively. Thus the general solution is $y=C_1\\cos x+C_2\\sin x+x^2-2+x\\sin x/2$."
   },
   {
     "paper": 20,
@@ -236,8 +236,8 @@
     "title": "零特征根与多项式特解",
     "prompt": "求 $y''-y'=x+\\sin x$ 的通解，写出对应的齐次解和一个特解。",
     "promptEn": "Find the general solution of $y''-y'=x+\\sin x$. Give the general solution of the associated homogeneous equation and one particular solution of the nonhomogeneous equation.",
-    "answer": "由 $r(r-1)=0$ 得齐次解 $C_1+C_2e^x$。比较系数得到多项式特解 $-x^2/2-x$ 与三角特解 $(\\cos x-\\sin x)/2$。通解是这三项之和。",
-    "answerEn": "The characteristic roots are $0$ and $1$, so the general homogeneous solution is $y_h=C_1+C_2e^x$. Matching coefficients for $x$ and $\\sin x$ gives the particular solution $y_p=-x^2/2-x+(\\cos x-\\sin x)/2$. The general solution is $y=y_h+y_p$."
+    "answer": "**思路** 常数已是齐次解，故用无常数项的二次多项式配一次强迫项；正弦项另配一组正弦、余弦。\n\n**解答**\n\n比较系数得到 $A=-1/2,\\ B=-1,\\ P=1/2,\\ Q=-1/2$。\n\n$$\n\\begin{aligned}(D^2-D)(Ax^2+Bx)&=-2Ax+2A-B,\\\\(D^2-D)(P\\cos x+Q\\sin x)&=(-P-Q)\\cos x+(P-Q)\\sin x.\\end{aligned}\n$$\n\n由 $r(r-1)=0$ 得齐次解 $C_1+C_2e^x$。比较系数得到多项式特解 $-x^2/2-x$ 与三角特解 $(\\cos x-\\sin x)/2$。通解是这三项之和。",
+    "answerEn": "**Approach** A constant already solves the homogeneous equation. Use a quadratic without a constant term for the linear forcing, then match sine and cosine separately.\n\n**Solution**\n\nCoefficient matching yields $A=-1/2,\\ B=-1,\\ P=1/2,\\ Q=-1/2$.\n\n$$\n\\begin{aligned}(D^2-D)(Ax^2+Bx)&=-2Ax+2A-B,\\\\(D^2-D)(P\\cos x+Q\\sin x)&=(-P-Q)\\cos x+(P-Q)\\sin x.\\end{aligned}\n$$\n\nThe characteristic roots are $0$ and $1$, so the general homogeneous solution is $y_h=C_1+C_2e^x$. Matching coefficients for $x$ and $\\sin x$ gives the particular solution $y_p=-x^2/2-x+(\\cos x-\\sin x)/2$. The general solution is $y=y_h+y_p$."
   },
   {
     "paper": 27,
@@ -252,8 +252,8 @@
     "title": "由两个函数的积分关系得到二阶方程",
     "prompt": "可导函数 $f,g$ 满足 $f'=g$、$f(0)=1$，并且 $\\displaystyle g(x)=1+\\int_0^x(6\\sin^2t-f(t))\\,dt$。求 $f$ 和 $g$。",
     "promptEn": "Differentiable functions $f,g$ satisfy $f'=g$, $f(0)=1$ and $\\displaystyle g(x)=1+\\int_0^x(6\\sin^2t-f(t))\\,dt$. Determine $f$ and $g$.",
-    "answer": "$\\displaystyle f(x)=\\sin x-3\\cos x+\\cos(2x)+3$，$\\displaystyle g(x)=\\cos x+3\\sin x-2\\sin(2x)$。它们满足 $f''+f=3-3\\cos(2x)$ 和初值 $f(0)=f'(0)=1$。",
-    "answerEn": "The integral gives $f'(0)=g(0)=1$ and $f''+f=3-3\\cos(2x)$. Solving with the two initial values yields $f(x)=\\sin x-3\\cos x+\\cos(2x)+3$ and $g(x)=\\cos x+3\\sin x-2\\sin(2x)$."
+    "answer": "**思路** 先由积分的起点得到 $g(0)$，再以 $f''=g'$ 消去 $g$。倍角恒等式给出常数和二倍频两个强迫项。\n\n**解答**\n\n由积分式在 $0$ 的值，$g(0)=1$。结合 $f'=g$，初值为 $f(0)=f'(0)=1$。求导并使用倍角公式得 $f''+f=6\\sin^2x=3-3\\cos(2x)$。\n\n齐次解为 $A\\cos x+B\\sin x$。常数特解 $3$ 产生右端的常数项，且 $(D^2+1)\\cos(2x)=-3\\cos(2x)$，其中 $D$ 表示求导。故 $f=A\\cos x+B\\sin x+3+\\cos(2x)$。初值给出 $A+4=1$ 和 $B=1$，所以\n\n$$\n\\begin{aligned}f(x)&=\\sin x-3\\cos x+3+\\cos(2x),\\\\g(x)&=\\cos x+3\\sin x-2\\sin(2x).\\end{aligned}\n$$\n\n由 $g=f'$ 得第二式，且 $g'=6\\sin^2x-f(x)$、$g(0)=1$。从 $0$ 积到 $x$ 即恢复题设积分等式。",
+    "answerEn": "**Approach** Evaluate $g(0)$ at the lower limit and eliminate $g$ by using $f''=g'$. The double-angle identity separates constant and double-frequency forcing.\n\n**Solution**\n\nEvaluating the integral at zero gives $g(0)=1$. Since $f'=g$, the initial data are $f(0)=f'(0)=1$. Differentiate and use the double-angle identity to obtain $f''+f=6\\sin^2x=3-3\\cos(2x)$.\n\nThe homogeneous solution is $A\\cos x+B\\sin x$. A constant particular solution $3$ accounts for the constant forcing, and $(D^2+1)\\cos(2x)=-3\\cos(2x)$, with $D$ denoting differentiation. Thus $f=A\\cos x+B\\sin x+3+\\cos(2x)$. The initial data give $A+4=1$ and $B=1$, so\n\n$$\n\\begin{aligned}f(x)&=\\sin x-3\\cos x+3+\\cos(2x),\\\\g(x)&=\\cos x+3\\sin x-2\\sin(2x).\\end{aligned}\n$$\n\nThe expression for $g$ follows by differentiation. Since $g'=6\\sin^2x-f(x)$ and $g(0)=1$, integration from zero recovers the original integral equation."
   },
   {
     "paper": 23,
@@ -268,8 +268,8 @@
     "title": "从方程同时读出局部极限与总积分",
     "prompt": "给定 $a>0$ 且 $a\\ne1$。函数 $f$ 满足 $f''+2af'+a^2f=e^{-x}$，$f(0)=f'(0)=0$。分别求 $\\displaystyle\\lim_{x\\to0}\\frac{\\ln(1-x^2)}{f(\\sin x)}$ 和 $\\displaystyle\\int_0^\\infty f(x)\\,dx$。",
     "promptEn": "Fix $a>0$, $a\\ne1$. Suppose $f''+2af'+a^2f=e^{-x}$ with $f(0)=f'(0)=0$. Find both $\\displaystyle\\lim_{x\\to0}\\frac{\\ln(1-x^2)}{f(\\sin x)}$ and $\\displaystyle\\int_0^\\infty f(x)\\,dx$.",
-    "answer": "第一问为 $-2$，因为 $f''(0)=1$。第二问为 $1/a^2$。齐次解是 $(C_1+C_2x)e^{-ax}$，可取特解 $e^{-x}/(a-1)^2$，故 $f,f'$ 在无穷远处均趋于零。对原方程从零积分到无穷即得结果。",
-    "answerEn": "The equation gives $f''(0)=1$, so $f(\\sin x)\\sim x^2/2$ and the limit is $-2$. The general homogeneous solution is $(C_1+C_2x)e^{-ax}$, and $e^{-x}/(a-1)^2$ is a particular solution. Thus both $f(x)$ and $f'(x)$ tend to zero as $x\\to+\\infty$. Integrating the equation on $[0,R]$, using the initial conditions, and letting $R\\to\\infty$ gives $a^2\\int_0^\\infty f(x)\\,dx=1$. Hence the integral is $1/a^2$."
+    "answer": "**思路** 局部极限用二次泰勒项，无穷积分则利用解的指数衰减，将导数积分化为边界项。\n\n**解答**\n\n**原点处的极限。** 由方程与初值，$f''(0)=1$，故 $f(t)=t^2/2+o(t^2)$。因为 $\\sin x\\sim x$，有 $f(\\sin x)\\sim x^2/2$，而 $\\ln(1-x^2)\\sim-x^2$，所求极限为 $-2$。\n\n**无穷区间上的积分。** 齐次方程的特征根为二重根 $-a$。因 $a\\ne1$，代入试解 $Ke^{-x}$ 得 $(a-1)^2K=1$。故 $f=(C_1+C_2x)e^{-ax}+e^{-x}/(a-1)^2$。因 $a>0$，$f$ 绝对可积，且 $f(R),f'(R)\\to0$。\n\n取有限 $R>0$，对原方程从 $0$ 积到 $R$，用零初值化简得到\n\n$$\na^2\\int_0^R f(x)\\,dx=1-e^{-R}-f'(R)-2af(R).\n$$\n\n令 $R\\to\\infty$，右端趋于 $1$，因此 $\\int_0^\\infty f(x)\\,dx=1/a^2$。",
+    "answerEn": "**Approach** Use the quadratic Taylor term for the local limit. For the improper integral, use exponential decay to integrate derivatives as boundary terms.\n\n**Solution**\n\n**Limit at zero.** The equation and data give $f''(0)=1$, hence $f(t)=t^2/2+o(t^2)$. Since $\\sin x\\sim x$, we have $f(\\sin x)\\sim x^2/2$, while $\\ln(1-x^2)\\sim-x^2$. The limit is $-2$.\n\n**Improper integral.** The homogeneous characteristic root is the repeated root $-a$. Since $a\\ne1$, substituting $Ke^{-x}$ gives $(a-1)^2K=1$. Hence $f=(C_1+C_2x)e^{-ax}+e^{-x}/(a-1)^2$. Since $a>0$, the function is absolutely integrable and $f(R),f'(R)\\to0$.\n\nIntegrate the original equation on $[0,R]$ for a finite $R>0$ and apply the zero initial conditions. This yields\n\n$$\na^2\\int_0^R f(x)\\,dx=1-e^{-R}-f'(R)-2af(R).\n$$\n\nAs $R\\to\\infty$, the right-hand side tends to one, so $\\int_0^\\infty f(x)\\,dx=1/a^2$."
   },
   {
     "paper": 20,
@@ -284,8 +284,8 @@
     "title": "从弦与曲线之间的面积恢复曲线",
     "prompt": "连续曲线弧 $y=f(x)$ 自 $(0,0)$ 通往 $(1,1)$。对每个 $0<x\\le1$，原点到 $P=(x,f(x))$ 的曲线段位于弦 $OP$ 上方，两者围成的面积恰为 $x^2$。求这段曲线的方程。",
     "promptEn": "A continuous arc $y=f(x)$ joins $(0,0)$ to $(1,1)$. For each $0<x\\le1$, the arc from the origin to $(x,f(x))$ lies above its chord and the enclosed area is $x^2$. Find the curve.",
-    "answer": "$\\displaystyle f(x)=x(1-4\\ln x)$（$0<x\\le1$），且 $f(0)=0$。面积条件为 $\\int_0^xf(t)\\,dt-xf(x)/2=x^2$。对 $x>0$ 求导后有 $(f/x)'=-4/x$，由 $f(1)=1$ 定常数。",
-    "answerEn": "The area condition is $\\int_0^xf(t)\\,dt-xf(x)/2=x^2$. For $x>0$ this expresses $f$ in terms of a differentiable integral. Differentiation gives $(f/x)'=-4/x$. Using $f(1)=1$ yields $f(x)=x(1-4\\ln x)$ for $0<x\\le1$, extending continuously with $f(0)=0$."
+    "answer": "**思路** 弦下方面积是三角形面积。由面积恒等式先说明曲线在 $x>0$ 可导，再求导并检验弦的相对位置。\n\n**解答**\n\n弦在横坐标 $t$ 处的高度为 $tf(x)/x$。其上方的面积恰为 $x^2$，故 $\\int_0^x f(t)\\,dt-xf(x)/2=x^2$。整理成 $f(x)=2\\int_0^x f(t)\\,dt/x-2x$，因 $f$ 连续，右侧在 $x>0$ 可导，故现在可以对面积恒等式求导。\n\n$$\nf(x)-\\frac{f(x)+xf'(x)}2=2x,\\qquad \\left(\\frac{f(x)}x\\right)'=\\frac{xf'(x)-f(x)}{x^2}=-\\frac4x.\n$$\n\n积分得 $f(x)/x=C-4\\ln x$，由 $f(1)=1$ 得 $C=1$。因此 $f(x)=x(1-4\\ln x)$（$0<x\\le1$），且 $x\\ln x\\to0$ 保证它以 $f(0)=0$ 连续延拓。\n\n验证几何条件。对 $0<t\\le x$，曲线到弦的高度差为 $4t\\ln(x/t)\\ge0$。令 $t=xu$，其积分为 $4x^2\\int_0^1-u\\ln u\\,du=x^2$；最后一步可分部积分，利用 $u^2\\ln u\\to0$。故这条曲线满足全部要求。",
+    "answerEn": "**Approach** The area under the chord is a triangular area. The area identity first gives differentiability for positive $x$. Differentiate it and check the location of the curve relative to the chord.\n\n**Solution**\n\nThe chord has height $tf(x)/x$ at abscissa $t$. The prescribed area is therefore $\\int_0^x f(t)\\,dt-xf(x)/2=x^2$. Rearranging gives $f(x)=2\\int_0^x f(t)\\,dt/x-2x$. Continuity of $f$ makes the right-hand side differentiable for positive $x$, which justifies differentiating the area identity.\n\n$$\nf(x)-\\frac{f(x)+xf'(x)}2=2x,\\qquad \\left(\\frac{f(x)}x\\right)'=\\frac{xf'(x)-f(x)}{x^2}=-\\frac4x.\n$$\n\nIntegration gives $f(x)/x=C-4\\ln x$, and $f(1)=1$ fixes $C=1$. Thus $f(x)=x(1-4\\ln x)$ for $0<x\\le1$. It extends continuously by $f(0)=0$ since $x\\ln x\\to0$.\n\nCheck the geometric condition. For $0<t\\le x$ the height above the chord is $4t\\ln(x/t)\\ge0$. With $t=xu$, the area is $4x^2\\int_0^1-u\\ln u\\,du=x^2$, where integration by parts uses $u^2\\ln u\\to0$. This verifies the original condition."
   },
   {
     "paper": 38,
@@ -300,7 +300,7 @@
     "title": "切线截距等于区间平均值",
     "prompt": "设曲线 $y=f(x)$ 在 $x>0$ 二阶可导，经过 $(1,0)$，且此处切线平行于 $y=x$。对每个 $x>0$，切线在纵轴上的截距都等于 $\\displaystyle\\frac1x\\int_0^x f(t)\\,dt$。求曲线。",
     "promptEn": "Let $f$ be twice differentiable for $x>0$. Its graph passes through $(1,0)$, where the tangent is parallel to $y=x$. For every $x>0$, the $y$-intercept of the tangent at $(x,f(x))$ equals $\\displaystyle\\frac1x\\int_0^x f(t)\\,dt$. Find $f$.",
-    "answer": "$\\displaystyle f(x)=\\ln x$。将 $x(f-xf')=\\int_0^x f(t)\\,dt$ 求导，得 $x^2f''+xf'=0$。由 $f(1)=0$ 与 $f'(1)=1$ 确定该解。由于 $\\lim_{t\\to0^+}t\\ln t=0$，反常积分 $\\int_0^x\\ln t\\,dt=x\\ln x-x$，除以 $x$ 恰为切线截距 $\\ln x-1$。",
-    "answerEn": "Differentiate $x(f-xf')=\\int_0^x f(t)\\,dt$ to obtain $x^2f''+xf'=0$. Thus $xf'$ is constant. The conditions $f(1)=0$ and $f'(1)=1$ give $f(x)=\\ln x$. To verify the original condition, use $\\lim_{t\\to0^+}t\\ln t=0$ to evaluate the improper integral $\\int_0^x\\ln t\\,dt=x\\ln x-x$. Dividing by $x$ gives $\\ln x-1$, the $y$-intercept of the tangent."
+    "answer": "**思路** 在切点写出切线纵截距，再将平均值等式乘以 $x$ 求导。求出解后检验原积分的下端。\n\n**解答**\n\n切线方程是 $Y=f(x)+f'(x)(X-x)$，故纵截距为 $f(x)-xf'(x)$。题设给出 $xf(x)-x^2f'(x)=\\int_0^x f(t)\\,dt$。对每个正的上限求导，利用微积分基本定理得\n\n$$\nf(x)-xf'(x)-x^2f''(x)=f(x),\\qquad xf'(x)+x^2f''(x)=0.\n$$\n\n因此 $(xf')'=0$，即 $xf'=C_1$。因切线平行于 $y=x$，有 $f'(1)=1$，故 $C_1=1$。积分并用 $f(1)=0$ 可得 $f(x)=\\ln x$。\n\n原积分在零处为反常积分。因 $\\lim_{t\\downarrow0}t\\ln t=0$，可算得 $\\int_0^x\\ln t\\,dt=x\\ln x-x$，故平均值为 $\\ln x-1$。它恰等于切线截距 $f(x)-xf'(x)$，验证完毕。",
+    "answerEn": "**Approach** Write the vertical intercept of the tangent, multiply the mean-value equation by $x$, and differentiate. Check the lower endpoint of the original integral afterward.\n\n**Solution**\n\nThe tangent is $Y=f(x)+f'(x)(X-x)$, so its vertical intercept is $f(x)-xf'(x)$. The hypothesis gives $xf(x)-x^2f'(x)=\\int_0^x f(t)\\,dt$. Differentiate at each positive upper limit using the fundamental theorem of calculus:\n\n$$\nf(x)-xf'(x)-x^2f''(x)=f(x),\\qquad xf'(x)+x^2f''(x)=0.\n$$\n\nIt follows that $(xf')'=0$, so $xf'=C_1$. The tangent is parallel to $y=x$ at one, hence $f'(1)=1$ and $C_1=1$. Integration with $f(1)=0$ now gives $f(x)=\\ln x$.\n\nThe original integral is improper at zero. Since $\\lim_{t\\downarrow0}t\\ln t=0$, it evaluates to $\\int_0^x\\ln t\\,dt=x\\ln x-x$. The average is $\\ln x-1$, which equals the intercept $f(x)-xf'(x)$ as required."
   }
 ]

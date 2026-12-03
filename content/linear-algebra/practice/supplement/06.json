@@ -1,0 +1,155 @@
+[
+  {
+    "paper": 99,
+    "number": "一（1）",
+    "page": 269,
+    "kind": "填空题",
+    "topics": [
+      "la-eigenpair"
+    ],
+    "title": "平方消除相反特征值的符号",
+    "prompt": "设 $Au=u,\\ Av=-v$，其中 $u,v$ 是非零向量。向量 $u+v$ 是 $A^2$ 的特征向量，其特征值为$\\underline{\\qquad}$。",
+    "promptEn": "Suppose $Au=u$ and $Av=-v$ with $u,v\\ne0$. The eigenvalue of $A^2$ on $u+v$ is $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n平方以后比较两个特征方向上的作用，同时检验其和非零。\n\n**解答**\n\n$$\n A^2(u+v)=1^2u+(-1)^2v=u+v.\n$$\n\n不同特征值对应的向量独立，故 $u+v\\ne0$。又 $A^2u=u,\\ A^2v=v$，所以特征值是 $1$。",
+    "answerEn": "**Approach**\n\nCompare the squared action in the two eigendirections and check that their sum is nonzero.\n\n**Solution**\n\n$$\n A^2(u+v)=1^2u+(-1)^2v=u+v.\n$$\n\nDistinct eigenvalues make $u,v$ independent, so $u+v\\ne0$. Since $A^2$ fixes both vectors, it fixes their sum: the eigenvalue is $1$.",
+    "solutionOrigin": "本站编写",
+    "adaptation": "据原题改编"
+  },
+  {
+    "paper": 114,
+    "number": "一（3）",
+    "page": 315,
+    "kind": "填空题",
+    "topics": [
+      "la-multiplicities"
+    ],
+    "title": "三个互异特征值与奇异矩阵",
+    "prompt": "三阶矩阵 $A$ 有三个互异特征值且 $\\det A=0$，则 $\\operatorname{rank}A=$ $\\underline{\\qquad}$。",
+    "promptEn": "A $3\\times3$ matrix has three distinct eigenvalues and determinant zero. Its rank is $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n互异特征值保证可对角化，奇异性保证恰有一个对角元为零。\n\n**解答**\n\n三个特征值中恰有一个是 $0$。矩阵可对角化且对角阵恰有两个非零元，故秩为 $2$。",
+    "answerEn": "**Approach**\n\nUse distinctness for diagonalizability and singularity to count the zero entries of the diagonal form.\n\n**Solution**\n\nExactly one eigenvalue is zero. The three distinct eigenvalues give a diagonal form with two nonzero entries, hence rank $2$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 105,
+    "number": "一（8）",
+    "page": 287,
+    "kind": "填空题",
+    "topics": [
+      "la-trace-spectrum"
+    ],
+    "title": "用两个奇异移位恢复逆矩阵的特征值",
+    "prompt": "已知三阶矩阵 $A$ 的行列式为 $3$，且 $2A-I$ 和 $A-2I$ 都奇异。$A^{-1}$ 的三个特征值为$\\underline{\\qquad}$。",
+    "promptEn": "For a $3\\times3$ matrix $A$, $\\det A=3$ and both $2A-I$ and $A-2I$ are singular. The three eigenvalues of $A^{-1}$ are $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n把两个奇异移位转换成特征值，再用行列式求缺少的第三个。\n\n**解答**\n\n$$\n 3=(1/2)\\cdot2\\cdot\\lambda_3\\ \\Longrightarrow\\ \\lambda_3=3.\n$$\n\n两个移位条件给出特征值 $1/2,2$，利用乘积 $3$ 可知第三个是 $3$。\n\n取倒数后为 $2,1/2,1/3$。",
+    "answerEn": "**Approach**\n\nTranslate singular shifts into eigenvalues and use the determinant to recover the missing one.\n\n**Solution**\n\n$$\n 3=(1/2)\\cdot2\\cdot\\lambda_3\\ \\Longrightarrow\\ \\lambda_3=3.\n$$\n\nThe shifts give eigenvalues $1/2,2$; their product with the third is $3$, so the third is $3$. The inverse has eigenvalues $2,1/2,1/3$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 100,
+    "number": "一（3）",
+    "page": 273,
+    "kind": "计算题",
+    "topics": [
+      "la-matrix-powers"
+    ],
+    "title": "秩一更新的矩阵幂",
+    "prompt": "设 $u\\in\\mathbb R^3$ 为单位列向量，$H=I-3uu^T$。求正整数 $n$ 对应的 $\\operatorname{tr}(H^n)$。",
+    "promptEn": "For a unit vector $u\\in\\mathbb R^3$, let $H=I-3uu^T$. Find $\\operatorname{tr}(H^n)$ for positive integers $n$.",
+    "answer": "**思路**\n\n将向量分解到 $u$ 与其正交补，秩一投影在这两个空间的作用不同。\n\n**解答**\n\n$$\n Hu=u-3u(u^{\\mathsf T}u)=-2u,\\qquad Hw=w\\quad(u^{\\mathsf T}w=0).\n$$\n\n$H$ 在 $u$ 方向的特征值为 $-2$，在二维正交补上的特征值为 $1$。\n\n因此 $H^n$ 的迹为 $(-2)^n+2$。",
+    "answerEn": "**Approach**\n\nSplit the space along $u$ and its orthogonal complement, on which the rank-one projection acts differently.\n\n**Solution**\n\n$$\n Hu=u-3u(u^{\\mathsf T}u)=-2u,\\qquad Hw=w\\quad(u^{\\mathsf T}w=0).\n$$\n\nThe eigenvalue along $u$ is $-2$ and on the two-dimensional orthogonal complement it is $1$. Thus $\\operatorname{tr}(H^n)=(-2)^n+2$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 107,
+    "number": "一（8）",
+    "page": 293,
+    "kind": "计算题",
+    "topics": [
+      "la-orthogonal-matrix"
+    ],
+    "title": "利用行列正交恢复参数符号",
+    "prompt": "矩阵 $T=\\begin{pmatrix}a&-3/7&-2/7\\\\b&c&3/7\\\\-3/7&2/7&e\\end{pmatrix}$ 正交。求 $a,c$。",
+    "promptEn": "If $T=\\begin{pmatrix}a&-3/7&-2/7\\\\b&c&3/7\\\\-3/7&2/7&e\\end{pmatrix}$ is orthogonal, find $a,c$.",
+    "answer": "**思路**\n\n先求分量的绝对值，再用行间正交确定符号，最后用列间正交求 $c$。\n\n**解答**\n\n$$\n a^2=1-\\tfrac9{49}-\\tfrac4{49}=\\tfrac{36}{49},\\qquad e^2=1-\\tfrac9{49}-\\tfrac4{49}=\\tfrac{36}{49}.\n$$\n\n首行及末行范数给出 $|a|=|e|=6/7$。这两行正交给出 $21a+14e=-6$，故 $a=-6/7,\\ e=6/7$。\n\n第二、三列正交给出 $6+21c+14e=0$，于是 $c=-6/7$。",
+    "answerEn": "**Approach**\n\nUse row lengths for magnitudes, orthogonality of rows for the signs, and orthogonality of columns for $c$.\n\n**Solution**\n\n$$\n a^2=1-\\tfrac9{49}-\\tfrac4{49}=\\tfrac{36}{49},\\qquad e^2=1-\\tfrac9{49}-\\tfrac4{49}=\\tfrac{36}{49}.\n$$\n\nRow norms give $|a|=|e|=6/7$. Orthogonality of the first and last rows gives $21a+14e=-6$, forcing $a=-6/7,e=6/7$. The last two columns then give $6+21c+14e=0$, hence $c=-6/7$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 110,
+    "number": "一（7）",
+    "page": 302,
+    "kind": "计算题",
+    "topics": [
+      "la-trace-spectrum"
+    ],
+    "title": "对合矩阵的正负特征值",
+    "prompt": "实对称 $n$ 阶矩阵 $A$ 满足 $A^2=I$，且正惯性指数为 $p$。求 $\\det(2I-A)$。",
+    "promptEn": "A real symmetric matrix $A$ of order $n$ satisfies $A^2=I$ and has positive index of inertia $p$. Find $\\det(2I-A)$.",
+    "answer": "**思路**\n\n实对称矩阵可正交对角化。正惯性指数给出正根的个数。\n\n**解答**\n\n$$\n \\lambda^2=1,\\qquad 2-\\lambda=\\begin{cases}1&\\lambda=1,\\\\3&\\lambda=-1.\\end{cases}\n$$\n\n$A$ 的特征值只能为 $\\pm1$，其中 $1$ 出现 $p$ 次、$-1$ 出现 $n-p$ 次。\n\n因此所求行列式为 $1^p3^{n-p}=3^{n-p}$。",
+    "answerEn": "**Approach**\n\nUse orthogonal diagonalization; the positive index of inertia counts the positive eigenvalues.\n\n**Solution**\n\n$$\n \\lambda^2=1,\\qquad 2-\\lambda=\\begin{cases}1&\\lambda=1,\\\\3&\\lambda=-1.\\end{cases}\n$$\n\nThe eigenvalues are $1$ with multiplicity $p$ and $-1$ with multiplicity $n-p$. Therefore the determinant is $3^{n-p}$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 102,
+    "number": "一（7）",
+    "page": 278,
+    "kind": "计算题",
+    "topics": [
+      "la-diagonalize"
+    ],
+    "title": "幂等矩阵的秩与谱",
+    "prompt": "实对称幂等矩阵 $A$ 为 $n$ 阶且秩为 $r$。计算 $\\det(A-3I)$。",
+    "promptEn": "A real symmetric idempotent matrix $A$ has order $n$ and rank $r$. Find $\\det(A-3I)$.",
+    "answer": "**思路**\n\n由幂等性确定所有可能特征值，再用秩确定重数。\n\n**解答**\n\n$$\n Av=\\lambda v,\\quad A^2=A\\ \\Longrightarrow\\ \\lambda^2 v=\\lambda v.\n$$\n\n$A$ 可对角化，且每个特征值满足 $\\lambda^2=\\lambda$。故有 $r$ 个 $1$ 与 $n-r$ 个 $0$，减去 $3I$ 后行列式为 $(-2)^r(-3)^{n-r}$。",
+    "answerEn": "**Approach**\n\nIdempotence restricts the eigenvalues and the rank determines their multiplicities.\n\n**Solution**\n\n$$\n Av=\\lambda v,\\quad A^2=A\\ \\Longrightarrow\\ \\lambda^2 v=\\lambda v.\n$$\n\nA diagonal form has $r$ ones and $n-r$ zeros since $\\lambda^2=\\lambda$. After shifting by $-3$, the determinant is $(-2)^r(-3)^{n-r}$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 114,
+    "number": "一（10）",
+    "page": 315,
+    "kind": "计算题",
+    "topics": [
+      "la-eigenpair"
+    ],
+    "title": "伴随矩阵乘逆矩阵的谱",
+    "prompt": "三阶矩阵 $A$ 的特征值为 $1,2,3$。求 $(\\operatorname{adj} A)A^{-1}$ 的三个特征值。",
+    "promptEn": "The eigenvalues of $A$ are $1,2,3$. Find the eigenvalues of $(\\operatorname{adj}A)A^{-1}$.",
+    "answer": "**思路**\n\n用非零行列式把伴随写成逆的标量倍，再考察平方逆的特征值。\n\n**解答**\n\n$$\n \\operatorname{adj}(A)A^{-1}=(\\det A)A^{-2},\\qquad A^{-2}v=\\lambda^{-2}v.\n$$\n\n$\\det A=6$，所给矩阵为 $6A^{-2}$，在每个特征向量上按 $6/\\lambda^2$ 伸缩。\n\n因此三个值为 $6,3/2,2/3$。",
+    "answerEn": "**Approach**\n\nReplace the adjugate by a scalar multiple of the inverse and follow the action of the inverse square.\n\n**Solution**\n\n$$\n \\operatorname{adj}(A)A^{-1}=(\\det A)A^{-2},\\qquad A^{-2}v=\\lambda^{-2}v.\n$$\n\nThe matrix is $6A^{-2}$ since $\\det A=6$. On an eigenvector its eigenvalue is $6/\\lambda^2$, giving $6,3/2,2/3$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 117,
+    "number": "七",
+    "page": 325,
+    "kind": "综合解答题",
+    "topics": [
+      "la-diagonalize"
+    ],
+    "title": "由无重根的二次恒等式构造特征分解",
+    "prompt": "设 $A$ 满足 $A^2-3A+2I=0$。证明它可对角化。",
+    "promptEn": "Prove that a matrix satisfying $A^2-3A+2I=0$ is diagonalizable.",
+    "answer": "**思路**\n\n直接构造两个特征子空间中的分量。要得到直和，还须证明交只有零向量。\n\n**解答**\n\n对任意 $v$ 写 $v=(2I-A)v+(A-I)v$。由 $(A-I)(A-2I)=0$，第一项在 $\\ker(A-I)$ 中，第二项在 $\\ker(A-2I)$ 中。\n\n$$\n Aw=w,\\quad Aw=2w\\ \\Longrightarrow\\ w=0.\n$$\n\n两核交为零，故空间是两个特征子空间的直和；分别取基即给出对角化。",
+    "answerEn": "**Approach**\n\nConstruct a component in each eigenspace and prove their intersection is zero.\n\n**Solution**\n\nWrite $v=(2I-A)v+(A-I)v$. The polynomial identity puts the first summand in $\\ker(A-I)$ and the second in $\\ker(A-2I)$.\n\n$$\n Aw=w,\\quad Aw=2w\\ \\Longrightarrow\\ w=0.\n$$\n\nThe two kernels intersect trivially, so bases of them together form an eigenbasis.",
+    "solutionOrigin": "本站编写",
+    "sourceSolution": "证明略"
+  },
+  {
+    "paper": 106,
+    "number": "八",
+    "page": 291,
+    "kind": "综合解答题",
+    "topics": [
+      "la-diagonalize"
+    ],
+    "title": "对称秩二算子的三个特征方向",
+    "prompt": "设 $\\alpha,\\beta$ 为 $\\mathbb R^3$ 中两个互相正交的单位列向量。令 $A=\\alpha\\beta^T+\\beta\\alpha^T$，证明 $A$ 相似于 $\\operatorname{diag}(1,-1,0)$。",
+    "promptEn": "Let $\\alpha,\\beta$ be orthogonal unit vectors in $\\mathbb R^3$. Prove that $A=\\alpha\\beta^T+\\beta\\alpha^T$ is similar to $\\operatorname{diag}(1,-1,0)$.",
+    "answer": "**思路**\n\n在两个已知单位向量的张成平面内取和与差；在它们的共同正交补中取第三方向。\n\n**解答**\n\n$$\n A(\\alpha+\\beta)=\\alpha+\\beta,\\quad A(\\alpha-\\beta)=-(\\alpha-\\beta),\\quad A\\gamma=0.\n$$\n\n由正交性，$A\\alpha=\\beta,\\ A\\beta=\\alpha$。于是 $\\alpha+\\beta,\\alpha-\\beta$ 分别对应 $1,-1$。任取不为零的 $\\gamma\\perp\\alpha,\\beta$，有 $A\\gamma=0$。\n\n三向量独立，按此顺序取为基即可对角化。",
+    "answerEn": "**Approach**\n\nTake the sum and difference within the known two-dimensional span and select a third direction in its orthogonal complement.\n\n**Solution**\n\n$$\n A(\\alpha+\\beta)=\\alpha+\\beta,\\quad A(\\alpha-\\beta)=-(\\alpha-\\beta),\\quad A\\gamma=0.\n$$\n\nOrthogonality gives $A\\alpha=\\beta$ and $A\\beta=\\alpha$. The sum and difference therefore have eigenvalues $1,-1$. A nonzero vector orthogonal to both has eigenvalue $0$.\n\nThese three independent vectors form the required eigenbasis.",
+    "solutionOrigin": "本站编写",
+    "sourceSolution": "证明略（附提示）"
+  }
+]

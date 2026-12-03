@@ -11,8 +11,8 @@
     "title": "从复合导函数恢复原函数",
     "prompt": "已知可导函数 $f$ 满足 $f'(\\cos^2t)=\\sin^2t$，且 $f(0)=0$。在 $0\\le x\\le1$ 上，$f(x)=\\underline{\\qquad}$。",
     "promptEn": "A differentiable function satisfies $f'(\\cos^2t)=\\sin^2t$ and $f(0)=0$. On $0\\le x\\le1$, $f(x)=\\underline{\\qquad}$.",
-    "answer": "令 $x=\\cos^2t$，则 $x$ 遍历 $[0,1]$，且 $f'(x)=1-x$。取原函数并用 $f(0)=0$ 定常数，得 $f(x)=x-x^2/2$。",
-    "answerEn": "Set $x=\\cos^2t$. Its range is $[0,1]$ and $f'(x)=1-x$ there. An antiderivative satisfying $f(0)=0$ is $x-x^2/2$.",
+    "answer": "**思路** 把取遍整个区间的 $\\cos^2t$ 视作新自变量，初值随后确定积分常数。\n\n**解答**\n\n$$\nx=\\cos^2t\\ \\Longrightarrow\\ f'(x)=\\sin^2t=1-x,\\qquad f(x)-f(0)=\\int_0^x(1-s)\\,ds.\n$$\n\n令 $x=\\cos^2t$，则 $x$ 遍历 $[0,1]$，且 $f'(x)=1-x$。取原函数并用 $f(0)=0$ 定常数，得 $f(x)=x-x^2/2$。",
+    "answerEn": "**Approach** Take $\\cos^2t$, which covers the entire interval, as the new argument. The initial value then fixes the constant.\n\n**Solution**\n\n$$\nx=\\cos^2t\\ \\Longrightarrow\\ f'(x)=\\sin^2t=1-x,\\qquad f(x)-f(0)=\\int_0^x(1-s)\\,ds.\n$$\n\nSet $x=\\cos^2t$. Its range is $[0,1]$ and $f'(x)=1-x$ there. An antiderivative satisfying $f(0)=0$ is $x-x^2/2$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -27,8 +27,8 @@
     "title": "取倒数后再求原函数",
     "prompt": "在 $\\cos x\\ne0$ 的区间上，若 $\\int \\frac{1}{f(x)}\\,dx=\\tan x+C$，则 $\\int f(x)\\,dx=\\underline{\\qquad}+C$。",
     "promptEn": "On an interval where $\\cos x\\ne0$, suppose $\\int \\frac{1}{f(x)}\\,dx=\\tan x+C$. Then $\\int f(x)\\,dx=\\underline{\\qquad}+C$.",
-    "answer": "对已知等式求导得 $1/f(x)=\\sec^2x$，从而 $f(x)=\\cos^2x=(1+\\cos2x)/2$。横线上填 $x/2+\\sin(2x)/4$。",
-    "answerEn": "Differentiate the given identity: $1/f(x)=\\sec^2x$. Thus $f(x)=\\cos^2x=(1+\\cos2x)/2$, and the blank is $x/2+\\sin(2x)/4$.",
+    "answer": "**思路** 先求出原函数等式的导数，再利用余弦平方的降幂公式积分。\n\n**解答**\n\n$$\n\\int f(x)\\,dx=\\frac12\\int(1+\\cos2x)\\,dx=\\frac{x}{2}+\\frac14\\sin2x+C.\n$$\n\n对已知等式求导得 $1/f(x)=\\sec^2x$，从而 $f(x)=\\cos^2x=(1+\\cos2x)/2$。横线上填 $x/2+\\sin(2x)/4$。",
+    "answerEn": "**Approach** Differentiate the antiderivative identity, then integrate cosine squared by its double-angle formula.\n\n**Solution**\n\n$$\n\\int f(x)\\,dx=\\frac12\\int(1+\\cos2x)\\,dx=\\frac{x}{2}+\\frac14\\sin2x+C.\n$$\n\nDifferentiate the given identity: $1/f(x)=\\sec^2x$. Thus $f(x)=\\cos^2x=(1+\\cos2x)/2$, and the blank is $x/2+\\sin(2x)/4$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -42,8 +42,8 @@
     "title": "一次函数与二倍角正弦的乘积",
     "prompt": "$\\displaystyle\\int x\\sin(2x)\\,dx=\\underline{\\qquad}+C$。",
     "promptEn": "$\\displaystyle\\int x\\sin(2x)\\,dx=\\underline{\\qquad}+C$.",
-    "answer": "分部积分取 $u=x$、$v=-\\cos(2x)/2$，可得横线上填 $-\\tfrac{x}{2}\\cos(2x)+\\tfrac14\\sin(2x)$。",
-    "answerEn": "Use integration by parts with $u=x$ and $v=-\\cos(2x)/2$. This gives $-x\\cos(2x)/2+\\sin(2x)/4$ for the blank.",
+    "answer": "**思路** 分部积分让一次因子求导，正弦积分时保留倍角因子。\n\n**解答**\n\n$$\ndv=\\sin(2x)\\,dx,\\quad v=-\\tfrac12\\cos(2x),\\qquad I=-\\tfrac{x}{2}\\cos(2x)+\\tfrac12\\int\\cos(2x)\\,dx.\n$$\n\n分部积分取 $u=x$、$v=-\\cos(2x)/2$，可得横线上填 $-\\tfrac{x}{2}\\cos(2x)+\\tfrac14\\sin(2x)$。",
+    "answerEn": "**Approach** Differentiate the linear factor by parts and include the inner factor when integrating the sine.\n\n**Solution**\n\n$$\ndv=\\sin(2x)\\,dx,\\quad v=-\\tfrac12\\cos(2x),\\qquad I=-\\tfrac{x}{2}\\cos(2x)+\\tfrac12\\int\\cos(2x)\\,dx.\n$$\n\nUse integration by parts with $u=x$ and $v=-\\cos(2x)/2$. This gives $-x\\cos(2x)/2+\\sin(2x)/4$ for the blank.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -58,8 +58,8 @@
     "title": "把分式拆成三个幂函数",
     "prompt": "在 $x>0$ 时，求 $\\displaystyle\\int\\frac{2x+\\sqrt{x}+1}{x}\\,dx$。",
     "promptEn": "For $x>0$, evaluate $\\displaystyle\\int\\frac{2x+\\sqrt{x}+1}{x}\\,dx$.",
-    "answer": "逐项除以 $x$ 后，被积函数是 $2+x^{-1/2}+x^{-1}$，故原函数为 $2x+2\\sqrt{x}+\\ln x+C$。",
-    "answerEn": "Divide each term by $x$ to obtain $2+x^{-1/2}+x^{-1}$. Integrating gives $2x+2\\sqrt{x}+\\ln x+C$.",
+    "answer": "**思路** 化为三个幂函数后，指数为 $-1$ 的一项需要对数原函数。\n\n**解答**\n\n$$\n\\int x^{-1/2}\\,dx=\\frac{x^{1/2}}{1/2},\\qquad \\int x^{-1}\\,dx=\\ln x\\quad(x>0)\n$$\n\n逐项除以 $x$ 后，被积函数是 $2+x^{-1/2}+x^{-1}$，故原函数为 $2x+2\\sqrt{x}+\\ln x+C$。",
+    "answerEn": "**Approach** Write the integrand as three powers. The term with exponent $-1$ integrates to a logarithm.\n\n**Solution**\n\n$$\n\\int x^{-1/2}\\,dx=\\frac{x^{1/2}}{1/2},\\qquad \\int x^{-1}\\,dx=\\ln x\\quad(x>0)\n$$\n\nDivide each term by $x$ to obtain $2+x^{-1/2}+x^{-1}$. Integrating gives $2x+2\\sqrt{x}+\\ln x+C$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -74,8 +74,8 @@
     "title": "从有理分式中分离反正切项",
     "prompt": "在不含 $0$ 的区间内，求 $\\displaystyle\\int\\frac{1+x+x^2}{x(1+x^2)}\\,dx$。",
     "promptEn": "On an interval not containing $0$, evaluate $\\displaystyle\\int\\frac{1+x+x^2}{x(1+x^2)}\\,dx$.",
-    "answer": "分子等于 $(1+x^2)+x$，故被积函数为 $1/x+1/(1+x^2)$。积分得 $\\ln|x|+\\arctan x+C$。",
-    "answerEn": "Split the numerator as $(1+x^2)+x$. The integrand becomes $1/x+1/(1+x^2)$, with antiderivative $\\ln|x|+\\arctan x+C$.",
+    "answer": "**思路** 寻找分子中的 $1+x^2$，约掉该部分后，余项可直接配成反正切导数。\n\n**解答**\n\n$$\n\\frac{(1+x^2)+x}{x(1+x^2)}=\\frac1x+\\frac1{1+x^2},\\qquad (\\ln|x|+\\arctan x)'=\\frac1x+\\frac1{1+x^2}.\n$$\n\n分子等于 $(1+x^2)+x$，故被积函数为 $1/x+1/(1+x^2)$。积分得 $\\ln|x|+\\arctan x+C$。",
+    "answerEn": "**Approach** Extract $1+x^2$ from the numerator. The remainder simplifies directly to the arctangent derivative.\n\n**Solution**\n\n$$\n\\frac{(1+x^2)+x}{x(1+x^2)}=\\frac1x+\\frac1{1+x^2},\\qquad (\\ln|x|+\\arctan x)'=\\frac1x+\\frac1{1+x^2}.\n$$\n\nSplit the numerator as $(1+x^2)+x$. The integrand becomes $1/x+1/(1+x^2)$, with antiderivative $\\ln|x|+\\arctan x+C$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -90,8 +90,8 @@
     "title": "指数换元后出现两种标准积分",
     "prompt": "求 $\\displaystyle\\int\\frac{e^x(1+e^x)}{\\sqrt{1-e^{2x}}}\\,dx$，并注明被积函数的实数定义区间。",
     "promptEn": "Evaluate $\\displaystyle\\int\\frac{e^x(1+e^x)}{\\sqrt{1-e^{2x}}}\\,dx$ and specify its real domain.",
-    "answer": "定义域为 $x<0$。设 $u=e^x$，则积分为 $\\int(1+u)/\\sqrt{1-u^2}\\,du$。两项分别积分，得到 $\\arcsin(e^x)-\\sqrt{1-e^{2x}}+C$。",
-    "answerEn": "The domain is $x<0$. With $u=e^x$, the integral becomes $\\int (1+u)/\\sqrt{1-u^2}\\,du$. The two terms give $\\arcsin(e^x)-\\sqrt{1-e^{2x}}+C$.",
+    "answer": "**思路** 分母的根号要求严格为正。以指数作新变量，把积分分为反正弦项和根式的导数。\n\n**解答**\n\n$$\n1-e^{2x}>0\\iff x<0,\\quad \\int\\frac{u}{\\sqrt{1-u^2}}\\,du=-\\sqrt{1-u^2}+C,\\quad 0<u<1.\n$$\n\n定义域为 $x<0$。设 $u=e^x$，则积分为 $\\int(1+u)/\\sqrt{1-u^2}\\,du$。两项分别积分，得到 $\\arcsin(e^x)-\\sqrt{1-e^{2x}}+C$。",
+    "answerEn": "**Approach** The radical in the denominator must be strictly positive. Substitute the exponential and split off the derivatives of an arcsine and a square root.\n\n**Solution**\n\n$$\n1-e^{2x}>0\\iff x<0,\\quad \\int\\frac{u}{\\sqrt{1-u^2}}\\,du=-\\sqrt{1-u^2}+C,\\quad 0<u<1.\n$$\n\nThe domain is $x<0$. With $u=e^x$, the integral becomes $\\int (1+u)/\\sqrt{1-u^2}\\,du$. The two terms give $\\arcsin(e^x)-\\sqrt{1-e^{2x}}+C$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -106,8 +106,8 @@
     "title": "指数分式中的常数项",
     "prompt": "求 $\\displaystyle\\int\\frac{(1+e^x)^2}{1+e^{2x}}\\,dx$。",
     "promptEn": "Find $\\displaystyle\\int\\frac{(1+e^x)^2}{1+e^{2x}}\\,dx$.",
-    "answer": "展开分子得 $1+e^{2x}+2e^x$。商化为 $1+2e^x/(1+e^{2x})$，再令 $u=e^x$，可得 $x+2\\arctan(e^x)+C$。",
-    "answerEn": "Expanding the numerator gives $1+e^{2x}+2e^x$. The first two terms yield $1$ after division; substitute $u=e^x$ in the remainder. The result is $x+2\\arctan(e^x)+C$.",
+    "answer": "**思路** 展开平方时把与分母相同的两项合并，剩下的部分配成反正切的复合导数。\n\n**解答**\n\n$$\n\\frac{(1+e^x)^2}{1+e^{2x}}=1+2\\frac{(e^x)'}{1+(e^x)^2}=1+2(\\arctan(e^x))'.\n$$\n\n展开分子得 $1+e^{2x}+2e^x$。商化为 $1+2e^x/(1+e^{2x})$，再令 $u=e^x$，可得 $x+2\\arctan(e^x)+C$。",
+    "answerEn": "**Approach** Expand the square and collect the terms that reproduce the denominator. The remaining fraction matches a composite arctangent derivative.\n\n**Solution**\n\n$$\n\\frac{(1+e^x)^2}{1+e^{2x}}=1+2\\frac{(e^x)'}{1+(e^x)^2}=1+2(\\arctan(e^x))'.\n$$\n\nExpanding the numerator gives $1+e^{2x}+2e^x$. The first two terms yield $1$ after division; substitute $u=e^x$ in the remainder. The result is $x+2\\arctan(e^x)+C$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -122,8 +122,8 @@
     "title": "从对数复合中恢复全部原函数",
     "prompt": "已知在 $x>0$ 时，$\\displaystyle\\int\\frac{f'(\\ln x)}{x}\\,dx=x^2+C$。求所有可能的函数 $f$。",
     "promptEn": "For $x>0$, suppose $\\displaystyle\\int\\frac{f'(\\ln x)}{x}\\,dx=x^2+C$. Find all possible functions $f$.",
-    "answer": "链式法则给出 $\\frac{d}{dx}f(\\ln x)=f'(\\ln x)/x$，所以 $f(\\ln x)=x^2+K$。令 $t=\\ln x$，则 $t$ 取遍实数，得到 $f(t)=e^{2t}+K$。题设只确定导数，任意实数 $K$ 都满足条件。",
-    "answerEn": "By the chain rule, the integrand is the derivative of $f(\\ln x)$, so $f(\\ln x)=x^2+K$. Set $t=\\ln x$, which ranges over all real numbers. Thus $f(t)=e^{2t}+K$ for any real $K$; the data determine only the derivative.",
+    "answer": "**思路** 寻找被积函数的复合原函数，再用指数替换还原对 $f$ 全部自变量的描述。\n\n**解答**\n\n$$\nf'(t)=2e^{2t}\\ \\Longrightarrow\\ \\frac{f'(\\ln x)}{x}=\\frac{2x^2}{x}=2x\\quad(x>0).\n$$\n\n链式法则给出 $\\frac{d}{dx}f(\\ln x)=f'(\\ln x)/x$，所以 $f(\\ln x)=x^2+K$。令 $t=\\ln x$，则 $t$ 取遍实数，得到 $f(t)=e^{2t}+K$。题设只确定导数，任意实数 $K$ 都满足条件。",
+    "answerEn": "**Approach** Recognize the composite antiderivative, then undo the logarithmic argument to characterize $f$ on its full domain.\n\n**Solution**\n\n$$\nf'(t)=2e^{2t}\\ \\Longrightarrow\\ \\frac{f'(\\ln x)}{x}=\\frac{2x^2}{x}=2x\\quad(x>0).\n$$\n\nBy the chain rule, the integrand is the derivative of $f(\\ln x)$, so $f(\\ln x)=x^2+K$. Set $t=\\ln x$, which ranges over all real numbers. Thus $f(t)=e^{2t}+K$ for any real $K$; the data determine only the derivative.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -138,8 +138,8 @@
     "title": "含整数参数的有理分式",
     "prompt": "设 $n$ 为正整数。在被积函数有定义的任一区间内，求 $\\displaystyle\\int\\frac{dx}{x(x^n+10)}$，说明所用换元及分式分解。",
     "promptEn": "Let $n$ be a positive integer. On any interval where the integrand is defined, evaluate $\\displaystyle\\int\\frac{dx}{x(x^n+10)}$ by substitution and partial fractions.",
-    "answer": "令 $u=x^n$，则 $dx/x=du/(nu)$。由于 $1/[u(u+10)]=[1/u-1/(u+10)]/10$，积分为 $\\frac1{10n}\\ln\\left|\\frac{x^n}{x^n+10}\\right|+C$。须避开 $x=0$ 以及 $x^n=-10$ 的实根。",
-    "answerEn": "Set $u=x^n$, so $dx/x=du/(nu)$. Use $1/[u(u+10)]=(1/u-1/(u+10))/10$. The result is $\\frac1{10n}\\ln\\left|\\frac{x^n}{x^n+10}\\right|+C$ on intervals avoiding $x=0$ and any real root of $x^n=-10$.",
+    "answer": "**思路** 令幂 $x^n$ 作新变量，用对数微分处理分母中的另一个 $x$。\n\n**解答**\n\n原式要求 $x\\ne0$ 且 $x^n+10\\ne0$。设 $u=x^n$，由 $du=nx^{n-1}\\,dx$ 得 $dx/x=du/(nu)$。取部分分式得到\n\n$$\n\\frac1{u(u+10)}=\\frac{A}{u}+\\frac{B}{u+10},\\quad (A+B)u+10A=1,\\quad A=\\tfrac1{10},\\ B=-\\tfrac1{10}.\n$$\n\n因此 $\\int dx/[x(x^n+10)]=(\\ln|u|-\\ln|u+10|)/(10n)+C=\\tfrac1{10n}\\ln|x^n/(x^n+10)|+C$。偶数 $n$ 只需避开 $0$，奇数 $n$ 还须避开 $-\\sqrt[n]{10}$。",
+    "answerEn": "**Approach** Substitute the power $x^n$ and use its logarithmic differential to account for the additional factor $x$ in the denominator.\n\n**Solution**\n\nThe domain requires $x\\ne0$ and $x^n+10\\ne0$. Substitute $u=x^n$ and use $du=nx^{n-1}\\,dx$ to write $dx/x=du/(nu)$. Partial fractions give\n\n$$\n\\frac1{u(u+10)}=\\frac{A}{u}+\\frac{B}{u+10},\\quad (A+B)u+10A=1,\\quad A=\\tfrac1{10},\\ B=-\\tfrac1{10}.\n$$\n\nConsequently the integral is $(\\ln|u|-\\ln|u+10|)/(10n)+C=\\tfrac1{10n}\\ln|x^n/(x^n+10)|+C$. For even $n$ only zero is excluded. For odd $n$ also exclude $-\\sqrt[n]{10}$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -155,8 +155,8 @@
     "title": "把四次分母分成对数项与反正切项",
     "prompt": "求 $\\displaystyle\\int\\frac{3x^3+x}{x^4+1}\\,dx$，写出两部分各自使用的换元或原函数。",
     "promptEn": "Evaluate $\\displaystyle\\int\\frac{3x^3+x}{x^4+1}\\,dx$, showing how to integrate each term in the numerator.",
-    "answer": "分子中的 $3x^3$ 是分母导数的 $3/4$，给出 $\\tfrac34\\ln(1+x^4)$。余下 $\\int x/(1+x^4)\\,dx$ 令 $u=x^2$，得到 $\\tfrac12\\arctan(x^2)$。合起来是 $\\tfrac34\\ln(1+x^4)+\\tfrac12\\arctan(x^2)+C$。",
-    "answerEn": "Because $3x^3$ is $3/4$ of the denominator’s derivative, its contribution is $\\tfrac34\\ln(1+x^4)$. For the remaining term put $u=x^2$ to get $\\tfrac12\\arctan(x^2)$. Adding gives $\\tfrac34\\ln(1+x^4)+\\tfrac12\\arctan(x^2)+C$.",
+    "answer": "**思路** 同一分母配两个不同的分子。一次利用分母的导数，一次利用 $x^2$ 的导数。\n\n**解答**\n\n分子分为 $3x^3$ 和 $x$。第一项令 $u=1+x^4$，由 $du=4x^3\\,dx$ 得 $\\int 3x^3\\,dx/(1+x^4)=\\tfrac34\\ln(1+x^4)$，因 $1+x^4>0$，可直接取对数。\n\n第二项令 $v=x^2$，则 $dv=2x\\,dx$，分母变为 $1+v^2$，故 $\\int x\\,dx/(1+x^4)=\\tfrac12\\arctan(x^2)$。合并两项得\n\n$$\n\\int\\frac{3x^3+x}{1+x^4}\\,dx=\\tfrac34\\ln(1+x^4)+\\tfrac12\\arctan(x^2)+C.\n$$",
+    "answerEn": "**Approach** Use two substitutions for the same denominator, matching its derivative in one term and the derivative of $x^2$ in the other.\n\n**Solution**\n\nSplit the numerator as $3x^3+x$. For the first term use $u=1+x^4$ and $du=4x^3\\,dx$, obtaining $\\int 3x^3\\,dx/(1+x^4)=\\tfrac34\\ln(1+x^4)$. The logarithm is defined for all real $x$.\n\nIn the second term take $v=x^2$. Then $dv=2x\\,dx$ and the denominator becomes $1+v^2$, giving $\\int x\\,dx/(1+x^4)=\\tfrac12\\arctan(x^2)$. Combining the terms gives\n\n$$\n\\int\\frac{3x^3+x}{1+x^4}\\,dx=\\tfrac34\\ln(1+x^4)+\\tfrac12\\arctan(x^2)+C.\n$$",
     "solutionOrigin": "本站编写"
   }
 ]

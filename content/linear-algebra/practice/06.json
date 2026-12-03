@@ -1,0 +1,306 @@
+[
+  {
+    "paper": 120,
+    "number": "一（1）",
+    "page": 333,
+    "kind": "填空题",
+    "topics": [
+      "la-inner-spaces"
+    ],
+    "title": "正交坐标中的内积",
+    "prompt": "$\\varepsilon_1,\\varepsilon_2,\\varepsilon_3$ 是标准正交基，$\\alpha=\\varepsilon_1-3\\varepsilon_2-\\varepsilon_3,\\ \\beta=\\varepsilon_1+\\varepsilon_2$。内积 $\\langle\\alpha,\\beta\\rangle$ 为$\\underline{\\qquad}$。",
+    "promptEn": "In an orthonormal basis, $\\alpha=(1,-3,-1)$ and $\\beta=(1,1,0)$. Their inner product is $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n单位正交基的格拉姆矩阵是单位阵，因此可直接对坐标取点积。\n\n**解答**\n\n$$\n \\langle u,v\\rangle=\\sum_{i,j}u_iv_j\\langle e_i,e_j\\rangle=\\sum_i u_iv_i.\n$$\n\n标准正交基下逐项相乘相加，$1\\cdot1+(-3)\\cdot1+(-1)\\cdot0=-2$。",
+    "answerEn": "**Approach**\n\nUse the identity Gram matrix of an orthonormal basis to evaluate the coordinate dot product.\n\n**Solution**\n\n$$\n \\langle u,v\\rangle=\\sum_{i,j}u_iv_j\\langle e_i,e_j\\rangle=\\sum_i u_iv_i.\n$$\n\nMultiply corresponding coordinates and sum: $1-3+0=-2$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 98,
+    "number": "一（7）",
+    "page": 266,
+    "kind": "填空题",
+    "topics": [
+      "la-eigenpair"
+    ],
+    "title": "两个特征方向的独立性",
+    "prompt": "设 $\\beta_1,\\beta_2$ 分别对应 $A$ 的不同特征值 $\\lambda_1,\\lambda_2$。向量 $\\beta_1$ 与 $A(\\beta_1+\\beta_2)$ 线性无关的充要条件是$\\underline{\\qquad}$。",
+    "promptEn": "Let $\\beta_i$ be eigenvectors for distinct eigenvalues $\\lambda_i$ of $A$. Then $\\beta_1$ and $A(\\beta_1+\\beta_2)$ are independent exactly when $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n只需检查第二个向量是否保留了沿 $\\beta_2$ 的非零分量。\n\n**解答**\n\n$A(\\beta_1+\\beta_2)=\\lambda_1\\beta_1+\\lambda_2\\beta_2$。\n\n$$\n [\\beta_1,\\ A(\\beta_1+\\beta_2)]_{\\{\\beta_1,\\beta_2\\}}=\\begin{pmatrix}1&\\lambda_1\\\\0&\\lambda_2\\end{pmatrix}.\n$$\n\n两个原特征向量独立，故条件为 $\\lambda_2\\ne0$。",
+    "answerEn": "**Approach**\n\nCheck whether the second vector retains a nonzero component in the $\\beta_2$ direction.\n\n**Solution**\n\nThe two eigenvectors are independent.\n\n$$\n [\\beta_1,\\ A(\\beta_1+\\beta_2)]_{\\{\\beta_1,\\beta_2\\}}=\\begin{pmatrix}1&\\lambda_1\\\\0&\\lambda_2\\end{pmatrix}.\n$$\n\nThe coefficient of $\\beta_2$ in the image is $\\lambda_2$, so independence is equivalent to $\\lambda_2\\ne0$.",
+    "solutionOrigin": "本站编写",
+    "adaptation": "据原题改编"
+  },
+  {
+    "paper": 102,
+    "number": "一（9）",
+    "page": 278,
+    "kind": "填空题",
+    "topics": [
+      "la-similar-spectrum"
+    ],
+    "title": "相似矩阵与逆矩阵的单位特征值",
+    "prompt": "四阶矩阵 $B$ 与 $A$ 相似，$A$ 的四个特征值都是 $1$。则 $\\det(B^{-1}-I)=$ $\\underline{\\qquad}$。",
+    "promptEn": "A matrix $B$ is similar to a $4\\times4$ matrix $A$ whose eigenvalues are all $1$. Then $\\det(B^{-1}-I)=$ $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n先由特征值确认逆阵存在，再找 $B^{-1}-I$ 的非零核向量。\n\n**解答**\n\n$$\n \\det B=1,\\qquad Bv=v\\ \\Longrightarrow\\ (B^{-1}-I)v=0.\n$$\n\n$B$ 可逆并存在 $v\\ne0$ 满足 $Bv=v$。于是 $B^{-1}v=v$，括号内矩阵奇异，行列式为 $0$。",
+    "answerEn": "**Approach**\n\nUse the spectrum to check invertibility, then find a nonzero vector in the kernel of $B^{-1}-I$.\n\n**Solution**\n\n$$\n \\det B=1,\\qquad Bv=v\\ \\Longrightarrow\\ (B^{-1}-I)v=0.\n$$\n\nSimilarity gives an invertible $B$ with $Bv=v$ for some nonzero $v$. Thus $(B^{-1}-I)v=0$ and the determinant is $0$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 106,
+    "number": "一（7）",
+    "page": 290,
+    "kind": "填空题",
+    "topics": [
+      "la-eigenpair"
+    ],
+    "title": "伴随矩阵保持特征方向",
+    "prompt": "已知 $\\det A=-3$，$2$ 为 $A$ 的一个特征值。记 $A^*$ 为伴随矩阵，则 $A+A^*$ 必有特征值$\\underline{\\qquad}$。",
+    "promptEn": "Suppose $\\det A=-3$ and $2$ is an eigenvalue of $A$. A guaranteed eigenvalue of $A+\\operatorname{adj}A$ is $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n在同一个特征向量上依次计算逆、伴随，再将两种作用相加。\n\n**解答**\n\n$$\n Av=2v\\ \\Longrightarrow\\ A^{-1}v=\\tfrac12v,\\qquad (A+\\operatorname{adj}A)v=(2-\\tfrac32)v.\n$$\n\n取 $Av=2v$，则 $A^*v=(\\det A)A^{-1}v=-3v/2$。相加得到特征值 $1/2$。",
+    "answerEn": "**Approach**\n\nOn one eigenvector compute the inverse action, scale it to the adjugate action, and add.\n\n**Solution**\n\n$$\n Av=2v\\ \\Longrightarrow\\ A^{-1}v=\\tfrac12v,\\qquad (A+\\operatorname{adj}A)v=(2-\\tfrac32)v.\n$$\n\nFor $Av=2v$, the adjugate acts on $v$ by $-3/2$. Hence the sum acts by $2-3/2=1/2$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 111,
+    "number": "一（7）",
+    "page": 305,
+    "kind": "填空题",
+    "topics": [
+      "la-trace-spectrum"
+    ],
+    "title": "平移特征值求行列式",
+    "prompt": "三阶矩阵 $A$ 相似于 $\\operatorname{diag}(1,2,-5)$，则 $\\det(2I+A)=$ $\\underline{\\qquad}$。",
+    "promptEn": "If $A$ is similar to $\\operatorname{diag}(1,2,-5)$, then $\\det(2I+A)=$ $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n在相似关系两边加上标量矩阵，只需平移每个对角元。\n\n**解答**\n\n$$\n P^{-1}(2I+A)P=2I+P^{-1}AP.\n$$\n\n$2I+A$ 相似于 $\\operatorname{diag}(3,4,-3)$，行列式为 $3\\cdot4\\cdot(-3)=-36$。",
+    "answerEn": "**Approach**\n\nAdd the scalar matrix on both sides in diagonal coordinates; each diagonal entry shifts by the same amount.\n\n**Solution**\n\n$$\n P^{-1}(2I+A)P=2I+P^{-1}AP.\n$$\n\nShifting the diagonal entries by two gives $3,4,-3$. Their product is $-36$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 116,
+    "number": "一（10）",
+    "page": 321,
+    "kind": "填空题",
+    "topics": [
+      "la-eigenpair"
+    ],
+    "title": "全一矩阵的非零特征值",
+    "prompt": "四阶全一矩阵的非零特征值为$\\underline{\\qquad}$。",
+    "promptEn": "The nonzero eigenvalue of the $4\\times4$ all-ones matrix is $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n把全一矩阵的作用写成“所有坐标之和乘以全一向量”。\n\n**解答**\n\n$$\n Jx=(x_1+x_2+x_3+x_4)(1,1,1,1)^{\\mathsf T}.\n$$\n\n矩阵把 $u=(1,1,1,1)^T$ 映成 $4u$，在各坐标之和为零的三维子空间上为零。\n\n因此唯一非零特征值是 $4$。",
+    "answerEn": "**Approach**\n\nWrite the action as the coordinate sum multiplied by the all-ones vector.\n\n**Solution**\n\n$$\n Jx=(x_1+x_2+x_3+x_4)(1,1,1,1)^{\\mathsf T}.\n$$\n\nThe all-ones vector is multiplied by $4$ and the three-dimensional zero-sum subspace is killed.\n\nHence $4$ is the only nonzero eigenvalue.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 104,
+    "number": "一（7）",
+    "page": 284,
+    "kind": "计算题",
+    "topics": [
+      "la-trace-spectrum"
+    ],
+    "title": "已知谱反求矩阵元素",
+    "prompt": "矩阵 $A=\\begin{pmatrix}1&2&3\\\\x&y&z\\\\0&0&1\\end{pmatrix}$ 的特征值为 $1,2,3$。求 $x$。",
+    "promptEn": "The eigenvalues of $A=\\begin{pmatrix}1&2&3\\\\x&y&z\\\\0&0&1\\end{pmatrix}$ are $1,2,3$. Find $x$.",
+    "answer": "**思路**\n\n从块三角结构中去掉已知的一阶块，对剩余二阶块比较迹和行列式。\n\n**解答**\n\n$$\n (t-2)(t-3)=t^2-5t+6=t^2-(1+y)t+(y-2x).\n$$\n\n左上角二阶块的特征值为 $2,3$，所以 $1+y=5,\\ y-2x=6$。解得 $y=4,\\ x=-1$。",
+    "answerEn": "**Approach**\n\nRemove the known one-dimensional diagonal block and use the trace and determinant of the remaining two-by-two block.\n\n**Solution**\n\n$$\n (t-2)(t-3)=t^2-5t+6=t^2-(1+y)t+(y-2x).\n$$\n\nThe upper-left block has eigenvalues $2,3$, so its trace is $5$ and its determinant is $6$. This gives $y=4$ and $x=-1$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 103,
+    "number": "六",
+    "page": 282,
+    "kind": "计算题",
+    "topics": [
+      "la-orthogonal-complement"
+    ],
+    "title": "补成四维正交组",
+    "prompt": "已知 $\\alpha_1=(1,2,2,-1),\\alpha_2=(1,1,-1,1)$。求 $\\alpha_3,\\alpha_4$ 使四个向量构成正交组。",
+    "promptEn": "Complete $(1,2,2,-1)$ and $(1,1,-1,1)$ to an orthogonal set of four vectors.",
+    "answer": "**思路**\n\n先解两个正交条件找公共正交补，再在这个平面内取两个互相垂直的向量。\n\n**解答**\n\n前两向量的内积为零。\n\n$$\n a+2b+2c-d=0,\\qquad a+b-c+d=0.\n$$\n\n对 $(a,b,c,d)$ 解正交条件得 $a=-(3b+c)/2,\\ d=(b+3c)/2$。\n\n分别取 $(b,c)=(1,1),(1,-1)$，得 $(-2,1,1,2),(-1,1,-1,-1)$，两者内积也为零。",
+    "answerEn": "**Approach**\n\nSolve the two orthogonality constraints to obtain the common orthogonal complement, then choose an orthogonal pair within it.\n\n**Solution**\n\nSolving the two orthogonality equations yields $a=-(3b+c)/2$ and $d=(b+3c)/2$.\n\n$$\n a+2b+2c-d=0,\\qquad a+b-c+d=0.\n$$\n\nThe choices $(b,c)=(1,1),(1,-1)$ give $(-2,1,1,2),(-1,1,-1,-1)$, which are also orthogonal to each other.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 104,
+    "number": "六",
+    "page": 285,
+    "kind": "计算题",
+    "topics": [
+      "la-gram-schmidt"
+    ],
+    "title": "三个四维向量的施密特正交化",
+    "prompt": "用施密特法正交化 $(1,-1,1,-1),(-1,2,0,1),(-1,1,0,0)$，保留第一个向量。",
+    "promptEn": "Apply Gram–Schmidt to $(1,-1,1,-1),(-1,2,0,1),(-1,1,0,0)$, keeping the first vector.",
+    "answer": "**思路**\n\n每次减去沿已有正交方向的投影，分母取该方向长度的平方。\n\n**解答**\n\n记输入为 $a_1,a_2,a_3$。取 $b_1=a_1$；投影系数为 $-1$，故 $b_2=a_2+b_1=(0,1,1,0)$。\n\n$$\n b_1\\cdot b_1=4,\\quad a_2\\cdot b_1=-4,\\quad a_3\\cdot b_1=-2,\\quad a_3\\cdot b_2=1,\\quad b_2\\cdot b_2=2.\n$$\n\n第三个向量对 $b_1,b_2$ 的投影系数为 $-1/2,1/2$，故 $b_3=a_3+b_1/2-b_2/2=(-1/2,0,0,-1/2)$。",
+    "answerEn": "**Approach**\n\nSubtract projections onto the preceding orthogonal directions, dividing by their squared lengths.\n\n**Solution**\n\nWith $b_1=a_1$ the second residual is $b_2=a_2+b_1=(0,1,1,0)$.\n\n$$\n b_1\\cdot b_1=4,\\quad a_2\\cdot b_1=-4,\\quad a_3\\cdot b_1=-2,\\quad a_3\\cdot b_2=1,\\quad b_2\\cdot b_2=2.\n$$\n\nSubtracting the projections of $a_3$ onto $b_1,b_2$ gives $b_3=a_3+b_1/2-b_2/2=(-1/2,0,0,-1/2)$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 106,
+    "number": "一（9）",
+    "page": 290,
+    "kind": "计算题",
+    "topics": [
+      "la-gram-schmidt"
+    ],
+    "title": "投影后的第二个正交向量",
+    "prompt": "对 $a_1=(1,1,3,-1), a_2=(1,1,2,0)$ 作施密特正交化。取 $b_1=a_1$，求未经归一化的 $b_2$。",
+    "promptEn": "Apply Gram–Schmidt to $a_1=(1,1,3,-1),a_2=(1,1,2,0)$. With $b_1=a_1$, find the unnormalized residual $b_2$.",
+    "answer": "**思路**\n\n令第二向量减去首向量的一个倍数，以点积等于零确定该倍数。\n\n**解答**\n\n$$\n 0=(a_2-ka_1)\\cdot a_1=8-12k.\n$$\n\n$a_1\\cdot a_2=8$，$a_1\\cdot a_1=12$。故 $b_2=a_2-\\tfrac23a_1=(1/3,1/3,0,2/3)$。",
+    "answerEn": "**Approach**\n\nSubtract a multiple of the first vector from the second and determine the multiplier by orthogonality.\n\n**Solution**\n\n$$\n 0=(a_2-ka_1)\\cdot a_1=8-12k.\n$$\n\nThe projection coefficient is $8/12=2/3$. Thus $b_2=a_2-(2/3)a_1=(1/3,1/3,0,2/3)$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 109,
+    "number": "六",
+    "page": 300,
+    "kind": "计算题",
+    "topics": [
+      "la-orthogonal-matrix"
+    ],
+    "title": "指定首列的正交矩阵",
+    "prompt": "构造一个正交矩阵 $P$，其第一列为 $(1,1,-1,-1)^T/2$。",
+    "promptEn": "Construct an orthogonal matrix whose first column is $(1,1,-1,-1)^T/2$.",
+    "answer": "**思路**\n\n将不同正负号排列配成单位列。每两列有两个位置同号、两个位置异号即可正交。\n\n**解答**\n\n$$\n \\tfrac14(1+1-1-1)=0,\\qquad \\tfrac14(1+1+1+1)=1.\n$$\n\n取其余三列为 $(1,1,1,1)^T/2,(1,-1,1,-1)^T/2,(1,-1,-1,1)^T/2$。各列长度均为 $1$，任意两列的内积均为零，故 $P^TP=I$。",
+    "answerEn": "**Approach**\n\nPick sign patterns with two agreements and two disagreements for each pair of columns, then normalize.\n\n**Solution**\n\n$$\n \\tfrac14(1+1-1-1)=0,\\qquad \\tfrac14(1+1+1+1)=1.\n$$\n\nUse $(1,1,1,1)^T/2,(1,-1,1,-1)^T/2,(1,-1,-1,1)^T/2$ as the remaining columns. Their pairwise dot products are zero, including against the given column, and each has norm one.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 114,
+    "number": "一（9）",
+    "page": 315,
+    "kind": "计算题",
+    "topics": [
+      "la-orthogonal-complement"
+    ],
+    "title": "正交约束确定两个分量",
+    "prompt": "$\\alpha=(1,a,b)$ 与 $(2,2,2)$ 及 $(3,1,3)$ 都正交，求 $a,b$。",
+    "promptEn": "The vector $(1,a,b)$ is orthogonal to both $(2,2,2)$ and $(3,1,3)$. Find $a,b$.",
+    "answer": "**思路**\n\n对两个已知方向分别列点积方程，用相减消去一个分量。\n\n**解答**\n\n$$\n (3+a+3b)-(1+a+b)=2+2b=0.\n$$\n\n正交给出 $1+a+b=0$ 和 $3+a+3b=0$。相减得 $b=-1$，于是 $a=0$。",
+    "answerEn": "**Approach**\n\nForm the two dot-product equations and subtract to eliminate one component.\n\n**Solution**\n\n$$\n (3+a+3b)-(1+a+b)=2+2b=0.\n$$\n\nThe dot products give $1+a+b=0$ and $3+a+3b=0$. Subtraction gives $b=-1$, then $a=0$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 113,
+    "number": "一（8）",
+    "page": 312,
+    "kind": "计算题",
+    "topics": [
+      "la-similar-spectrum"
+    ],
+    "title": "缩放后取逆的谱",
+    "prompt": "三阶矩阵 $A,B$ 相似，$A$ 的特征值为 $1,2,3$。求 $(2B)^{-1}$ 的特征值。",
+    "promptEn": "Similar matrices $A,B$ have eigenvalues $1,2,3$. Find the eigenvalues of $(2B)^{-1}$.",
+    "answer": "**思路**\n\n将相似、数乘和取逆逐步作用于特征向量。取倒数前确认特征值均非零。\n\n**解答**\n\n$$\n Bv=\\lambda v\\ \\Longrightarrow\\ (2B)^{-1}v=(2\\lambda)^{-1}v.\n$$\n\n$B$ 与 $A$ 同谱，乘以 $2$ 后为 $2,4,6$，求逆取倒数，结果是 $1/2,1/4,1/6$。",
+    "answerEn": "**Approach**\n\nTrack similarity, scalar multiplication, and inversion on eigenvectors; all eigenvalues are nonzero here.\n\n**Solution**\n\n$$\n Bv=\\lambda v\\ \\Longrightarrow\\ (2B)^{-1}v=(2\\lambda)^{-1}v.\n$$\n\nSimilarity preserves the spectrum. Doubling and then inverting maps each eigenvalue $\\lambda$ to $1/(2\\lambda)$, giving $1/2,1/4,1/6$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 109,
+    "number": "一（9）",
+    "page": 299,
+    "kind": "计算题",
+    "topics": [
+      "la-trace-spectrum"
+    ],
+    "title": "伴随矩阵与原矩阵之和的行列式",
+    "prompt": "已知 $A$ 相似于 $\\operatorname{diag}(1,2,3)$，求 $\\det(A+\\operatorname{adj}A)$。",
+    "promptEn": "If $A$ is similar to $\\operatorname{diag}(1,2,3)$, find $\\det(A+\\operatorname{adj} A)$.",
+    "answer": "**思路**\n\n由于三个特征值互异，可以用同一组特征向量表示 $A$ 和它的逆。\n\n**解答**\n\n$\\det A=6$，所以在同一特征基下，伴随矩阵的对角元是 $6,3,2$。\n\n$$\n (A+\\operatorname{adj}A)v=(\\lambda+6/\\lambda)v\\quad(Av=\\lambda v).\n$$\n\n相加得 $7,5,5$，其乘积为 $175$。",
+    "answerEn": "**Approach**\n\nThe three distinct eigenvalues provide a common eigenbasis for $A$ and its inverse.\n\n**Solution**\n\nSince $\\operatorname{adj}A=6A^{-1}$, its diagonal entries in the eigenbasis are $6,3,2$.\n\n$$\n (A+\\operatorname{adj}A)v=(\\lambda+6/\\lambda)v\\quad(Av=\\lambda v).\n$$\n\nThe determinant of the sum is $7\\cdot5\\cdot5=175$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 121,
+    "number": "一（4）",
+    "page": 336,
+    "kind": "计算题",
+    "topics": [
+      "la-orthonormal"
+    ],
+    "title": "向一维子空间作正交投影",
+    "prompt": "在标准内积下，求 $\\alpha=(1,0,-1,3)$ 在 $\\beta=(2,-4,0,1)$ 所张成的直线上之正交投影。",
+    "promptEn": "Project $\\alpha=(1,0,-1,3)$ orthogonally onto the line spanned by $\\beta=(2,-4,0,1)$ under the standard dot product.",
+    "answer": "**思路**\n\n要求投影误差与所投影的向量正交，从而解出投影系数。\n\n**解答**\n\n$$\n \\langle\\alpha-t\\beta,\\beta\\rangle=5-21t=0.\n$$\n\n$\\langle\\alpha,\\beta\\rangle=5$，$\\|\\beta\\|^2=21$。故投影为 $(5/21)\\beta=(10,-20,0,5)/21$。",
+    "answerEn": "**Approach**\n\nDetermine the projection coefficient by requiring the residual to be orthogonal to the target direction.\n\n**Solution**\n\n$$\n \\langle\\alpha-t\\beta,\\beta\\rangle=5-21t=0.\n$$\n\nThe projection is $(\\alpha\\cdot\\beta)/(\\beta\\cdot\\beta)$ times $\\beta$, hence $(10,-20,0,5)/21$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 99,
+    "number": "五（1）",
+    "page": 270,
+    "kind": "计算题",
+    "topics": [
+      "la-eigenpair"
+    ],
+    "title": "由二次作用求行列式",
+    "prompt": "二阶矩阵 $A$ 有不同特征值，对应独立特征向量 $u,v$。若 $A^2(u+v)=u+v$，求 $\\det A$。",
+    "promptEn": "A two-dimensional matrix $A$ has distinct eigenvalues with eigenvectors $u,v$. If $A^2(u+v)=u+v$, find $\\det A$.",
+    "answer": "**思路**\n\n将条件在两个独立特征方向上分别比较，利用特征值不同来确定符号。\n\n**解答**\n\n$$\n (\\lambda_1^2-1)u+(\\lambda_2^2-1)v=0\\ \\Longrightarrow\\ \\lambda_1^2=\\lambda_2^2=1.\n$$\n\n比较 $u,v$ 的系数知两个特征值的平方都为 $1$。二者不同，必为 $1,-1$，故 $\\det A=-1$。",
+    "answerEn": "**Approach**\n\nCompare the coefficients in the two independent eigendirections and use distinctness to determine the signs.\n\n**Solution**\n\n$$\n (\\lambda_1^2-1)u+(\\lambda_2^2-1)v=0\\ \\Longrightarrow\\ \\lambda_1^2=\\lambda_2^2=1.\n$$\n\nIndependence implies that both squared eigenvalues equal $1$. Since the eigenvalues are distinct, they are $1,-1$ and their product is $-1$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 100,
+    "number": "七",
+    "page": 274,
+    "kind": "综合解答题",
+    "topics": [
+      "la-orthogonal-matrix"
+    ],
+    "title": "从负行列式推出负单位特征值",
+    "prompt": "设 $A$ 为实正交矩阵且 $\\det A=-1$。证明 $-1$ 是 $A$ 的特征值。",
+    "promptEn": "Prove that a real orthogonal matrix with determinant $-1$ has eigenvalue $-1$.",
+    "answer": "**思路**\n\n用正交性将 $I+A$ 因式分解，负的行列式迫使等式两边异号。\n\n**解答**\n\n$$\n AA^{\\mathsf T}=I,\\qquad \\det(I+A^{\\mathsf T})=\\det((I+A)^{\\mathsf T})=\\det(I+A).\n$$\n\n由 $A(I+A^T)=I+A$ 可得 $\\det(I+A)=\\det A\\,\\det(I+A^T)=-\\det(I+A)$。故 $I+A$ 奇异，存在 $v\\ne0$ 满足 $Av=-v$。",
+    "answerEn": "**Approach**\n\nUse orthogonality to factor $I+A$. The negative determinant forces the resulting scalar to equal its own negative.\n\n**Solution**\n\n$$\n AA^{\\mathsf T}=I,\\qquad \\det(I+A^{\\mathsf T})=\\det((I+A)^{\\mathsf T})=\\det(I+A).\n$$\n\nUse $A(I+A^T)=I+A$. Taking determinants yields $\\det(I+A)=-\\det(I+A^T)=-\\det(I+A)$. Thus $I+A$ has a nonzero null vector.",
+    "solutionOrigin": "本站编写",
+    "sourceSolution": "证明略（附提示）"
+  },
+  {
+    "paper": 107,
+    "number": "八",
+    "page": 294,
+    "kind": "综合解答题",
+    "topics": [
+      "la-similar-spectrum"
+    ],
+    "title": "无公共特征值与矩阵多项式",
+    "prompt": "设方阵 $A,B$ 在复数域上没有公共特征值，$f$ 是 $B$ 的特征多项式。证明 $f(A)$ 可逆。",
+    "promptEn": "Square matrices $A,B$ have no common eigenvalue over $\\mathbb C$. If $f$ is the characteristic polynomial of $B$, prove that $f(A)$ is invertible.",
+    "answer": "**思路**\n\n在复数域把特征多项式完全分解。每一个移位矩阵是否可逆只取决于该根是否在 $A$ 的谱中。\n\n**解答**\n\n取 $f(t)=\\det(tI-B)$。设 $B$ 的阶数为 $m$；在复数域上按代数重数列出其全部特征值 $\\mu_1,\\ldots,\\mu_m$，即有 $f(t)=\\prod_{j=1}^m(t-\\mu_j)$。代入 $A$，常数项对应同阶单位矩阵，得到\n\n$$\nf(A)=(A-\\mu_1 I)\\cdots(A-\\mu_m I).\n$$\n\n由无公共特征值的假设，每个 $\\mu_j$ 都不是 $A$ 的特征值，故 $\\det(A-\\mu_j I)\\ne0$。乘积中的每个因子都可逆，因此 $f(A)$ 可逆。",
+    "answerEn": "**Approach**\n\nFactor the characteristic polynomial over the complex numbers and test each shift against the spectrum of $A$.\n\n**Solution**\n\nUse $f(t)=\\det(tI-B)$. If $B$ has order $m$, list its complex eigenvalues as $\\mu_1,\\ldots,\\mu_m$ with algebraic multiplicity. Then $f(t)=\\prod_{j=1}^m(t-\\mu_j)$. Evaluating at $A$, with the identity of the same order as $A$, gives\n\n$$\nf(A)=(A-\\mu_1 I)\\cdots(A-\\mu_m I).\n$$\n\nBy hypothesis no $\\mu_j$ is an eigenvalue of $A$, so $\\det(A-\\mu_j I)\\ne0$ for every $j$. Every factor is invertible, and so is their product $f(A)$.",
+    "solutionOrigin": "本站编写",
+    "sourceSolution": "证明略"
+  },
+  {
+    "paper": 112,
+    "number": "七",
+    "page": 309,
+    "kind": "综合解答题",
+    "topics": [
+      "la-eigenpair"
+    ],
+    "title": "独立特征向量的和何时仍为特征向量",
+    "prompt": "设 $p_i$ 是 $A$ 对应特征值 $\\lambda_i$ 的线性无关特征向量，$1\\le i\\le m$。证明 $\\sum_i p_i$ 是特征向量当且仅当所有 $\\lambda_i$ 相等。",
+    "promptEn": "Let $p_1,\\ldots,p_m$ be independent eigenvectors of $A$ with eigenvalues $\\lambda_i$. Prove that their sum is an eigenvector exactly when all $\\lambda_i$ agree.",
+    "answer": "**思路**\n\n先排除向量和为零，然后分别验证必要性与充分性。\n\n**解答**\n\n$$\n (A-\\mu I)\\sum_i p_i=\\sum_i(\\lambda_i-\\mu)p_i.\n$$\n\n独立性保证和非零。若和对应特征值 $\\mu$，则 $\\sum_i(\\lambda_i-\\mu)p_i=0$，独立性迫使每个 $\\lambda_i=\\mu$。\n\n反之若均等于 $\\mu$，线性性直接给出 $A\\sum_i p_i=\\mu\\sum_i p_i$。",
+    "answerEn": "**Approach**\n\nRule out a zero sum first, then handle necessity and sufficiency separately.\n\n**Solution**\n\n$$\n (A-\\mu I)\\sum_i p_i=\\sum_i(\\lambda_i-\\mu)p_i.\n$$\n\nThe sum is nonzero by independence. If it has eigenvalue $\\mu$, then $\\sum_i(\\lambda_i-\\mu)p_i=0$, forcing each $\\lambda_i=\\mu$. Conversely, equal eigenvalues factor out of the sum.",
+    "solutionOrigin": "本站编写",
+    "sourceSolution": "证明略"
+  },
+  {
+    "paper": 116,
+    "number": "一（5）",
+    "page": 321,
+    "kind": "综合解答题",
+    "topics": [
+      "la-multiplicities"
+    ],
+    "title": "重根的特征空间与可对角化",
+    "prompt": "矩阵 $A=\\begin{pmatrix}0&0&1\\\\x&1&y\\\\1&0&0\\end{pmatrix}$ 有三个线性无关的特征向量。求 $x,y$ 应满足的条件并证明其充分性。",
+    "promptEn": "Suppose $A=\\begin{pmatrix}0&0&1\\\\x&1&y\\\\1&0&0\\end{pmatrix}$ has three linearly independent eigenvectors. Find and justify the condition on $x,y$.",
+    "answer": "**思路**\n\n代数重数为二的根需要两个独立特征向量；求其核的维数即可判断。\n\n**解答**\n\n沿 $tI-A$ 的第二列展开，得 $\\det(tI-A)=(t-1)(t^2-1)$。故 $1$ 的代数重数是二，$-1$ 的代数重数是一。三个独立特征向量要求 $\\dim\\ker(A-I)=2$。\n\n解 $(A-I)v=0$ 得 $v_3=v_1$、$(x+y)v_1=0$，而 $v_2$ 自由。若 $x+y\\ne0$，只能取 $v_1=v_3=0$，特征空间仅一维。\n\n反之，若 $x+y=0$，则 $(1,0,1)^{\\mathsf T}$ 与 $(0,1,0)^{\\mathsf T}$ 是两个独立的特征值 $1$ 的特征向量。特征值 $-1$ 的任一非零特征向量都与该空间独立，合在一起构成三个独立特征向量。故充要条件为 $x+y=0$。",
+    "answerEn": "**Approach**\n\nThe repeated eigenvalue needs two independent eigenvectors, so compute its eigenspace dimension.\n\n**Solution**\n\nExpanding $\\det(tI-A)$ along column two gives $(t-1)(t^2-1)$. Thus $1$ has algebraic multiplicity two and $-1$ has multiplicity one. To obtain three independent eigenvectors we need $\\dim\\ker(A-I)=2$.\n\nThe equations $(A-I)v=0$ give $v_3=v_1$ and $(x+y)v_1=0$, with $v_2$ free. If $x+y\\ne0$, both $v_1$ and $v_3$ vanish, so this eigenspace has dimension one.\n\nConversely, when $x+y=0$, the independent vectors $(1,0,1)^{\\mathsf T}$ and $(0,1,0)^{\\mathsf T}$ are fixed by $A$. Any nonzero eigenvector for $-1$ lies outside their eigenspace. Together they provide the required three independent vectors, proving necessity and sufficiency of $x+y=0$.",
+    "solutionOrigin": "本站编写"
+  }
+]

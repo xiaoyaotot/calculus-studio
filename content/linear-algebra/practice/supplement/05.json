@@ -1,0 +1,160 @@
+[
+  {
+    "paper": 107,
+    "number": "一（9）",
+    "page": 293,
+    "kind": "填空题",
+    "topics": [
+      "la-similarity"
+    ],
+    "title": "由分块及迹比较参数",
+    "prompt": "已知 $\\begin{pmatrix}-2&0&0\\\\2&a&2\\\\3&1&1\\end{pmatrix}$ 与 $\\operatorname{diag}(-1,2,b)$ 相似。$(a,b)=$ $\\underline{\\qquad}$。",
+    "promptEn": "Suppose $\\begin{pmatrix}-2&0&0\\\\2&a&2\\\\3&1&1\\end{pmatrix}$ is similar to $\\operatorname{diag}(-1,2,b)$. Then $(a,b)=$ $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n沿首行识别一个特征值，再用迹确定另一个参数，并检查可对角化。\n\n**解答**\n\n$$\n \\det(\\lambda I-A)=(\\lambda+2)[(\\lambda-a)(\\lambda-1)-2].\n$$\n\n第一行表明 $-2$ 必是左矩阵特征值，右边只有 $b$ 可能等于它，故 $b=-2$。\n\n比较迹 $a-1=1+b$ 得 $a=0$。",
+    "answerEn": "**Approach**\n\nIdentify an eigenvalue from the first row, then use the trace and check diagonalizability.\n\n**Solution**\n\n$$\n \\det(\\lambda I-A)=(\\lambda+2)[(\\lambda-a)(\\lambda-1)-2].\n$$\n\nThe first row forces $-2$ to be an eigenvalue of the left matrix, so $b=-2$. Equating traces gives $a-1=1+b$, hence $a=0$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 115,
+    "number": "一（4）",
+    "page": 318,
+    "kind": "填空题",
+    "topics": [
+      "la-similarity"
+    ],
+    "title": "通过两个相似不变量求参数",
+    "prompt": "若 $\\begin{pmatrix}2&0&0\\\\0&0&1\\\\0&1&x\\end{pmatrix}$ 与 $\\operatorname{diag}(2,y,-1)$ 相似，则 $(x,y)=$ $\\underline{\\qquad}$。",
+    "promptEn": "If $\\begin{pmatrix}2&0&0\\\\0&0&1\\\\0&1&x\\end{pmatrix}$ is similar to $\\operatorname{diag}(2,y,-1)$, then $(x,y)=$ $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n用行列式和迹给出两个独立方程，再检查所得矩阵具有三个不同的特征值。\n\n**解答**\n\n$$\n x=0:\\quad \\det(\\lambda I-A)=(\\lambda-2)(\\lambda^2-1).\n$$\n\n行列式相等给出 $-2=-2y$，故 $y=1$。迹相等给出 $2+x=2+y-1$，故 $x=0$。",
+    "answerEn": "**Approach**\n\nUse determinant and trace as independent equations and verify that the resulting matrix has three distinct eigenvalues.\n\n**Solution**\n\n$$\n x=0:\\quad \\det(\\lambda I-A)=(\\lambda-2)(\\lambda^2-1).\n$$\n\nEquality of determinants gives $-2=-2y$, so $y=1$. Equating traces yields $2+x=2+y-1$, hence $x=0$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 110,
+    "number": "一（6）",
+    "page": 302,
+    "kind": "填空题",
+    "topics": [
+      "la-kernel-image"
+    ],
+    "title": "从两个列关系读出核",
+    "prompt": "矩阵 $A=(a_1,a_2,a_3,a_4)$ 秩为 $2$，满足 $a_1+2a_2-2a_3-a_4=0$ 和 $2a_1-a_2+a_3+3a_4=0$。$\\ker A=$ $\\underline{\\qquad}$。",
+    "promptEn": "A rank-two matrix $A=(a_1,a_2,a_3,a_4)$ satisfies $a_1+2a_2-2a_3-a_4=0$ and $2a_1-a_2+a_3+3a_4=0$. Its kernel is $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n用各个列关系的系数作齐次解，再比较个数和零化度。\n\n**解答**\n\n两组系数给出不成比例的核向量，且零化度为 $4-2=2$。\n\n$$\n \\det\\begin{pmatrix}1&2\\\\2&-1\\end{pmatrix}=-5\\ne0.\n$$\n\n故核为 $\\operatorname{span}\\{(1,2,-2,-1)^{\\mathsf T},(2,-1,1,3)^{\\mathsf T}\\}$。",
+    "answerEn": "**Approach**\n\nRead each column relation as a null vector and compare the number of independent vectors with the nullity.\n\n**Solution**\n\nThe two coefficient vectors are independent null vectors.\n\n$$\n \\det\\begin{pmatrix}1&2\\\\2&-1\\end{pmatrix}=-5\\ne0.\n$$\n\nNullity is $4-2=2$, so the kernel is $\\operatorname{span}\\{(1,2,-2,-1)^{\\mathsf T},(2,-1,1,3)^{\\mathsf T}\\}$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 187,
+    "number": "一（2）",
+    "page": 554,
+    "kind": "计算题",
+    "topics": [
+      "la-kernel-image"
+    ],
+    "title": "迹映射的核",
+    "prompt": "矩阵空间 $M_2(\\mathbb R)$ 上的迹映射为 $L(X)=x_{11}+x_{22}$。求 $\\ker L$ 的维数和一组基。",
+    "promptEn": "On $M_2(\\mathbb R)$ let $L(X)=x_{11}+x_{22}$. Find the dimension and a basis of $\\ker L$.",
+    "answer": "**思路**\n\n令两个对角元之和为零，选定另外三个自由坐标来描述一个矩阵。\n\n**解答**\n\n$$\n \\operatorname{tr}\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}=0\\ \\Longleftrightarrow\\ d=-a.\n$$\n\n核中的矩阵均为 $\\begin{pmatrix}a&b\\\\c&-a\\end{pmatrix}=a(E_{11}-E_{22})+bE_{12}+cE_{21}$。三个系数自由且唯一，故所列三个矩阵是基，维数为 $3$。",
+    "answerEn": "**Approach**\n\nSet the sum of the diagonal entries to zero and use the three remaining entries as coordinates.\n\n**Solution**\n\n$$\n \\operatorname{tr}\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}=0\\ \\Longleftrightarrow\\ d=-a.\n$$\n\nEvery matrix in the kernel is $\\begin{pmatrix}a&b\\\\c&-a\\end{pmatrix}=a(E_{11}-E_{22})+bE_{12}+cE_{21}$. The three coefficients are free and unique, so these matrices are a basis and the dimension is $3$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 99,
+    "number": "七（2）",
+    "page": 271,
+    "kind": "计算题",
+    "topics": [
+      "la-similarity",
+      "la-change-general"
+    ],
+    "title": "从向量坐标推导相似公式",
+    "prompt": "设 $T(x)=Ax$ 是 $\\mathbb R^3$ 上的线性变换，$P$ 的三列是新基在标准基下的坐标。若新坐标满足 $[T(x)]_{\\rm new}=B[x]_{\\rm new}$，求 $B$ 并说明它与 $A$ 的关系。",
+    "promptEn": "Let $T(x)=Ax$ on $\\mathbb R^3$. The columns of $P$ are the new basis vectors in standard coordinates. Given $[T(x)]_{\\rm new}=B[x]_{\\rm new}$, find $B$ and describe its relation to $A$.",
+    "answer": "**思路**\n\n先确定换基矩阵如何搬运输入坐标，再以相反方向搬运输出坐标。\n\n**解答**\n\n$$\n u\\ \\longmapsto\\ Pu\\ \\longmapsto\\ APu\\ \\longmapsto\\ P^{-1}APu.\n$$\n\n对任意新坐标列 $u$，原坐标为 $Pu$。先变换再换回新坐标得 $P^{-1}APu$，与 $Bu$ 比较得到 $B=P^{-1}AP$。\n\n二者是同一线性变换在不同基下的相似矩阵。",
+    "answerEn": "**Approach**\n\nDetermine how the basis-change matrix transports input coordinates and reverse that change for output coordinates.\n\n**Solution**\n\n$$\n u\\ \\longmapsto\\ Pu\\ \\longmapsto\\ APu\\ \\longmapsto\\ P^{-1}APu.\n$$\n\nA column $u$ of new coordinates represents $Pu$ in standard coordinates. Applying $T$ and changing back gives $P^{-1}APu=Bu$ for every $u$.\n\nThus $B=P^{-1}AP$ and the two matrices are similar.",
+    "solutionOrigin": "本站编写",
+    "sourceSolution": "证明略（附提示）"
+  },
+  {
+    "paper": 187,
+    "number": "三",
+    "page": 554,
+    "kind": "计算题",
+    "topics": [
+      "la-composition-matrix",
+      "la-map-matrix"
+    ],
+    "title": "复合线性变换的矩阵多项式",
+    "prompt": "设线性变换的矩阵为 $A=\\begin{pmatrix}1&0&2\\\\0&-1&1\\\\0&1&0\\end{pmatrix}$，求 $A^8-3A^5+A^4+A^2-4I$，其中 $I$ 为三阶单位矩阵。",
+    "promptEn": "A linear transformation has matrix $A=\\begin{pmatrix}1&0&2\\\\0&-1&1\\\\0&1&0\\end{pmatrix}$. Compute $A^8-3A^5+A^4+A^2-4I$, with $I$ the $3\\times 3$ identity.",
+    "answer": "**思路**\n\n以重复平方求高次幂，另用 $A^4A$ 得到奇次项，最后逐项组合。\n\n**解答**\n\n先算 $A^2=\\begin{pmatrix}1&2&2\\\\0&2&-1\\\\0&-1&1\\end{pmatrix}$，再平方得 $A^4=\\begin{pmatrix}1&4&2\\\\0&5&-3\\\\0&-3&2\\end{pmatrix}$。由 $A^5=A^4A=\\begin{pmatrix}1&-2&6\\\\0&-8&5\\\\0&5&-3\\end{pmatrix}$ 和 $A^8=(A^4)^2=\\begin{pmatrix}1&18&-6\\\\0&34&-21\\\\0&-21&13\\end{pmatrix}$，代入得 $\\begin{pmatrix}-4&30&-20\\\\0&61&-40\\\\0&-40&21\\end{pmatrix}$。",
+    "answerEn": "**Approach**\n\nUse repeated squaring for the even powers and obtain the odd power from $A^4A$ before combining entries.\n\n**Solution**\n\nSquare to obtain $A^2=\\begin{pmatrix}1&2&2\\\\0&2&-1\\\\0&-1&1\\end{pmatrix}$ and then $A^4=\\begin{pmatrix}1&4&2\\\\0&5&-3\\\\0&-3&2\\end{pmatrix}$. Next $A^5=A^4A=\\begin{pmatrix}1&-2&6\\\\0&-8&5\\\\0&5&-3\\end{pmatrix}$ and $A^8=(A^4)^2=\\begin{pmatrix}1&18&-6\\\\0&34&-21\\\\0&-21&13\\end{pmatrix}$. Substitution gives $\\begin{pmatrix}-4&30&-20\\\\0&61&-40\\\\0&-40&21\\end{pmatrix}$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 114,
+    "number": "一（5）",
+    "page": 315,
+    "kind": "计算题",
+    "topics": [
+      "la-linear-map",
+      "la-basis-images"
+    ],
+    "title": "一条直线在映射下保持不变",
+    "prompt": "设 $A=\\begin{pmatrix}1&2&-2\\\\2&1&2\\\\3&0&4\\end{pmatrix}$，$v=(a,1,1)^{\\mathsf T}$。求所有使 $Av$ 与 $v$ 线性相关的 $a$。",
+    "promptEn": "Let $A=\\begin{pmatrix}1&2&-2\\\\2&1&2\\\\3&0&4\\end{pmatrix}$ and $v=(a,1,1)^{\\mathsf T}$. Find all $a$ for which $Av$ and $v$ are dependent.",
+    "answer": "**思路**\n\n两个末坐标都为一，因此像向量的两个末坐标必须相等。求出参数后还要检验首坐标。\n\n**解答**\n\n计算 $Av=(a,2a+3,3a+4)^{\\mathsf T}$。比例关系要求后两项相等，得 $a=-1$。代入得 $Av=v$，故这个值确实成立。",
+    "answerEn": "**Approach**\n\nThe last two entries of the input agree. Equate those of its image, then check the first entry with the same multiplier.\n\n**Solution**\n\nNow $Av=(a,2a+3,3a+4)^{\\mathsf T}$. Proportionality requires the last two components to agree, so $a=-1$. Substitution gives $Av=v$, verifying sufficiency.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 187,
+    "number": "四",
+    "page": 554,
+    "kind": "计算题",
+    "topics": [
+      "la-composition-matrix",
+      "la-map-matrix"
+    ],
+    "title": "左乘、右乘与复合的表示矩阵",
+    "prompt": "在 $M_2(\\mathbb R)$ 的基 $E_{11},E_{12},E_{21},E_{22}$ 下，设 $P=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$。求 $T_1(X)=PX,T_2(X)=XP,T_3(X)=PXP$ 的表示矩阵。",
+    "promptEn": "In the ordered matrix-unit basis $E_{11},E_{12},E_{21},E_{22}$ let $P=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$. Find the matrices of $T_1(X)=PX,T_2(X)=XP,T_3(X)=PXP$.",
+    "answer": "**思路**\n\n左右乘各对一个矩阵单位作用。复合的次序可以由对任意 $X$ 的作用核对。\n\n**解答**\n\n$$\n PE_{ij}=\\sum_k P_{ki}E_{kj},\\qquad E_{ij}P=\\sum_kP_{jk}E_{ik}.\n$$\n\n逐列取基矩阵的像，得 $L=\\begin{pmatrix}a&0&b&0\\\\0&a&0&b\\\\c&0&d&0\\\\0&c&0&d\\end{pmatrix}$ 和 $R=\\begin{pmatrix}a&c&0&0\\\\b&d&0&0\\\\0&0&a&c\\\\0&0&b&d\\end{pmatrix}$。第三个映射为 $T_1\\circ T_2$，其矩阵为 $LR=\\begin{pmatrix}a^2&ac&ab&bc\\\\ab&ad&b^2&bd\\\\ac&c^2&ad&cd\\\\bc&cd&bd&d^2\\end{pmatrix}$。",
+    "answerEn": "**Approach**\n\nCompute the left and right actions on each matrix unit and check the composition by applying it to $X$.\n\n**Solution**\n\n$$\n PE_{ij}=\\sum_k P_{ki}E_{kj},\\qquad E_{ij}P=\\sum_kP_{jk}E_{ik}.\n$$\n\nCollecting the images of the basis matrices gives $L=\\begin{pmatrix}a&0&b&0\\\\0&a&0&b\\\\c&0&d&0\\\\0&c&0&d\\end{pmatrix}$ and $R=\\begin{pmatrix}a&c&0&0\\\\b&d&0&0\\\\0&0&a&c\\\\0&0&b&d\\end{pmatrix}$. The composite $T_1\\circ T_2$ has matrix $LR=\\begin{pmatrix}a^2&ac&ab&bc\\\\ab&ad&b^2&bd\\\\ac&c^2&ad&cd\\\\bc&cd&bd&d^2\\end{pmatrix}$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 187,
+    "number": "九",
+    "page": 554,
+    "kind": "综合解答题",
+    "topics": [
+      "la-kernel-image"
+    ],
+    "title": "矩阵与格拉姆矩阵的秩相等",
+    "prompt": "对任意实 $m\\times n$ 矩阵 $A$，证明 $\\operatorname{rank}A=\\operatorname{rank}(A^{\\mathsf T}A)=\\operatorname{rank}(AA^{\\mathsf T})$。",
+    "promptEn": "For every real $m\\times n$ matrix $A$, prove $\\operatorname{rank}A=\\operatorname{rank}(A^{\\mathsf T}A)=\\operatorname{rank}(AA^{\\mathsf T})$.",
+    "answer": "**思路**\n\n从二次型恢复长度平方，用零范数只对应零向量的性质证明两核相等。\n\n**解答**\n\n$$\n \\langle x,A^{\\mathsf T}Ax\\rangle=\\langle Ax,Ax\\rangle.\n$$\n\n$Ax=0$ 显然推出 $A^{\\mathsf T}Ax=0$；反之由 $0=x^{\\mathsf T}A^{\\mathsf T}Ax=\\lVert Ax\\rVert^2$ 得 $Ax=0$。两个映射同定义域同核，秩相等。\n\n对 $A^{\\mathsf T}$ 应用同一结论并用行秩等于列秩，即得最后一个等式。",
+    "answerEn": "**Approach**\n\nRecover the squared norm from the quadratic form to prove equality of the two kernels.\n\n**Solution**\n\n$$\n \\langle x,A^{\\mathsf T}Ax\\rangle=\\langle Ax,Ax\\rangle.\n$$\n\nClearly $Ax=0$ implies $A^{\\mathsf T}Ax=0$. Conversely $A^{\\mathsf T}Ax=0$ gives $0=x^{\\mathsf T}A^{\\mathsf T}Ax=\\lVert Ax\\rVert^2$. Equality of kernels and the rank–nullity theorem give equal ranks.\n\nApply this to $A^{\\mathsf T}$ and use equality of row and column rank.",
+    "solutionOrigin": "本站编写",
+    "sourceSolution": "证明略（附提示）"
+  },
+  {
+    "paper": 188,
+    "number": "八",
+    "page": 556,
+    "kind": "综合解答题",
+    "topics": [
+      "la-injective-surjective",
+      "la-composition-matrix"
+    ],
+    "title": "单射与满射复合的秩",
+    "prompt": "设 $F\\in\\mathbb C^{m\\times r},G\\in\\mathbb C^{r\\times n}$，且二者秩均为 $r$。证明 $\\operatorname{rank}(FG)=r$。",
+    "promptEn": "Suppose $F\\in\\mathbb C^{m\\times r}$ and $G\\in\\mathbb C^{r\\times n}$ both have rank $r$. Prove $\\operatorname{rank}(FG)=r$.",
+    "answer": "**思路**\n\n先求内层映射的像，再由外层映射在此像上的单射性计算维数。\n\n**解答**\n\n$$\n \\dim F(\\mathbb C^r)=r-\\dim\\ker F=r.\n$$\n\n$G$ 的像就是 $\\mathbb C^r$，故 $\\operatorname{im}(FG)=F(\\mathbb C^r)=\\operatorname{im}F$。该空间维数为 $r$，因此复合映射秩为 $r$。",
+    "answerEn": "**Approach**\n\nDetermine the image of the inner map and then use injectivity of the outer map on that image.\n\n**Solution**\n\n$$\n \\dim F(\\mathbb C^r)=r-\\dim\\ker F=r.\n$$\n\nThe image of $G$ is all of $\\mathbb C^r$. Therefore $\\operatorname{im}(FG)=F(\\mathbb C^r)=\\operatorname{im}F$, which has dimension $r$.",
+    "solutionOrigin": "本站编写",
+    "sourceSolution": "证明略（附提示）"
+  }
+]

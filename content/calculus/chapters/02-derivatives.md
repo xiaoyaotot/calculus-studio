@@ -135,10 +135,26 @@ If the readings at $2$ and $2.1$ seconds give average velocity $4.1$, why is tha
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Keep the time increment visible when comparing a secant slope with its limit.
+
+**Solution**
+
+$\dfrac{(2+h)^2-2^2}{h}=4+h,\quad h\ne0.$
+
 The average still uses a nonzero interval, $h=0.1$. For this motion the quotient is $4+h$, so the rate at the fixed time is the limit $4$ as the interval shrinks.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+比较割线斜率和差商的极限，保留时间增量。
+
+**解答**
+
+$\dfrac{(2+h)^2-2^2}{h}=4+h,\quad h\ne0.$
 
 这个平均值仍使用非零的间隔 $h=0.1$。本例差商为 $4+h$，固定时刻的速度是间隔缩小时的极限 $4$。
 
@@ -240,10 +256,30 @@ For $f(x)=x^3$, the difference quotient at $a=0$ is $h^3/h$. What is the derivat
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Cancel on the punctured neighborhood and cross-check with the power rule.
+
+**Solution**
+
+$$
+\displaystyle f'(0)=\lim_{h\to0}\frac{(0+h)^3-0^3}{h}=\lim_{h\to0}h^2
+$$
+
 For nonzero $h$ the quotient equals $h^2$, which tends to $0$. The power rule gives $f'(x)=3x^2$, which likewise yields $f'(0)=0$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先在去心邻域约分，再用幂法则作独立检验。
+
+**解答**
+
+$$
+\displaystyle f'(0)=\lim_{h\to0}\frac{(0+h)^3-0^3}{h}=\lim_{h\to0}h^2
+$$
 
 对非零 $h$，差商等于 $h^2$，趋于 $0$。由幂函数求导法则，$f'(x)=3x^2$，也得到 $f'(0)=0$。
 
@@ -329,10 +365,30 @@ $g(x)=|x|^2$ 在 $0$ 处是否可导？分别计算左导数和右导数，说�
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Use the same base-point value in the two one-sided quotients.
+
+**Solution**
+
+$$
+\displaystyle\lim_{h\to0^-}\frac{h^2-0}{h}=0=\lim_{h\to0^+}\frac{h^2-0}{h}
+$$
+
 The quotient is $|h|^2/h=h$ for $h\ne0$. Both sides tend to $0$, so $g'(0)=0$. Squaring changes the local slope behavior.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+左右两侧的差商都要用同一个基点值。
+
+**解答**
+
+$$
+\displaystyle\lim_{h\to0^-}\frac{h^2-0}{h}=0=\lim_{h\to0^+}\frac{h^2-0}{h}
+$$
 
 $h\ne0$ 时差商为 $|h|^2/h=h$。两侧都趋于 $0$，所以 $g'(0)=0$。平方改变了附近的斜率行为。
 
@@ -430,10 +486,26 @@ For the parabola $y=x^2$ at $x=-1$, find the slopes of the tangent and normal li
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Evaluate the derivative first and then impose perpendicularity.
+
+**Solution**
+
+$y-1=-2(x+1),\qquad y-1=\tfrac12(x+1).$
+
 The tangent slope is $2a=-2$. The perpendicular normal slope is $1/2$. Both lines use the actual point $(-1,1)$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先由导函数取切线斜率，再用两条直线垂直的条件。
+
+**解答**
+
+$y-1=-2(x+1),\qquad y-1=\tfrac12(x+1).$
 
 切线斜率为 $2a=-2$，法线斜率为 $1/2$。写两条线方程时都要用实际点 $(-1,1)$。
 
@@ -527,10 +599,30 @@ If a piecewise function has a jump at $a$, can it have a finite derivative there
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Factor the increment into the difference quotient and the displacement to test whether a jump is possible.
+
+**Solution**
+
+$$
+\displaystyle f(a+h)-f(a)=h\frac{f(a+h)-f(a)}h\longrightarrow 0\cdot f'(a)=0
+$$
+
 No. A finite derivative would imply continuity at $a$, contradicting the jump. Smoothness inside the branches cannot repair the break at the meeting point.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+把函数增量分解成差商和趋零的增量，检验跳跃能否存在。
+
+**解答**
+
+$$
+\displaystyle f(a+h)-f(a)=h\frac{f(a+h)-f(a)}h\longrightarrow 0\cdot f'(a)=0
+$$
 
 不会。有限导数会推出 $a$ 处连续，与跳跃矛盾。两条分支内部的光滑性无法消去连接处的断开。
 
@@ -641,10 +733,26 @@ Why must differentiating the product $x\cdot x$ give $2x$ instead of $1\cdot1$?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Expand both changing factors and identify which terms survive division by the increment.
+
+**Solution**
+
+$\displaystyle\frac{(x+h)(x+h)-x^2}{h}=2x+h\longrightarrow2x.$
+
 Each factor changes while the other keeps its current value, giving $1\cdot x+x\cdot1=2x$. This also agrees with treating the original product as $x^2$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+展开两个同时变化的因子，观察哪些项在除以增量后留下。
+
+**解答**
+
+$\displaystyle\frac{(x+h)(x+h)-x^2}{h}=2x+h\longrightarrow2x.$
 
 每个因子改变时，另一因子保留当前值，总共给出 $1\cdot x+x\cdot1=2x$。这也与把原乘积看成 $x^2$ 的结果相符。
 
@@ -742,10 +850,26 @@ Let $f(x)=x^2$ for $x>0$. To find $(f^{-1})'(9)$, should you use $f'(9)$ or $f'(
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Locate the preimage of 9 before taking the reciprocal slope.
+
+**Solution**
+
+$f^{-1}(9)=3,\qquad f'(3)=2(3)=6\ne0.$
+
 Use $f'(3)$ because $f(3)=9$. The inverse derivative at $9$ is $1/6$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先找到反函数把 9 送到的点，再取该处斜率的倒数。
+
+**解答**
+
+$f^{-1}(9)=3,\qquad f'(3)=2(3)=6\ne0.$
 
 用 $f'(3)$，因为 $f(3)=9$。反函数在 $9$ 处的导数为 $1/6$。
 
@@ -851,10 +975,26 @@ For $(1+x^2)^3$, evaluate the derivative of the outer function at $1+x^2$. By th
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Introduce an intermediate variable and multiply the two rates.
+
+**Solution**
+
+$u=1+x^2,\quad \dfrac{d(u^3)}{du}=3u^2,\quad \dfrac{du}{dx}=2x.$
+
 The outer factor is $3(1+x^2)^2$, and the inner factor is $2x$. The derivative is $6x(1+x^2)^2$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+设一个中间变量，把外层与内层的导数相乘。
+
+**解答**
+
+$u=1+x^2,\quad \dfrac{d(u^3)}{du}=3u^2,\quad \dfrac{du}{dx}=2x.$
 
 外层因子为 $3(1+x^2)^2$，还要乘内层因子 $2x$。导数为 $6x(1+x^2)^2$。
 
@@ -976,10 +1116,30 @@ $\arcsin x$ 在端点 $x=1$ 有函数值。仅凭这一点，能在该点使用�
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Inspect the left-hand endpoint quotient using an angular substitution.
+
+**Solution**
+
+$$
+x=\cos t,\quad t\downarrow0,\qquad \dfrac{\arcsin x-\pi/2}{x-1}=\dfrac{t}{1-\cos t}\sim\dfrac2t
+$$
+
 No. The formula requires $|x|<1$. As $x\to1^-$, the derivative in the interior grows without bound because the denominator tends to zero. Endpoint membership and applicability of the derivative formula are separate checks.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+检查端点的左差商；区间内部的公式不能直接代入端点。
+
+**解答**
+
+$$
+x=\cos t,\quad t\downarrow0,\qquad \dfrac{\arcsin x-\pi/2}{x-1}=\dfrac{t}{1-\cos t}\sim\dfrac2t
+$$
 
 不能。公式要求 $|x|<1$。当 $x\to1^-$，内部导数因分母趋于零而无界增长。端点属于定义域与求导公式能够使用，是两项不同的检查。
 
@@ -1086,10 +1246,30 @@ A learner substitutes $t=2$ into $v(t)$, obtaining $12$, then differentiates tha
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Fix the base time of the difference quotient while allowing the other time to vary.
+
+**Solution**
+
+$$
+\displaystyle \lim_{h\to0}\frac{3(2+h)^2-12}{h}=\lim_{h\to0}(12+3h)=12
+$$
+
 Differentiate the function $v(t)=3t^2$ before substituting. Its derivative is $6t$, so at $t=2$ the acceleration is $12$ meters per second squared. Substituting early keeps a single velocity value and loses the variation of velocity near that instant.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+把时刻固定在差商的基点，仍然允许第二个时刻移动。
+
+**解答**
+
+$$
+\displaystyle \lim_{h\to0}\frac{3(2+h)^2-12}{h}=\lim_{h\to0}(12+3h)=12
+$$
 
 应先对函数 $v(t)=3t^2$ 求导，再代入。其导数为 $6t$，故 $t=2$ 时加速度为 $12$ 米每二次方秒。过早代入只留下一个速度值，附近时刻速度如何变化的信息就丢掉了。
 
@@ -1193,10 +1373,30 @@ Find the fifth derivative of $e^{-2x}$ using the formula for repeated differenti
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Each differentiation supplies one more factor from the exponent.
+
+**Solution**
+
+$$
+\displaystyle D^n e^{-2x}=(-2)^n e^{-2x},\qquad D[(-2)^ne^{-2x}]=(-2)^{n+1}e^{-2x}
+$$
+
 Each step multiplies by $-2$, so the fifth derivative is $(-2)^5e^{-2x}=-32e^{-2x}$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+每次微分指数函数时，内层的斜率都会成为一个新因子。
+
+**解答**
+
+$$
+\displaystyle D^n e^{-2x}=(-2)^n e^{-2x},\qquad D[(-2)^ne^{-2x}]=(-2)^{n+1}e^{-2x}
+$$
 
 每次乘 $-2$，所以五阶导数是 $(-2)^5e^{-2x}=-32e^{-2x}$。
 
@@ -1294,10 +1494,26 @@ For $(xe^x)^{(4)}$, how many nonzero terms do you need from the general formula?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Group the Leibniz terms by the number of derivatives falling on the linear factor.
+
+**Solution**
+
+$\displaystyle {4\choose0}xe^x+{4\choose1}(1)e^x=xe^x+4e^x.$
+
 Only two. The function $x$ and its first derivative can contribute, since every derivative of $x$ of order two or higher is zero. The result is $e^x(x+4)$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+按分配给线性因子的求导次数整理莱布尼茨公式。
+
+**解答**
+
+$\displaystyle {4\choose0}xe^x+{4\choose1}(1)e^x=xe^x+4e^x.$
 
 只需两项，因为 $x$ 及其一阶导可以留下，更高阶都为零。结果为 $e^x(x+4)$。
 
@@ -1423,10 +1639,26 @@ Why would the differentiated equation $2x+2y=0$ give the wrong result on the upp
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Treat the upper branch as a function so the inner derivative appears.
+
+**Solution**
+
+$\dfrac{d}{dx}[y(x)^2]=2y(x)y'(x),\quad y'=-x/y\quad(y\ne0).$
+
 At $x=0$ on the upper branch, $y=1$, so $2x+2y=2$. The chain rule requires $2yy'$, and the correctly differentiated equation gives $y'=0$. The height has stopped changing to first order at the top.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+将圆的上半支视作函数，求导时保留内层导数。
+
+**解答**
+
+$\dfrac{d}{dx}[y(x)^2]=2y(x)y'(x),\quad y'=-x/y\quad(y\ne0).$
 
 在上半圆的 $x=0$ 处，$y=1$，所以 $2x+2y=2$。链式法则要求的是 $2yy'$，正确的导数方程给出 $y'=0$。在最高点，局部的一阶高度变化为零。
 
@@ -1532,10 +1764,30 @@ If the radius changes to $R>0$, you have $x^2+y^2=R^2$. Which step in the calcul
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Differentiate the first implicit relation again and use the circle equation at the end.
+
+**Solution**
+
+$$
+1+(y')^2+yy''=0,\qquad y''=-\dfrac{1+x^2/y^2}{y}=-\dfrac{y^2+x^2}{y^3}
+$$
+
 The first slope and the product-rule step stay the same because the right side is still constant. Only the final substitution changes. Now $y^2+x^2=R^2$, so $y''=-R^2/y^3$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+对一阶隐式关系再次求导，在最后一步利用原圆方程。
+
+**解答**
+
+$$
+1+(y')^2+yy''=0,\qquad y''=-\dfrac{1+x^2/y^2}{y}=-\dfrac{y^2+x^2}{y^3}
+$$
 
 右侧依然是常数，所以一阶斜率与乘积求导步骤相同。变化发生在最后代入原方程时。此时 $y^2+x^2=R^2$，所以 $y''=-R^2/y^3$。
 
@@ -1672,10 +1924,26 @@ For $x=2t+1$ and $y=t^2$, at $t=2$ is the slope $4$, $2$, or $1/2$? Explain the 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Divide the vertical rate by the nonzero horizontal rate so that parameter units cancel.
+
+**Solution**
+
+$\displaystyle \frac{dy}{dx}=\frac{dy/dt}{dx/dt}=\frac{2t}{2}=t.$
+
 The slope is $2$. At $t=2$, the instantaneous vertical rate is $dy/dt=4$ and the instantaneous horizontal rate is $dx/dt=2$. Dividing gives $4/2=2$ vertical units per horizontal unit.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+用竖向速率除以非零横向速率，参数的单位随之约去。
+
+**解答**
+
+$\displaystyle \frac{dy}{dx}=\frac{dy/dt}{dx/dt}=\frac{2t}{2}=t.$
 
 斜率是 $2$。当 $t=2$ 时，瞬时竖向变化率为 $dy/dt=4$，横向变化率为 $dx/dt=2$。相除得到 $4/2=2$，也就是每单位横向变化对应两个单位的竖向变化。
 
@@ -1816,10 +2084,36 @@ Take $x=3t$, $y=t^3$. At $t=1$, the parameter derivative of the first slope is $
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Express differentiation with respect to the horizontal coordinate in terms of the parameter.
+
+**Solution**
+
+$$
+\begin{gathered}
+\displaystyle \frac{d}{dx}=\frac{1}{3}\frac{d}{dt},\\
+\frac{d^2y}{dx^2}=\frac13\frac{d}{dt}\left(\frac{3t^2}{3}\right)
+\end{gathered}
+$$
+
 The first slope is $m(t)=t^2$. Its derivative is $2t$, giving $2$ at $t=1$. Since $dx/dt=3$, the second derivative with respect to $x$ is $2/3$ at that point. Each unit of parameter change represents three units of horizontal change.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+对横坐标求导时用参数微分算子，并保留横向速率。
+
+**解答**
+
+$$
+\begin{gathered}
+\displaystyle \frac{d}{dx}=\frac{1}{3}\frac{d}{dt},\\
+\frac{d^2y}{dx^2}=\frac13\frac{d}{dt}\left(\frac{3t^2}{3}\right)
+\end{gathered}
+$$
 
 一阶斜率为 $m(t)=t^2$。它的导数为 $2t$，在 $t=1$ 时等于 $2$。由于 $dx/dt=3$，该点对 $x$ 的二阶导数为 $2/3$。每单位参数变化对应三个单位的横向变化。
 
@@ -1925,10 +2219,26 @@ For $r=2$ at $\theta=\pi/2$, predict whether the tangent is horizontal or vertic
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Write the Cartesian coordinates and inspect the components of the tangent vector.
+
+**Solution**
+
+$(x',y')=(-2\sin\theta,2\cos\theta)\big|_{\theta=\pi/2}=(-2,0).$
+
 The tangent is horizontal. At $\theta=\pi/2$, $dx/d\theta=-2$ is nonzero while $dy/d\theta=0$. Therefore $dy/dx=0$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+把极坐标写成两个直角坐标函数，观察切向量的分量。
+
+**解答**
+
+$(x',y')=(-2\sin\theta,2\cos\theta)\big|_{\theta=\pi/2}=(-2,0).$
 
 切线水平。在 $\theta=\pi/2$，$dx/d\theta=-2$ 非零，而 $dy/d\theta=0$，故 $dy/dx=0$。
 
@@ -2022,10 +2332,30 @@ If the radius of the sphere increases from $2\,\mathrm{cm}$ to $4\,\mathrm{cm}$ 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Differentiate the volume with respect to time before comparing the two instants.
+
+**Solution**
+
+$$
+\displaystyle V=\frac43\pi r^3,\quad \dot V=4\pi r^2\dot r,\quad \dot V\big|_{r=4}=4\dot V\big|_{r=2}
+$$
+
 It is four times as large, since $dr/dt$ stays the same and the area factor varies as $r^2$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+对体积公式按时间求导后比较两个时刻。
+
+**解答**
+
+$$
+\displaystyle V=\frac43\pi r^3,\quad \dot V=4\pi r^2\dot r,\quad \dot V\big|_{r=4}=4\dot V\big|_{r=2}
+$$
 
 是四倍。$dr/dt$ 保持相同，而面积因子与 $r^2$ 成正比。
 
@@ -2124,10 +2454,26 @@ In this example, could $3h$ be the linear part of the increment merely because t
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Test the remainder relative to the increment, as required by differentiability.
+
+**Solution**
+
+$\displaystyle \frac{\Delta f-Ah}{h}=(4-A)+h\longrightarrow4-A.$
+
 No. Subtracting $3h$ leaves $h+h^2$. Dividing that by $h$ gives $1+h$, whose limit is $1$, not zero.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+线性近似要求余项相对于增量消失，检验比值而非只看余项。
+
+**解答**
+
+$\displaystyle \frac{\Delta f-Ah}{h}=(4-A)+h\longrightarrow4-A.$
 
 不可以。减去 $3h$ 后余下 $h+h^2$，除以 $h$ 得 $1+h$，极限为 $1$，而非零。
 
@@ -2217,10 +2563,30 @@ If the base point for $f(x)=x^2$ is $a=0$, does the horizontal tangent mean the 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Compute the tangent prediction and the actual increment, then compare orders.
+
+**Solution**
+
+$$
+\displaystyle df=f'(0)h=0,\quad f(h)-f(0)=h^2,\quad \lim_{h\to0}\frac{h^2}{h}=0
+$$
+
 No. The differential is zero because the tangent is horizontal, but the actual increment is $h^2$. It is smaller than first order.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+分别计算切线预测的增量与函数的实际增量，用阶数比较两者。
+
+**解答**
+
+$$
+\displaystyle df=f'(0)h=0,\quad f(h)-f(0)=h^2,\quad \lim_{h\to0}\frac{h^2}{h}=0
+$$
 
 不是。切线水平，所以微分为零；实际增量仍为 $h^2$，只是比一阶量更小。
 
@@ -2316,10 +2682,30 @@ With $u=1+x^2$, express $d(\ln u)$ entirely in terms of $x$ and $dx$.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Write the logarithmic differential and then substitute the differential of its argument.
+
+**Solution**
+
+$$
+\displaystyle \frac{d}{dx}\ln(1+x^2)=\frac{1}{1+x^2}\,\frac{d}{dx}(1+x^2)
+$$
+
 Since $d(\ln u)=du/u$ and $du=2x\,dx$, the result is $2x\,dx/(1+x^2)$. The denominator is positive on the real line.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先写对数的微分，再用内层函数的微分替换。
+
+**解答**
+
+$$
+\displaystyle \frac{d}{dx}\ln(1+x^2)=\frac{1}{1+x^2}\,\frac{d}{dx}(1+x^2)
+$$
 
 由 $d(\ln u)=du/u$ 和 $du=2x\,dx$，得到 $2x\,dx/(1+x^2)$。分母在全体实数上为正。
 
@@ -2417,10 +2803,30 @@ For $\sqrt{3.96}$, the same method gives $1.99$. Is it higher or lower than the 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Linearize at the nearby perfect square and use positivity to compare the squares.
+
+**Solution**
+
+$$
+\displaystyle L(3.96)=2+\frac{3.96-4}{2\sqrt4}=1.99,\qquad 1.99^2-3.96=0.0001
+$$
+
 Since $1.99^2=3.9601>3.96$ and the estimate is positive, it is again an overestimate.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+在邻近的完全平方数处作线性近似，用正数平方比较误差符号。
+
+**解答**
+
+$$
+\displaystyle L(3.96)=2+\frac{3.96-4}{2\sqrt4}=1.99,\qquad 1.99^2-3.96=0.0001
+$$
 
 因为 $1.99^2=3.9601>3.96$ 且估计值为正，所以它仍然偏高。
 

@@ -1,0 +1,162 @@
+[
+  {
+    "paper": 98,
+    "number": "一（5）",
+    "page": 266,
+    "kind": "填空题",
+    "topics": [
+      "la-span",
+      "la-independence"
+    ],
+    "title": "能否换掉最后一个生成元",
+    "prompt": "$b$ 可由 $a_1,\\ldots,a_m$ 表示，但不在 $U=\\operatorname{span}(a_1,\\ldots,a_{m-1})$ 中。那么 $a_m$ 是否属于 $U$、是否属于 $U+\\operatorname{span}(b)$？依次填 $\\underline{\\qquad}$。",
+    "promptEn": "Suppose $b$ lies in the span of $a_1,\\dots,a_m$ but not in $U=\\operatorname{span}(a_1,\\dots,a_{m-1})$. Does $a_m$ lie in $U$ and in $U+\\operatorname{span}(b)$, respectively? $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n把旧生成元的系数单列出来。若系数为零，新向量就已经在原子空间内。\n\n**解答**\n\n依次为“不、是”。写 $b=u+ca_m$，必有 $c\\ne0$，所以 $a_m=(b-u)/c$ 属于后一个空间。\n\n若它在 $U$ 中，$b$ 也会在 $U$ 中。",
+    "answerEn": "**Approach**\n\nIsolate the coefficient of the last generator; a zero coefficient would place the proposed replacement in the smaller span.\n\n**Solution**\n\nNo, yes. In $b=u+ca_m$ with $u\\in U$ we must have $c\\ne0$. Thus $a_m=(b-u)/c$ lies in the second space. If it lay in $U$, so would $b$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 111,
+    "number": "一（10）",
+    "page": 305,
+    "kind": "填空题",
+    "topics": [
+      "la-space-examples",
+      "la-subspace-test"
+    ],
+    "title": "次数严格小于给定上界的多项式",
+    "prompt": "设 $n\\ge1$。次数小于 $n$ 的实多项式连同零多项式，在通常加法和数乘下 $\\underline{\\qquad}$（填“构成”或“不构成”）实向量空间。",
+    "promptEn": "Real polynomials of degree below $n$, together with zero, $\\underline{\\qquad}$ a real vector space under the usual operations (form / do not form one).",
+    "answer": "**思路**\n\n将每个多项式唯一写成以 $1,x,\\dots,x^{n-1}$ 为基的系数展开，零多项式也包括在内。\n\n**解答**\n\n$$\n rp(x)+sq(x)=\\sum_{k=0}^{n-1}(rp_k+sq_k)x^k.\n$$\n\n构成。$1,x,\\ldots,x^{n-1}$ 的所有实线性组合恰好给出该集合，故它是实多项式空间的子空间。",
+    "answerEn": "**Approach**\n\nUse coefficient expansions in $1,x,\\ldots,x^{n-1}$, including the all-zero expansion.\n\n**Solution**\n\n$$\n rp(x)+sq(x)=\\sum_{k=0}^{n-1}(rp_k+sq_k)x^k.\n$$\n\nThey form a vector space: the set is exactly the span of $1,x,\\ldots,x^{n-1}$ inside the real polynomial space.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 109,
+    "number": "一（6）",
+    "page": 299,
+    "kind": "填空题",
+    "topics": [
+      "la-independence"
+    ],
+    "title": "直接识别一对相反向量",
+    "prompt": "设 $a_1,a_2,a_3$ 无关，$b_1=a_1+4a_2+3a_3,b_2=2a_1+a_2-a_3,b_3=-2a_1-a_2+a_3$。这三个 $b_i$ 线性 $\\underline{\\qquad}$。",
+    "promptEn": "Let $a_1,a_2,a_3$ be independent and $b_1=a_1+4a_2+3a_3,b_2=2a_1+a_2-a_3,b_3=-2a_1-a_2+a_3$. The $b_i$ are linearly $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n两相反向量已足以给出一条非平凡关系，其余系数可取零。\n\n**解答**\n\n相关。由于 $b_2+b_3=0$，已存在非平凡线性关系。",
+    "answerEn": "**Approach**\n\nTwo opposite vectors alone provide a dependence relation; set all other coefficients to zero.\n\n**Solution**\n\nDependent: $b_2+b_3=0$ is a nontrivial relation.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 108,
+    "number": "四",
+    "page": 297,
+    "kind": "计算题",
+    "topics": [
+      "la-span",
+      "la-basis-coordinates"
+    ],
+    "title": "由两个已知生成元恢复两个向量",
+    "prompt": "设 $u=(3,1,2,1),v=(6,-4,1,5)$。已知 $(3,7,a,-2),(-3,b,-8,5)$ 均属 $\\operatorname{span}(u,v)$。求 $a,b$ 并给出两个表示式。",
+    "promptEn": "For $u=(3,1,2,1),v=(6,-4,1,5)$, both $(3,7,a,-2)$ and $(-3,b,-8,5)$ lie in their span. Find $a,b$ and both representations.",
+    "answer": "**思路**\n\n先用已知分量确定两个系数，再由其余分量核验参数。\n\n**解答**\n\n首向量比较前两分量得系数 $3,-1$，故 $3u-v=(3,7,5,-2)$。次向量比较第一、第四分量得系数 $-5,2$，故 $-5u+2v=(-3,-13,-8,5)$。\n\n所以 $a=5,b=-13$。",
+    "answerEn": "**Approach**\n\nUse known components to determine the coefficients and the remaining components to recover and check the parameters.\n\n**Solution**\n\nThe first two components of the first vector give coefficients $3,-1$, hence $3u-v=(3,7,5,-2)$. Components one and four of the second give $-5,2$, hence $-5u+2v=(-3,-13,-8,5)$.\n\nThus $a=5,b=-13$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 114,
+    "number": "一（4）",
+    "page": 315,
+    "kind": "计算题",
+    "topics": [
+      "la-independence"
+    ],
+    "title": "三维中共面的参数",
+    "prompt": "若 $(1,0,1),(2,k,-1),(-1,1,-4)$ 线性相关，求 $k$。",
+    "promptEn": "If $(1,0,1),(2,k,-1),(-1,1,-4)$ are dependent, find $k$.",
+    "answer": "**思路**\n\n在三维中把共面条件写成标量三重积为零，注意展开中的符号。\n\n**解答**\n\n$$\n \\det\\begin{pmatrix}1&0&1\\\\2&k&-1\\\\-1&1&-4\\end{pmatrix}=(-4k+1)+(2+k).\n$$\n\n把三向量作为行或列，行列式为 $3-3k$，故 $k=1$。",
+    "answerEn": "**Approach**\n\nIn three dimensions the scalar triple product tests coplanarity; track the signs in its expansion.\n\n**Solution**\n\n$$\n \\det\\begin{pmatrix}1&0&1\\\\2&k&-1\\\\-1&1&-4\\end{pmatrix}=(-4k+1)+(2+k).\n$$\n\nThe determinant with the vectors as rows or columns is $3-3k$, so $k=1$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 117,
+    "number": "一（5）",
+    "page": 324,
+    "kind": "计算题",
+    "topics": [
+      "la-independence",
+      "la-span"
+    ],
+    "title": "两个参数的共面条件",
+    "prompt": "求实数 $a,b$ 满足的条件，使 $(1,1,1),(a,0,b),(1,3,2)$ 线性相关。",
+    "promptEn": "Find the condition on $a,b$ for $(1,1,1),(a,0,b),(1,3,2)$ to be dependent.",
+    "answer": "**思路**\n\n固定首末向量，取叉积求出法向量，再测试含参向量的点积。\n\n**解答**\n\n$$\n (1,1,1)\\times(1,3,2)=(-1,-1,2),\\qquad(-1,-1,2)\\cdot(a,0,b)=-a+2b.\n$$\n\n首末两向量独立，张成平面的法向量为 $(-1,-1,2)$。第二个向量在面内恰当 $-a+2b=0$，即 $a=2b$。",
+    "answerEn": "**Approach**\n\nTake the cross product of the fixed pair and dot the resulting normal with the parameter vector.\n\n**Solution**\n\n$$\n (1,1,1)\\times(1,3,2)=(-1,-1,2),\\qquad(-1,-1,2)\\cdot(a,0,b)=-a+2b.\n$$\n\nThe first and last vectors span the plane with normal $(-1,-1,2)$. The middle vector is in that plane exactly when $a=2b$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 113,
+    "number": "四",
+    "page": 312,
+    "kind": "计算题",
+    "topics": [
+      "la-minimal-span",
+      "la-basis"
+    ],
+    "title": "从主元列找极大无关组",
+    "prompt": "设 $A=(a_1,\\ldots,a_4)=\\begin{pmatrix}1&2&-1&0\\\\4&5&2&2\\\\1&-1&5&2\\\\0&-3&6&-1\\\\2&2&2&0\\end{pmatrix}$。求一个极大线性无关组，并用它表示其余列。",
+    "promptEn": "Let $A=(a_1,\\ldots,a_4)=\\begin{pmatrix}1&2&-1&0\\\\4&5&2&2\\\\1&-1&5&2\\\\0&-3&6&-1\\\\2&2&2&0\\end{pmatrix}$. Find a maximal independent subset of its columns and express the other columns in this subset.",
+    "answer": "**思路**\n\n把第三列的关系与其余三列的独立性分别验证。\n\n**解答**\n\n$$\n a_3=3a_1-2a_2,\\qquad \\det\\begin{pmatrix}1&2&0\\\\4&5&2\\\\0&-3&-1\\end{pmatrix}=9.\n$$\n\n对 $A$ 行化简后，其非零行组成 $\\begin{pmatrix}1&0&3&0\\\\0&1&-2&0\\\\0&0&0&1\\end{pmatrix}$，主元列为 $1,2,4$。\n\n原矩阵的 $a_{1},a_{2},a_{4}$ 为一组基，且 $a_{3}=3a_{1}-2a_{2}$。",
+    "answerEn": "**Approach**\n\nVerify the third-column relation separately from the independence of the remaining three columns.\n\n**Solution**\n\n$$\n a_3=3a_1-2a_2,\\qquad \\det\\begin{pmatrix}1&2&0\\\\4&5&2\\\\0&-3&-1\\end{pmatrix}=9.\n$$\n\nThe nonzero rows in reduced row echelon form give $\\begin{pmatrix}1&0&3&0\\\\0&1&-2&0\\\\0&0&0&1\\end{pmatrix}$. The pivot columns are $1,2,4$. The original columns $a_{1},a_{2},a_{4}$ form a basis and $a_{3}=3a_{1}-2a_{2}$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 99,
+    "number": "三（2–3）",
+    "page": 270,
+    "kind": "计算题",
+    "topics": [
+      "la-change-general",
+      "la-basis-coordinates"
+    ],
+    "title": "两组基之间的坐标变换",
+    "prompt": "设两组向量按列组成 $A=\\begin{pmatrix}1&-1&0\\\\0&0&1\\\\1&0&1\\end{pmatrix},D=\\begin{pmatrix}1&2&3\\\\2&2&4\\\\3&1&3\\end{pmatrix}$。求 $D=AP$ 中的 $P$ 并验证 $D$ 的列独立。若向量在 $D$ 下坐标为 $(2,3,-1)^{\\mathsf T}$，求它在 $A$ 下的坐标。",
+    "promptEn": "Let $A=\\begin{pmatrix}1&-1&0\\\\0&0&1\\\\1&0&1\\end{pmatrix},D=\\begin{pmatrix}1&2&3\\\\2&2&4\\\\3&1&3\\end{pmatrix}$. Find $P$ in $D=AP$, verify independence of the columns of $D$, and convert coordinates $(2,3,-1)^{\\mathsf T}$ from basis $D$ to basis $A$.",
+    "answer": "**思路**\n\n$D=AP$ 决定坐标传递方向：先乘 $P$ 得到 $A$ 基下坐标，再乘 $A$ 还原向量。\n\n**解答**\n\n设 $A(p,q,r)^{\\mathsf T}=(u,v,w)^{\\mathsf T}$。由矩阵的三行得到 $p-q=u,\\ r=v,\\ p+r=w$，故 $p=w-v,\\ q=w-v-u,\\ r=v$。分别取 $(u,v,w)$ 为 $D$ 的三列，得到\n\n$$\nP=A^{-1}D=\\begin{pmatrix}1&-1&-1\\\\0&-3&-4\\\\2&2&4\\end{pmatrix}.\n$$\n\n前述方程对任意右端有唯一解，故 $A$ 可逆。又 $\\det P=(-12+8)+8-6=-2\\ne0$，所以 $D=AP$ 可逆，列向量线性无关。\n\n若在 $D$ 基下坐标为 $d=(2,3,-1)^{\\mathsf T}$，则同一向量为 $Dd=A(Pd)$，在 $A$ 基下的坐标为 $Pd=(2-3+1,-9+4,4+6-4)^{\\mathsf T}=(0,-5,6)^{\\mathsf T}$。",
+    "answerEn": "**Approach**\n\nRead the direction from $D=AP$: multiply by $P$ to obtain coordinates in $A$, then multiply by $A$ to recover the vector.\n\n**Solution**\n\nWrite $A(p,q,r)^{\\mathsf T}=(u,v,w)^{\\mathsf T}$. Its three rows give $p-q=u,\\ r=v,\\ p+r=w$, so $p=w-v,\\ q=w-v-u,\\ r=v$. Apply this to the three columns of $D$ to get\n\n$$\nP=A^{-1}D=\\begin{pmatrix}1&-1&-1\\\\0&-3&-4\\\\2&2&4\\end{pmatrix}.\n$$\n\nThe equations above have a unique solution for every right-hand side, so $A$ is invertible. Also $\\det P=(-12+8)+8-6=-2\\ne0$. Hence $D=AP$ is invertible and its columns are independent.\n\nIf $d=(2,3,-1)^{\\mathsf T}$ is the coordinate vector in basis $D$, the vector itself is $Dd=A(Pd)$. Its coordinates in basis $A$ are $Pd=(2-3+1,-9+4,4+6-4)^{\\mathsf T}=(0,-5,6)^{\\mathsf T}$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 103,
+    "number": "八",
+    "page": 282,
+    "kind": "综合解答题",
+    "topics": [
+      "la-independence",
+      "la-rank"
+    ],
+    "title": "向量组的相关性传给坐标矩阵",
+    "prompt": "设 $a_1,\\ldots,a_m$ 无关，$b_i=\\sum_{j=1}^m c_{ji}a_j$，记 $C=(c_{ji})_{m\\times n}$。证明若 $b_1,\\ldots,b_n$ 相关，则 $\\operatorname{rank}C<n$。",
+    "promptEn": "Let $a_1,\\ldots,a_m$ be independent, and $b_i=\\sum_{j=1}^m c_{ji}a_j$ with coefficient matrix $C=(c_{ji})_{m\\times n}$. Prove that dependence of the $b_i$ implies $\\operatorname{rank}C<n$.",
+    "answer": "**思路**\n\n将 $b_i$ 的非平凡关系搬到独立向量 $a_j$ 的系数空间。\n\n**解答**\n\n$$\n 0=\\sum_i x_i\\sum_j C_{ji}a_j=\\sum_j(Cx)_j a_j.\n$$\n\n取非零 $x$ 满足 $\\sum_i x_ib_i=0$。用 $a_j$ 展开后系数为 $(Cx)_j$，独立性迫使 $Cx=0$。\n\n因此 $C$ 的列非独立，秩小于 $n$。",
+    "answerEn": "**Approach**\n\nTransfer a nontrivial relation among the $b_i$ to the coefficients of the independent $a_j$.\n\n**Solution**\n\n$$\n 0=\\sum_i x_i\\sum_j C_{ji}a_j=\\sum_j(Cx)_j a_j.\n$$\n\nTake nonzero $x$ with $\\sum_i x_ib_i=0$. Expanding in the independent $a_j$ gives coefficients $(Cx)_j$, all zero.\n\nHence $Cx=0$ with $x\\ne0$, so the column rank is below $n$.",
+    "solutionOrigin": "本站编写",
+    "sourceSolution": "证明略"
+  },
+  {
+    "paper": 187,
+    "number": "二",
+    "page": 554,
+    "kind": "综合解答题",
+    "topics": [
+      "la-subspace-test",
+      "la-span",
+      "la-dimension"
+    ],
+    "title": "矩阵子空间的和与交",
+    "prompt": "用 $(x_1,x_2,x_3,x_4)$ 依行记录二阶矩阵。设 $V_1=\\{x:x_1-x_2+x_3-x_4=0\\}$，$V_2=\\operatorname{span}\\{(1,0,2,3),(1,-1,0,1)\\}$。求 $V_1+V_2$、$V_1\\cap V_2$ 的基及维数。",
+    "promptEn": "List the entries of a real $2\\times2$ matrix row by row as $x$. Set $V_1=\\{x:x_1-x_2+x_3-x_4=0\\}$ and $V_2=\\operatorname{span}\\{(1,0,2,3),(1,-1,0,1)\\}$. Find bases and dimensions of their sum and intersection.",
+    "answer": "**思路**\n\n对第二个空间的通用线性组合施加第一个空间的定义方程，再核对和空间维数。\n\n**解答**\n\n线性泛函 $L(x)=x_1-x_2+x_3-x_4$ 在两个生成元上分别等于 $0,1$，故交的基为 $\\{(1,0,2,3)\\}$，维数一。$V_1$ 是三维超平面，加入不在其中的第二个生成元即张成全空间，和的基可取四个标准坐标向量，维数四。\n\n$$\n \\dim(V_1+V_2)=\\dim V_1+\\dim V_2-\\dim(V_1\\cap V_2)=3+2-1=4.\n$$",
+    "answerEn": "**Approach**\n\nImpose the defining linear equation of the first space on a general vector of the second, then check the dimension of their sum.\n\n**Solution**\n\nThe functional $L(x)=x_1-x_2+x_3-x_4$ evaluates to $0,1$ on the two generators. Thus their span intersects $V_1$ in the line with basis $\\{(1,0,2,3)\\}$.\n\n$$\n \\dim(V_1+V_2)=\\dim V_1+\\dim V_2-\\dim(V_1\\cap V_2)=3+2-1=4.\n$$\n\nAdding the second generator to the three-dimensional $V_1$ spans all of $\\mathbb R^4$, with the four standard coordinate vectors as a basis.",
+    "solutionOrigin": "本站编写"
+  }
+]

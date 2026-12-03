@@ -127,10 +127,30 @@ Translate both points by $(2,3)$. What changes in their displacement?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Write the translated start and end points and cancel the common translation in their difference.
+
+**Solution**
+
+$$
+(Q+d)-(P+d)=Q-P,\quad d=(2,3),\qquad \|(4,-3)\|=\sqrt{4^2+(-3)^2}=5
+$$
+
 The added coordinates cancel when subtracting. The displacement remains $(4,-3)$, so the distance remains $5$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+分别写出平移后的起点和终点，在坐标差中约去共同的平移向量。
+
+**解答**
+
+$$
+(Q+d)-(P+d)=Q-P,\quad d=(2,3),\qquad \|(4,-3)\|=\sqrt{4^2+(-3)^2}=5
+$$
 
 做坐标差时，同加的量相消。位移仍为 $(4,-3)$，距离仍为 $5$。
 
@@ -227,10 +247,26 @@ Describe the common set $y=0$ and $z=2$. Does it contain the origin?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Insert the two fixed coordinates into a parametrization and leave the remaining coordinate free.
+
+**Solution**
+
+$(x,y,z)=(0,0,2)+t(1,0,0),\qquad t\in\mathbb R.$
+
 It is the line $(t,0,2)$ parallel to the first axis. Every point on it has third coordinate two, so the origin lies off it.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+将固定的两个坐标直接写入参数式，其余坐标自由取值。
+
+**解答**
+
+$(x,y,z)=(0,0,2)+t(1,0,0),\qquad t\in\mathbb R.$
 
 是平行于第一坐标轴的直线 $(t,0,2)$。线上点的第三坐标恒为二，故它不过原点。
 
@@ -327,10 +363,26 @@ Given $P=(2,1,-1)$ and $\overrightarrow{QP}=(1,0,2)$, find $Q$.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+The displacement runs from $Q$ to $P$, so recover the starting point by subtraction.
+
+**Solution**
+
+$Q=P-\overrightarrow{QP}=(2-1,1-0,-1-2).$
+
 Since $P-Q=(1,0,2)$, subtract the displacement from $P$ to get $Q=(1,1,-3)$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+位移从 $Q$ 指向 $P$，所以应从终点减去位移求起点。
+
+**解答**
+
+$Q=P-\overrightarrow{QP}=(2-1,1-0,-1-2).$
 
 因为 $P-Q=(1,0,2)$，从 $P$ 减去这个位移，得 $Q=(1,1,-3)$。
 
@@ -432,10 +484,30 @@ Give both unit vectors parallel to $(0,-4,3)$.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Write a parallel vector as a scalar multiple and impose unit length.
+
+**Solution**
+
+$$
+\|\lambda(0,-4,3)\|=|\lambda|\sqrt{16+9}=1\Rightarrow \lambda=\pm1/5
+$$
+
 The length is $5$. Dividing by it gives $(0,-4/5,3/5)$. Negating gives $(0,4/5,-3/5)$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+平行向量都是原向量的数乘，用长度为一来确定倍数。
+
+**解答**
+
+$$
+\|\lambda(0,-4,3)\|=|\lambda|\sqrt{16+9}=1\Rightarrow \lambda=\pm1/5
+$$
 
 长度为 $5$。同向单位向量为 $(0,-4/5,3/5)$，反向单位向量为 $(0,4/5,-3/5)$。
 
@@ -532,10 +604,30 @@ If $v$ is replaced by $-2v$ in the example, what is the new angle?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Reversal gives the supplementary angle, as the normalized dot product also shows.
+
+**Solution**
+
+$$
+\cos\theta'=\dfrac{-2u^Tv}{2\|u\|\|v\|}=-\cos(3\pi/4)=\frac1{\sqrt2}
+$$
+
 The cosine changes sign because the negative factor reverses direction and its magnitude cancels on normalization. The new angle is $\pi/4$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+方向反转时原角与新角互补，也可以直接比较归一化后的点积。
+
+**解答**
+
+$$
+\cos\theta'=\dfrac{-2u^Tv}{2\|u\|\|v\|}=-\cos(3\pi/4)=\frac1{\sqrt2}
+$$
 
 负号使方向反转，倍数的绝对值在归一化时约掉，所以余弦变号，新夹角为 $\pi/4$。
 
@@ -632,10 +724,26 @@ $u$ 与 $v$ 共起点时，$v-u$ 是哪一个箭头？
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Use the head-to-tail rule to find the displacement that completes the trip to the tip of $v$.
+
+**Solution**
+
+$O+u=P,\quad O+v=Q,\qquad \overrightarrow{PQ}=Q-P=(O+v)-(O+u).$
+
 It points from the tip of $u$ to the tip of $v$. Adding it to $u$ gives exactly $v$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+用首尾相接法找使总位移恰好为 $v$ 的第二段位移。
+
+**解答**
+
+$O+u=P,\quad O+v=Q,\qquad \overrightarrow{PQ}=Q-P=(O+v)-(O+u).$
 
 它从 $u$ 的终点指向 $v$ 的终点。把它接在 $u$ 后面，恰好得到 $v$。
 
@@ -755,10 +863,30 @@ Project $(2,0)$ onto the direction $(3,3)$. Does rescaling the direction move th
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Project the point onto the direction vector and verify the foot by orthogonality.
+
+**Solution**
+
+$$
+\operatorname{proj}_{d}p=\dfrac{p\cdot d}{d\cdot d}d,\quad p-(1,1)=(1,-1),\quad (1,-1)\cdot(3,3)=0
+$$
+
 The coefficient is $6/18=1/3$. It multiplies $(3,3)$ to give $(1,1)$ again. The line is unchanged.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+求点在直线方向上的向量投影，再以垂直性检查垂足。
+
+**解答**
+
+$$
+\operatorname{proj}_{d}p=\dfrac{p\cdot d}{d\cdot d}d,\quad p-(1,1)=(1,-1),\quad (1,-1)\cdot(3,3)=0
+$$
 
 系数为 $6/18=1/3$，乘 $(3,3)$ 仍得 $(1,1)$。方向向量的长度变了，所张成的直线相同。
 
@@ -775,7 +903,7 @@ The coefficient is $6/18=1/3$. It multiplies $(3,3)$ to give $(1,1)$ again. The 
 
 #### Properties of the dot product and the Cauchy–Schwarz inequality / 点积的性质与柯西–施瓦茨不等式
 
-<!-- site:lesson {"id":"la-dot-product","status":"deep","phase":1,"prerequisites":["la-projection-line","la-outer-product"],"aliases":["Use the dot product to split lengths and test perpendicularity","用内积分解长度并判断垂直"]} -->
+<!-- site:lesson {"id":"la-dot-product","status":"deep","phase":1,"prerequisites":["la-projection-line","la-outer-product"],"aliases":["Use the dot product to split lengths and test perpendicularity","用内积分解长度并判断垂直","格拉姆矩阵","Gram matrix"]} -->
 
 <!-- site:block why -->
 
@@ -870,10 +998,26 @@ If $\|u\|=\|v\|$, what is $(u+v)^T(u-v)$?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Expand all four dot products and use symmetry to cancel the cross terms.
+
+**Solution**
+
+$(u+v)^T(u-v)=u^Tu-u^Tv+v^Tu-v^Tv,\qquad u^Tv=v^Tu.$
+
 Expanding cancels the mixed terms by symmetry, leaving $\|u\|^2-\|v\|^2=0$. This proves orthogonality of the two diagonals of the parallelogram with equal-length sides.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先展开四个点积，再用对称性抵消交叉项。
+
+**解答**
+
+$(u+v)^T(u-v)=u^Tu-u^Tv+v^Tu-v^Tv,\qquad u^Tv=v^Tu.$
 
 展开后，两个交叉项由对称性相消，留下 $\|u\|^2-\|v\|^2=0$。故由等长邻边构成的平行四边形的两条对角线相互正交。
 
@@ -970,10 +1114,26 @@ Take $u=(1,0,0)$ and $v=(0,0,1)$. Which way does $u\times v$ point?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Apply the right-handed component formula in the specified order.
+
+**Solution**
+
+$u\times v=(0\cdot1-0\cdot0,\;0\cdot0-1\cdot1,\;1\cdot0-0\cdot0).$
+
 Substitution gives $(0,-1,0)$. The order is the reverse of $e_3\times e_1=e_2$, explaining the negative sign.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+按给定向量顺序使用右手系的分量公式。
+
+**解答**
+
+$u\times v=(0\cdot1-0\cdot0,\;0\cdot0-1\cdot1,\;1\cdot0-0\cdot0).$
 
 代入得 $(0,-1,0)$。其顺序与 $e_3\times e_1=e_2$ 相反，故为负方向。
 
@@ -1078,10 +1238,26 @@ Keeping the first two edges above, which values of $s$ make $w=(1,1,s)$ coplanar
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+The base normal is nonzero, so coplanarity is equivalent to its dot product with the third edge vanishing.
+
+**Solution**
+
+$u\times v=(0,0,2),\qquad (u\times v)^Tw=0\cdot1+0\cdot1+2s.$
+
 The triple product is $2s$, which vanishes exactly at $s=0$. The third endpoint then lies in the base plane.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+底面法向量非零，因此用第三条棱与它的点积检验共面。
+
+**解答**
+
+$u\times v=(0,0,2),\qquad (u\times v)^Tw=0\cdot1+0\cdot1+2s.$
 
 混合积为 $2s$，当且仅当 $s=0$ 时等于零，此时第三条棱的终点落在底面内。
 
@@ -1183,10 +1359,30 @@ What is $x^2+y^2=1$ in three-dimensional space?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Identify the cross section at a fixed height and then allow every real height.
+
+**Solution**
+
+$$
+(x,y,z)=(\cos\theta,\sin\theta,t),\qquad 0\le\theta<2\pi,\quad t\in\mathbb R
+$$
+
 Every horizontal slice is the same unit circle, and $z$ is unrestricted. Stacking the circles produces the circular cylinder about the vertical axis.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+固定高度判别水平截线，再让高度遍历所有实数。
+
+**解答**
+
+$$
+(x,y,z)=(\cos\theta,\sin\theta,t),\qquad 0\le\theta<2\pi,\quad t\in\mathbb R
+$$
 
 每个水平截面都是同一单位圆，$z$ 可任意取值。把这些圆叠起来便得到以竖轴为轴的圆柱面。
 
@@ -1283,10 +1479,26 @@ Find the plane through $(2,0,-1)$ with normal $(1,2,3)$.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Require the displacement from the known plane point to any point on the plane to be orthogonal to the normal.
+
+**Solution**
+
+$(1,2,3)\cdot(x-2,y,z+1)=(x-2)+2y+3(z+1)=0.$
+
 The constant is $2+0-3=-1$, so $x+2y+3z=-1$. Rescaling both sides by the same nonzero scalar describes the same plane.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+从已知平面点指向任意点的位移必须与法向量正交。
+
+**解答**
+
+$(1,2,3)\cdot(x-2,y,z+1)=(x-2)+2y+3(z+1)=0.$
 
 常数为 $2+0-3=-1$，平面方程为 $x+2y+3z=-1$。等式两边同乘非零常数，表示的平面相同。
 
@@ -1383,10 +1595,26 @@ Compare $x+2y-z=3$ with $2x+4y-2z=7$.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Double the whole first equation and compare both sides with the second.
+
+**Solution**
+
+$2(x+2y-z)=6,\qquad 2x+4y-2z=7,\qquad 6\ne7.$
+
 The second normal doubles the first but the doubled constant would be $6$. The planes are parallel and disjoint.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+将第一个方程整体加倍，比较左端和右端是否一起成比例。
+
+**解答**
+
+$2(x+2y-z)=6,\qquad 2x+4y-2z=7,\qquad 6\ne7.$
 
 第二个法向量是第一个的两倍，但第一式常数加倍应为 $6$，故两平面平行且相离。
 
@@ -1483,10 +1711,26 @@ Does $(4,2,8)$ lie on the example line?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Solve for the parameter using one changing coordinate and test the others at that same parameter.
+
+**Solution**
+
+$(1,2,-1)+\tfrac32(2,0,6)=(1+3,2,-1+9).$
+
 The first coordinate gives $t=3/2$. The third then gives $-1+6(3/2)=8$, and the second is exactly $2$. A single common parameter satisfies all three equations.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+用一个变化的坐标反求参数，其余坐标必须在同一参数下吻合。
+
+**解答**
+
+$(1,2,-1)+\tfrac32(2,0,6)=(1+3,2,-1+9).$
 
 第一分量给出 $t=3/2$，第三分量随之为 $-1+6(3/2)=8$，第二分量也恰为 $2$。同一个参数满足三式，故点在线上。
 
@@ -1606,10 +1850,26 @@ Replace the second line by $(1,t,0)$. Where do the lines intersect and at what p
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Equate general points on the two lines and solve for each line’s own parameter.
+
+**Solution**
+
+$(s,0,0)=(1,t,0)\Longleftrightarrow s=1,\ t=0.$
+
 Matching coordinates gives $s=1$ and $t=0$, so the common point is $(1,0,0)$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+令两条直线的一般点相等，两个参数分别由第一、第二坐标确定。
+
+**解答**
+
+$(s,0,0)=(1,t,0)\Longleftrightarrow s=1,\ t=0.$
 
 比较坐标得 $s=1$、$t=0$，因此公共点是 $(1,0,0)$。
 
@@ -1710,10 +1970,26 @@ Compare the lines $(1,0,2)+t(0,1,0)$ and $(1,0,0)+t(0,1,0)$ with $z=0$.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Substitute each line into the plane equation and distinguish an identity from an inconsistent equation.
+
+**Solution**
+
+$z_1(t)=2+t\cdot0=2,\qquad z_2(t)=0+t\cdot0=0\quad(\forall t).$
+
 The first stays at height $2$ and misses the plane. The second stays at height $0$ and lies wholly in it. Both directions have zero dot product with the plane normal.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+将参数式代入平面方程，区分对所有参数都成立与没有参数可行。
+
+**解答**
+
+$z_1(t)=2+t\cdot0=2,\qquad z_2(t)=0+t\cdot0=0\quad(\forall t).$
 
 第一条高度恒为 $2$，与平面相离。第二条高度恒为 $0$，整条都在平面内。二者的方向和法向量的点积同为零。
 
@@ -1826,10 +2102,30 @@ Find the distance from $(2,0,0)$ to the line through zero in direction $(1,1,0)$
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Resolve the point into its component along the line and its perpendicular residual; the latter’s length is the distance.
+
+**Solution**
+
+$$
+\displaystyle t=\frac{(2,0,0)\cdot(1,1,0)}{1^2+1^2}=\frac22=1,\qquad (1,-1,0)\cdot(1,1,0)=0
+$$
+
 Its foot is $(1,1,0)$. Subtracting gives the perpendicular residual $(1,-1,0)$, of length $\sqrt2$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+将点分解为平行于直线的分量和垂直残差，距离就是残差长度。
+
+**解答**
+
+$$
+\displaystyle t=\frac{(2,0,0)\cdot(1,1,0)}{1^2+1^2}=\frac22=1,\qquad (1,-1,0)\cdot(1,1,0)=0
+$$
 
 垂足为 $(1,1,0)$。给定点减去垂足，得到垂直残差 $(1,-1,0)$，其长度为 $\sqrt2$。
 

@@ -1,0 +1,325 @@
+[
+  {
+    "paper": 98,
+    "number": "一（6）",
+    "page": 266,
+    "kind": "填空题",
+    "topics": [
+      "la-echelon-pivots",
+      "la-homogeneous"
+    ],
+    "title": "满列秩与齐次解",
+    "prompt": "$A$ 是 $m\\times n$ 矩阵。若 $A$ 有一个非零的 $n$ 阶子式，齐次方程组 $Ax=0$ 的解集为 $\\underline{\\qquad}$。",
+    "promptEn": "An $m\\times n$ matrix $A$ has a nonzero $n$-rowed minor. The solution set of $Ax=0$ is $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n取出非零子式对应的行，先解其中的方阵方程。\n\n**解答**\n\n记这些行组成的方阵为 $B$。行列式非零保证 $B^{-1}$ 存在。\n\n$$\nAx=0\\ \\Longrightarrow\\ Bx=0\\ \\Longrightarrow\\ x=B^{-1}0=0.\n$$\n\n$\\{0\\}$。这 $n$ 列在相应的 $n$ 行上已线性无关，所以每一列都是主元列，没有自由变量。",
+    "answerEn": "**Approach**\n\nRestrict the homogeneous system to the rows defining the nonzero minor.\n\n**Solution**\n\nLet $B$ denote this square submatrix. Its nonzero determinant guarantees that $B^{-1}$ exists.\n\n$$\nAx=0\\ \\Longrightarrow\\ Bx=0\\ \\Longrightarrow\\ x=B^{-1}0=0.\n$$\n\n$\\{0\\}$. The selected rows already make the $n$ columns independent. Every column has a pivot, so there is no free variable.",
+    "solutionOrigin": "本站编写",
+    "adaptation": "取原选择题的正确命题改作填空"
+  },
+  {
+    "paper": 99,
+    "number": "一（8）",
+    "page": 270,
+    "kind": "填空题",
+    "topics": [
+      "la-augmented-matrix",
+      "la-solution-set"
+    ],
+    "title": "列组合与相容性",
+    "prompt": "已知 $A,B$ 为同阶方阵，$A$ 的每一列都是 $B$ 的列向量的线性组合。若 $Ax=\\beta$ 有解，则 $By=\\beta$ $\\underline{\\qquad}$（填“一定有解”或“不一定有解”）。",
+    "promptEn": "Every column of the square matrix $A$ is a linear combination of the columns of $B$, of the same order. If $Ax=\\beta$ is consistent, then $By=\\beta$ is $\\underline{\\qquad}$ (necessarily consistent or not necessarily consistent).",
+    "answer": "**思路**\n\n逐列记录表示系数，把列空间的包含关系写成矩阵乘积。\n\n**解答**\n\n把各列的系数拼成矩阵 $C$，就有 $A=BC$。\n\n$$\nA_j=Bc_j,\\qquad C=[c_1,\\ldots,c_n],\\qquad BCx_0=Ax_0=\\beta.\n$$\n\n若 $Ax_0=\\beta$，取 $y=Cx_0$ 即得 $By=\\beta$。",
+    "answerEn": "**Approach**\n\nRecord the coefficients for each column of $A$ to express the column-space inclusion as a matrix product.\n\n**Solution**\n\nCollect the column coefficients in $C$ so that $A=BC$.\n\n$$\nA_j=Bc_j,\\qquad C=[c_1,\\ldots,c_n],\\qquad BCx_0=Ax_0=\\beta.\n$$\n\nFor any solution $x_0$ of the first system take $y=Cx_0$.",
+    "solutionOrigin": "本站编写",
+    "adaptation": "从原选择题中抽取相容性命题"
+  },
+  {
+    "paper": 100,
+    "number": "一（6）",
+    "page": 273,
+    "kind": "填空题",
+    "topics": [
+      "la-rref",
+      "la-row-operations"
+    ],
+    "title": "直接化简行阶梯形",
+    "prompt": "矩阵 $\\begin{pmatrix}1&2&3&4\\\\2&3&4&5\\\\5&4&3&2\\end{pmatrix}$ 的简化行阶梯形是 $\\underline{\\qquad}$。",
+    "promptEn": "The reduced row echelon form of $\\begin{pmatrix}1&2&3&4\\\\2&3&4&5\\\\5&4&3&2\\end{pmatrix}$ is $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n逐列选主元，消元时保留可以用来核对符号的第二行。\n\n**解答**\n\n$$\nR_2-2R_1=(0,-1,-2,-3),\\qquad R_3-5R_1=6(0,-1,-2,-3).\n$$\n\n用首行消去第一列的下两项，以第二列的非零元为主元，消去其上下元素，得到 $\\begin{pmatrix}1&0&-1&-2\\\\0&1&2&3\\\\0&0&0&0\\end{pmatrix}$。",
+    "answerEn": "**Approach**\n\nUse the second row after the first elimination to track the signs of both remaining columns.\n\n**Solution**\n\n$$\nR_2-2R_1=(0,-1,-2,-3),\\qquad R_3-5R_1=6(0,-1,-2,-3).\n$$\n\nEliminate below the first pivot, normalize the pivot in column two, then clear that column. The result is $\\begin{pmatrix}1&0&-1&-2\\\\0&1&2&3\\\\0&0&0&0\\end{pmatrix}$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 112,
+    "number": "一（4）",
+    "page": 308,
+    "kind": "填空题",
+    "topics": [
+      "la-homogeneous",
+      "la-underdetermined"
+    ],
+    "title": "两个不同齐次解的差",
+    "prompt": "设 $\\eta_1,\\eta_2$ 是 $n$ 元齐次方程组 $Ax=0$ 的两个不同解，且 $r(A)=n-1$。用这两个解写出通解 $\\underline{\\qquad}$。",
+    "promptEn": "Let $\\eta_1,\\eta_2$ be distinct solutions of an $n$-variable homogeneous system of rank $n-1$. Using them, give the general solution $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n先用线性性构造非零解，再用零空间的维数判定是否已得到全部。\n\n**解答**\n\n$$\nA(\\eta_1-\\eta_2)=A\\eta_1-A\\eta_2=0,\\qquad\\eta_1-\\eta_2\\ne0.\n$$\n\n$x=t(\\eta_1-\\eta_2),\\ t\\in\\mathbb R$。二者之差是非零齐次解；简化后只有一个自由变量，故它张成全部解。",
+    "answerEn": "**Approach**\n\nConstruct a nonzero solution by linearity, then use the dimension of the kernel to prove completeness.\n\n**Solution**\n\n$$\nA(\\eta_1-\\eta_2)=A\\eta_1-A\\eta_2=0,\\qquad\\eta_1-\\eta_2\\ne0.\n$$\n\n$x=t(\\eta_1-\\eta_2)$ for $t\\in\\mathbb R$. Their difference is a nonzero null vector; one free variable means that it spans the null space.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 113,
+    "number": "一（7）",
+    "page": 312,
+    "kind": "填空题",
+    "topics": [
+      "la-solution-set",
+      "la-echelon-pivots"
+    ],
+    "title": "哪些右端项能使系统相容",
+    "prompt": "设 $A=\\begin{pmatrix}1&2&3\\\\0&4&5\\\\6&0&7\\end{pmatrix}$。使 $Ax=b$ 有解的全部 $b$ 构成集合 $\\underline{\\qquad}$。",
+    "promptEn": "For $A=\\begin{pmatrix}1&2&3\\\\0&4&5\\\\6&0&7\\end{pmatrix}$, the set of all $b$ for which $Ax=b$ has a solution is $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n只化简系数矩阵。每行都有主元便排除了矛盾行。\n\n**解答**\n\n$$\nR_3\\gets R_3-6R_1,\\quad R_3\\gets R_3+3R_2,\\qquad\\det A=1\\cdot4\\cdot4=16.\n$$\n\n$\\mathbb R^3$。消去第一列后，第三行是 $(0,-12,-11)$；加第二行的三倍变为 $(0,0,4)$。\n\n三列都有主元，故任意右端项都相容。",
+    "answerEn": "**Approach**\n\nReduce the coefficient matrix. A pivot in each row rules out an inconsistent last row.\n\n**Solution**\n\n$$\nR_3\\gets R_3-6R_1,\\quad R_3\\gets R_3+3R_2,\\qquad\\det A=1\\cdot4\\cdot4=16.\n$$\n\n$\\mathbb R^3$. Eliminating the first column leaves $(0,-12,-11)$ in row three. Adding three times row two gives $(0,0,4)$.\n\nAll three rows have pivots.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 115,
+    "number": "一（8）",
+    "page": 318,
+    "kind": "填空题",
+    "topics": [
+      "la-augmented-matrix",
+      "la-echelon-pivots"
+    ],
+    "title": "对称系数方程组的唯一性",
+    "prompt": "系数矩阵 $A=\\begin{pmatrix}\\lambda&1&1\\\\1&\\lambda&1\\\\1&1&\\lambda\\end{pmatrix}$、右端项 $b=(1,\\lambda,\\lambda^2)^{\\mathsf T}$。$Ax=b$ 有唯一解的参数范围为 $\\underline{\\qquad}$。",
+    "promptEn": "Let $A=\\begin{pmatrix}\\lambda&1&1\\\\1&\\lambda&1\\\\1&1&\\lambda\\end{pmatrix}$ and $b=(1,\\lambda,\\lambda^2)^{\\mathsf T}$. The system has a unique solution for $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n沿全一向量与分量和为零的平面分别考察系数矩阵。\n\n**解答**\n\n$$\nA\\mathbf1=(\\lambda+2)\\mathbf1,\\qquad Av=(\\lambda-1)v\\quad(\\mathbf1^{\\mathsf T}v=0).\n$$\n\n$\\lambda\\notin\\{-2,1\\}$。任意两行相减可提出 $\\lambda-1$，三行之和每个系数都是 $\\lambda+2$。\n\n当二者均非零时，变量的差和总和均被确定；反之矩阵缺少主元。",
+    "answerEn": "**Approach**\n\nExamine the action of the coefficient matrix on the all-ones vector and on the plane of vectors with zero coordinate sum.\n\n**Solution**\n\n$$\nA\\mathbf1=(\\lambda+2)\\mathbf1,\\qquad Av=(\\lambda-1)v\\quad(\\mathbf1^{\\mathsf T}v=0).\n$$\n\n$\\lambda\\notin\\{-2,1\\}$. Row differences determine all differences of unknowns if $\\lambda\\ne1$, and the sum of the rows determines their sum if $\\lambda\\ne-2$.\n\nAt either excluded value the matrix is singular.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 106,
+    "number": "五",
+    "page": 291,
+    "kind": "计算题",
+    "topics": [
+      "la-gaussian-elimination",
+      "la-augmented-matrix"
+    ],
+    "title": "从增广矩阵找出两个自由变量",
+    "prompt": "设方程组 $Ax=b$ 的增广矩阵为 $\\begin{pmatrix}1&1&-2&3&0\\\\2&1&-6&4&-1\\\\3&2&-8&7&-1\\\\1&-1&-6&-1&-2\\end{pmatrix}$，求通解。",
+    "promptEn": "Find the general solution of $Ax=b$ with augmented matrix $\\begin{pmatrix}1&1&-2&3&0\\\\2&1&-6&4&-1\\\\3&2&-8&7&-1\\\\1&-1&-6&-1&-2\\end{pmatrix}$.",
+    "answer": "**思路**\n\n保留前两行，检验其余两行是否提供新的约束。\n\n**解答**\n\n记增广矩阵的行为 $R_i$。因 $R_3=R_1+R_2$、$R_4=2R_2-3R_1$，只需保留前两行。取 $S=2R_1-R_2$，再计算 $R_1-S$，得到\n\n$$\nx_2+2x_3+2x_4=1,\\qquad x_1-4x_3+x_4=-1.\n$$\n\n任取 $x_3=s,x_4=t$。两个主元变量均由上式唯一确定，故完整解集为\n\n$$\nx=(-1,1,0,0)^{\\mathsf T}+s(4,-2,1,0)^{\\mathsf T}+t(-1,-2,0,1)^{\\mathsf T}.\n$$",
+    "answerEn": "**Approach**\n\nKeep the first two rows and check whether either remaining row adds a constraint.\n\n**Solution**\n\nWrite $R_i$ for the augmented rows. Since $R_3=R_1+R_2$ and $R_4=2R_2-3R_1$, keep rows one and two. Using $S=2R_1-R_2$ and then $R_1-S$ gives\n\n$$\nx_2+2x_3+2x_4=1,\\qquad x_1-4x_3+x_4=-1.\n$$\n\nChoose $x_3=s,x_4=t$ freely. The two pivot variables are then uniquely determined, giving precisely the solutions\n\n$$\nx=(-1,1,0,0)^{\\mathsf T}+s(4,-2,1,0)^{\\mathsf T}+t(-1,-2,0,1)^{\\mathsf T}.\n$$",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 107,
+    "number": "五",
+    "page": 294,
+    "kind": "计算题",
+    "topics": [
+      "la-rref",
+      "la-back-substitution"
+    ],
+    "title": "四元系统的仿射直线",
+    "prompt": "设方程组 $Ax=b$ 的增广矩阵为 $\\begin{pmatrix}1&1&-6&-4&-1\\\\3&-1&-6&-4&9\\\\2&3&9&2&7\\\\2&-3&-21&-10&1\\end{pmatrix}$，求通解。",
+    "promptEn": "Find the general solution of $Ax=b$ with augmented matrix $\\begin{pmatrix}1&1&-6&-4&-1\\\\3&-1&-6&-4&9\\\\2&3&9&2&7\\\\2&-3&-21&-10&1\\end{pmatrix}$.",
+    "answer": "**思路**\n\n先消去第一列，再令第四个未知数作参数。\n\n**解答**\n\n令 $S=(3R_1-R_2)/4$，得到 $x_2-3x_3-2x_4=-3$。第三行消去首两列后为 $U=R_3-2R_1-S$。第四行消元后为 $R_4-2R_1+5S=-U$，不再给出约束。\n\n$$\nU:\\quad 24x_3+12x_4=12,\\qquad x_3=\\tfrac12-\\tfrac12x_4.\n$$\n\n设 $x_4=t$，由 $S$ 得 $x_2=-3/2+t/2$，代入第一行得 $x_1=7/2+t/2$。因此\n\n$$\nx=(\\frac{7}{2},-\\frac{3}{2},\\frac{1}{2},0)^{\\mathsf T}+s(\\frac{1}{2},\\frac{1}{2},-\\frac{1}{2},1)^{\\mathsf T}.\n$$",
+    "answerEn": "**Approach**\n\nEliminate the first column and reserve the fourth unknown as a parameter.\n\n**Solution**\n\nSet $S=(3R_1-R_2)/4$, giving $x_2-3x_3-2x_4=-3$. Eliminate the first two entries in row three to obtain $U=R_3-2R_1-S$. Row four reduces to $R_4-2R_1+5S=-U$, so it adds no constraint.\n\n$$\nU:\\quad 24x_3+12x_4=12,\\qquad x_3=\\tfrac12-\\tfrac12x_4.\n$$\n\nPut $x_4=t$. Row $S$ gives $x_2=-3/2+t/2$, and substitution into row one gives $x_1=7/2+t/2$. Hence\n\n$$\nx=(\\frac{7}{2},-\\frac{3}{2},\\frac{1}{2},0)^{\\mathsf T}+s(\\frac{1}{2},\\frac{1}{2},-\\frac{1}{2},1)^{\\mathsf T}.\n$$",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 112,
+    "number": "五",
+    "page": 309,
+    "kind": "计算题",
+    "topics": [
+      "la-underdetermined",
+      "la-rref"
+    ],
+    "title": "五元方程组的自由方向",
+    "prompt": "设方程组 $Ax=b$ 的增广矩阵为 $\\begin{pmatrix}1&1&1&1&1&2\\\\2&3&1&1&-3&0\\\\1&0&2&2&6&6\\\\4&5&3&3&-1&4\\end{pmatrix}$，求通解。",
+    "promptEn": "Find the general solution of $Ax=b$ with augmented matrix $\\begin{pmatrix}1&1&1&1&1&2\\\\2&3&1&1&-3&0\\\\1&0&2&2&6&6\\\\4&5&3&3&-1&4\\end{pmatrix}$.",
+    "answer": "**思路**\n\n第三行已直接给出 $x_1$ 的关系式，把它用于第一行即可读出第二个主元。\n\n**解答**\n\n第三行已是一个主元方程。由 $R_2=3R_1-R_3$ 和 $R_4=5R_1-R_3$ 可知，独立约束只需取 $R_3$、$R_1-R_3$。\n\n$$\n\\begin{aligned}x_1&=6-2x_3-2x_4-6x_5,\\\\x_2&=-4+x_3+x_4+5x_5.\\end{aligned}\n$$\n\n令 $(x_3,x_4,x_5)=(s,t,u)$。三个参数可独立取任意实数，得到\n\n$$\nx=(6,-4,0,0,0)^{\\mathsf T}+s(-2,1,1,0,0)^{\\mathsf T}+t(-2,1,0,1,0)^{\\mathsf T}+u(-6,5,0,0,1)^{\\mathsf T}.\n$$",
+    "answerEn": "**Approach**\n\nUse row three for the first pivot and subtract it from row one to obtain the pivot equation for $x_2$.\n\n**Solution**\n\nRow three already supplies one pivot equation. Since $R_2=3R_1-R_3$ and $R_4=5R_1-R_3$, all constraints are captured by $R_3$ and $R_1-R_3$.\n\n$$\n\\begin{aligned}x_1&=6-2x_3-2x_4-6x_5,\\\\x_2&=-4+x_3+x_4+5x_5.\\end{aligned}\n$$\n\nLet $(x_3,x_4,x_5)=(s,t,u)$. Each parameter is an arbitrary real number, giving\n\n$$\nx=(6,-4,0,0,0)^{\\mathsf T}+s(-2,1,1,0,0)^{\\mathsf T}+t(-2,1,0,1,0)^{\\mathsf T}+u(-6,5,0,0,1)^{\\mathsf T}.\n$$",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 102,
+    "number": "五",
+    "page": 279,
+    "kind": "计算题",
+    "topics": [
+      "la-overdetermined",
+      "la-gaussian-elimination"
+    ],
+    "title": "相容性强制末行右端项",
+    "prompt": "方程组的增广矩阵为 $\\begin{pmatrix}1&1&1&1&1\\\\1&3&5&1&3\\\\1&-1&-3&5&3\\\\1&-5&-11&12&k\\end{pmatrix}$。求使方程组有解的参数，并写出此时的通解。",
+    "promptEn": "The system has augmented matrix $\\begin{pmatrix}1&1&1&1&1\\\\1&3&5&1&3\\\\1&-1&-3&5&3\\\\1&-5&-11&12&k\\end{pmatrix}$. Determine the parameters for consistency and give all solutions in that case.",
+    "answer": "**思路**\n\n把系数行的线性关系先施加到常数列，再解满足该条件的系统。\n\n**解答**\n\n系数行满足 $6R_1+R_2-11R_3+4R_4=0$。相同组合用于常数列得 $6+3-33+4k=0$，故 $k=6$。此时第四行由前三行决定。取 $S=(R_2-R_1)/2$，再用 $R_3-R_1+2S$ 消元。\n\n$$\nS:\\quad x_2+2x_3=1,\\qquad R_3-R_1+2S:\\quad 4x_4=4.\n$$\n\n取 $x_3=s$，由第一行得 $x_1=s-1$。这些向量满足全部四行，同时证明 $k=6$ 充分。\n\n$$\nx=(-1,1,0,1)^{\\mathsf T}+s(1,-2,1,0)^{\\mathsf T}.\n$$",
+    "answerEn": "**Approach**\n\nApply the row dependence to the right-hand side before solving the compatible system.\n\n**Solution**\n\nThe coefficient rows satisfy $6R_1+R_2-11R_3+4R_4=0$. Applying this to the constants gives $6+3-33+4k=0$, hence $k=6$. Row four is then redundant. Use $S=(R_2-R_1)/2$ followed by $R_3-R_1+2S$.\n\n$$\nS:\\quad x_2+2x_3=1,\\qquad R_3-R_1+2S:\\quad 4x_4=4.\n$$\n\nSet $x_3=s$. Row one gives $x_1=s-1$. The vectors below solve all four rows, proving sufficiency of $k=6$ as well.\n\n$$\nx=(-1,1,0,1)^{\\mathsf T}+s(1,-2,1,0)^{\\mathsf T}.\n$$",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 104,
+    "number": "五",
+    "page": 285,
+    "kind": "计算题",
+    "topics": [
+      "la-overdetermined",
+      "la-back-substitution"
+    ],
+    "title": "识别前三行间的约束",
+    "prompt": "方程组的增广矩阵为 $\\begin{pmatrix}1&-2&2&-1&1\\\\1&-2&4&0&1\\\\2&-4&2&-3&t\\\\1&-2&1&-2&2\\end{pmatrix}$。求使方程组有解的参数，并写出此时的通解。",
+    "promptEn": "The system has augmented matrix $\\begin{pmatrix}1&-2&2&-1&1\\\\1&-2&4&0&1\\\\2&-4&2&-3&t\\\\1&-2&1&-2&2\\end{pmatrix}$. Determine the parameters for consistency and give all solutions in that case.",
+    "answer": "**思路**\n\n对含参行先作整行减法，常数列也必须随之变换。\n\n**解答**\n\n第三个系数行等于 $3R_1-R_2$，故相容性要求 $t=3-1=2$。在此条件下用 $R_2-R_1$、$R_4-R_1$ 消掉 $x_1,x_2$。\n\n$$\n2x_3+x_4=0,\\quad -x_3-x_4=1\\quad\\Longrightarrow\\quad x_3=1,\\quad x_4=-2.\n$$\n\n代回第一行得 $x_1-2x_2=-3$。令 $x_2=s$，所得解也满足冗余的第三行。\n\n$$\nx=(-3,0,1,-2)^{\\mathsf T}+s(2,1,0,0)^{\\mathsf T}.\n$$",
+    "answerEn": "**Approach**\n\nEliminate the parameter row without dropping its right-hand side.\n\n**Solution**\n\nThe third coefficient row is $3R_1-R_2$, so consistency requires $t=3-1=2$. With this value, subtract row one from rows two and four to eliminate $x_1$ and $x_2$.\n\n$$\n2x_3+x_4=0,\\quad -x_3-x_4=1\\quad\\Longrightarrow\\quad x_3=1,\\quad x_4=-2.\n$$\n\nRow one now reads $x_1-2x_2=-3$. Taking $x_2=s$ gives solutions that also satisfy the redundant third row.\n\n$$\nx=(-3,0,1,-2)^{\\mathsf T}+s(2,1,0,0)^{\\mathsf T}.\n$$",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 102,
+    "number": "一（5）",
+    "page": 278,
+    "kind": "计算题",
+    "topics": [
+      "la-solution-set",
+      "la-homogeneous"
+    ],
+    "title": "从两个特解和一个齐次解还原通解",
+    "prompt": "$A$ 为秩二的 $5\\times4$ 矩阵。$X_1=(1,2,0,1)^{\\mathsf T}$ 与 $X_2=(2,1,1,3)^{\\mathsf T}$ 均满足 $AX=b$，而 $X_3=(1,0,1,0)^{\\mathsf T}$ 满足 $AX=0$。求 $AX=b$ 的通解。",
+    "promptEn": "A $5\\times4$ matrix has rank two. Vectors $X_1=(1,2,0,1)^{\\mathsf T}$ and $X_2=(2,1,1,3)^{\\mathsf T}$ solve $AX=b$, while $X_3=(1,0,1,0)^{\\mathsf T}$ solves $AX=0$. Find all solutions of $AX=b$.",
+    "answer": "**思路**\n\n用两个特解相减得到一个齐次方向，数一数还需要多少个独立方向。\n\n**解答**\n\n$$\nA(X_2-X_1)=b-b=0,\\qquad\\dim\\ker A=4-2=2.\n$$\n\n$X_2-X_1=(1,-1,1,2)^{\\mathsf T}$ 和 $X_3$ 都是齐次解且不成比例。齐次解有两个自由度，所以 $X=X_1+s(X_2-X_1)+tX_3$，$s,t\\in\\mathbb R$。",
+    "answerEn": "**Approach**\n\nSubtract two particular solutions and use rank-nullity to count how many independent directions are needed.\n\n**Solution**\n\n$$\nA(X_2-X_1)=b-b=0,\\qquad\\dim\\ker A=4-2=2.\n$$\n\nThe null vectors $X_2-X_1=(1,-1,1,2)^{\\mathsf T}$ and $X_3$ are independent. The nullity is two, hence $X=X_1+s(X_2-X_1)+tX_3$ for arbitrary real $s,t$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 101,
+    "number": "四",
+    "page": 276,
+    "kind": "计算题",
+    "topics": [
+      "la-solution-set",
+      "la-underdetermined"
+    ],
+    "title": "删去一列怎样改变解集",
+    "prompt": "设 $A=(\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4)$，$Ax=b$ 的全部解是 $(1,1,1,1)^{\\mathsf T}+s(1,0,2,1)^{\\mathsf T}+t(2,1,1,-1)^{\\mathsf T}$。求 $B=(\\alpha_1,\\alpha_2,\\alpha_3)$ 时 $By=b$ 的通解。",
+    "promptEn": "The solutions of $Ax=b$ are $(1,1,1,1)^{\\mathsf T}+s(1,0,2,1)^{\\mathsf T}+t(2,1,1,-1)^{\\mathsf T}$. Delete the last column of $A$ to obtain $B$. Find all solutions to $By=b$.",
+    "answer": "**思路**\n\n把删列后的未知向量嵌回原四元方程，新增的第四个分量取零。\n\n**解答**\n\n在解向量末尾补零正对应删去第四列。\n\n$$\nB y=A(y_1,y_2,y_3,0)^{\\mathsf T},\\quad x_4=1+s-t=0.\n$$\n\n令 $1+s-t=0$，即 $t=1+s$，再取前三项，得 $y=(3,2,2)^{\\mathsf T}+s(3,1,3)^{\\mathsf T}$，$s\\in\\mathbb R$。",
+    "answerEn": "**Approach**\n\nEmbed a solution of the shortened system in the original one by appending a zero fourth coordinate.\n\n**Solution**\n\nAppending a zero to $y$ gives an $A$-solution.\n\n$$\nB y=A(y_1,y_2,y_3,0)^{\\mathsf T},\\quad x_4=1+s-t=0.\n$$\n\nIts fourth coordinate gives $1+s-t=0$.\n\nSubstituting $t=1+s$ into the first three coordinates yields $y=(3,2,2)^{\\mathsf T}+s(3,1,3)^{\\mathsf T}$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 99,
+    "number": "一（3）",
+    "page": 269,
+    "kind": "计算题",
+    "topics": [
+      "la-homogeneous",
+      "la-solution-set"
+    ],
+    "title": "由齐次解辨认独立的列",
+    "prompt": "设 $A=(\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4)$ 是四阶方阵，$Ax=0$ 有基础解系 $(-2,1,3,1)^{\\mathsf T},(1,0,0,-2)^{\\mathsf T}$。在以下四组列中找出一定线性无关的一组并说明理由：$(1,3,4),(2,3,4),(1,4),(2,4)$，括号内为列号。",
+    "promptEn": "The null space of $A=[\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4]$ has basis $(-2,1,3,1)^{\\mathsf T},(1,0,0,-2)^{\\mathsf T}$. Which indexed set of columns must be independent: $(1,3,4),(2,3,4),(1,4)$ or $(2,4)$? Justify.",
+    "answer": "**思路**\n\n列之间的关系就是零空间中的系数向量。只给待检验的列保留非零系数。\n\n**解答**\n\n若其存在线性关系，核中就有形如 $(0,c,0,d)^{\\mathsf T}$ 的非零向量。\n\n$$\ncA_2+dA_4=0\\quad\\Longleftrightarrow\\quad (0,c,0,d)^{\\mathsf T}\\in\\ker A.\n$$\n\n设此向量等于两基向量的 $s,t$ 组合；第三项推出 $3s=0$，第一项给出 $-2s+t=0$，故只能为零。\n\n秩为二，任意三列相关；第二个核向量还说明第 $1,4$ 列相关。",
+    "answerEn": "**Approach**\n\nTest a relation among the proposed columns by setting all other coordinates of its coefficient vector to zero.\n\n**Solution**\n\nA dependence would give a nonzero null vector $(0,c,0,d)^{\\mathsf T}$.\n\n$$\ncA_2+dA_4=0\\quad\\Longleftrightarrow\\quad (0,c,0,d)^{\\mathsf T}\\in\\ker A.\n$$\n\nFor a combination with coefficients $s,t$, its third and first coordinates impose $3s=0$ and $-2s+t=0$.\n\nThus it is zero.\n\nRank two excludes the triples and the second basis vector makes columns 1 and 4 dependent.",
+    "solutionOrigin": "本站编写",
+    "adaptation": "保留全部选项，并要求说明判断"
+  },
+  {
+    "paper": 111,
+    "number": "五",
+    "page": 306,
+    "kind": "计算题",
+    "topics": [
+      "la-overdetermined",
+      "la-solution-set"
+    ],
+    "title": "常数行差排除参数",
+    "prompt": "已知 $x_1+x_2+x_3=4$，$x_1+ax_2+x_3=3$，$x_1+2ax_2+x_3=4$ 构成的方程组有解，求其通解。",
+    "promptEn": "The equations $x_1+x_2+x_3=4$, $x_1+ax_2+x_3=3$ and $x_1+2ax_2+x_3=4$ are consistent. Find the solution set.",
+    "answer": "**思路**\n\n相减得到只含 $x_2$ 的两个约束，先排除乘积为零时的一个分支。\n\n**解答**\n\n后两式分别减首式，得 $(a-1)x_2=-1$ 和 $(2a-1)x_2=0$。必有 $x_2\\ne0$，故 $a=1/2$、$x_2=2$。\n\n通解为 $(2,2,0)^{\\mathsf T}+t(-1,0,1)^{\\mathsf T}$，$t\\in\\mathbb R$。",
+    "answerEn": "**Approach**\n\nSubtract the first equation from the other two and use the inhomogeneous equation to rule out $x_2=0$.\n\n**Solution**\n\nSubtract the first equation from the others to get $(a-1)x_2=-1$ and $(2a-1)x_2=0$. Hence $x_2\\ne0$, $a=1/2$, and $x_2=2$. The solutions are $(2,2,0)^{\\mathsf T}+t(-1,0,1)^{\\mathsf T}$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 113,
+    "number": "五",
+    "page": 313,
+    "kind": "计算题",
+    "topics": [
+      "la-homogeneous",
+      "la-solution-set"
+    ],
+    "title": "联立两个齐次解集",
+    "prompt": "系统一为 $x_1+x_2=0,\\ x_2-x_4=0$。系统二的通解是 $u(0,1,1,0)^{\\mathsf T}+v(-1,2,2,1)^{\\mathsf T}$。求系统一的通解及两系统的全部非零公共解。",
+    "promptEn": "System I is $x_1+x_2=0,\\ x_2-x_4=0$. System II has solutions $u(0,1,1,0)^{\\mathsf T}+v(-1,2,2,1)^{\\mathsf T}$. Find the solutions of I and all nonzero common solutions.",
+    "answer": "**思路**\n\n分别参数化两个解空间，把第二组的参数代入第一组的约束。\n\n**解答**\n\n第一组给出 $(-t,t,s,t)^{\\mathsf T}$。\n\n$$\nu=-v\\quad\\Longrightarrow\\quad(-v,u+2v,u+2v,v)=v(-1,1,1,1).\n$$\n\n将第二组的 $(-v,u+2v,u+2v,v)^{\\mathsf T}$ 代入第一组，两式都给出 $u=-v$。\n\n非零公共解为 $v(-1,1,1,1)^{\\mathsf T}$，其中 $v\\ne0$。",
+    "answerEn": "**Approach**\n\nParameterize the two null spaces and impose the first system's constraints on a vector from the second.\n\n**Solution**\n\nSystem I gives $(-t,t,s,t)^{\\mathsf T}$. For system II the coordinates are $(-v,u+2v,u+2v,v)^{\\mathsf T}$.\n\n$$\nu=-v\\quad\\Longrightarrow\\quad(-v,u+2v,u+2v,v)=v(-1,1,1,1).\n$$\n\nBoth equations of I yield $u=-v$, so the common nonzero solutions are $v(-1,1,1,1)^{\\mathsf T}$ for $v\\ne0$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 98,
+    "number": "五",
+    "page": 267,
+    "kind": "综合解答题",
+    "topics": [
+      "la-overdetermined",
+      "la-gaussian-elimination"
+    ],
+    "title": "从不相容系统转到正规方程",
+    "prompt": "$A=\\begin{pmatrix}1&1&1-a\\\\1&0&a\\\\a+1&1&a+1\\end{pmatrix}$，$b=(0,1,2a-2)^{\\mathsf T}$。已知 $Ax=b$ 无解，求 $a$，再求 $A^{\\mathsf T}Ax=A^{\\mathsf T}b$ 的通解。",
+    "promptEn": "Let $A=\\begin{pmatrix}1&1&1-a\\\\1&0&a\\\\a+1&1&a+1\\end{pmatrix}$ and $b=(0,1,2a-2)^{\\mathsf T}$. Given that $Ax=b$ is inconsistent, find $a$ and all solutions of $A^{\\mathsf T}Ax=A^{\\mathsf T}b$.",
+    "answer": "**思路**\n\n先找使末行矛盾的参数，再在该参数下直接计算正规方程的系数。\n\n**解答**\n\n先由第二行得 $x_1=1-ax_3$。将它代回第一、三行，得到 $x_2+(1-2a)x_3=-1$ 和 $x_2+(1-a^2)x_3=a-3$。相减得\n\n$$\na(2-a)x_3=a-2.\n$$\n\n若 $a\\notin\\{0,2\\}$，先确定 $x_3$ 再回代，原组有唯一解。若 $a=2$，末式为 $0=0$，$x_3$ 可自由取值。只有 $a=0$ 时末式为 $0=-2$，故题设给出 $a=0$。\n\n此时直接计算正规方程\n\n$$\n\\begin{pmatrix}3&2&2\\\\2&2&2\\\\2&2&2\\end{pmatrix}x=(-1,-2,-2)^{\\mathsf T}.\n$$\n\n第一行减第二行得 $x_1=1$，第二行给出 $x_2+x_3=-2$，第三行重复。令 $x_3=t$，通解为 $x=(1,-2,0)^{\\mathsf T}+t(0,-1,1)^{\\mathsf T}$，$t\\in\\mathbb R$。",
+    "answerEn": "**Approach**\n\nFind the inconsistent parameter from the last row, then compute the normal equations at that value.\n\n**Solution**\n\nRow two gives $x_1=1-ax_3$. Substitute in rows one and three to obtain $x_2+(1-2a)x_3=-1$ and $x_2+(1-a^2)x_3=a-3$. Subtraction gives\n\n$$\na(2-a)x_3=a-2.\n$$\n\nFor $a\\notin\\{0,2\\}$ this determines $x_3$ and back-substitution gives a unique solution. For $a=2$ the last equation is $0=0$ and $x_3$ is free. Only $a=0$ yields the contradiction $0=-2$.\n\nAt $a=0$ the normal equations are\n\n$$\n\\begin{pmatrix}3&2&2\\\\2&2&2\\\\2&2&2\\end{pmatrix}x=(-1,-2,-2)^{\\mathsf T}.\n$$\n\nSubtract the second row from the first to obtain $x_1=1$. The second row gives $x_2+x_3=-2$, and the third row repeats it. With $x_3=t$, all solutions are $x=(1,-2,0)^{\\mathsf T}+t(0,-1,1)^{\\mathsf T}$, $t\\in\\mathbb R$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 100,
+    "number": "四",
+    "page": 274,
+    "kind": "综合解答题",
+    "topics": [
+      "la-underdetermined",
+      "la-augmented-matrix"
+    ],
+    "title": "两个相容条件与三个自由变量",
+    "prompt": "方程组的增广矩阵为 $\\begin{pmatrix}1&1&1&1&1&1\\\\3&2&1&1&-3&a\\\\0&1&2&2&6&3\\\\5&4&3&3&-1&b\\end{pmatrix}$。求使方程组有解的参数，并写出此时的通解。",
+    "promptEn": "The system has augmented matrix $\\begin{pmatrix}1&1&1&1&1&1\\\\3&2&1&1&-3&a\\\\0&1&2&2&6&3\\\\5&4&3&3&-1&b\\end{pmatrix}$. Determine the parameters for consistency and give all solutions in that case.",
+    "answer": "**思路**\n\n找两个独立的行依赖关系，以此同时约束两个右端参数。\n\n**解答**\n\n系数行满足 $R_2+R_3=3R_1$、$R_4=2R_1+R_2$。相容时 $a+3=3$、$b=2+a$，故 $a=0,b=2$。用这两个值，第二、四行可由第一、三行恢复。取 $R_1-R_3$ 与 $R_3$ 得\n\n$$\n\\begin{aligned}x_1&=-2+x_3+x_4+5x_5,\\\\x_2&=3-2x_3-2x_4-6x_5.\\end{aligned}\n$$\n\n任取 $x_3=s,x_4=t,x_5=u$ 即可，故上述条件也充分。\n\n$$\nx=(-2,3,0,0,0)^{\\mathsf T}+s(1,-2,1,0,0)^{\\mathsf T}+t(1,-2,0,1,0)^{\\mathsf T}+u(5,-6,0,0,1)^{\\mathsf T}.\n$$",
+    "answerEn": "**Approach**\n\nFind two independent row dependences to constrain the two right-hand parameters.\n\n**Solution**\n\nThe coefficient rows satisfy $R_2+R_3=3R_1$ and $R_4=2R_1+R_2$. Thus $a+3=3$ and $b=2+a$, giving $a=0,b=2$. Rows two and four then follow from rows one and three. Use $R_1-R_3$ and $R_3$ to get\n\n$$\n\\begin{aligned}x_1&=-2+x_3+x_4+5x_5,\\\\x_2&=3-2x_3-2x_4-6x_5.\\end{aligned}\n$$\n\nChoose $x_3=s,x_4=t,x_5=u$ arbitrarily, which proves the parameter conditions are sufficient.\n\n$$\nx=(-2,3,0,0,0)^{\\mathsf T}+s(1,-2,1,0,0)^{\\mathsf T}+t(1,-2,0,1,0)^{\\mathsf T}+u(5,-6,0,0,1)^{\\mathsf T}.\n$$",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 103,
+    "number": "五",
+    "page": 282,
+    "kind": "综合解答题",
+    "topics": [
+      "la-gaussian-elimination",
+      "la-underdetermined"
+    ],
+    "title": "系数与右端同时含参数",
+    "prompt": "已知增广矩阵 $\\begin{pmatrix}1&1&1&1&0\\\\0&1&2&2&1\\\\0&1&3-a&2&b\\\\3&2&1&a&-1\\end{pmatrix}$ 对应的方程组有无穷多解。求 $a,b$ 及通解。",
+    "promptEn": "A system with augmented matrix $\\begin{pmatrix}1&1&1&1&0\\\\0&1&2&2&1\\\\0&1&3-a&2&b\\\\3&2&1&a&-1\\end{pmatrix}$ has infinitely many solutions. Find $a,b$ and the solution set.",
+    "answer": "**思路**\n\n分 $a=1$ 与 $a\\ne1$，暂不除以 $a-1$，以免漏解。\n\n**解答**\n\n对增广行作 $R_3-R_2$ 和 $R_4-3R_1+R_2$，得到 $(1-a)x_3=b-1$、$(a-1)x_4=0$。若 $a\\ne1$，则 $x_3,x_4$ 确定，接着第二、第一行依次确定 $x_2,x_1$，与有无穷多解矛盾。\n\n$$\na=1:\\quad 0=b-1,\\qquad x_2=1-2x_3-2x_4,\\qquad x_1=-1+x_3+x_4.\n$$\n\n所以 $a=b=1$。余下两式由前两式推出，$x_3=s,x_4=t$ 可任取，确有无穷多解。\n\n$$\nx=(-1,1,0,0)^{\\mathsf T}+s(1,-2,1,0)^{\\mathsf T}+t(1,-2,0,1)^{\\mathsf T}.\n$$",
+    "answerEn": "**Approach**\n\nSeparate the cases $a=1$ and $a\\ne1$ before dividing by $a-1$.\n\n**Solution**\n\nForm $R_3-R_2$ and $R_4-3R_1+R_2$. These give $(1-a)x_3=b-1$ and $(a-1)x_4=0$. If $a\\ne1$, they determine $x_3,x_4$, after which rows two and one determine $x_2,x_1$. A unique solution contradicts the hypothesis.\n\n$$\na=1:\\quad 0=b-1,\\qquad x_2=1-2x_3-2x_4,\\qquad x_1=-1+x_3+x_4.\n$$\n\nTherefore $a=b=1$. The final two rows now follow from the first two, and $x_3=s,x_4=t$ are arbitrary, proving that there are infinitely many solutions.\n\n$$\nx=(-1,1,0,0)^{\\mathsf T}+s(1,-2,1,0)^{\\mathsf T}+t(1,-2,0,1)^{\\mathsf T}.\n$$",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 115,
+    "number": "五",
+    "page": 319,
+    "kind": "综合解答题",
+    "topics": [
+      "la-overdetermined",
+      "la-underdetermined"
+    ],
+    "title": "含参系统的相容与自由度",
+    "prompt": "方程组的增广矩阵为 $\\begin{pmatrix}2&-1&1&1&1\\\\1&2&-1&4&2\\\\1&7&-4&11&\\lambda\\end{pmatrix}$。求使方程组有解的参数，并写出此时的通解。",
+    "promptEn": "The system has augmented matrix $\\begin{pmatrix}2&-1&1&1&1\\\\1&2&-1&4&2\\\\1&7&-4&11&\\lambda\\end{pmatrix}$. Determine the parameters for consistency and give all solutions in that case.",
+    "answer": "**思路**\n\n检查系数行的依赖关系是否也适用于右端，然后由自由变量数确定解集维数。\n\n**解答**\n\n第三个系数行是 $3R_2-R_1$，所以 $\\lambda=3\\cdot2-1=5$ 是相容的必要条件。此时第三行冗余。对前两行取组合 $2R_1+R_2$ 与 $2R_2-R_1$。\n\n$$\n5x_1+x_3+6x_4=4,\\qquad5x_2-3x_3+7x_4=3.\n$$\n\n上述两个行组合的系数矩阵行列式为 $5$，故与前两行等价。取 $x_3=s,x_4=t$ 得\n\n$$\nx=(\\frac{4}{5},\\frac{3}{5},0,0)^{\\mathsf T}+s(-\\frac{1}{5},\\frac{3}{5},1,0)^{\\mathsf T}+t(-\\frac{6}{5},-\\frac{7}{5},0,1)^{\\mathsf T}.\n$$",
+    "answerEn": "**Approach**\n\nCheck the right-hand side against the row dependence, then count the free variables.\n\n**Solution**\n\nThe third coefficient row is $3R_2-R_1$, so consistency requires $\\lambda=3\\cdot2-1=5$. Row three is then redundant. Form $2R_1+R_2$ and $2R_2-R_1$.\n\n$$\n5x_1+x_3+6x_4=4,\\qquad5x_2-3x_3+7x_4=3.\n$$\n\nThe two row combinations have determinant $5$, so they are equivalent to the first two rows. Set $x_3=s,x_4=t$ to obtain\n\n$$\nx=(\\frac{4}{5},\\frac{3}{5},0,0)^{\\mathsf T}+s(-\\frac{1}{5},\\frac{3}{5},1,0)^{\\mathsf T}+t(-\\frac{6}{5},-\\frac{7}{5},0,1)^{\\mathsf T}.\n$$",
+    "solutionOrigin": "本站编写"
+  }
+]

@@ -11,8 +11,8 @@
     "title": "从目标等式反推罗尔辅助函数",
     "prompt": "设 $a<b$，$b>0$，$f$ 在 $[a,b]$ 连续、在 $(a,b)$ 可导，且 $f(b)=0$。要用罗尔定理证明存在内点使 $(\\xi-a)f'(\\xi)+bf(\\xi)=0$，可取辅助函数 $F(x)=\\underline{\\qquad}$。",
     "promptEn": "Let $a<b$ and $b>0$. Suppose $f$ is continuous on $[a,b]$, differentiable on $(a,b)$, and satisfies $f(b)=0$. To apply Rolle’s theorem to prove that $(\\xi-a)f'(\\xi)+bf(\\xi)=0$ for some $\\xi\\in(a,b)$, one may use the auxiliary function $F(x)=\\underline{\\qquad}$.",
-    "answer": "令 $F(x)=(x-a)^bf(x)$ 并取 $F(a)=0$。由 $b>0$，$F$ 在左端连续，而且 $F(b)=0$。内点处 $F'(x)=(x-a)^{b-1}[(x-a)f'(x)+bf(x)]$，取使其为零的点即可。",
-    "answerEn": "Take $F(x)=(x-a)^b f(x)$ for $x>a$ and set $F(a)=0$. Since $b>0$, $F$ is continuous at $a$, and $F(a)=F(b)=0$. Rolle’s theorem gives $\\xi\\in(a,b)$ with $F'(\\xi)=0$. At such a point the factor $(\\xi-a)^{b-1}$ in $F'(\\xi)=(\\xi-a)^{b-1}[(\\xi-a)f'(\\xi)+bf(\\xi)]$ is nonzero, so the bracketed expression vanishes."
+    "answer": "**思路** 把目标中的两项看成乘积求导，并选取使左端点函数值为零的幂因子。\n\n**解答**\n\n$f$ 在端点附近有界，故 $(x-a)^bf(x)\\to0$。罗尔定理给出的内点满足 $(\\xi-a)^{b-1}>0$，可以除去该因子。\n\n$$\n\\frac{d}{dx}(x-a)^b=b(x-a)^{b-1},\\qquad F(a)=F(b)=0.\n$$\n\n令 $F(x)=(x-a)^bf(x)$ 并取 $F(a)=0$。由 $b>0$，$F$ 在左端连续，而且 $F(b)=0$。内点处 $F'(x)=(x-a)^{b-1}[(x-a)f'(x)+bf(x)]$，取使其为零的点即可。",
+    "answerEn": "**Approach** Match the two terms with the product rule and choose a power that vanishes at the left endpoint.\n\n**Solution**\n\nContinuity bounds $f$ near $a$, so $(x-a)^bf(x)\\to0$. At the interior point supplied by Rolle's theorem the factor $(\\xi-a)^{b-1}$ is strictly positive.\n\n$$\n\\frac{d}{dx}(x-a)^b=b(x-a)^{b-1},\\qquad F(a)=F(b)=0.\n$$\n\nTake $F(x)=(x-a)^b f(x)$ for $x>a$ and set $F(a)=0$. Since $b>0$, $F$ is continuous at $a$, and $F(a)=F(b)=0$. Rolle’s theorem gives $\\xi\\in(a,b)$ with $F'(\\xi)=0$. At such a point the factor $(\\xi-a)^{b-1}$ in $F'(\\xi)=(\\xi-a)^{b-1}[(\\xi-a)f'(\\xi)+bf(\\xi)]$ is nonzero, so the bracketed expression vanishes."
   },
   {
     "paper": 1,
@@ -25,8 +25,8 @@
     "title": "洛必达法则的逆向判断",
     "prompt": "若 $x\\to x_0$ 时 $f'(x)/g'(x)$ 的极限不存在，则 $f(x)/g(x)$ 的极限一定不存在。填「对」或「错」：$\\underline{\\qquad}$。",
     "promptEn": "Decide whether the following statement is true or false. If $\\lim_{x\\to x_0}f'(x)/g'(x)$ does not exist, then $\\lim_{x\\to x_0}f(x)/g(x)$ does not exist. $\\underline{\\qquad}$",
-    "answer": "错误。取 $x_0=0$、$g(x)=x$、$f(x)=x^2\\sin(1/x)$（可补 $f(0)=0$）。原比值为 $x\\sin(1/x)\\to0$，导数之比为 $2x\\sin(1/x)-\\cos(1/x)$，持续振荡。",
-    "answerEn": "False. Set $g(x)=x$ and $f(x)=x^2\\sin(1/x)$ for $x\\ne0$. Their ratio tends to zero at zero, but $f'/g'=2x\\sin(1/x)-\\cos(1/x)$ oscillates."
+    "answer": "**思路** 检验洛必达法则的逆命题，可让原函数中的振荡被小因子压住，而求导后振荡仍在。\n\n**解答**\n\n$$\nx_n=(2\\pi n)^{-1},\\quad y_n=((2n+1)\\pi)^{-1}:\\quad f'(x_n)=-1,\\quad f'(y_n)=1.\n$$\n\n错误。取 $x_0=0$、$g(x)=x$、$f(x)=x^2\\sin(1/x)$（可补 $f(0)=0$）。原比值为 $x\\sin(1/x)\\to0$，导数之比为 $2x\\sin(1/x)-\\cos(1/x)$，持续振荡。",
+    "answerEn": "**Approach** For a counterexample to the converse of l’Hôpital’s rule, damp an oscillation in the function but let it survive differentiation.\n\n**Solution**\n\n$$\nx_n=(2\\pi n)^{-1},\\quad y_n=((2n+1)\\pi)^{-1}:\\quad f'(x_n)=-1,\\quad f'(y_n)=1.\n$$\n\nFalse. Set $g(x)=x$ and $f(x)=x^2\\sin(1/x)$ for $x\\ne0$. Their ratio tends to zero at zero, but $f'/g'=2x\\sin(1/x)-\\cos(1/x)$ oscillates."
   },
   {
     "paper": 10,
@@ -39,8 +39,8 @@
     "title": "在非零展开点给出余项",
     "prompt": "当 $x>0$ 时，$\\ln x$ 在 $x=1$ 处带拉格朗日余项的三阶泰勒公式为 $\\ln x=\\underline{\\qquad}$。",
     "promptEn": "For $x>0$, the third-order Taylor expansion of $\\ln x$ about $x=1$, with the remainder in Lagrange form, is $\\ln x=\\underline{\\qquad}$.",
-    "answer": "令 $h=x-1$，则 $\\ln x=h-h^2/2+h^3/3-h^4/(4\\xi^4)$，其中 $\\xi$ 位于 $1$ 与 $x$ 之间（$x=1$ 时直接成立）。",
-    "answerEn": "Write $h=x-1$. Then $\\ln x=h-h^2/2+h^3/3-h^4/(4\\xi^4)$ for some $\\xi$ between $1$ and $x$. At $x=1$ the identity holds directly."
+    "answer": "**思路** 从展开点的前三阶导数读出系数，再用四阶导数写余项。\n\n**解答**\n\n$$\nf'(1)=1,\\quad f''(1)=-1,\\quad f'''(1)=2,\\qquad \\frac{f^{(4)}(\\xi)}{4!}=-\\frac{1}{4\\xi^4}.\n$$\n\n令 $h=x-1$，则 $\\ln x=h-h^2/2+h^3/3-h^4/(4\\xi^4)$，其中 $\\xi$ 位于 $1$ 与 $x$ 之间（$x=1$ 时直接成立）。",
+    "answerEn": "**Approach** Read the coefficients from the first three derivatives at the center, then use the fourth derivative for the remainder.\n\n**Solution**\n\n$$\nf'(1)=1,\\quad f''(1)=-1,\\quad f'''(1)=2,\\qquad \\frac{f^{(4)}(\\xi)}{4!}=-\\frac{1}{4\\xi^4}.\n$$\n\nWrite $h=x-1$. Then $\\ln x=h-h^2/2+h^3/3-h^4/(4\\xi^4)$ for some $\\xi$ between $1$ and $x$. At $x=1$ the identity holds directly."
   },
   {
     "paper": 20,
@@ -54,8 +54,8 @@
     "title": "用幂次系数读出 99 阶导数",
     "prompt": "设 $f(x)=xe^{-x^2}$，则 $f^{(99)}(0)=\\underline{\\qquad}$。",
     "promptEn": "For $f(x)=xe^{-x^2}$, $f^{(99)}(0)=\\underline{\\qquad}$.",
-    "answer": "答案为 $-99!/49!$。$xe^{-x^2}$ 的一般项是 $(-1)^k x^{2k+1}/k!$，令 $2k+1=99$ 即可。",
-    "answerEn": "$-99!/49!$. The term of degree $99$ in $xe^{-x^2}$ is $-x^{99}/49!$."
+    "answer": "**思路** 求零点处高阶导数只需定位对应次数的幂级数项。\n\n**解答**\n\n$$\nxe^{-x^2}=\\sum_{k=0}^{\\infty}\\frac{(-1)^k}{k!}x^{2k+1},\\qquad [x^{99}]xe^{-x^2}=\\frac{f^{(99)}(0)}{99!}.\n$$\n\n答案为 $-99!/49!$。$xe^{-x^2}$ 的一般项是 $(-1)^k x^{2k+1}/k!$，令 $2k+1=99$ 即可。",
+    "answerEn": "**Approach** Locate the required power in the Maclaurin series to recover the derivative at zero.\n\n**Solution**\n\n$$\nxe^{-x^2}=\\sum_{k=0}^{\\infty}\\frac{(-1)^k}{k!}x^{2k+1},\\qquad [x^{99}]xe^{-x^2}=\\frac{f^{(99)}(0)}{99!}.\n$$\n\n$-99!/49!$. The term of degree $99$ in $xe^{-x^2}$ is $-x^{99}/49!$."
   },
   {
     "paper": 21,
@@ -69,8 +69,8 @@
     "title": "判定对数曲线的拐点",
     "prompt": "曲线 $y=2\\ln x+1/x$ 的拐点坐标为 $\\underline{\\qquad}$。",
     "promptEn": "The inflection point of $y=2\\ln x+1/x$ has coordinates $\\underline{\\qquad}$.",
-    "answer": "拐点为 $(1,1)$。在 $x>0$ 上，$y''=2(1-x)/x^3$，它在 $1$ 两侧异号。",
-    "answerEn": "$(1,1)$. For $x>0$, $y''=2(1-x)/x^3$ changes sign at $1$."
+    "answer": "**思路** 拐点要求两侧凹凸性改变，先求二阶导数，再看它变号的位置。\n\n**解答**\n\n$$\ny'=\\frac{2}{x}-\\frac{1}{x^2},\\quad y''=-\\frac{2}{x^2}+\\frac{2}{x^3};\\qquad y''>0\\ (0<x<1),\\quad y''<0\\ (x>1).\n$$\n\n拐点为 $(1,1)$。在 $x>0$ 上，$y''=2(1-x)/x^3$，它在 $1$ 两侧异号。",
+    "answerEn": "**Approach** An inflection point requires a change of concavity. Differentiate twice and test the sign on each side.\n\n**Solution**\n\n$$\ny'=\\frac{2}{x}-\\frac{1}{x^2},\\quad y''=-\\frac{2}{x^2}+\\frac{2}{x^3};\\qquad y''>0\\ (0<x<1),\\quad y''<0\\ (x>1).\n$$\n\n$(1,1)$. For $x>0$, $y''=2(1-x)/x^3$ changes sign at $1$."
   },
   {
     "paper": 21,
@@ -84,8 +84,8 @@
     "title": "指数因子与斜渐近线",
     "prompt": "曲线 $y=xe^{-2/x}$ 的斜渐近线方程为 $\\underline{\\qquad}$。",
     "promptEn": "The equation of the oblique asymptote of $y=xe^{-2/x}$ is $\\underline{\\qquad}$.",
-    "answer": "$y=x-2$。当 $|x|\\to\\infty$，有 $e^{-2/x}=1-2/x+O(1/x^2)$，故 $xe^{-2/x}-(x-2)\\to0$。",
-    "answerEn": "$y=x-2$. As $|x|\\to\\infty$, $e^{-2/x}=1-2/x+O(1/x^2)$, so the difference from $x-2$ tends to zero."
+    "answer": "**思路** 两端分别求斜率和截距，截距可化为指数函数在零点的导数。\n\n**解答**\n\n$$\nm=\\lim_{x\\to\\pm\\infty}e^{-2/x}=1,\\qquad b=\\lim_{u\\to0}(-2)\\frac{e^u-1}{u}=-2.\n$$\n\n$y=x-2$。当 $|x|\\to\\infty$，有 $e^{-2/x}=1-2/x+O(1/x^2)$，故 $xe^{-2/x}-(x-2)\\to0$。",
+    "answerEn": "**Approach** For each tail find the slope and intercept. For the intercept, use the derivative of the exponential at zero.\n\n**Solution**\n\n$$\nm=\\lim_{x\\to\\pm\\infty}e^{-2/x}=1,\\qquad b=\\lim_{u\\to0}(-2)\\frac{e^u-1}{u}=-2.\n$$\n\n$y=x-2$. As $|x|\\to\\infty$, $e^{-2/x}=1-2/x+O(1/x^2)$, so the difference from $x-2$ tends to zero."
   },
   {
     "paper": 3,
@@ -99,8 +99,8 @@
     "title": "对称差分型的三角极限",
     "prompt": "求 $\\displaystyle\\lim_{x\\to0}\\frac{\\tan(\\pi/4+2x)-\\tan(\\pi/4-2x)}{\\arctan(1+2x)-\\arctan(1-2x)}$。",
     "promptEn": "Evaluate $\\displaystyle\\lim_{x\\to0}\\frac{\\tan(\\pi/4+2x)-\\tan(\\pi/4-2x)}{\\arctan(1+2x)-\\arctan(1-2x)}$.",
-    "answer": "结果为 $4$。分子与分母各自在 $0$ 处为零，分别求导后代入 $0$，所得比值为 $8/2$。",
-    "answerEn": "The numerator and denominator both vanish at $x=0$. Their derivatives are continuous near $0$ and have values $8$ and $2$ there, respectively. By L’Hôpital’s rule the limit is $8/2=4$."
+    "answer": "**思路** 两个对称差都在零点消失。分别求导时，减号与内函数导数的负号相消。\n\n**解答**\n\n$$\nN'(0)=2\\sec^2(\\pi/4)+2\\sec^2(\\pi/4)=8,\\qquad D'(0)=\\frac{2}{1+1^2}+\\frac{2}{1+1^2}=2.\n$$\n\n结果为 $4$。分子与分母各自在 $0$ 处为零，分别求导后代入 $0$，所得比值为 $8/2$。",
+    "answerEn": "**Approach** Both symmetric differences vanish at zero. The minus sign from differentiation of the second inner argument cancels the subtraction.\n\n**Solution**\n\n$$\nN'(0)=2\\sec^2(\\pi/4)+2\\sec^2(\\pi/4)=8,\\qquad D'(0)=\\frac{2}{1+1^2}+\\frac{2}{1+1^2}=2.\n$$\n\nThe numerator and denominator both vanish at $x=0$. Their derivatives are continuous near $0$ and have values $8$ and $2$ there, respectively. By L’Hôpital’s rule the limit is $8/2=4$."
   },
   {
     "paper": 6,
@@ -114,8 +114,8 @@
     "title": "无穷大之差怎样通分",
     "prompt": "求 $\\displaystyle\\lim_{x\\to0}\\left(\\frac1x-\\frac1{\\ln(1+x)}\\right)$。",
     "promptEn": "Evaluate $\\displaystyle\\lim_{x\\to0}\\left(\\frac1x-\\frac1{\\ln(1+x)}\\right)$.",
-    "answer": "结果为 $-1/2$。通分后分子为 $\\ln(1+x)-x$，分母为 $x\\ln(1+x)$；二者在零点的二阶主项分别为 $-x^2/2$ 与 $x^2$。",
-    "answerEn": "The combined fraction is $[\\ln(1+x)-x]/[x\\ln(1+x)]$. Its leading terms are $-x^2/2$ and $x^2$, giving $-1/2$."
+    "answer": "**思路** 先通分，再保留对数的一次项与二次项，避免两个发散项分别取极限。\n\n**解答**\n\n$$\n\\frac{\\ln(1+x)-x}{x\\ln(1+x)}=\\frac{-1/2+O(x)}{1+O(x)}.\n$$\n\n结果为 $-1/2$。通分后分子为 $\\ln(1+x)-x$，分母为 $x\\ln(1+x)$；二者在零点的二阶主项分别为 $-x^2/2$ 与 $x^2$。",
+    "answerEn": "**Approach** Combine the fractions and retain the first two terms of the logarithm before taking the limit.\n\n**Solution**\n\n$$\n\\frac{\\ln(1+x)-x}{x\\ln(1+x)}=\\frac{-1/2+O(x)}{1+O(x)}.\n$$\n\nThe combined fraction is $[\\ln(1+x)-x]/[x\\ln(1+x)]$. Its leading terms are $-x^2/2$ and $x^2$, giving $-1/2$."
   },
   {
     "paper": 9,
@@ -129,8 +129,8 @@
     "title": "当底数本身也是幂极限",
     "prompt": "求 $\\displaystyle\\lim_{x\\to0}\\left(\\frac{(1+x)^{1/x}}{e}\\right)^{1/x}$。",
     "promptEn": "Find $\\displaystyle\\lim_{x\\to0}\\left(\\frac{(1+x)^{1/x}}{e}\\right)^{1/x}$.",
-    "answer": "取对数后得到 $[\\ln(1+x)-x]/x^2$，极限为 $-1/2$，所以原极限为 $e^{-1/2}$。",
-    "answerEn": "The logarithm is $[\\ln(1+x)-x]/x^2\\to-1/2$. Exponentiating gives $e^{-1/2}$."
+    "answer": "**思路** 幂的底数在零点附近为正，先研究对数；还需保留对数展开中的二次项。\n\n**解答**\n\n$$\n\\ln L(x)=\\frac{1}{x}\\left(\\frac{\\ln(1+x)}{x}-1\\right)=\\frac{-x^2/2+O(x^3)}{x^2}.\n$$\n\n取对数后得到 $[\\ln(1+x)-x]/x^2$，极限为 $-1/2$，所以原极限为 $e^{-1/2}$。",
+    "answerEn": "**Approach** The base is positive near zero. Take the logarithm and retain its quadratic term.\n\n**Solution**\n\n$$\n\\ln L(x)=\\frac{1}{x}\\left(\\frac{\\ln(1+x)}{x}-1\\right)=\\frac{-x^2/2+O(x^3)}{x^2}.\n$$\n\nThe logarithm is $[\\ln(1+x)-x]/x^2\\to-1/2$. Exponentiating gives $e^{-1/2}$."
   },
   {
     "paper": 25,
@@ -144,8 +144,8 @@
     "title": "正弦与余弦抵消后的首项",
     "prompt": "当 $x\\to0$ 时，若 $\\sin x-x\\cos x\\sim ax^n$，求系数 $a$ 和次数 $n$。",
     "promptEn": "Find $a$ and $n$ such that $\\sin x-x\\cos x\\sim ax^n$ as $x\\to0$.",
-    "answer": "$\\sin x=x-x^3/6+O(x^5)$，$x\\cos x=x-x^3/2+O(x^5)$。相减得 $x^3/3+O(x^5)$，所以 $a=1/3,\\ n=3$。",
-    "answerEn": "Subtract $x-x^3/2+O(x^5)$ from $x-x^3/6+O(x^5)$. The leading term is $x^3/3$, hence $a=1/3$ and $n=3$."
+    "answer": "**思路** 一次项相消，寻找首个未消去的奇次项，也可由分子的导数反推。\n\n**解答**\n\n$$\n\\sin x-x\\cos x=\\int_0^x t\\sin t\\,dt=\\int_0^x\\bigl(t^2+O(t^4)\\bigr)\\,dt=\\frac{x^3}{3}+O(x^5).\n$$\n\n$\\sin x=x-x^3/6+O(x^5)$，$x\\cos x=x-x^3/2+O(x^5)$。相减得 $x^3/3+O(x^5)$，所以 $a=1/3,\\ n=3$。",
+    "answerEn": "**Approach** The linear terms cancel. Locate the first surviving odd power, or integrate the derivative of the numerator.\n\n**Solution**\n\n$$\n\\sin x-x\\cos x=\\int_0^x t\\sin t\\,dt=\\int_0^x\\bigl(t^2+O(t^4)\\bigr)\\,dt=\\frac{x^3}{3}+O(x^5).\n$$\n\nSubtract $x-x^3/2+O(x^5)$ from $x-x^3/6+O(x^5)$. The leading term is $x^3/3$, hence $a=1/3$ and $n=3$."
   },
   {
     "paper": 21,
@@ -159,8 +159,8 @@
     "title": "抵消到五阶的正弦组合",
     "prompt": "求 $\\displaystyle\\lim_{x\\to0}\\frac{x-\\frac43\\sin x+\\frac16\\sin(2x)}{x(e^{x^2}-x^2-1)}$。",
     "promptEn": "Find $\\displaystyle\\lim_{x\\to0}\\frac{x-\\frac43\\sin x+\\frac16\\sin(2x)}{x(e^{x^2}-x^2-1)}$.",
-    "answer": "极限是 $1/15$。分子中的一次、三次项都消去，五次项为 $x^5/30$；分母的首项为 $x^5/2$。",
-    "answerEn": "The linear and cubic terms cancel in the numerator. Its leading term is $x^5/30$, while the denominator begins with $x^5/2$. The limit is $1/15$."
+    "answer": "**思路** 先算出分母从五次开始，再把两个正弦项展开到相同阶数。\n\n**解答**\n\n$$\n\\begin{aligned}[x]N&=1-\\tfrac43+\\tfrac26=0,\\quad [x^3]N=\\tfrac{4}{18}-\\tfrac{8}{36}=0,\\\\{}[x^5]N&=-\\tfrac4{360}+\\tfrac{32}{720}=\\tfrac1{30},\\qquad D=x\\bigl(\\tfrac{x^4}{2}+O(x^6)\\bigr).\\end{aligned}\n$$\n\n极限是 $1/15$。分子中的一次、三次项都消去，五次项为 $x^5/30$；分母的首项为 $x^5/2$。",
+    "answerEn": "**Approach** Find the leading order of the denominator first, then expand both sine terms to that order.\n\n**Solution**\n\n$$\n\\begin{aligned}[x]N&=1-\\tfrac43+\\tfrac26=0,\\quad [x^3]N=\\tfrac{4}{18}-\\tfrac{8}{36}=0,\\\\{}[x^5]N&=-\\tfrac4{360}+\\tfrac{32}{720}=\\tfrac1{30},\\qquad D=x\\bigl(\\tfrac{x^4}{2}+O(x^6)\\bigr).\\end{aligned}\n$$\n\nThe linear and cubic terms cancel in the numerator. Its leading term is $x^5/30$, while the denominator begins with $x^5/2$. The limit is $1/15$."
   },
   {
     "paper": 28,
@@ -174,8 +174,8 @@
     "title": "用泰勒系数确定三个常数",
     "prompt": "求 $a,b,c$，使 $x\\to0$ 时 $e^x(1+bx+cx^2)=1+ax+o(x^3)$。",
     "promptEn": "Find $a,b,c$ such that $e^x(1+bx+cx^2)=1+ax+o(x^3)$ as $x\\to0$.",
-    "answer": "乘开三阶展开式，依次比较系数，得到 $1+b=a$、$1/2+b+c=0$ 和 $1/6+b/2+c=0$。解得 $(a,b,c)=(1/3,-2/3,1/6)$。",
-    "answerEn": "Matching coefficients gives $1+b=a$, $1/2+b+c=0$ and $1/6+b/2+c=0$. Thus $(a,b,c)=(1/3,-2/3,1/6)$."
+    "answer": "**思路** 余项要求是三阶小量，故二次、三次系数必须同时为零。\n\n**解答**\n\n$$\n(1/2+b+c)-(1/6+b/2+c)=0\\ \\Longrightarrow\\ b=-2/3,\\quad c=-1/2-b=1/6,\\quad a=1+b=1/3.\n$$\n\n乘开三阶展开式，依次比较系数，得到 $1+b=a$、$1/2+b+c=0$ 和 $1/6+b/2+c=0$。解得 $(a,b,c)=(1/3,-2/3,1/6)$。",
+    "answerEn": "**Approach** The remainder is little-o of the cubic power, so both its quadratic and cubic coefficients must vanish.\n\n**Solution**\n\n$$\n(1/2+b+c)-(1/6+b/2+c)=0\\ \\Longrightarrow\\ b=-2/3,\\quad c=-1/2-b=1/6,\\quad a=1+b=1/3.\n$$\n\nMatching coefficients gives $1+b=a$, $1/2+b+c=0$ and $1/6+b/2+c=0$. Thus $(a,b,c)=(1/3,-2/3,1/6)$."
   },
   {
     "paper": 21,
@@ -189,8 +189,8 @@
     "title": "指数因子与反正切的乘积",
     "prompt": "讨论 $y=(x+1)e^{-\\arctan x}$ 在实数轴上的单调性，求出全部极值。",
     "promptEn": "Find the intervals of increase and decrease and all local extrema of $y=(x+1)e^{-\\arctan x}$.",
-    "answer": "导数为 $e^{-\\arctan x}x(x-1)/(1+x^2)$。函数在 $(-\\infty,0)$、$(1,\\infty)$ 上递增，在 $(0,1)$ 上递减。局部极大值为 $y(0)=1$，局部极小值为 $y(1)=2e^{-\\pi/4}$。",
-    "answerEn": "The derivative is $e^{-\\arctan x}x(x-1)/(1+x^2)$. The function increases on $(-\\infty,0)$ and $(1,\\infty)$ and decreases on $(0,1)$. The local maximum is $1$ at $0$, and the local minimum is $2e^{-\\pi/4}$ at $1$."
+    "answer": "**思路** 正指数因子不影响导数符号，只需在两个零点划分的区间检验二次因式。\n\n**解答**\n\n$$\ny'=e^{-\\arctan x}\\left(1-\\frac{x+1}{1+x^2}\\right),\\quad \\operatorname{sgn}y'=\\begin{cases}+&x<0,\\\\-&0<x<1,\\\\+&x>1.\\end{cases}\n$$\n\n导数为 $e^{-\\arctan x}x(x-1)/(1+x^2)$。函数在 $(-\\infty,0)$、$(1,\\infty)$ 上递增，在 $(0,1)$ 上递减。局部极大值为 $y(0)=1$，局部极小值为 $y(1)=2e^{-\\pi/4}$。",
+    "answerEn": "**Approach** The exponential factor is positive. Test the quadratic factor on the intervals cut out by its two roots.\n\n**Solution**\n\n$$\ny'=e^{-\\arctan x}\\left(1-\\frac{x+1}{1+x^2}\\right),\\quad \\operatorname{sgn}y'=\\begin{cases}+&x<0,\\\\-&0<x<1,\\\\+&x>1.\\end{cases}\n$$\n\nThe derivative is $e^{-\\arctan x}x(x-1)/(1+x^2)$. The function increases on $(-\\infty,0)$ and $(1,\\infty)$ and decreases on $(0,1)$. The local maximum is $1$ at $0$, and the local minimum is $2e^{-\\pi/4}$ at $1$."
   },
   {
     "paper": 36,
@@ -204,8 +204,8 @@
     "title": "含尖点函数的单调性与极值",
     "prompt": "求函数 $f(x)=\\sqrt[3]{(x^2-1)^2}$ 的单调区间与极值。",
     "promptEn": "Find the intervals of increase and decrease and all local extrema of $f(x)=\\sqrt[3]{(x^2-1)^2}$.",
-    "answer": "当 $x\\ne\\pm1$ 时，$f'(x)=4x/(3\\sqrt[3]{x^2-1})$。在 $(-\\infty,-1)$、$(0,1)$ 上递减，在 $(-1,0)$、$(1,\\infty)$ 上递增。$f(0)=1$ 是极大值；$f(-1)=f(1)=0$ 是极小值，这两个点的导数不存在。",
-    "answerEn": "For $x\\ne\\pm1$, $f'(x)=4x/(3\\sqrt[3]{x^2-1})$. The function decreases on $(-\\infty,-1)$ and $(0,1)$, and increases on $(-1,0)$ and $(1,\\infty)$. There is a local maximum of $1$ at $0$ and a local minimum of $0$ at each of the cusps $x=\\pm1$."
+    "answer": "**思路** 除了驻点，实立方根表达式还可能在被开方数为零处产生尖点。\n\n**解答**\n\n$$\n\\begin{array}{c|cccc}x&(-\\infty,-1)&(-1,0)&(0,1)&(1,\\infty)\\\\\\hline\\operatorname{sgn}f'&-&+&-&+\\end{array}\n$$\n\n当 $x\\ne\\pm1$ 时，$f'(x)=4x/(3\\sqrt[3]{x^2-1})$。在 $(-\\infty,-1)$、$(0,1)$ 上递减，在 $(-1,0)$、$(1,\\infty)$ 上递增。$f(0)=1$ 是极大值；$f(-1)=f(1)=0$ 是极小值，这两个点的导数不存在。",
+    "answerEn": "**Approach** Along with stationary points, inspect the zeros of the radicand, where the real fractional power can form a cusp.\n\n**Solution**\n\n$$\n\\begin{array}{c|cccc}x&(-\\infty,-1)&(-1,0)&(0,1)&(1,\\infty)\\\\\\hline\\operatorname{sgn}f'&-&+&-&+\\end{array}\n$$\n\nFor $x\\ne\\pm1$, $f'(x)=4x/(3\\sqrt[3]{x^2-1})$. The function decreases on $(-\\infty,-1)$ and $(0,1)$, and increases on $(-1,0)$ and $(1,\\infty)$. There is a local maximum of $1$ at $0$ and a local minimum of $0$ at each of the cusps $x=\\pm1$."
   },
   {
     "paper": 22,
@@ -219,8 +219,8 @@
     "title": "单位圆切线的最小截距三角形",
     "prompt": "第一象限单位圆弧上一点的切线与两条正坐标轴围成三角形。求使其面积最小的切点和对应面积。",
     "promptEn": "A tangent line to the unit circle at a point in the first quadrant forms a triangle with the positive coordinate axes. Find the point of tangency that minimizes the area of this triangle and give its minimum area.",
-    "answer": "切点为 $(1/\\sqrt2,1/\\sqrt2)$，面积最小值为 $1$。取切点 $(\\cos\\theta,\\sin\\theta)$，截距为 $1/\\cos\\theta,1/\\sin\\theta$，面积等于 $1/\\sin(2\\theta)$。",
-    "answerEn": "At $(\\cos\\theta,\\sin\\theta)$ the intercepts are $\\sec\\theta$ and $\\csc\\theta$, so the area is $1/\\sin(2\\theta)$. Its minimum is $1$ at $\\theta=\\pi/4$, at the point $(1/\\sqrt2,1/\\sqrt2)$."
+    "answer": "**思路** 把切线的两截距写成切点坐标的倒数，面积转为正弦的倒数。\n\n**解答**\n\n$$\nx\\cos\\theta+y\\sin\\theta=1,\\quad S=\\frac{1}{2\\cos\\theta\\sin\\theta}\\ge1,\\quad S=1\\iff \\theta=\\frac{\\pi}{4}.\n$$\n\n切点为 $(1/\\sqrt2,1/\\sqrt2)$，面积最小值为 $1$。取切点 $(\\cos\\theta,\\sin\\theta)$，截距为 $1/\\cos\\theta,1/\\sin\\theta$，面积等于 $1/\\sin(2\\theta)$。",
+    "answerEn": "**Approach** Write the intercepts as reciprocals of the coordinates of the point of tangency. The area then becomes a reciprocal sine.\n\n**Solution**\n\n$$\nx\\cos\\theta+y\\sin\\theta=1,\\quad S=\\frac{1}{2\\cos\\theta\\sin\\theta}\\ge1,\\quad S=1\\iff \\theta=\\frac{\\pi}{4}.\n$$\n\nAt $(\\cos\\theta,\\sin\\theta)$ the intercepts are $\\sec\\theta$ and $\\csc\\theta$, so the area is $1/\\sin(2\\theta)$. Its minimum is $1$ at $\\theta=\\pi/4$, at the point $(1/\\sqrt2,1/\\sqrt2)$."
   },
   {
     "paper": 20,
@@ -234,8 +234,8 @@
     "title": "带指数奇点的极值与两类渐近线",
     "prompt": "找出 $y=(x+2)e^{1/x}$ 的局部极值和全部渐近线。",
     "promptEn": "Find the local extrema and all asymptotes of $y=(x+2)e^{1/x}$.",
-    "answer": "导数符号由 $(x+1)(x-2)$ 决定（$x\\ne0$），故极大值为 $y(-1)=1/e$，极小值为 $y(2)=4\\sqrt e$。右趋 $0$ 时函数趋于正无穷，铅直渐近线为 $x=0$。当 $|x|\\to\\infty$，$y=x+3+o(1)$，故斜渐近线为 $y=x+3$。",
-    "answerEn": "For $x\\ne0$, $y'$ has the sign of $(x+1)(x-2)$. The local maximum value is $1/e$ at $x=-1$ and the local minimum value is $4\\sqrt e$ at $x=2$. Since $y\\to+\\infty$ as $x\\to0^+$, $x=0$ is a vertical asymptote. As $|x|\\to\\infty$, $y=x+3+o(1)$, so the oblique asymptote is $y=x+3$."
+    "answer": "**思路** 分开处理驻点、定义域断点和无穷远处，三者对应不同的图像特征。\n\n**解答**\n\n$$\n\\begin{aligned}y'&=e^{1/x}\\frac{(x+1)(x-2)}{x^2},\\\\ \\lim_{x\\to0^-}y&=0,\\quad\\lim_{x\\to0^+}y=+\\infty,\\qquad (x+2)(1+1/x+O(x^{-2}))=x+3+O(x^{-1}).\\end{aligned}\n$$\n\n导数符号由 $(x+1)(x-2)$ 决定（$x\\ne0$），故极大值为 $y(-1)=1/e$，极小值为 $y(2)=4\\sqrt e$。右趋 $0$ 时函数趋于正无穷，铅直渐近线为 $x=0$。当 $|x|\\to\\infty$，$y=x+3+o(1)$，故斜渐近线为 $y=x+3$。",
+    "answerEn": "**Approach** Treat stationary points, the excluded domain point and the two infinite tails separately.\n\n**Solution**\n\n$$\n\\begin{aligned}y'&=e^{1/x}\\frac{(x+1)(x-2)}{x^2},\\\\ \\lim_{x\\to0^-}y&=0,\\quad\\lim_{x\\to0^+}y=+\\infty,\\qquad (x+2)(1+1/x+O(x^{-2}))=x+3+O(x^{-1}).\\end{aligned}\n$$\n\nFor $x\\ne0$, $y'$ has the sign of $(x+1)(x-2)$. The local maximum value is $1/e$ at $x=-1$ and the local minimum value is $4\\sqrt e$ at $x=2$. Since $y\\to+\\infty$ as $x\\to0^+$, $x=0$ is a vertical asymptote. As $|x|\\to\\infty$, $y=x+3+o(1)$, so the oblique asymptote is $y=x+3$."
   },
   {
     "paper": 2,
@@ -249,8 +249,8 @@
     "title": "对数的不等式与调和和式的收敛",
     "prompt": "先证明对 $x>0$ 有 $x/(1+x)<\\ln(1+x)<x$。再证明 $a_n=\\sum_{k=1}^{n}1/k-\\ln n$ 收敛。",
     "promptEn": "Prove $x/(1+x)<\\ln(1+x)<x$ for $x>0$. Use these bounds to prove that $a_n=\\sum_{k=1}^n 1/k-\\ln n$ converges.",
-    "answer": "中值定理给出 $\\ln(1+x)=x/(1+c)$，其中 $0<c<x$。令 $x=1/n$，即有 $a_{n+1}-a_n=1/(n+1)-\\ln(1+1/n)<0$。又将 $\\ln(1+1/k)<1/k$ 从 $k=1$ 加至 $n-1$，得到 $a_n>0$（$n=1$ 时直接可验）。数列单调有界，故收敛。",
-    "answerEn": "Applying the mean value theorem to $\\ln(1+t)$ on $[0,x]$ gives $\\ln(1+x)=x/(1+c)$ for some $0<c<x$, proving both inequalities. With $x=1/n$, the lower bound gives $a_{n+1}-a_n=1/(n+1)-\\ln(1+1/n)<0$. Summing the upper bound $\\ln(1+1/k)<1/k$ for $1\\le k<n$ shows $a_n>0$ for $n>1$, and $a_1=1$. The sequence is decreasing and bounded below, so it converges."
+    "answer": "**思路** 先在 $[0,x]$ 估计对数增量，再把相邻项的差和可望远镜求和的对数项联系起来。\n\n**证明**\n\n对固定的 $x>0$，函数 $t\\mapsto\\ln(1+t)$ 在 $[0,x]$ 连续、在 $(0,x)$ 可导。由拉格朗日中值定理，有 $0<c<x$ 使\n\n$$\n\\ln(1+x)=\\frac{x}{1+c},\\qquad \\frac{x}{1+x}<\\ln(1+x)<x.\n$$\n\n取 $x=1/n$，由左侧不等式得到 $a_{n+1}-a_n=1/(n+1)-\\ln(1+1/n)<0$，故数列严格递减。\n\n再对 $k=1,\\ldots,n-1$ 使用右侧不等式。对数和可消去中间项，因而 $\\ln n=\\sum_{k=1}^{n-1}\\ln(1+1/k)\\le\\sum_{k=1}^{n-1}1/k$。由此 $a_n\\ge 1/n>0$（$n=1$ 时亦成立）。数列递减且有下界，所以收敛。",
+    "answerEn": "**Approach** First bound the logarithmic increment on $[0,x]$. Apply the bound to successive differences and use a telescoping sum to obtain a lower bound.\n\n**Proof**\n\nFix $x>0$. The function $t\\mapsto\\ln(1+t)$ is continuous on $[0,x]$ and differentiable on $(0,x)$. The mean value theorem supplies $0<c<x$ with\n\n$$\n\\ln(1+x)=\\frac{x}{1+c},\\qquad \\frac{x}{1+x}<\\ln(1+x)<x.\n$$\n\nPut $x=1/n$ in the left inequality. Then $a_{n+1}-a_n=1/(n+1)-\\ln(1+1/n)<0$, so the sequence is strictly decreasing.\n\nApply the right inequality with $x=1/k$ for $1\\le k<n$. The sum of logarithms telescopes, giving $\\ln n=\\sum_{k=1}^{n-1}\\ln(1+1/k)\\le\\sum_{k=1}^{n-1}1/k$. Hence $a_n\\ge1/n>0$, also valid for $n=1$. A decreasing sequence bounded below converges."
   },
   {
     "paper": 29,
@@ -264,8 +264,8 @@
     "title": "同一端点差上的两个中值点",
     "prompt": "给定 $0\\le a<b$，$f$ 在 $[a,b]$ 连续且在 $(a,b)$ 可导。证明存在 $\\xi,\\eta\\in(a,b)$ 使 $f'(\\xi)=\\dfrac{a+b}{2\\eta}f'(\\eta)$。",
     "promptEn": "Let $0\\le a<b$ and suppose $f$ is continuous on $[a,b]$ and differentiable on $(a,b)$. Prove that there exist $\\xi,\\eta\\in(a,b)$ such that $f'(\\xi)=\\dfrac{a+b}{2\\eta}f'(\\eta)$.",
-    "answer": "由拉格朗日中值定理，存在 $\\xi\\in(a,b)$ 使 $f'(\\xi)=[f(b)-f(a)]/(b-a)$。对 $f$ 与 $g(t)=t^2$ 应用柯西中值定理，存在 $\\eta\\in(a,b)$ 使 $f'(\\eta)/(2\\eta)=[f(b)-f(a)]/(b^2-a^2)$。由 $b^2-a^2=(b-a)(a+b)$ 即得结论，其中 $\\eta>a\\ge0$。",
-    "answerEn": "The mean value theorem gives $f'(\\xi)=[f(b)-f(a)]/(b-a)$. Applied to $f$ and $t^2$, Cauchy’s mean value theorem gives $f'(\\eta)/(2\\eta)=[f(b)-f(a)]/(b^2-a^2)$. Combine the identities, noting $\\eta>0$."
+    "answer": "**思路** 用两种中值定理表示同一个函数增量，使两个中间点通过该增量建立联系。\n\n**证明**\n\n记 $\\Delta f=f(b)-f(a)$。对 $f$ 应用拉格朗日中值定理，存在 $\\xi\\in(a,b)$ 使 $\\Delta f=(b-a)f'(\\xi)$。\n\n再对 $f(t)$ 和 $g(t)=t^2$ 应用柯西中值定理。两函数均满足所需的连续性和可导性，且内点处 $g'(t)=2t>0$。于是存在 $\\eta\\in(a,b)$ 使\n\n$$\n\\frac{\\Delta f}{b^2-a^2}=\\frac{f'(\\eta)}{2\\eta}.\n$$\n\n用第一式代入并利用 $b^2-a^2=(b-a)(a+b)$，约去正数 $b-a$，即得 $f'(\\xi)=(a+b)f'(\\eta)/(2\\eta)$。整个论证无需除以 $\\Delta f$，故也涵盖端点函数值相等的情形。",
+    "answerEn": "**Approach** Represent the same increment by two mean value theorems and eliminate the increment.\n\n**Proof**\n\nWrite $\\Delta f=f(b)-f(a)$. By the mean value theorem applied to $f$, there is $\\xi\\in(a,b)$ with $\\Delta f=(b-a)f'(\\xi)$.\n\nApply the Cauchy mean value theorem to $f(t)$ and $g(t)=t^2$. Both satisfy the continuity and differentiability hypotheses, and $g'(t)=2t>0$ in the interior. There is $\\eta\\in(a,b)$ such that\n\n$$\n\\frac{\\Delta f}{b^2-a^2}=\\frac{f'(\\eta)}{2\\eta}.\n$$\n\nSubstitute the first identity, factor $b^2-a^2=(b-a)(a+b)$, and cancel the positive number $b-a$ to obtain $f'(\\xi)=(a+b)f'(\\eta)/(2\\eta)$. This argument also covers equal endpoint values, since it never divides by $\\Delta f$."
   },
   {
     "paper": 25,
@@ -279,8 +279,8 @@
     "title": "用二阶导数控制一阶导数",
     "prompt": "已知 $f\\in C^2[0,1]$，$f(0)=f(1)$，且 $|f''(t)|\\le2$。证明对任意 $x\\in[0,1]$ 均有 $|f'(x)|\\le1$。",
     "promptEn": "Suppose $f\\in C^2[0,1]$, $f(0)=f(1)$, and $|f''(t)|\\le2$ for every $t\\in[0,1]$. Prove that $|f'(x)|\\le1$ for every $x\\in[0,1]$.",
-    "answer": "在任意内点 $x$ 处对 $f(1)$、$f(0)$ 分别展开至一次，再将两式相减，得 $0=f'(x)+\\tfrac12 f''(\\xi_1)(1-x)^2-\\tfrac12 f''(\\xi_0)x^2$。所以 $|f'(x)|\\le(1-x)^2+x^2\\le1$。端点由连续性得到。",
-    "answerEn": "Fix $x\\in(0,1)$. Apply Taylor’s theorem about $x$ to $f(1)$ and $f(0)$, using the first-degree Taylor polynomial with the Lagrange remainder. Subtracting gives $0=f'(x)+\\tfrac12 f''(\\xi_1)(1-x)^2-\\tfrac12 f''(\\xi_0)x^2$ for some $\\xi_1\\in(x,1)$ and $\\xi_0\\in(0,x)$. Thus $|f'(x)|\\le(1-x)^2+x^2\\le1$. Continuity of $f'$ extends the bound to both endpoints."
+    "answer": "**思路** 要估计任意一点的导数，可以在该点向两个端点各作一次泰勒展开。两式相减后，$f'(x)$ 的系数恰为 $1$。\n\n**证明**\n\n先固定 $x\\in(0,1)$。由带拉格朗日余项的泰勒公式，存在 $\\xi_1\\in(x,1)$ 和 $\\xi_0\\in(0,x)$ 使\n\n$$\n\\begin{aligned}\nf(1)&=f(x)+(1-x)f'(x)+\\tfrac12(1-x)^2 f''(\\xi_1),\\\\\nf(0)&=f(x)-xf'(x)+\\tfrac12 x^2 f''(\\xi_0).\n\\end{aligned}\n$$\n\n用第一式减第二式。由 $f(1)-f(0)=0$，得到\n\n$$\nf'(x)=\\tfrac12 x^2 f''(\\xi_0)-\\tfrac12(1-x)^2 f''(\\xi_1).\n$$\n\n两项的二阶导数绝对值均不超过 $2$。由三角不等式，$|f'(x)|\\le x^2+(1-x)^2=1-2x(1-x)\\le1$。最后令 $x\\to0^+$ 和 $x\\to1^-$，由 $f'$ 在闭区间上的连续性，两个端点也满足同一估计。",
+    "answerEn": "**Approach** Expand about the point at which the derivative is to be bounded. Subtracting the two endpoint expansions leaves $f'(x)$ with coefficient $1$.\n\n**Proof**\n\nFix $x\\in(0,1)$. Taylor's theorem with the Lagrange remainder gives points $\\xi_1\\in(x,1)$ and $\\xi_0\\in(0,x)$ such that\n\n$$\n\\begin{aligned}\nf(1)&=f(x)+(1-x)f'(x)+\\tfrac12(1-x)^2 f''(\\xi_1),\\\\\nf(0)&=f(x)-xf'(x)+\\tfrac12 x^2 f''(\\xi_0).\n\\end{aligned}\n$$\n\nSubtract the second identity from the first and use $f(1)-f(0)=0$. Rearranging gives\n\n$$\nf'(x)=\\tfrac12 x^2 f''(\\xi_0)-\\tfrac12(1-x)^2 f''(\\xi_1).\n$$\n\nSince $|f''|\\le2$, the triangle inequality gives $|f'(x)|\\le x^2+(1-x)^2=1-2x(1-x)\\le1$. Letting $x\\to0^+$ and $x\\to1^-$ extends the bound to the endpoints by continuity of $f'$."
   },
   {
     "paper": 39,
@@ -295,7 +295,7 @@
     "title": "从变化表画出有理函数的图像",
     "prompt": "对 $y=(2x-1)/(x-1)^2$，给出单调区间、极值和拐点，并据此画出图像草图。",
     "promptEn": "For $y=(2x-1)/(x-1)^2$, find the intervals of monotonicity, local extrema and inflection points, and sketch the graph.",
-    "answer": "在 $(-\\infty,0)$、$(1,\\infty)$ 递减，在 $(0,1)$ 递增；唯一极值为局部极小值 $y(0)=-1$。$y''=(4x+2)/(x-1)^4$，拐点为 $(-1/2,-8/9)$。作图再标出横轴交点 $(1/2,0)$、水平渐近线 $y=0$，以及两侧都趋向 $+\\infty$ 的铅直渐近线 $x=1$。",
-    "answerEn": "Since $y'=-2x/(x-1)^3$, the function decreases on $(-\\infty,0)$ and $(1,\\infty)$ and increases on $(0,1)$. Its only local extremum is the minimum value $y(0)=-1$. The second derivative $y''=(4x+2)/(x-1)^4$ changes sign at $x=-1/2$, giving the inflection point $(-1/2,-8/9)$. For the sketch, mark the $x$-intercept $(1/2,0)$ and the asymptotes $y=0$ and $x=1$. The function tends to $+\\infty$ on both sides of $x=1$."
+    "answer": "**思路** 用一阶导数排出升降，再用二阶导数标出弯曲方向。作图时在竖直渐近线处断开两支。\n\n**解答**\n\n定义域为 $\\mathbb R\\setminus\\{1\\}$。先求两个导数，\n\n$$\ny'=\\frac{-2x}{(x-1)^3},\\qquad y''=\\frac{4x+2}{(x-1)^4}.\n$$\n\n一阶导数在 $(-\\infty,0)$、$(1,\\infty)$ 为负，在 $(0,1)$ 为正。故两段递减、中间一段递增，唯一局部极值是 $y(0)=-1$。二阶导数在 $-1/2$ 左侧为负、右侧为正（避开 $1$），故唯一拐点为 $(-1/2,-8/9)$。\n\n作图时，左支从水平渐近线 $y=0$ 的下方下降，经过拐点到达 $(0,-1)$，然后上升，穿过 $(1/2,0)$，在 $x\\to1^-$ 时趋于 $+\\infty$。右支从 $x=1$ 右侧的 $+\\infty$ 单调下降，趋于渐近线 $y=0$ 的上方。",
+    "answerEn": "**Approach** Use the first derivative for direction and the second for curvature. Draw separate branches on either side of the vertical asymptote.\n\n**Solution**\n\nThe domain is $\\mathbb R\\setminus\\{1\\}$. Differentiate twice to get\n\n$$\ny'=\\frac{-2x}{(x-1)^3},\\qquad y''=\\frac{4x+2}{(x-1)^4}.\n$$\n\nThe first derivative is negative on $(-\\infty,0)$ and $(1,\\infty)$ and positive on $(0,1)$. The only local extremum is the minimum $y(0)=-1$. The second derivative is negative to the left of $-1/2$ and positive to its right wherever defined. The only inflection point is $(-1/2,-8/9)$.\n\nFor the sketch, the left branch descends from below the horizontal asymptote $y=0$, passes the inflection point, and reaches $(0,-1)$. It then rises through $(1/2,0)$ and diverges to $+\\infty$ as $x\\to1^-$. The right branch descends from $+\\infty$ just to the right of $x=1$ and approaches $y=0$ from above."
   }
 ]

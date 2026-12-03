@@ -91,12 +91,28 @@
 .la-operation-matrix thead th { font-style: italic; border-bottom: 1px solid var(--la-rule); }
 .la-operation-matrix tbody td { font-size: 1.18rem; }
 .la-operation-matrix tr > :last-child { border-left: 1.5px solid #688275; }
-.la-operation-matrix .la-next-row { background: #e4f0e7; }
-.la-operation-matrix .la-next-row > th { color: #1f604c; }
+.la-operation-matrix .la-target-row, .la-operation-matrix .la-swap-row { background: #e4f0e7; }
+.la-operation-matrix .la-target-row > th { border-inline-start: 3px solid var(--la-green); color: #1f604c; }
+.la-operation-matrix .la-source-row > th { border-inline-start: 3px dashed #77887f; }
 .la-operation-matrix .la-updated-cell { font-weight: 750; text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
 .la-next { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .35rem; margin-block: .65rem; }
 .la-next .la-expression { color: var(--la-green); font-weight: 650; font-size: 1.05rem; }
 .la-visual .la-step-heading .la-en, .la-visual .la-next .la-en { margin-inline: 0 .18rem; }
+.la-controls + .la-stage { margin-top: .9rem; }
+.la-step-work { margin-top: .6rem; padding: .65rem 0 .15rem; border-top: 1px solid var(--la-rule); }
+.la-work-title { margin: 0; font-weight: 650; }
+.la-work-title .la-en { font-weight: 400; }
+.la-step-work .la-row-equations { list-style: none; padding: 0; margin: .4rem 0; }
+.la-row-equations li { display: flex; align-items: baseline; gap: .6rem; margin: .15rem 0; }
+.la-row-id { font: 1rem Cambria, Georgia, serif; color: var(--la-muted); }
+.la-row-equations .la-expression { font-size: 1.04rem; }
+.la-work-note { font-size: .9rem; }
+.la-work-note .la-en { display: block; margin-inline-start: 0; }
+.la-entry-checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.1rem), 1fr)); gap: .45rem .65rem; margin: .65rem 0; }
+.la-entry-checks > div { padding: .25rem .45rem; background: white; border-top: 1px solid var(--la-rule); }
+.la-entry-checks dt { color: var(--la-muted); font-size: .85rem; }
+.la-entry-checks dd { margin: .2rem 0; font-weight: 600; }
+.la-entry-checks .la-rhs-check { border-top: 2px solid var(--la-green); padding-top: calc(.25rem - 1px); }
 .la-controls { display: flex; flex-wrap: wrap; gap: .45rem; }
 .la-controls button { display: inline-flex; align-items: baseline; justify-content: center; gap: .28rem; border: 1px solid #b8cabd; border-radius: .48rem; min-height: 2.65rem; padding: .42rem .72rem; color: var(--la-ink); background: white; font-size: .91rem; }
 .la-controls button .la-en { margin: 0; }

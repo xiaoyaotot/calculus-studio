@@ -1,0 +1,305 @@
+[
+  {
+    "paper": 113,
+    "number": "一（9）",
+    "page": 312,
+    "kind": "填空题",
+    "topics": [
+      "la-quadratic-matrix"
+    ],
+    "title": "从交叉项读出对称矩阵",
+    "prompt": "设 $f=x_1^2+2x_2^2+x_3^2-2x_1x_2$。使 $f=x^TAx$ 的对称矩阵 $A$ 为$\\underline{\\qquad}$。",
+    "promptEn": "For $f=x_1^2+2x_2^2+x_3^2-2x_1x_2$, the symmetric matrix $A$ in $f=x^TAx$ is $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n先把对称矩阵对应的二次型按对角项与交叉项展开。\n\n**解答**\n\n$$\n x^{\\mathsf T}Ax=\\sum_i a_{ii}x_i^2+2\\sum_{i<j}a_{ij}x_ix_j.\n$$\n\n平方项进入主对角线，交叉项系数在两个对称位置各分一半，故 $A=\\begin{pmatrix}1&-1&0\\\\-1&2&0\\\\0&0&1\\end{pmatrix}$。",
+    "answerEn": "**Approach**\n\nExpand a symmetric quadratic form into diagonal terms and doubled off-diagonal terms.\n\n**Solution**\n\n$$\n x^{\\mathsf T}Ax=\\sum_i a_{ii}x_i^2+2\\sum_{i<j}a_{ij}x_ix_j.\n$$\n\nPut the square coefficients on the diagonal and split the mixed coefficient equally: $A=\\begin{pmatrix}1&-1&0\\\\-1&2&0\\\\0&0&1\\end{pmatrix}$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 101,
+    "number": "一（9）",
+    "page": 276,
+    "kind": "填空题",
+    "topics": [
+      "la-congruence"
+    ],
+    "title": "由合同关系确定规范形",
+    "prompt": "实对称矩阵 $A$ 与 $\\operatorname{diag}(1,2,-3)$ 合同，则 $x^TAx$ 的实规范形为$\\underline{\\qquad}$。",
+    "promptEn": "If a real symmetric $A$ is congruent to $\\operatorname{diag}(1,2,-3)$, the real canonical form of $x^TAx$ is $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n合同保持惯性指数。将原对角式的第二、三个坐标分别乘以相应的平方根。\n\n**解答**\n\n$$\n t_1^2+2t_2^2-3t_3^2=t_1^2+(\\sqrt2t_2)^2-(\\sqrt3t_3)^2.\n$$\n\n正、负惯性指数分别为 $2,1$。缩放坐标使非零系数的绝对值为 $1$，得 $y_1^2+y_2^2-y_3^2$。",
+    "answerEn": "**Approach**\n\nCongruence preserves inertia. Absorb the magnitudes of the second and third coefficients into the coordinates.\n\n**Solution**\n\n$$\n t_1^2+2t_2^2-3t_3^2=t_1^2+(\\sqrt2t_2)^2-(\\sqrt3t_3)^2.\n$$\n\nCongruence preserves the two positive and one negative directions. Rescale the coordinates to get $y_1^2+y_2^2-y_3^2$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 103,
+    "number": "一（9）",
+    "page": 281,
+    "kind": "填空题",
+    "topics": [
+      "la-spectral-theorem"
+    ],
+    "title": "单位球面上的最大值",
+    "prompt": "实对称矩阵 $A$ 与 $\\operatorname{diag}(-1,2,5)$ 相似。对任意单位向量 $x\\in\\mathbb R^3$，$x^TAx$ 的最大值为$\\underline{\\qquad}$。",
+    "promptEn": "A real symmetric $A$ is similar to $\\operatorname{diag}(-1,2,5)$. The maximum of $x^TAx$ on the unit sphere is $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n在标准正交特征基中，二次型是特征值以坐标平方为权重的加权和。\n\n**解答**\n\n$$\n y_1^2+y_2^2+y_3^2=1,\\qquad 5-x^{\\mathsf T}Ax=6y_1^2+3y_2^2\\ge0.\n$$\n\n在标准正交特征基中，$x^TAx=-y_1^2+2y_2^2+5y_3^2\\le5\\sum y_i^2=5$。取最大特征值的单位特征向量即取等。",
+    "answerEn": "**Approach**\n\nIn an orthonormal eigenbasis the form is a weighted sum of eigenvalues with squared-coordinate weights.\n\n**Solution**\n\n$$\n y_1^2+y_2^2+y_3^2=1,\\qquad 5-x^{\\mathsf T}Ax=6y_1^2+3y_2^2\\ge0.\n$$\n\nIn an orthonormal eigenbasis the form is a weighted sum of the eigenvalues with weights $y_i^2$ summing to one.\n\nIts maximum is $5$, attained on a unit eigenvector for $5$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 98,
+    "number": "一（10）",
+    "page": 267,
+    "kind": "填空题",
+    "topics": [
+      "la-quadric-signs"
+    ],
+    "title": "按特征值符号识别曲面",
+    "prompt": "曲面 $x_1^2+x_2^2+x_3^2+4x_1x_2+4x_2x_3+4x_1x_3=2$ 的类型是$\\underline{\\qquad}$。",
+    "promptEn": "Classify the quadric $x_1^2+x_2^2+x_3^2+4x_1x_2+4x_2x_3+4x_1x_3=2$: $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n把全一方向与坐标和为零的平面分开，再结合水平值判断双曲面的叶数。\n\n**解答**\n\n$$\n 5u^2=2+v^2+w^2\\quad\\Longrightarrow\\quad u=\\pm\\sqrt{(2+v^2+w^2)/5}.\n$$\n\n系数矩阵是 $2\\mathbf1\\mathbf1^T-I$，其中 $\\mathbf1=(1,1,1)^T$。沿 $\\mathbf1$ 的特征值为 $5$，其正交补上是 $-1$。\n\n主轴方程 $5u^2-v^2-w^2=2$ 表示双叶双曲面。",
+    "answerEn": "**Approach**\n\nSplit off the all-ones direction and use the sign of the level to distinguish the two hyperboloids.\n\n**Solution**\n\n$$\n 5u^2=2+v^2+w^2\\quad\\Longrightarrow\\quad u=\\pm\\sqrt{(2+v^2+w^2)/5}.\n$$\n\nThe matrix $2\\mathbf1\\mathbf1^T-I$ has eigenvalues $5,-1,-1$. After rotation the equation is $5u^2-v^2-w^2=2$, a hyperboloid of two sheets.",
+    "solutionOrigin": "本站编写",
+    "adaptation": "据原题改编"
+  },
+  {
+    "paper": 106,
+    "number": "一（10）",
+    "page": 290,
+    "kind": "填空题",
+    "topics": [
+      "la-definiteness"
+    ],
+    "title": "从两个正定条件夹住特征值",
+    "prompt": "若 $A$ 实对称且 $I+A,I-A$ 都正定，则 $A$ 的任一特征值 $\\lambda$ 满足$\\underline{\\qquad}$。",
+    "promptEn": "If $A$ is symmetric and both $I+A$ and $I-A$ are positive definite, then every eigenvalue $\\lambda$ of $A$ satisfies $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n对同一个单位特征向量分别代入两个正定二次型，即可得到特征值的一上一下两个界。\n\n**解答**\n\n$$\n v^{\\mathsf T}(I\\pm A)v=1\\pm\\lambda\\quad(\\lVert v\\rVert=1).\n$$\n\n在 $\\lambda$ 对应的特征向量上，两矩阵的特征值分别是 $1+\\lambda$ 和 $1-\\lambda$。\n\n两者均须为正，即 $-1<\\lambda<1$。",
+    "answerEn": "**Approach**\n\nEvaluate both positive definite forms on the same unit eigenvector to obtain upper and lower bounds.\n\n**Solution**\n\n$$\n v^{\\mathsf T}(I\\pm A)v=1\\pm\\lambda\\quad(\\lVert v\\rVert=1).\n$$\n\nThe corresponding eigenvalues are $1+\\lambda$ and $1-\\lambda$. Positivity of both gives $-1<\\lambda<1$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 104,
+    "number": "一（9）",
+    "page": 284,
+    "kind": "填空题",
+    "topics": [
+      "la-spectral-theorem"
+    ],
+    "title": "由矩阵多项式求标准形",
+    "prompt": "四阶实对称矩阵 $A$ 满足 $A^2+A=0$ 且秩为 $3$。$x^TAx$ 在正交变换下的标准形为$\\underline{\\qquad}$。",
+    "promptEn": "A real symmetric $4\\times4$ matrix satisfies $A^2+A=0$ and has rank $3$. Its quadratic form has orthogonal diagonal form $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n先确定特征值可取哪些根，再从秩读出非零根的重数。\n\n**解答**\n\n$$\n A^2+A=0,\\quad Av=\\lambda v\\quad\\Longrightarrow\\quad(\\lambda^2+\\lambda)v=0.\n$$\n\n特征值满足 $\\lambda(\\lambda+1)=0$；秩为三，故三个特征值为 $-1$，另一个为 $0$。\n\n得 $-y_1^2-y_2^2-y_3^2$。",
+    "answerEn": "**Approach**\n\nDetermine the allowable roots and use rank to count the nonzero eigenvalues.\n\n**Solution**\n\n$$\n A^2+A=0,\\quad Av=\\lambda v\\quad\\Longrightarrow\\quad(\\lambda^2+\\lambda)v=0.\n$$\n\nThe only possible eigenvalues are $0,-1$. Rank three gives three copies of $-1$ and one zero, hence $-y_1^2-y_2^2-y_3^2$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 105,
+    "number": "一（9）",
+    "page": 287,
+    "kind": "计算题",
+    "topics": [
+      "la-quadratic-matrix"
+    ],
+    "title": "矩阵的对称部分",
+    "prompt": "给定 $M=\\begin{pmatrix}1&3&-1\\\\5&-2&0\\\\7&-2&2\\end{pmatrix}$，写出二次型 $x^TMx$ 的实对称矩阵。",
+    "promptEn": "For $M=\\begin{pmatrix}1&3&-1\\\\5&-2&0\\\\7&-2&2\\end{pmatrix}$, find the symmetric matrix representing $x^TMx$.",
+    "answer": "**思路**\n\n标量等于自身的转置，用这一点消去矩阵的反对称部分。\n\n**解答**\n\n$$\n x^{\\mathsf T}Mx=(x^{\\mathsf T}Mx)^{\\mathsf T}=x^{\\mathsf T}M^{\\mathsf T}x.\n$$\n\n反对称部分对二次型没有贡献，故取 $(M+M^T)/2=\\begin{pmatrix}1&4&3\\\\4&-2&-1\\\\3&-1&2\\end{pmatrix}$。",
+    "answerEn": "**Approach**\n\nA scalar equals its transpose. Apply this to cancel the skew-symmetric part.\n\n**Solution**\n\n$$\n x^{\\mathsf T}Mx=(x^{\\mathsf T}Mx)^{\\mathsf T}=x^{\\mathsf T}M^{\\mathsf T}x.\n$$\n\nThe skew-symmetric part contributes zero to $x^TMx$. The symmetric part is $(M+M^T)/2=\\begin{pmatrix}1&4&3\\\\4&-2&-1\\\\3&-1&2\\end{pmatrix}$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 107,
+    "number": "七",
+    "page": 294,
+    "kind": "计算题",
+    "topics": [
+      "la-spectral-theorem"
+    ],
+    "title": "指定第一条主轴的正交变换",
+    "prompt": "已知 $u=(2,-1,0)^T/\\sqrt5$ 是实对称矩阵 $A=\\begin{pmatrix}2&2&a\\\\2&5&-4\\\\a&-4&5\\end{pmatrix}$ 的单位特征向量。求 $a$ 和对应的特征值，并以 $u$ 为首列构造正交矩阵 $P$，把 $x^TAx$ 化为标准形。",
+    "promptEn": "The vector $u=(2,-1,0)^T/\\sqrt5$ is an eigenvector of $A=\\begin{pmatrix}2&2&a\\\\2&5&-4\\\\a&-4&5\\end{pmatrix}$. Find $a$ and its eigenvalue, then orthogonally diagonalize the form with $u$ as the first column of $P$.",
+    "answer": "**思路**\n\n先按指定首轴求参数，再将余下矩阵认成秩一更新，以正交补补足基。\n\n**解答**\n\n乘以 $(2,-1,0)^T$ 得 $(2,-1,2a+4)^T$，故 $\\lambda=1,\\ a=-2$。此时 $A=I+vv^T$，$v=(1,2,-2)^T$。\n\n$$\n v=(1,2,-2)^{\\mathsf T},\\quad v^{\\mathsf T}v=9,\\quad(I+vv^{\\mathsf T})v=10v,\\quad(I+vv^{\\mathsf T})w=w\\ (w\\perp v).\n$$\n\n取 $P$ 的列为 $u,(2,4,5)^T/(3\\sqrt5),v/3$，前两列与 $v$ 正交。\n\n故 $x=Py$ 时标准形为 $y_1^2+y_2^2+10y_3^2$。",
+    "answerEn": "**Approach**\n\nDetermine the parameter from the prescribed first axis, then recognize a rank-one update and complete the basis orthogonally.\n\n**Solution**\n\nThe image of $(2,-1,0)^T$ is $(2,-1,2a+4)^T$, so $\\lambda=1,a=-2$. Now $A=I+vv^T$ for $v=(1,2,-2)^T$.\n\n$$\n v=(1,2,-2)^{\\mathsf T},\\quad v^{\\mathsf T}v=9,\\quad(I+vv^{\\mathsf T})v=10v,\\quad(I+vv^{\\mathsf T})w=w\\ (w\\perp v).\n$$\n\nUse the orthonormal columns $u,(2,4,5)^T/(3\\sqrt5),v/3$.\n\nThis gives $y_1^2+y_2^2+10y_3^2$ under $x=Py$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 98,
+    "number": "一（9）",
+    "page": 267,
+    "kind": "计算题",
+    "topics": [
+      "la-congruence"
+    ],
+    "title": "指定正负惯性指数",
+    "prompt": "令 $f=a(x_1^2+x_2^2+x_3^2)+2x_1x_2+2x_2x_3+2x_1x_3$。求使其正、负惯性指数分别为 $1,2$ 的 $a$。",
+    "promptEn": "For $f=a(x_1^2+x_2^2+x_3^2)+2x_1x_2+2x_2x_3+2x_1x_3$, find $a$ giving one positive and two negative squares.",
+    "answer": "**思路**\n\n把矩阵分成标量矩阵与全一矩阵，利用二重特征值必须贡献两个同号方向。\n\n**解答**\n\n矩阵为 $(a-1)I+\\mathbf1\\mathbf1^T$，特征值 $a+2$ 一重，$a-1$ 二重。要求 $a+2>0,\\ a-1<0$，故 $-2<a<1$。",
+    "answerEn": "**Approach**\n\nDecompose the matrix into a scalar part and the all-ones matrix. Its repeated eigenvalue contributes two directions with the same sign.\n\n**Solution**\n\nThe eigenvalues of $(a-1)I+\\mathbf1\\mathbf1^T$ are $a+2$ once and $a-1$ twice. The required signs give $-2<a<1$.",
+    "solutionOrigin": "本站编写",
+    "adaptation": "据原题改编"
+  },
+  {
+    "paper": 105,
+    "number": "一（10）",
+    "page": 287,
+    "kind": "计算题",
+    "topics": [
+      "la-quadric-rotation"
+    ],
+    "title": "从平面抛物线得到旋转曲面",
+    "prompt": "平面 $z=0$ 内的抛物线 $y=4x^2$ 绕 $y$ 轴旋转。写出所得曲面的方程。",
+    "promptEn": "Rotate the parabola $y=4x^2$ in the plane $z=0$ about the $y$-axis. Find the equation of the resulting surface.",
+    "answer": "**思路**\n\n绕 $y$ 轴旋转保留高度与到轴的距离。将水平距离平方写成两个空间坐标的平方和。\n\n**解答**\n\n$$\n x=r\\cos\\theta,\\quad z=r\\sin\\theta,\\quad y=4r^2.\n$$\n\n旋转保持纵坐标 $y$ 和到 $y$ 轴的距离。原来的 $x^2$ 对应空间中的 $x^2+z^2$，所以 $y=4(x^2+z^2)$。",
+    "answerEn": "**Approach**\n\nRotation preserves the axial coordinate and the distance to the axis. Express the squared distance using both transverse coordinates.\n\n**Solution**\n\n$$\n x=r\\cos\\theta,\\quad z=r\\sin\\theta,\\quad y=4r^2.\n$$\n\nRotation preserves $y$ and the squared distance to the $y$-axis. Replace $x^2$ by $x^2+z^2$ to obtain $y=4(x^2+z^2)$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 100,
+    "number": "一（2）",
+    "page": 273,
+    "kind": "计算题",
+    "topics": [
+      "la-spectral-theorem"
+    ],
+    "title": "用迹判别正交换元",
+    "prompt": "能否通过正交变换，把 $f=x_1^2+2x_2^2+2x_3^2+2x_1x_2-2x_1x_3$ 化成 $g=y_1^2+y_2^2+y_3^2+2y_2y_3$？说明理由。",
+    "promptEn": "Can an orthogonal change take $f=x_1^2+2x_2^2+2x_3^2+2x_1x_2-2x_1x_3$ to $g=y_1^2+y_2^2+y_3^2+2y_2y_3$? Justify.",
+    "answer": "**思路**\n\n正交变换使合同同时成为相似，先比较容易计算的相似不变量。\n\n**解答**\n\n$$\n Q^{\\mathsf T}AQ=Q^{-1}AQ\\quad\\Longrightarrow\\quad\\operatorname{tr}(Q^{\\mathsf T}AQ)=\\operatorname{tr}A.\n$$\n\n不能。正交合同也是相似变换，所以矩阵的迹保持。这里 $f$ 的迹是 $1+2+2=5$，$g$ 的迹是 $3$。",
+    "answerEn": "**Approach**\n\nAn orthogonal congruence is also a similarity, so start with the trace invariant.\n\n**Solution**\n\n$$\n Q^{\\mathsf T}AQ=Q^{-1}AQ\\quad\\Longrightarrow\\quad\\operatorname{tr}(Q^{\\mathsf T}AQ)=\\operatorname{tr}A.\n$$\n\nNo. Orthogonal congruence is also similarity and preserves trace. The traces are $5$ and $3$, respectively.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 107,
+    "number": "一（10）",
+    "page": 293,
+    "kind": "计算题",
+    "topics": [
+      "la-quadratic-matrix"
+    ],
+    "title": "奇异并不总是秩为二",
+    "prompt": "已知 $f=x_1^2+a x_2^2+x_3^2+2x_1x_2+2ax_1x_3+2x_2x_3$ 的秩为二。求 $a$。",
+    "promptEn": "Find $a$ if $f=x_1^2+a x_2^2+x_3^2+2x_1x_2+2ax_1x_3+2x_2x_3$ has rank two.",
+    "answer": "**思路**\n\n三阶行列式为零只给出秩的上界。对每个候选参数再寻找非零二阶子式。\n\n**解答**\n\n$$\n A=\\begin{pmatrix}1&1&a\\\\1&a&1\\\\a&1&1\\end{pmatrix},\\quad \\det A=-(a-1)^2(a+2),\\quad \\det A_{\\{1,2\\},\\{1,2\\}}=a-1.\n$$\n\n系数矩阵的行列式为 $-(a-1)^2(a+2)$。当 $a=1$ 时矩阵全为一、秩仅为一；当 $a=-2$ 时前两行列主子式为 $-3$，故秩为二。\n\n答案是 $-2$。",
+    "answerEn": "**Approach**\n\nFor this three-by-three matrix, a zero determinant shows only that the rank is at most two. Test a two-by-two minor at each candidate.\n\n**Solution**\n\n$$\n A=\\begin{pmatrix}1&1&a\\\\1&a&1\\\\a&1&1\\end{pmatrix},\\quad \\det A=-(a-1)^2(a+2),\\quad \\det A_{\\{1,2\\},\\{1,2\\}}=a-1.\n$$\n\nIts determinant is $-(a-1)^2(a+2)$. At $a=1$ the matrix is all ones and has rank one. At $a=-2$ its leading minor of order two equals $-3$, so the rank is two.\n\nHence $a=-2$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 103,
+    "number": "一（10）",
+    "page": 281,
+    "kind": "计算题",
+    "topics": [
+      "la-quadric-signs"
+    ],
+    "title": "椭球面对应的参数区间",
+    "prompt": "求 $k$ 的范围，使 $2x^2+y^2+kz^2+2xy-4yz=1$ 表示椭球面。",
+    "promptEn": "Find the values of $k$ for which $2x^2+y^2+kz^2+2xy-4yz=1$ is an ellipsoid.",
+    "answer": "**思路**\n\n把交叉项逐次配方，可以直接看到椭球所需的最后一个正系数。\n\n**解答**\n\n$$\n 2x^2+y^2+kz^2+2xy-4yz=2(x+y/2)^2+\\tfrac12(y-4z)^2+(k-8)z^2.\n$$\n\n右端为 $1$，中心二次曲面为实椭球面恰要求系数矩阵正定。顺序主子式为 $2,1,k-8$，故 $k>8$。",
+    "answerEn": "**Approach**\n\nComplete the squares to expose the last coefficient that must be positive for an ellipsoid.\n\n**Solution**\n\n$$\n 2x^2+y^2+kz^2+2xy-4yz=2(x+y/2)^2+\\tfrac12(y-4z)^2+(k-8)z^2.\n$$\n\nAn ellipsoid at positive level one requires all three principal-axis coefficients to be positive.\n\nThe leading principal minors are $2,1,k-8$, so $k>8$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 108,
+    "number": "一（10）",
+    "page": 296,
+    "kind": "计算题",
+    "topics": [
+      "la-principal-minors"
+    ],
+    "title": "规范形全正的交叉项系数",
+    "prompt": "若 $2x_1^2+x_2^2+3x_3^2+2t x_1x_2+2x_1x_3$ 的规范形为 $z_1^2+z_2^2+z_3^2$，求 $t$ 的取值范围。",
+    "promptEn": "Find $t$ such that $2x_1^2+x_2^2+3x_3^2+2t x_1x_2+2x_1x_3$ has canonical form $z_1^2+z_2^2+z_3^2$.",
+    "answer": "**思路**\n\n用顺序主子式判别正定，最后核对最严格的不等式能否推出前一个。\n\n**解答**\n\n$$\n \\det\\begin{pmatrix}2&t&1\\\\t&1&0\\\\1&0&3\\end{pmatrix}=6-3t^2-1,\\qquad 5/3<2.\n$$\n\n正定要求 $2>0,\\ 2-t^2>0,\\ 5-3t^2>0$。末式最强，故 $|t|<\\sqrt{5/3}$，端点因行列式为零不取。",
+    "answerEn": "**Approach**\n\nApply Sylvester's criterion and check which bound implies all the others.\n\n**Solution**\n\n$$\n \\det\\begin{pmatrix}2&t&1\\\\t&1&0\\\\1&0&3\\end{pmatrix}=6-3t^2-1,\\qquad 5/3<2.\n$$\n\nPositive definiteness requires the leading minors $2,2-t^2,5-3t^2$ to be positive. The last bound is strongest: $|t|<\\sqrt{5/3}$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 110,
+    "number": "七",
+    "page": 303,
+    "kind": "计算题",
+    "topics": [
+      "la-spectral-theorem"
+    ],
+    "title": "秩一二次型的主轴",
+    "prompt": "用正交变换把 $4x_1^2+x_2^2+4x_3^2+4x_1x_2+8x_1x_3+4x_2x_3$ 化为标准形，写出所用变换。",
+    "promptEn": "Orthogonally diagonalize $4x_1^2+x_2^2+4x_3^2+4x_1x_2+8x_1x_3+4x_2x_3$ and give the change of coordinates.",
+    "answer": "**思路**\n\n认出完全平方式后，取线性式系数向量的单位方向作第一条轴。\n\n**解答**\n\n$$\n v=(2,1,2)^{\\mathsf T},\\qquad f=(v^{\\mathsf T}x)^2,\\qquad \\lVert v\\rVert^2=9.\n$$\n\n原式为 $(2x_1+x_2+2x_3)^2$。取 $Q$ 的三列为 $(2,1,2)^T/3,(1,0,-1)^T/\\sqrt2,(-1,4,-1)^T/(3\\sqrt2)$。三列标准正交；$x=Qy$ 时原式为 $9y_1^2$。",
+    "answerEn": "**Approach**\n\nRecognize a perfect square and choose its normalized coefficient vector as the first axis.\n\n**Solution**\n\n$$\n v=(2,1,2)^{\\mathsf T},\\qquad f=(v^{\\mathsf T}x)^2,\\qquad \\lVert v\\rVert^2=9.\n$$\n\nThe form is $(2x_1+x_2+2x_3)^2$. Use the orthonormal columns $(2,1,2)^T/3,(1,0,-1)^T/\\sqrt2,(-1,4,-1)^T/(3\\sqrt2)$ in $Q$. Setting $x=Qy$ gives $9y_1^2$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 103,
+    "number": "七",
+    "page": 282,
+    "kind": "计算题",
+    "topics": [
+      "la-spectral-theorem"
+    ],
+    "title": "三个互异主轴方向",
+    "prompt": "对 $f=3x_1^2+4x_2^2+2x_3^2-4x_1x_2-4x_1x_3$，给出正交变换与标准形。",
+    "promptEn": "Find an orthogonal substitution and diagonal form for $f=3x_1^2+4x_2^2+2x_3^2-4x_1x_2-4x_1x_3$.",
+    "answer": "**思路**\n\n用行列式找出三个主值，再通过特征方程选取归一化的轴。\n\n**解答**\n\n矩阵为 $A=\\begin{pmatrix}3&-2&-2\\\\-2&4&0\\\\-2&0&2\\end{pmatrix}$。\n\n$$\n \\det(tI-A)=(t-3)(t-4)(t-2)-4(t-2)-4(t-4)=t(t-3)(t-6).\n$$\n\n直接相乘可验 $(2,1,2)^T,(1,2,-2)^T,(2,-2,-1)^T$ 分别对应特征值 $0,3,6$。\n\n三列各除以 $3$ 得正交矩阵 $Q$，代入 $x=Qy$ 得 $3y_2^2+6y_3^2$。",
+    "answerEn": "**Approach**\n\nDetermine the principal values from the characteristic polynomial and normalize a direction for each.\n\n**Solution**\n\nThe symmetric matrix has orthogonal eigenvectors $(2,1,2)^T,(1,2,-2)^T,(2,-2,-1)^T$ with eigenvalues $0,3,6$, as multiplication verifies.\n\n$$\n \\det(tI-A)=(t-3)(t-4)(t-2)-4(t-2)-4(t-4)=t(t-3)(t-6).\n$$\n\nDivide each column by $3$ to form $Q$.\n\nThen $x=Qy$ gives $3y_2^2+6y_3^2$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 98,
+    "number": "七",
+    "page": 267,
+    "kind": "综合解答题",
+    "topics": [
+      "la-spectral-theorem"
+    ],
+    "title": "从零特征方向恢复投影矩阵",
+    "prompt": "实二次型 $x^TAx$（$A$ 对称）在正交变换 $x=Qy$ 下为 $y_1^2+y_2^2$，且 $Q$ 的第三列是 $u=(1,0,1)^T/\\sqrt2$。求 $A$，并证明 $A+I$ 正定。",
+    "promptEn": "A real symmetric form is $y_1^2+y_2^2$ under $x=Qy$, with $Q$ orthogonal and its third column $u=(1,0,1)^T/\\sqrt2$. Find $A$ and prove $A+I$ is positive definite.",
+    "answer": "**思路**\n\n对称矩阵在零特征方向消去分量、在正交补保持向量。因此它等于正交投影。\n\n**解答**\n\n$$\n x=(u^{\\mathsf T}x)u+[x-(u^{\\mathsf T}x)u],\\qquad Ax=x-(u^{\\mathsf T}x)u.\n$$\n\n$A=Q\\operatorname{diag}(1,1,0)Q^T=I-uu^T=\\begin{pmatrix}1/2&0&-1/2\\\\0&1&0\\\\-1/2&0&1/2\\end{pmatrix}$。$A+I$ 在同一基下的特征值为 $2,2,1$，均为正。",
+    "answerEn": "**Approach**\n\nThe matrix kills the zero eigendirection and fixes its orthogonal complement, making it the corresponding orthogonal projector.\n\n**Solution**\n\n$$\n x=(u^{\\mathsf T}x)u+[x-(u^{\\mathsf T}x)u],\\qquad Ax=x-(u^{\\mathsf T}x)u.\n$$\n\nSince the zero eigendirection is $u$, $A=I-uu^T=\\begin{pmatrix}1/2&0&-1/2\\\\0&1&0\\\\-1/2&0&1/2\\end{pmatrix}$. Adding $I$ gives eigenvalues $2,2,1$, all positive.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 101,
+    "number": "七",
+    "page": 277,
+    "kind": "综合解答题",
+    "topics": [
+      "la-definiteness"
+    ],
+    "title": "满列秩变换保正定性",
+    "prompt": "$A$ 是 $m$ 阶实正定矩阵，$C$ 是 $m\\times n$ 实矩阵且 $\\operatorname{rank}C=n$。证明 $C^TAC$ 正定。",
+    "promptEn": "Let $A$ be real positive definite of order $m$ and let $C\\in\\mathbb R^{m\\times n}$ have rank $n$. Prove $C^TAC$ is positive definite.",
+    "answer": "**思路**\n\n在二次型中把 $Cx$ 看成整体。满列秩正好保证非零向量不会被送到零。\n\n**解答**\n\n$$\n (C^{\\mathsf T}AC)^{\\mathsf T}=C^{\\mathsf T}A^{\\mathsf T}C=C^{\\mathsf T}AC.\n$$\n\n$C^TAC$ 对称。任取 $x\\ne0$，满列秩保证 $Cx\\ne0$，因此 $x^TC^TACx=(Cx)^TA(Cx)>0$。",
+    "answerEn": "**Approach**\n\nGroup $Cx$ as the argument of the positive form; full column rank ensures it is nonzero for nonzero $x$.\n\n**Solution**\n\n$$\n (C^{\\mathsf T}AC)^{\\mathsf T}=C^{\\mathsf T}A^{\\mathsf T}C=C^{\\mathsf T}AC.\n$$\n\nThe matrix is symmetric. Full column rank gives $Cx\\ne0$ for every nonzero $x$, so $x^TC^TACx=(Cx)^TA(Cx)>0$.",
+    "solutionOrigin": "本站编写",
+    "sourceSolution": "证明略"
+  },
+  {
+    "paper": 113,
+    "number": "六",
+    "page": 313,
+    "kind": "综合解答题",
+    "topics": [
+      "la-spectral-theorem"
+    ],
+    "title": "平移谱、秩约束与半正定性",
+    "prompt": "设 $f=a x_1^2+a x_2^2+(a-1)x_3^2+2x_1x_3-2x_2x_3$。求其矩阵及特征值。若秩为二且所有特征值非负，求 $a$ 并给出正交标准形与所用变换。",
+    "promptEn": "For $f=a x_1^2+a x_2^2+(a-1)x_3^2+2x_1x_3-2x_2x_3$, find its matrix and eigenvalues. If it has rank two and nonnegative spectrum, find $a$ and an orthogonal diagonalization.",
+    "answer": "**思路**\n\n写成标量平移 $aI$ 后，只需寻找与 $a$ 无关的三个正交方向。\n\n**解答**\n\n矩阵为 $A=\\begin{pmatrix}a&0&1\\\\0&a&-1\\\\1&-1&a-1\\end{pmatrix}$。\n\n$$\n (A-aI)(1,-1,-2)^{\\mathsf T}=(-2,2,4)^{\\mathsf T}=-2(1,-1,-2)^{\\mathsf T}.\n$$\n\n代入可验向量 $(1,-1,-2)^T,(1,1,0)^T,(1,-1,1)^T$ 分别对应 $a-2,a,a+1$。\n\n非负且恰有一个零特征值给出 $a=2$。\n\n依次将上述向量除以 $\\sqrt6,\\sqrt2,\\sqrt3$ 作为 $Q$ 的列，令 $x=Qy$，标准形为 $2y_2^2+3y_3^2$。",
+    "answerEn": "**Approach**\n\nSubtract $aI$ to find a fixed orthogonal eigenbasis; restoring $aI$ shifts its eigenvalues.\n\n**Solution**\n\nThe matrix is $A=\\begin{pmatrix}a&0&1\\\\0&a&-1\\\\1&-1&a-1\\end{pmatrix}$.\n\n$$\n (A-aI)(1,-1,-2)^{\\mathsf T}=(-2,2,4)^{\\mathsf T}=-2(1,-1,-2)^{\\mathsf T}.\n$$\n\nThe mutually orthogonal vectors $(1,-1,-2)^T,(1,1,0)^T,(1,-1,1)^T$ have eigenvalues $a-2,a,a+1$.\n\nRank two and nonnegativity force $a=2$.\n\nNormalize those columns to form $Q$; then $x=Qy$ gives $2y_2^2+3y_3^2$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 106,
+    "number": "七",
+    "page": 291,
+    "kind": "综合解答题",
+    "topics": [
+      "la-spectral-theorem"
+    ],
+    "title": "由两个指定主值反推矩阵",
+    "prompt": "二次型 $4x_1^2+4x_2^2+a x_3^2-4x_1x_2-6x_1x_3-6x_2x_3$ 在正交变换 $x=Py$ 下为 $6y_1^2+5y_2^2+b y_3^2$。求 $a,b$ 和一个这样的 $P$。",
+    "promptEn": "An orthogonal change $x=Py$ sends $4x_1^2+4x_2^2+a x_3^2-4x_1x_2-6x_1x_3-6x_2x_3$ to $6y_1^2+5y_2^2+b y_3^2$. Find $a,b$ and a possible $P$.",
+    "answer": "**思路**\n\n前两坐标互换的对称性给出反对称方向及其正交补。在补空间解第二个特征方程。\n\n**解答**\n\n二次型的对称矩阵为 $A=\\begin{pmatrix}4&-2&-3\\\\-2&4&-3\\\\-3&-3&a\\end{pmatrix}$。直接相乘得 $A(1,-1,0)^{\\mathsf T}=6(1,-1,0)^{\\mathsf T}$。因为 $A$ 对称，特征值 $5$ 的特征向量在该向量的正交补中，写成 $(s,s,t)^{\\mathsf T}$。\n\n比较 $A(s,s,t)^{\\mathsf T}=5(s,s,t)^{\\mathsf T}$ 的第一、三分量，得 $2s-3t=5s$ 与 $-6s+at=5t$。前式给出 $t=-s$，非零向量要求 $s\\ne0$。后式于是给出 $a=-1$。\n\n迹给出 $4+4-1=6+5+b$，故 $b=-4$。取同时垂直于前两轴的 $(1,1,2)^{\\mathsf T}$，可验其像为 $(-4,-4,-8)^{\\mathsf T}$。将三向量标准化，得到\n\n$$\nP=\\left[\\frac{(1,-1,0)^{\\mathsf T}}{\\sqrt2},\\frac{(1,1,-1)^{\\mathsf T}}{\\sqrt3},\\frac{(1,1,2)^{\\mathsf T}}{\\sqrt6}\\right],\n\\qquad P^{\\mathsf T}AP=\\operatorname{diag}(6,5,-4).\n$$",
+    "answerEn": "**Approach**\n\nExchange symmetry in the first two coordinates produces an antisymmetric direction and a complementary symmetric plane.\n\n**Solution**\n\nThe symmetric coefficient matrix is $A=\\begin{pmatrix}4&-2&-3\\\\-2&4&-3\\\\-3&-3&a\\end{pmatrix}$. Multiplication gives $A(1,-1,0)^{\\mathsf T}=6(1,-1,0)^{\\mathsf T}$. Since $A$ is symmetric, any eigenvector for $5$ is orthogonal to this vector and has the form $(s,s,t)^{\\mathsf T}$.\n\nComparing components one and three in $A(s,s,t)^{\\mathsf T}=5(s,s,t)^{\\mathsf T}$ gives $2s-3t=5s$ and $-6s+at=5t$. The first yields $t=-s$, with $s\\ne0$ for a nonzero eigenvector. The second now yields $a=-1$.\n\nThe traces give $4+4-1=6+5+b$, hence $b=-4$. The vector $(1,1,2)^{\\mathsf T}$ is perpendicular to the first two directions and has image $(-4,-4,-8)^{\\mathsf T}$. Normalizing the three vectors yields\n\n$$\nP=\\left[\\frac{(1,-1,0)^{\\mathsf T}}{\\sqrt2},\\frac{(1,1,-1)^{\\mathsf T}}{\\sqrt3},\\frac{(1,1,2)^{\\mathsf T}}{\\sqrt6}\\right],\n\\qquad P^{\\mathsf T}AP=\\operatorname{diag}(6,5,-4).\n$$",
+    "solutionOrigin": "本站编写"
+  }
+]

@@ -125,10 +125,30 @@ Take $s(0)=0$ and $s'(0)=0$ and approximate $g$ by $10$ meters per second square
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Take downward as positive, integrate twice, and impose each initial condition in turn.
+
+**Solution**
+
+$$
+s''=10,\quad s'=10t+C_1,\quad s'(0)=0\Rightarrow C_1=0,\quad s=5t^2+C_2,\quad s(0)=0\Rightarrow C_2=0
+$$
+
 Use $s(t)=5t^2$ and $s'(t)=10t$. The position is $20$ meters downward from its starting point, and the velocity is $20$ meters per second downward.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+取向下为正，对加速度积分两次，并在每一步使用相应的初值。
+
+**解答**
+
+$$
+s''=10,\quad s'=10t+C_1,\quad s'(0)=0\Rightarrow C_1=0,\quad s=5t^2+C_2,\quad s(0)=0\Rightarrow C_2=0
+$$
 
 用 $s(t)=5t^2$ 和 $s'(t)=10t$。物体位于起点下方 $20$ 米，速度为向下 $20$ 米每秒。
 
@@ -214,10 +234,26 @@ $y=x^2$ 是 $y''=2$ 且 $y'(0)=1$ 的解吗？给出一个同时满足两项要�
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Check the differential equation and the initial condition separately and use the integration constant to set the slope.
+
+**Solution**
+
+$y''=2\Rightarrow y'=2x+A\Rightarrow y=x^2+Ax+B,\quad y'(0)=A=1.$
+
 It satisfies $y''=2$ but has $y'(0)=0$. For example, $y=x^2+x$ has second derivative $2$ and first derivative $1$ at zero. An arbitrary constant can still be added because the value at zero was not specified.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+将微分方程和附加条件分开检验，再由积分常数满足初始斜率。
+
+**解答**
+
+$y''=2\Rightarrow y'=2x+A\Rightarrow y=x^2+Ax+B,\quad y'(0)=A=1.$
 
 它满足 $y''=2$，却有 $y'(0)=0$。例如 $y=x^2+x$ 的二阶导数是 $2$，在零点的一阶导数是 $1$。由于题目未指定零点的函数值，仍可加任意常数。
 
@@ -324,10 +360,30 @@ For $y'=y(1-y)$, which constant solutions would division by $y(1-y)$ remove?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Before dividing by an expression involving the unknown, substitute its zeros directly into the equation.
+
+**Solution**
+
+$$
+y(x)\equiv c\quad\Longrightarrow\quad 0=c(1-c)\quad\Longleftrightarrow\quad c\in\{0,1\}
+$$
+
 The constants are $y=0$ and $y=1$. Both make the right side zero and have derivative zero.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+除以一个含未知函数的因子之前，找出该因子的所有零点并代回。
+
+**解答**
+
+$$
+y(x)\equiv c\quad\Longrightarrow\quad 0=c(1-c)\quad\Longleftrightarrow\quad c\in\{0,1\}
+$$
 
 常值解为 $y=0$ 和 $y=1$。两者都使右边为零，而且导数为零。
 
@@ -421,10 +477,26 @@ For $y'=(y/x)^2$, find the constant-ratio solutions.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Hold the ratio constant and test when a line through the origin satisfies the equation.
+
+**Solution**
+
+$y=kx,\quad y'=k,\quad (y/x)^2=k^2\quad(x\ne0),\qquad k(k-1)=0.$
+
 Constant ratios satisfy $u^2-u=0$, so $u=0$ or $u=1$. Thus $y=0$ and $y=x$ satisfy the equation on intervals avoiding zero.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+设比值为常数，直接检验一条过原点的直线何时满足方程。
+
+**解答**
+
+$y=kx,\quad y'=k,\quad (y/x)^2=k^2\quad(x\ne0),\qquad k(k-1)=0.$
 
 常值比值满足 $u^2-u=0$，所以 $u=0$ 或 $u=1$。因此 $y=0$ 和 $y=x$ 在避开零点的区间上满足方程。
 
@@ -506,10 +578,26 @@ For $y'=2x+y+3$, set $u=2x+y+3$. Give the equation for $u$ and the constant valu
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Differentiate the substitution, impose constancy, and recover the original dependent variable.
+
+**Solution**
+
+$u'=2+y'=2+u,\qquad u=-2\Rightarrow y=u-2x-3=-2x-5.$
+
 The equation is $u'=2+u$. The constant solution is $u=-2$, which gives $y=-2x-5$ in the original variables.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+对新变量求导，引入常值条件，再由定义还原原变量。
+
+**解答**
+
+$u'=2+y'=2+u,\qquad u=-2\Rightarrow y=u-2x-3=-2x-5.$
 
 方程是 $u'=2+u$。常值解为 $u=-2$，换回原变量得到 $y=-2x-5$。
 
@@ -613,10 +701,30 @@ For $xy'+2y=x$ on $x>0$, find an integrating factor after normalizing.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Read the linear coefficient after normalization and verify that the integrating factor produces a product derivative.
+
+**Solution**
+
+$$
+\displaystyle P(x)=2/x,\qquad \mu'=(2/x)\mu,\quad (x^2y)'=x^2y'+2xy=x^2
+$$
+
 Divide by $x$ to get $y'+(2/x)y=1$. An integrating factor is $e^{2\ln x}=x^2$. It turns the left side into $(x^2y)'$ after multiplication.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+从标准形式读出一次项系数，检验积分因子是否把左侧变成乘积的导数。
+
+**解答**
+
+$$
+\displaystyle P(x)=2/x,\qquad \mu'=(2/x)\mu,\quad (x^2y)'=x^2y'+2xy=x^2
+$$
 
 除以 $x$ 得 $y'+(2/x)y=1$。可取积分因子 $e^{2\ln x}=x^2$。同乘后左边成为 $(x^2y)'$。
 
@@ -718,10 +826,26 @@ If $m=3$ and you work on $y>0$, what substitution and inverse do you use?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Use the Bernoulli power $1-m$ and the prescribed sign when inverting the substitution.
+
+**Solution**
+
+$u=y^{1-3},\quad u'=-2y^{-3}y',\quad y^2=1/u,\quad u>0.$
+
 Use $u=y^{-2}=1/y^2$ and recover $y=1/\sqrt u$ where $u>0$. The positive branch was specified before the substitution.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+伯努利代换取指数 $1-m$，还原时使用已知解的符号。
+
+**解答**
+
+$u=y^{1-3},\quad u'=-2y^{-3}y',\quad y^2=1/u,\quad u>0.$
 
 令 $u=y^{-2}=1/y^2$，在 $u>0$ 时还原 $y=1/\sqrt u$。正分支在换元前已经指定。
 
@@ -807,10 +931,26 @@ For $3y^2y'+y^3=x$, which substitution gives a linear equation? Write it.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Look for a power of the unknown whose derivative gives the entire product term.
+
+**Solution**
+
+$u'= (y^3)'=3y^2y',\qquad 3y^2y'+y^3=u'+u.$
+
 Use $u=y^3$, giving $u'+u=x$. At a zero of $u$, differentiability of the recovered cube-root solution still needs checking.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+寻找导数刚好产生乘积项的幂函数。
+
+**解答**
+
+$u'= (y^3)'=3y^2y',\qquad 3y^2y'+y^3=u'+u.$
 
 令 $u=y^3$，得到 $u'+u=x$。若 $u$ 为零，还要检查用立方根还原的解是否可导。
 
@@ -896,10 +1036,26 @@ If $y''=0$ and $y(1)=4$, is the solution unique? Express the remaining freedom.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Integrate twice and count which constants are fixed by the given data.
+
+**Solution**
+
+$y'=A,\quad y=Ax+B,\quad A+B=4\Rightarrow B=4-A.$
+
 The slope is an arbitrary constant $A$. Every solution satisfying the data is $y=4+A(x-1)$, so the initial height alone does not fix the slope.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+两次积分后计算每条初始数据能确定几个常数。
+
+**解答**
+
+$y'=A,\quad y=Ax+B,\quad A+B=4\Rightarrow B=4-A.$
 
 斜率是任意常数 $A$。满足数据的解是 $y=4+A(x-1)$，所以只指定初始高度不能确定斜率。
 
@@ -981,10 +1137,26 @@ Solve $y''=y'+1$ for solutions with constant slope. What form do they have?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+If the slope is constant, set the second derivative to zero and check the resulting line.
+
+**Solution**
+
+$y=px+C\Rightarrow y'=p,\quad y''=0,\quad 0=p+1.$
+
 For constant $p$, the equation is $0=p+1$, so $p=-1$. Integrating gives $y=-x+C$. Substitution verifies the whole family.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+令一阶导数恒定，让二阶导数为零，并代回确认。
+
+**解答**
+
+$y=px+C\Rightarrow y'=p,\quad y''=0,\quad 0=p+1.$
 
 若 $p$ 恒定，方程化为 $0=p+1$，所以 $p=-1$。积分得到 $y=-x+C$，代回可验证整个解族。
 
@@ -1074,10 +1246,30 @@ For $y''=-y$, does $y'=0$ at one instant imply a constant solution? Give an exam
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Distinguish a zero slope at one instant from a derivative identically zero on an interval.
+
+**Solution**
+
+$$
+y=\cos x,\quad y'=-\sin x,\quad y''=-\cos x=-y,\qquad y(0)=1,\quad y(\pi)=-1
+$$
+
 With $y=\cos x$, the slope at zero is zero but $y''(0)=-1$. The only constant solution is $y=0$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+区分某时刻斜率为零和整个区间斜率恒为零。
+
+**解答**
+
+$$
+y=\cos x,\quad y'=-\sin x,\quad y''=-\cos x=-y,\qquad y(0)=1,\quad y(\pi)=-1
+$$
 
 对 $y=\cos x$，零点斜率为零，但 $y''(0)=-1$。唯一的常值解是 $y=0$。
 
@@ -1176,10 +1368,26 @@ Classify $y''+t y'+(1+t^2)y=\sin t$ by order, linearity, and homogeneity.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Inspect the highest derivative, the degree in the unknown and its derivatives, and whether the forcing vanishes identically.
+
+**Solution**
+
+$a_2(t)=1,\qquad a_1(t)=t,\qquad a_0(t)=1+t^2,\qquad r(t)=\sin t.$
+
 It is a second-order, nonhomogeneous linear differential equation with variable coefficients and forcing term $\sin t$. The coefficients depend on the independent variable only.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+按最高阶导数、各阶未知量的次数以及右端是否恒为零逐项判断。
+
+**解答**
+
+$a_2(t)=1,\qquad a_1(t)=t,\qquad a_0(t)=1+t^2,\qquad r(t)=\sin t.$
 
 它是二阶线性方程，系数随自变量变化，且有非零外加项 $\sin t$。各系数只依赖自变量。
 
@@ -1273,10 +1481,26 @@ If $L[u]=r$ and $L[v]=r$, what are $L[2u-v]$ and $L[u+v]$?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Apply linearity term by term and combine the identical right-hand sides.
+
+**Solution**
+
+$L[\alpha u+\beta v]=\alpha L[u]+\beta L[v]=(\alpha+\beta)r.$
+
 They are $2r-r=r$ and $r+r=2r$, respectively. The first combination preserves the forcing.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+线性算子可以逐项作用，保留系数后合并两个相同右端。
+
+**解答**
+
+$L[\alpha u+\beta v]=\alpha L[u]+\beta L[v]=(\alpha+\beta)r.$
 
 分别是 $2r-r=r$ 和 $r+r=2r$。第一种组合保留原右端。
 
@@ -1370,10 +1594,26 @@ $\cos x$ 与 $2\cos x$ 是否构成 $y''+y=0$ 的基本解组？它们的线性�
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Differentiate the general linear combination and inspect its possible initial slopes.
+
+**Solution**
+
+$w=(A+2B)\cos x,\qquad w'=-(A+2B)\sin x,\quad w'(0)=0.$
+
 The two functions are linearly dependent. Every combination has $y'(0)=0$, so a nonzero initial slope is impossible.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+直接写出线性组合的一阶导数，观察所有初始斜率构成的集合。
+
+**解答**
+
+$w=(A+2B)\cos x,\qquad w'=-(A+2B)\sin x,\quad w'(0)=0.$
 
 两个解成倍数关系，因而线性相关。任意线性组合都满足 $y'(0)=0$，因此无法得到非零初始斜率。
 
@@ -1463,10 +1703,30 @@ Suppose $u$ and $v$ solve the same nonhomogeneous linear equation. Which of $u-v
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Track the sum of the coefficients, which scales the common forcing term.
+
+**Solution**
+
+$$
+L[\alpha u+\beta v]=(\alpha+\beta)r,\qquad 1+(-1)=0,\quad \tfrac12+\tfrac12=1
+$$
+
 By linearity, $L[u-v]=r-r=0$, so $u-v$ solves the homogeneous equation. The average satisfies $L[(u+v)/2]=(r+r)/2=r$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+检查组合系数之和：相同的非齐次右端按这个和缩放。
+
+**解答**
+
+$$
+L[\alpha u+\beta v]=(\alpha+\beta)r,\qquad 1+(-1)=0,\quad \tfrac12+\tfrac12=1
+$$
 
 由线性性，$L[u-v]=r-r=0$，因此 $u-v$ 解对应的齐次方程。平均值满足 $L[(u+v)/2]=(r+r)/2=r$。
 
@@ -1569,10 +1829,26 @@ Find the general solution of $y''-6y'+9y=0$. Which second function would be miss
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Factor out the repeated exponential; the remaining factor then has zero second derivative.
+
+**Solution**
+
+$y=e^{3x}v,\qquad y''-6y'+9y=e^{3x}v''=0\Rightarrow v=C_1+C_2x.$
+
 The polynomial is $(r-3)^2$, so $y=(C_1+C_2x)e^{3x}$. The independent second function is $xe^{3x}$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+重根可通过提取指数因子来处理，剩余函数满足二阶导数为零。
+
+**解答**
+
+$y=e^{3x}v,\qquad y''-6y'+9y=e^{3x}v''=0\Rightarrow v=C_1+C_2x.$
 
 特征多项式为 $(r-3)^2$，所以 $y=(C_1+C_2x)e^{3x}$。第二个独立函数为 $xe^{3x}$。
 
@@ -1662,10 +1938,30 @@ For $P(r)=(r^2+1)^2$, list the four real basis functions.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Take real and imaginary parts of the conjugate exponentials and include the extra linear factor for multiplicity two.
+
+**Solution**
+
+$$
+P(r)=(r-i)^2(r+i)^2,\quad e^{ix}=\cos x+i\sin x,\quad xe^{ix}=x\cos x+ix\sin x
+$$
+
 The conjugate roots are double. The functions are $\cos x$, $\sin x$, $x\cos x$, and $x\sin x$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+把共轭指数解取实部和虚部，重数为二时还需带一次幂的解。
+
+**解答**
+
+$$
+P(r)=(r-i)^2(r+i)^2,\quad e^{ix}=\cos x+i\sin x,\quad xe^{ix}=x\cos x+ix\sin x
+$$
 
 两个共轭根均为二重根。四个函数为 $\cos x$、$\sin x$、$x\cos x$ 和 $x\sin x$。
 
@@ -1759,10 +2055,26 @@ For $y''+y=\cos(2x)$, give a trial that includes all terms of the trigonometric 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Check the forcing frequency for resonance and match coefficients after substitution.
+
+**Solution**
+
+$(D^2+1)(A\cos 2x+B\sin 2x)=-3A\cos 2x-3B\sin 2x.$
+
 Try $A\cos(2x)+B\sin(2x)$. The roots are $\pm i$, so $2i$ is not a root and no factor of $x$ is needed. Matching gives $A=-1/3$ and $B=0$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先以频率检查是否共振，再代入三角函数试探式比较系数。
+
+**解答**
+
+$(D^2+1)(A\cos 2x+B\sin 2x)=-3A\cos 2x-3B\sin 2x.$
 
 取 $A\cos(2x)+B\sin(2x)$。特征根为 $\pm i$，所以 $2i$ 不是根，不用额外乘 $x$。比较系数得 $A=-1/3$、$B=0$。
 
@@ -1856,10 +2168,26 @@ Solve $x^2y''+xy'-4y=0$ on $x>0$.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Exploit the matching powers in the Euler equation by substituting $y=x^r$.
+
+**Solution**
+
+$x^2 r(r-1)x^{r-2}+xrx^{r-1}-4x^r=x^r(r^2-4)=0,\qquad x>0.$
+
 The transformed equation is $Y''-4Y=0$, whose roots are $2$ and $-2$. Thus $y=C_1x^2+C_2x^{-2}$ on the specified interval.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+利用欧拉方程中相同的幂次，令 $y=x^r$ 并解指标方程。
+
+**解答**
+
+$x^2 r(r-1)x^{r-2}+xrx^{r-1}-4x^r=x^r(r^2-4)=0,\qquad x>0.$
 
 变换后为 $Y''-4Y=0$，根为 $2$ 和 $-2$。所以在指定区间上 $y=C_1x^2+C_2x^{-2}$。
 
@@ -1945,10 +2273,26 @@ At each point of a curve the tangent slope is twice the horizontal coordinate. W
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Translate the tangent slope into a derivative and fix the integration constant using the given point.
+
+**Solution**
+
+$\displaystyle y(x)-y(1)=\int_1^x2t\,dt=x^2-1,\qquad y(1)=3.$
+
 The equation is $y'=2x$, so $y=x^2+C$. The condition $y(1)=3$ gives $C=2$, resulting in $y=x^2+2$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+用导数表达切线斜率，积分后让曲线经过指定点。
+
+**解答**
+
+$\displaystyle y(x)-y(1)=\int_1^x2t\,dt=x^2-1,\qquad y(1)=3.$
 
 方程是 $y'=2x$，所以 $y=x^2+C$。由 $y(1)=3$ 得 $C=2$，因此 $y=x^2+2$。
 
@@ -2043,10 +2387,26 @@ In the same tank, suppose $S(0)=300$ grams. Is the initial derivative positive o
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Find the equilibrium from zero net flow and then solve for the deviation from equilibrium.
+
+**Solution**
+
+$S_* =200,\quad (S-200)'=-(S-200)/20,\quad S(t)=200+100e^{-t/20}.$
+
 Substituting gives $S'(0)=10-300/20=-5$, so the mass decreases. The exponential deviation vanishes as time grows, leaving $200$ grams.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先令净流量为零求平衡，再写出相对平衡的偏差方程。
+
+**解答**
+
+$S_* =200,\quad (S-200)'=-(S-200)/20,\quad S(t)=200+100e^{-t/20}.$
 
 代入得 $S'(0)=10-300/20=-5$，所以质量下降。指数偏差随时间增长趋于零，质量趋于 $200$ 克。
 
@@ -2139,10 +2499,26 @@ For $m=1$, $k=4$, and $c=4$, classify the damping of the free oscillation and fi
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Insert the parameters into the free-response characteristic polynomial and classify its roots.
+
+**Solution**
+
+$mr^2+cr+k=r^2+4r+4=(r+2)^2.$
+
 The discriminant is $4^2-4(1)(4)=0$, so it is critically damped. The repeated root is $-2$ and the free solution has the form $(C_1+C_2t)e^{-2t}$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+把参数代入自由振动的特征多项式，通过根的重数分类。
+
+**解答**
+
+$mr^2+cr+k=r^2+4r+4=(r+2)^2.$
 
 判别式为 $4^2-4(1)(4)=0$，所以是临界阻尼。重根为 $-2$，自由解形如 $(C_1+C_2t)e^{-2t}$。
 

@@ -113,10 +113,26 @@ Is $F(x)=x^2$ from $\mathbb R$ to itself linear? Use a nonzero input.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+A linear map must commute with every scalar multiple, so one scalar and one input suffice for a counterexample.
+
+**Solution**
+
+$F(2\cdot1)=(2\cdot1)^2=4,\qquad 2F(1)=2\cdot1^2=2.$
+
 Take $x=1$. Then $F(2x)=4$ but $2F(x)=2$. The scalar rule fails.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+线性要求任意标量都能移到映射外；选择一个倍数和一个输入即可检验。
+
+**解答**
+
+$F(2\cdot1)=(2\cdot1)^2=4,\qquad 2F(1)=2\cdot1^2=2.$
 
 取 $x=1$，则 $F(2x)=4$，而 $2F(x)=2$。数乘所需的等式不成立。
 
@@ -208,10 +224,26 @@ Could a linear map satisfy $T(1,0)=u$ and $T(2,0)=3u$ for a nonzero $u$?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+A linear map must preserve the proportionality already present between the inputs.
+
+**Solution**
+
+$(2,0)-2(1,0)=0\Rightarrow T(2,0)-2T(1,0)=T(0)=0.$
+
 Linearity requires $T(2,0)=2T(1,0)=2u$. Equating this to $3u$ would force $u=0$, so the proposed outputs are incompatible.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+输入之间已有比例约束，线性映射必须保持这条关系。
+
+**解答**
+
+$(2,0)-2(1,0)=0\Rightarrow T(2,0)-2T(1,0)=T(0)=0.$
 
 由线性须有 $T(2,0)=2T(1,0)=2u$。若又等于 $3u$，就迫使 $u=0$，与条件矛盾。
 
@@ -316,10 +348,30 @@ For $T(p)=p'$ from $\mathcal P_2$ to $\mathcal P_2$, find its image and kernel.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Differentiate to bound the degree in the image and construct a preimage for every target of degree at most one.
+
+**Solution**
+
+$$
+q(t)=\alpha+\beta t\Rightarrow p(t)=\alpha t+\tfrac12\beta t^2,\quad T(p)=q;\qquad T(p)=0\Leftrightarrow b=c=0
+$$
+
 The derivative of $a+bt+ct^2$ is $b+2ct$. All linear and constant polynomials occur, so the image is $\mathcal P_1$. The kernel consists of constant polynomials, since $b=c=0$ is necessary and sufficient.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+求导直接描述像所能达到的次数，再反向构造任一一次多项式的原像。
+
+**解答**
+
+$$
+q(t)=\alpha+\beta t\Rightarrow p(t)=\alpha t+\tfrac12\beta t^2,\quad T(p)=q;\qquad T(p)=0\Leftrightarrow b=c=0
+$$
 
 $a+bt+ct^2$ 的导数为 $b+2ct$。所有一次及常数多项式都可达到，故像为 $\mathcal P_1$。导数为零当且仅当 $b=c=0$，因此核是全体常数多项式。
 
@@ -411,10 +463,30 @@ Is $S(x,y)=(x,y,0)$ as a map into $\mathbb R^3$ injective, surjective, both, or 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Test equality of inputs from equal outputs, then test whether every target is attained.
+
+**Solution**
+
+$$
+S(a,b)=S(c,d)\Rightarrow a=c,\ b=d;\qquad (0,0,1)\notin\{(x,y,0):x,y\in\mathbb R\}
+$$
+
 It is injective because the output recovers both input coordinates. Its image is the plane $z=0$, so surjectivity onto the stated three-dimensional codomain fails.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+分别检查相同输出是否迫使输入相同，以及是否每个指定目标都可达到。
+
+**解答**
+
+$$
+S(a,b)=S(c,d)\Rightarrow a=c,\ b=d;\qquad (0,0,1)\notin\{(x,y,0):x,y\in\mathbb R\}
+$$
 
 从输出可恢复两个输入分量，故是单射。其像是平面 $z=0$，达不到指定三维陪域中的全部目标，因此不是满射。
 
@@ -527,10 +599,36 @@ Replace the output basis in the derivative example by $(t,1)$. What is the new m
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Differentiate each domain basis vector and write its coordinates in the new ordered output basis.
+
+**Solution**
+
+$$
+\begin{gathered}
+D(1)=0,\ D(t)=1,\ D(t^2)=2t,\\
+[0]_{(t,1)}=\binom00,\ [1]_{(t,1)}=\binom01,\ [2t]_{(t,1)}=\binom20
+\end{gathered}
+$$
+
 The image elements are unchanged, but the two output coordinates exchange positions. The new matrix is $\begin{pmatrix}0&0&2\\0&1&0\end{pmatrix}$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+逐个求输入基向量的像，再按新输出基的次序读出每一列。
+
+**解答**
+
+$$
+\begin{gathered}
+D(1)=0,\ D(t)=1,\ D(t^2)=2t,\\
+[0]_{(t,1)}=\binom00,\ [1]_{(t,1)}=\binom01,\ [2t]_{(t,1)}=\binom20
+\end{gathered}
+$$
 
 各像元素相同，但两个输出坐标前后交换。新矩阵为 $\begin{pmatrix}0&0&2\\0&1&0\end{pmatrix}$。
 
@@ -622,10 +720,30 @@ Keeping the same derivative matrix, what row represents evaluation of the deriva
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Compose differentiation followed by evaluation, and verify on a general polynomial.
+
+**Solution**
+
+$$
+p(t)=a+bt+ct^2\Rightarrow p'(0)=(b+2ct)|_{t=0}=b,\qquad [0\ 1\ 0](a,b,c)^T=b
+$$
+
 Evaluation on the basis $(1,t)$ is $[1\ 0]$. The matrix product therefore selects the first derivative-matrix row, $[0\ 1\ 0]$, which extracts $b$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+按“先求导、再取值”的次序组合，在多项式一般式上验证。
+
+**解答**
+
+$$
+p(t)=a+bt+ct^2\Rightarrow p'(0)=(b+2ct)|_{t=0}=b,\qquad [0\ 1\ 0](a,b,c)^T=b
+$$
 
 在基 $(1,t)$ 下求值用 $[1\ 0]$。乘积选中求导矩阵第一行 $[0\ 1\ 0]$，恰好取出系数 $b$。
 
@@ -745,10 +863,30 @@ $I_2$ 是否可能与错切矩阵 $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ 相似�
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+The identity fixes every vector in every basis; compute its entire similarity class directly.
+
+**Solution**
+
+$$
+P^{-1}I_2P=P^{-1}P=I_2,\qquad \begin{pmatrix}1&1\\0&1\end{pmatrix}\binom01=\binom11\ne\binom01
+$$
+
 For every invertible $P$, $P^{-1}I_2P=I_2$. Thus the identity is similar only to itself. A matching determinant by itself cannot establish similarity.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+单位映射在每组基下都固定每个向量，可直接计算它的所有相似矩阵。
+
+**解答**
+
+$$
+P^{-1}I_2P=P^{-1}P=I_2,\qquad \begin{pmatrix}1&1\\0&1\end{pmatrix}\binom01=\binom11\ne\binom01
+$$
 
 对每个可逆 $P$ 都有 $P^{-1}I_2P=I_2$。因此单位阵只能与自身相似，单凭行列式相同不能判定相似。
 

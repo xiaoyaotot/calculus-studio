@@ -116,10 +116,30 @@ Write the symmetric matrix for $2x^2-6xz+y^2$ in variable order $(x,y,z)$.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Each mixed term occurs twice in the symmetric representation; split its coefficient across the two ordered positions.
+
+**Solution**
+
+$$
+X^TAX=a_{11}x^2+a_{22}y^2+a_{33}z^2+2a_{12}xy+2a_{13}xz+2a_{23}yz,\qquad 2a_{13}=-6
+$$
+
 Use diagonal $(2,1,0)$ and put $-3$ in positions $(1,3)$ and $(3,1)$. The matrix is $\begin{pmatrix}2&0&-3\\0&1&0\\-3&0&0\end{pmatrix}$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+在对称矩阵中，每个混合项会出现两次，按变量顺序把系数平分到两个位置。
+
+**解答**
+
+$$
+X^TAX=a_{11}x^2+a_{22}y^2+a_{33}z^2+2a_{12}xy+2a_{13}xz+2a_{23}yz,\qquad 2a_{13}=-6
+$$
 
 对角元是 $(2,1,0)$，在 $(1,3)$ 与 $(3,1)$ 处各放 $-3$，得 $\begin{pmatrix}2&0&-3\\0&1&0\\-3&0&0\end{pmatrix}$。
 
@@ -211,10 +231,30 @@ Starting from $q(x)=x_1^2-x_2^2$, set $x_1=2y_1$ and $x_2=3y_2$. What signs and 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Substitute in each coordinate before squaring, then count the positive and negative terms.
+
+**Solution**
+
+$$
+P=\operatorname{diag}(2,3),\quad P^T\operatorname{diag}(1,-1)P=\operatorname{diag}(4,-9)
+$$
+
 The result is $4y_1^2-9y_2^2$. The magnitudes have changed, and it still has one positive and one negative square.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+对每个坐标作代换后再平方，记录正负惯性指数。
+
+**解答**
+
+$$
+P=\operatorname{diag}(2,3),\quad P^T\operatorname{diag}(1,-1)P=\operatorname{diag}(4,-9)
+$$
 
 得 $4y_1^2-9y_2^2$。系数大小变了，正、负平方项仍各有一个。
 
@@ -346,10 +386,30 @@ For $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, which direction is the long axis o
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Intersect the ellipse with a unit eigendirection; the smallest eigenvalue yields the largest radius.
+
+**Solution**
+
+$$
+x=ru,\quad Au=\lambda u,\quad \|u\|=1\Rightarrow 1=x^TAx=r^2\lambda,\qquad |r|=1/\sqrt{\lambda}
+$$
+
 The unit directions along $(1,1)$ and $(1,-1)$ have eigenvalues $3$ and $1$. The semiaxis lengths are $1/\sqrt3$ and $1$, so the long axis follows $(1,-1)$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+在单位特征方向上交椭圆，沿最小特征值的方向半径最长。
+
+**解答**
+
+$$
+x=ru,\quad Au=\lambda u,\quad \|u\|=1\Rightarrow 1=x^TAx=r^2\lambda,\qquad |r|=1/\sqrt{\lambda}
+$$
 
 沿 $(1,1)$ 与 $(1,-1)$ 的单位方向分别对应特征值 $3$、$1$。半轴长为 $1/\sqrt3$ 与 $1$，故长轴沿 $(1,-1)$。
 
@@ -456,10 +516,30 @@ Classify $q(x,y)=(x-y)^2$. Give a nonzero input attaining zero.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Use the square to determine the global sign and seek a nonzero vector that zeros its base.
+
+**Solution**
+
+$$
+q(x,y)\ge0,\qquad q(x,y)=0\Longleftrightarrow x=y,\qquad q(1,0)=1>0
+$$
+
 It is positive semidefinite, since a real square is nonnegative. It vanishes at $(1,1)$, so strict positivity fails.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+从平方判断全局符号，再寻找使平方底数为零的非零向量。
+
+**解答**
+
+$$
+q(x,y)\ge0,\qquad q(x,y)=0\Longleftrightarrow x=y,\qquad q(1,0)=1>0
+$$
 
 实数平方恒非负，故为半正定。在 $(1,1)$ 处等于零，因而不满足严格正定。
 
@@ -551,10 +631,26 @@ Why does $A=\operatorname{diag}(0,-1)$ defeat the weak leading-minor test?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Distinguish leading principal minors from all principal minors and test for negative values along the coordinate axes.
+
+**Solution**
+
+$\Delta_1=0,\quad \Delta_2=0(-1)=0,\quad e_2^TAe_2=a_{22}=-1.$
+
 Both leading minors are zero, yet $(0,1)$ gives quadratic value $-1$. The principal minor using row and column two alone equals $-1$ and detects the failure.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+区分顺序主子式和其余主子式，再用坐标向量检查可能的负值。
+
+**解答**
+
+$\Delta_1=0,\quad \Delta_2=0(-1)=0,\quad e_2^TAe_2=a_{22}=-1.$
 
 两个顺序主子式均为零，但 $(0,1)$ 代入后的型值为 $-1$。单取第二行第二列得到的主子式为 $-1$，能发现问题。
 
@@ -710,10 +806,26 @@ Identify $x^2+4y^2-2x=0$ and find its center and semiaxis lengths.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Complete the square and put the equation in standard form to read its semiaxes.
+
+**Solution**
+
+$x^2-2x=(x-1)^2-1,\qquad \frac{(x-1)^2}{1^2}+\frac{y^2}{(1/2)^2}=1.$
+
 Completing the square gives $(x-1)^2+4y^2=1$. The center is $(1,0)$. The semiaxis lengths are $1$ horizontally and $1/2$ vertically.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+配平方消去一次项，把等式改写为标准式并从分母读轴长。
+
+**解答**
+
+$x^2-2x=(x-1)^2-1,\qquad \frac{(x-1)^2}{1^2}+\frac{y^2}{(1/2)^2}=1.$
 
 配方得 $(x-1)^2+4y^2=1$，是椭圆。中心 $(1,0)$，水平半轴长 $1$，竖直半轴长 $1/2$。
 
@@ -813,10 +925,30 @@ Classify the real set $x^2+2xy+y^2=0$.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Factor first, then distinguish the geometric line from its multiplicity in the equation.
+
+**Solution**
+
+$$
+x^2+2xy+y^2=(x+y)(x+y),\qquad (x+y)^2=0\Longleftrightarrow (x,y)=(t,-t)
+$$
+
 It factors as $(x+y)^2=0$. The locus is one line $x+y=0$ counted twice algebraically, a degenerate parabolic-type conic.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+判断实点集时先因式分解，再区分几何直线与多项式中的重数。
+
+**解答**
+
+$$
+x^2+2xy+y^2=(x+y)(x+y),\qquad (x+y)^2=0\Longleftrightarrow (x,y)=(t,-t)
+$$
 
 因式分解得 $(x+y)^2=0$。实点集是一条直线 $x+y=0$，代数上计二重，属于抛物型的退化情形。
 
@@ -908,10 +1040,26 @@ Find the foci of $x^2/9-y^2/16=1$.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Identify the transverse axis from the positive term and use the hyperbola relation for the focal distance.
+
+**Solution**
+
+$a^2=9,\quad b^2=16,\quad c^2=a^2+b^2=25,\qquad F_\pm=(\pm c,0).$
+
 Here $a=3,b=4$ and $c=\sqrt{9+16}=5$. The positive square is horizontal, so the foci are $(-5,0)$ and $(5,0)$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先由正平方项确定实轴方向，双曲线用半实轴、半虚轴平方和确定焦距参数。
+
+**解答**
+
+$a^2=9,\quad b^2=16,\quad c^2=a^2+b^2=25,\qquad F_\pm=(\pm c,0).$
 
 此处 $a=3,b=4$，$c=\sqrt{9+16}=5$。正平方项在水平方向，故两焦点为 $(-5,0)$ 与 $(5,0)$。
 
@@ -1016,10 +1164,30 @@ $x^2-y^2-z^2=4$ 是什么实曲面？两叶沿哪条轴分离？
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Fix the first coordinate and determine which cross sections exist or shrink to a point.
+
+**Solution**
+
+$$
+y^2+z^2=x^2-4,\qquad x=\pm2\Rightarrow y=z=0,\qquad |x|<2\Rightarrow x^2-4<0
+$$
+
 Normalize by $4$. Only the horizontal $x$ square is positive, and $x^2=4+y^2+z^2$ forces $|x|\ge2$. It is a two-sheet hyperboloid opening along the first axis.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+固定第一坐标，考察横截面何时存在以及何时退化为一个点。
+
+**解答**
+
+$$
+y^2+z^2=x^2-4,\qquad x=\pm2\Rightarrow y=z=0,\qquad |x|<2\Rightarrow x^2-4<0
+$$
 
 两边同除以 $4$。只有 $x$ 的平方项为正。$x^2=4+y^2+z^2$ 迫使 $|x|\ge2$，故为沿第一坐标轴张开的双叶双曲面。
 
@@ -1111,10 +1279,30 @@ Classify $x^2+4y^2-2z+6=0$ and locate its vertex.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Solve for the coordinate appearing linearly and locate the vertex by minimizing the remaining squares.
+
+**Solution**
+
+$$
+x^2+4y^2=2(z-3),\qquad z\ge3,\qquad z=3\Longleftrightarrow (x,y)=(0,0)
+$$
+
 Rearrange to $z=3+x^2/2+2y^2$. Both squared coefficients are positive, giving an upward elliptic paraboloid with vertex $(0,0,3)$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+解出一次出现的坐标，通过剩余平方项的最小值定位顶点。
+
+**解答**
+
+$$
+x^2+4y^2=2(z-3),\qquad z\ge3,\qquad z=3\Longleftrightarrow (x,y)=(0,0)
+$$
 
 整理得 $z=3+x^2/2+2y^2$。两个平方项系数均正，因此为向上开口的椭圆抛物面，顶点 $(0,0,3)$。
 
@@ -1214,10 +1402,30 @@ Give one endpoint of the longest axis in the example, then verify the original e
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Compare the semiaxes in the unit eigendirections and scale the longest one to an endpoint.
+
+**Solution**
+
+$$
+\lambda_{\min}=1,\quad r_{\max}=\sqrt{10/1},\quad 3(-\sqrt5)^2+4(-\sqrt5)(\sqrt5)+3(\sqrt5)^2+2(0)^2=10
+$$
+
 Take $\sqrt{10}(-1,1,0)/\sqrt2=(-\sqrt5,\sqrt5,0)$. Substitution gives $15-20+15=10$. Negating the point gives the other endpoint.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+比较三个单位特征方向的半轴长，再把最长方向按所需长度缩放。
+
+**解答**
+
+$$
+\lambda_{\min}=1,\quad r_{\max}=\sqrt{10/1},\quad 3(-\sqrt5)^2+4(-\sqrt5)(\sqrt5)+3(\sqrt5)^2+2(0)^2=10
+$$
 
 取 $\sqrt{10}(-1,1,0)/\sqrt2=(-\sqrt5,\sqrt5,0)$。代入得 $15-20+15=10$。将此点取负便得另一个端点。
 

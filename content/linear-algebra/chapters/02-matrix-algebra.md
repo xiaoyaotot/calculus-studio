@@ -142,10 +142,30 @@ If $B=(i-2j)_{2\times3}$, find $b_{12}$ and $b_{21}$.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Substitute the first index for the row and the second for the column.
+
+**Solution**
+
+$$
+(i,j)=(1,2)\Rightarrow i-2j=1-4,\quad (i,j)=(2,1)\Rightarrow i-2j=2-2
+$$
+
 $b_{12}=1-2\cdot2=-3$ and $b_{21}=2-2\cdot1=0$. Substituting the two indices in the opposite order changes the entry.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+把第一个下标代进行号，第二个下标代进列号，分别计算。
+
+**解答**
+
+$$
+(i,j)=(1,2)\Rightarrow i-2j=1-4,\quad (i,j)=(2,1)\Rightarrow i-2j=2-2
+$$
 
 $b_{12}=1-2\cdot2=-3$，$b_{21}=2-2\cdot1=0$。交换代入的行列下标，得到的值也变了。
 
@@ -250,10 +270,30 @@ If $A$ is $2\times3$ and $B$ is $3\times4$, give the shape of $AB$ and decide wh
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Match the left factor’s columns to the right factor’s rows for each order separately.
+
+**Solution**
+
+$$
+(2\times3)(3\times4)\mapsto2\times4,\qquad (3\times4)(2\times3):\quad4\ne2
+$$
+
 The shared dimension is $3$, leaving $AB$ of size $2\times4$. For $BA$ the inner sizes would be $4$ and $2$, so the product is undefined.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+有定义的矩阵乘积要求左因子的列数等于右因子的行数。
+
+**解答**
+
+$$
+(2\times3)(3\times4)\mapsto2\times4,\qquad (3\times4)(2\times3):\quad4\ne2
+$$
 
 第一个乘法的中间维度同为 $3$，故 $AB$ 的形状为 $2\times4$。对于 $BA$，中间维度为 $4$ 和 $2$，无法相乘。
 
@@ -350,10 +390,26 @@ Expand $(A+B)^2$ for square matrices. When can the middle terms be collected as 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Distribute across both factors, preserving the order of each cross term.
+
+**Solution**
+
+$(A+B)(A+B)=A(A+B)+B(A+B),\qquad AB+BA=2AB\Longleftrightarrow BA=AB.$
+
 Distributing gives $A^2+AB+BA+B^2$. The middle terms equal $2AB$ precisely when $BA=AB$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+按原先次序把左右两侧分别分配，保留两个交叉项的乘法顺序。
+
+**解答**
+
+$(A+B)(A+B)=A(A+B)+B(A+B),\qquad AB+BA=2AB\Longleftrightarrow BA=AB.$
 
 分配律给出 $A^2+AB+BA+B^2$。仅当 $BA=AB$，中间两项才等于 $2AB$。
 
@@ -455,10 +511,30 @@ For a $3\times2$ matrix, which identity selects its rows by left multiplication?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Choose the order of the left identity from the number of rows it must select.
+
+**Solution**
+
+$$
+\displaystyle (I_3A)_{ij}=\sum_{k=1}^3\delta_{ik}a_{kj}=a_{ij}\qquad(j=1,2)
+$$
+
 Use $I_3$. Each row of $I_3$ picks the corresponding row of the matrix, yielding all three rows unchanged.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+左乘单位阵时，根据被乘矩阵的行数选择阶数。
+
+**解答**
+
+$$
+\displaystyle (I_3A)_{ij}=\sum_{k=1}^3\delta_{ik}a_{kj}=a_{ij}\qquad(j=1,2)
+$$
 
 用 $I_3$。$I_3$ 的每一行选出原矩阵相应的一行，三行依次排好即为原矩阵。
 
@@ -570,10 +646,30 @@ $A=\begin{pmatrix}1&2\\2&4\end{pmatrix}$ 是否可逆？找一个被它消去的
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Cancel the proportional columns to obtain a nonzero vector in the null space.
+
+**Solution**
+
+$$
+\begin{pmatrix}1&2\\2&4\end{pmatrix}\binom{-2}{1}=\binom{-2+2}{-4+4}=\binom00
+$$
+
 $A(-2,1)^T=0$. An inverse would give $(-2,1)^T=A^{-1}0=0$, a contradiction.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+两列成比例时可用相反系数令其抵消，找出非零零空间向量。
+
+**解答**
+
+$$
+\begin{pmatrix}1&2\\2&4\end{pmatrix}\binom{-2}{1}=\binom{-2+2}{-4+4}=\binom00
+$$
 
 $A(-2,1)^T=0$。若逆存在，则 $(-2,1)^T=A^{-1}0=0$，产生矛盾。
 
@@ -670,10 +766,26 @@ If $A$ is invertible, what is the inverse of $A^T$?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Transpose both inverse identities, reversing the factors each time.
+
+**Solution**
+
+$A^T(A^{-1})^T=(A^{-1}A)^T=I,\quad (A^{-1})^TA^T=(AA^{-1})^T=I.$
+
 $(A^{-1})^T$ works. Transposing $A^{-1}A=I$ and $AA^{-1}=I$ supplies the two required products.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+转置乘积时次序反转，利用原矩阵的左右逆等式。
+
+**解答**
+
+$A^T(A^{-1})^T=(A^{-1}A)^T=I,\quad (A^{-1})^TA^T=(AA^{-1})^T=I.$
 
 答案是 $(A^{-1})^T$。将 $A^{-1}A=I$ 和 $AA^{-1}=I$ 分别转置，就能验明两种次序的乘积均为单位阵。
 
@@ -770,10 +882,26 @@ For $U=\begin{pmatrix}2&1\\0&3\end{pmatrix}$, solve $Ux=(1,3)^T$.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Solve the last row of the upper triangular system and substitute its value into the preceding row.
+
+**Solution**
+
+$3x_2=3,\quad 2x_1=1-x_2,\qquad U\binom01=\binom13.$
+
 The second row gives $x_2=1$. The first becomes $2x_1+1=1$, so $x_1=0$. The off-diagonal entry contributes the term $1$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+上三角系统从最末一行开始，已解出的分量再代回前一行。
+
+**解答**
+
+$3x_2=3,\quad 2x_1=1-x_2,\qquad U\binom01=\binom13.$
 
 第二行给出 $x_2=1$。第一行变为 $2x_1+1=1$，故 $x_1=0$。其中常数项 $1$ 来自非对角元。
 
@@ -875,10 +1003,26 @@ For the same cuts, what size is the bottom-right block?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+A block inherits its height from its block row and its width from its block column.
+
+**Solution**
+
+$\operatorname{rows}(A_{23})=3,\qquad \operatorname{cols}(A_{23})=2.$
+
 It uses the second row group of height $3$ and third column group of width $2$, giving $3\times2$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+分块矩阵中，每个块的高度由块行决定、宽度由块列决定。
+
+**解答**
+
+$\operatorname{rows}(A_{23})=3,\qquad \operatorname{cols}(A_{23})=2.$
 
 它占第二个块行，其高度为 $3$，又占第三个块列，宽度为 $2$，故为 $3\times2$。
 
@@ -975,10 +1119,26 @@ Keeping the blocks above, what is the last column of $B-A$?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Subtract corresponding blocks in the specified order, starting with the column of the minuend.
+
+**Solution**
+
+$\binom{-1}{3}-\binom10=\binom{-1-1}{3-0}=\binom{-2}{3}.$
+
 The last block is $v-u=(-2,3)^T$. The first block is $I_2$, a separate part of the result.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+在相同分块位置做减法，尤其注意先写被减矩阵的列。
+
+**解答**
+
+$\binom{-1}{3}-\binom10=\binom{-1-1}{3-0}=\binom{-2}{3}.$
 
 末块为 $v-u=(-2,3)^T$。第一块另算为 $I_2$。
 
@@ -1091,10 +1251,30 @@ Change $v$ in the example to $(0,1)^T$. Which column of $C$ changes?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Express the block product as the original matrix plus an outer product and inspect its columns.
+
+**Solution**
+
+$$
+uv^T=\binom12\begin{pmatrix}0&1\end{pmatrix}=\begin{pmatrix}0&1\\0&2\end{pmatrix},\quad AB=I_2+uv^T
+$$
+
 $uv^T$ has zero first column and second column $u$. Thus only the second column changes, and $AB=\begin{pmatrix}1&1\\0&3\end{pmatrix}$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+把分块乘积写为原矩阵加上一个外积，检查外积各列。
+
+**解答**
+
+$$
+uv^T=\binom12\begin{pmatrix}0&1\end{pmatrix}=\begin{pmatrix}0&1\\0&2\end{pmatrix},\quad AB=I_2+uv^T
+$$
 
 $uv^T$ 第一列为零，第二列为 $u$。仅第二列改变，积为 $AB=\begin{pmatrix}1&1\\0&3\end{pmatrix}$。
 
@@ -1196,10 +1376,26 @@ Can $(1,1)^T$ be formed from $(1,2)^T$ and $(2,4)^T$?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Write down a general linear combination and test the resulting coordinate relation on the target.
+
+**Solution**
+
+$a\binom12+b\binom24=\binom{a+2b}{2(a+2b)},\qquad 1\ne2(1).$
+
 Every combination is $(s,2s)^T$ for some $s$. Taking the first coordinate to be one forces the second to be two, so the target is unreachable.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+写出一般线性组合，检验目标分量是否满足它必有的比例关系。
+
+**解答**
+
+$a\binom12+b\binom24=\binom{a+2b}{2(a+2b)},\qquad 1\ne2(1).$
 
 两列的任何组合都形如 $(s,2s)^T$，其中 $s$ 为实数。第一分量为一时第二分量必为二，所以到不了目标。
 
@@ -1296,10 +1492,26 @@ Can you append $3x+y=7$ to the example without changing its solution set?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Express the new equation as a combination of the original equations and check both inclusions of solution sets.
+
+**Solution**
+
+The enlarged system retains every old equation, so any new-system solution solves the old system. The following equation combination establishes the reverse inclusion.
+
 Yes. Twice the first equation plus the second has left side $3x+y$ and right side $2\cdot3+1=7$. Every old solution satisfies the appended equation.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+检查新增方程是不是原方程的线性组合，并核对两方面的解集包含。
+
+**解答**
+
+扩充系统保留全部旧方程，所以它的解必为旧解；反向包含由下述方程组合给出。
 
 可以。第一式的两倍加上第二式，左端是 $3x+y$，右端是 $2\cdot3+1=7$。每个旧解都会满足新增的方程。
 
@@ -1396,10 +1608,26 @@ If you first swap two rows and then double the new first row, is the multiplier 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Represent each row operation by left multiplication; a later operation becomes a factor farther to the left.
+
+**Solution**
+
+$A_1=SA,\qquad A_2=DA_1=D(SA)=(DS)A.$
+
 It is $DS$, since the successive states are $A$, $SA$, and $D(SA)$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+把每次行操作写成一次左乘，作用更晚的因子位于更左边。
+
+**解答**
+
+$A_1=SA,\qquad A_2=DA_1=D(SA)=(DS)A.$
 
 是 $DS$，因为各步得到的矩阵依次为 $A$、$SA$ 和 $D(SA)$。
 
@@ -1519,10 +1747,30 @@ For $A=\begin{pmatrix}2&1\\0&1\end{pmatrix}$, first subtract row two from row on
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Start the augmented right half as the identity and apply each row operation to both halves.
+
+**Solution**
+
+$$
+I_2\longrightarrow\begin{pmatrix}1&-1\\0&1\end{pmatrix}\longrightarrow\begin{pmatrix}1/2&-1/2\\0&1\end{pmatrix}
+$$
+
 The row subtraction gives $(1,-1)$ in the upper right row. Halving it yields $A^{-1}=\begin{pmatrix}1/2&-1/2\\0&1\end{pmatrix}$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+从增广矩阵右半边的单位阵开始，对两半同步执行同一初等行变换。
+
+**解答**
+
+$$
+I_2\longrightarrow\begin{pmatrix}1&-1\\0&1\end{pmatrix}\longrightarrow\begin{pmatrix}1/2&-1/2\\0&1\end{pmatrix}
+$$
 
 行相减后，右半边第一行为 $(1,-1)$。再减半可得 $A^{-1}=\begin{pmatrix}1/2&-1/2\\0&1\end{pmatrix}$。
 
@@ -1624,10 +1872,30 @@ Which scalar determinant makes every interval collapse to a point?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Test the unit interval for necessity and all inputs for sufficiency.
+
+**Solution**
+
+$$
+T(x)=ax,\qquad T(1)-T(0)=a;\qquad a=0\Rightarrow T(x)=0\quad(\forall x)
+$$
+
 Only $a=0$ does this, because both endpoints of every interval then map to zero.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+取单位区间检查必要条件，再对任意输入验证充分性。
+
+**解答**
+
+$$
+T(x)=ax,\qquad T(1)-T(0)=a;\qquad a=0\Rightarrow T(x)=0\quad(\forall x)
+$$
 
 只有 $a=0$，因为这时任一区间的两个端点都被送到零。
 
@@ -1747,10 +2015,30 @@ Let $u=(1,2)$ and $v=(3,t)$. For which $t$ does the parallelogram collapse?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Test degeneracy by the determinant of the two edge vectors.
+
+**Solution**
+
+$$
+\displaystyle \det\begin{pmatrix}1&3\\2&t\end{pmatrix}=1\cdot t-3\cdot2,\qquad A=|t-6|
+$$
+
 Its determinant is $t-6$. At $t=6$ the second vector equals $3u$, so the whole parallelogram lies on a line.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+平行四边形退化等价于两边向量线性相关，用二维行列式检验。
+
+**解答**
+
+$$
+\displaystyle \det\begin{pmatrix}1&3\\2&t\end{pmatrix}=1\cdot t-3\cdot2,\qquad A=|t-6|
+$$
 
 行列式为 $t-6$。取 $t=6$ 时第二个向量等于 $3u$，整个平行四边形落在一条直线上。
 
@@ -1847,10 +2135,26 @@ If the entry in the first row, third column above changes from $1$ to $-1$, what
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+For a single-entry modification multiply its change by the corresponding cofactor.
+
+**Solution**
+
+$C_{13}=(-1)^{1+3}(1\cdot4-3\cdot0)=4,\qquad \Delta\det=(-1-1)4=-8.$
+
 That cofactor remains $4$, so its contribution changes from $4$ to $-4$. The new determinant is $6-4=2$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+仅一项改变时，用该项的增量乘代数余子式计算行列式的改变量。
+
+**解答**
+
+$C_{13}=(-1)^{1+3}(1\cdot4-3\cdot0)=4,\qquad \Delta\det=(-1-1)4=-8.$
 
 该处的代数余子式仍为 $4$，贡献从 $4$ 变为 $-4$。新行列式为 $6-4=2$。
 
@@ -1947,10 +2251,30 @@ What sign belongs to the column order $(3,1,2)$?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Count pairs in which a larger column index precedes a smaller one.
+
+**Solution**
+
+$$
+\sigma=(3,1,2),\quad \operatorname{sgn}(\sigma)a_{13}a_{21}a_{32}=+a_{13}a_{21}a_{32}
+$$
+
 There are two inversions, $(3,1)$ and $(3,2)$. The sign is $(-1)^2=+1$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+按较大列号是否排在较小列号之前来数逆序。
+
+**解答**
+
+$$
+\sigma=(3,1,2),\quad \operatorname{sgn}(\sigma)a_{13}a_{21}a_{32}=+a_{13}a_{21}a_{32}
+$$
 
 有 $(3,1)$ 和 $(3,2)$ 两个逆序，符号为 $(-1)^2=+1$。
 
@@ -2067,10 +2391,26 @@ If swapping two rows negates the determinant, what does swapping two columns do?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Convert a column swap into a row swap by transposition and use invariance under transpose.
+
+**Solution**
+
+Let $S$ be the corresponding column-swap matrix and set $B=AS$. Then $B^T=S^TA^T$ exchanges the corresponding two rows of $A^T$.
+
 Transpose, exchange the corresponding rows, and transpose back. Only the middle step changes the determinant, so the sign reverses.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+用转置把换列转成换行，再应用行列式转置不变性。
+
+**解答**
+
+设 $S$ 为交换这两列的置换矩阵，$B=AS$，则 $B^T=S^TA^T$ 正好交换了 $A^T$ 的相应两行。
 
 先转置，再交换对应的两行，最后转置回来。只有中间一步改变行列式，所以结果变号。
 
@@ -2167,10 +2507,30 @@ A triangular matrix has diagonal $(2,0,8)$ and several nonzero off-diagonal entr
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+For a triangular matrix multiply the diagonal entries and apply the invertibility criterion.
+
+**Solution**
+
+$$
+\det T=\prod_{i=1}^3t_{ii}=0,\qquad TT^{-1}=I\ \Longrightarrow\ (\det T)(\det T^{-1})=1
+$$
+
 Its determinant is $2\cdot0\cdot8=0$. Such a triangular matrix loses a pivot and is singular.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+对三角矩阵只需沿主对角线取积，再用可逆性判据。
+
+**解答**
+
+$$
+\det T=\prod_{i=1}^3t_{ii}=0,\qquad TT^{-1}=I\ \Longrightarrow\ (\det T)(\det T^{-1})=1
+$$
 
 行列式为 $2\cdot0\cdot8=0$。这种三角矩阵缺少主元，因而奇异。
 
@@ -2267,10 +2627,30 @@ Give a two-by-two matrix with all entries nonzero and determinant zero.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Choose a row without zeros and make the other row a nonzero multiple of it.
+
+**Solution**
+
+$$
+\det\begin{pmatrix}a&b\\ka&kb\end{pmatrix}=akb-bka=0,\qquad a,b,k\ne0
+$$
+
 $\begin{pmatrix}1&2\\2&4\end{pmatrix}$ works because $1\cdot4-2\cdot2=0$. Its second row repeats the same constraint at twice the scale.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+选取全部非零的一行，再用它的非零倍数作为另一行。
+
+**解答**
+
+$$
+\det\begin{pmatrix}a&b\\ka&kb\end{pmatrix}=akb-bka=0,\qquad a,b,k\ne0
+$$
 
 例如 $\begin{pmatrix}1&2\\2&4\end{pmatrix}$，因为 $1\cdot4-2\cdot2=0$。第二行只把第一行的约束放大了两倍。
 
@@ -2367,10 +2747,26 @@ What if the third row is the sum of two different, nonproportional rows?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Use determinant-preserving row additions to obtain a zero row.
+
+**Solution**
+
+$R_3\leftarrow R_3-R_1=R_2,\qquad R_3\leftarrow R_3-R_2=0.$
+
 Subtract each of the first two rows from the third in turn. Row addition preserves the determinant and leaves a zero row. Thus the original determinant is zero.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+用不改变行列式的行加法产生零行。
+
+**解答**
+
+$R_3\leftarrow R_3-R_1=R_2,\qquad R_3\leftarrow R_3-R_2=0.$
 
 从第三行先后减去前两行，各次加减都保持行列式，最后得到零行，故原行列式为零。
 
@@ -2483,10 +2879,26 @@ In the example move the lone entry from $(2,3)$ to $(2,2)$, leaving the other ro
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Expand along the sparse second row and recompute the sign and minor at the new position.
+
+**Solution**
+
+$\det A=4(-1)^{2+2}(1\cdot0-2\cdot2)=4(-4).$
+
 The minor is $\det\begin{pmatrix}1&2\\2&0\end{pmatrix}=-4$, and the sign is positive. Multiplying by $4$ gives $-16$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+按只有一个非零元的第二行展开，重算新位置的符号和余子式。
+
+**解答**
+
+$\det A=4(-1)^{2+2}(1\cdot0-2\cdot2)=4(-4).$
 
 新的余子式为 $\det\begin{pmatrix}1&2\\2&0\end{pmatrix}=-4$，符号为正。乘 $4$ 得 $-16$。
 
@@ -2578,10 +2990,30 @@ For $I=\{1,3\}$ and $J=\{2,4\}$ in order four, find the sign and the complementa
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Use the sum of the selected indices for the sign and take complements in the full index set.
+
+**Solution**
+
+$$
+(-1)^{\sum I+\sum J}=(-1)^{4+6},\qquad I^c=\{1,2,3,4\}\setminus I,\quad J^c=\{1,2,3,4\}\setminus J
+$$
+
 The exponent is $1+3+2+4=10$, so the sign is positive. Use rows $\{2,4\}$ and columns $\{1,3\}$ for the complementary minor.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+用选定行列指标之和计算符号，再从全集删去选定指标。
+
+**解答**
+
+$$
+(-1)^{\sum I+\sum J}=(-1)^{4+6},\qquad I^c=\{1,2,3,4\}\setminus I,\quad J^c=\{1,2,3,4\}\setminus J
+$$
 
 指数为 $1+3+2+4=10$，符号为正。互补子式取行 $\{2,4\}$ 与列 $\{1,3\}$。
 
@@ -2701,10 +3133,26 @@ $\det A=5$，且矩阵为三阶，求 $\det(2A^T A)$。
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Extract a factor of two from each of the three rows and expand the determinant of the product.
+
+**Solution**
+
+$\det(2A^TA)=2\cdot2\cdot2\ \det(A^T)\det A,\qquad \det(A^T)=5.$
+
 Use scaling, transposition, and multiplication in that order. The value is $2^3\det(A^T)\det A=8\cdot25=200$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+三阶矩阵每一行都提取一个因子二，然后拆开矩阵乘积的行列式。
+
+**解答**
+
+$\det(2A^TA)=2\cdot2\cdot2\ \det(A^T)\det A,\qquad \det(A^T)=5.$
 
 依次使用整体数乘、转置与乘积公式，可得 $2^3\det(A^T)\det A=8\cdot25=200$。
 
@@ -2801,10 +3249,30 @@ At $t=1$, compare right-hand sides $(2,2)^T$ and $(2,3)^T$.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+With identical coefficient rows, the reduced right-hand side distinguishes a redundant equation from a contradiction.
+
+**Solution**
+
+$$
+R_2-R_1=(0,0\mid b_2-b_1),\qquad b_2=b_1=2\Rightarrow (x,y)=(t,2-t)
+$$
+
 Both equations have left side $x+y$. The first target repeats $x+y=2$, giving a line of solutions. The second asks for two different totals for the same quantity, so it is inconsistent.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+系数行相同，消元后出现的常数决定两式是重复还是矛盾。
+
+**解答**
+
+$$
+R_2-R_1=(0,0\mid b_2-b_1),\qquad b_2=b_1=2\Rightarrow (x,y)=(t,2-t)
+$$
 
 两式左端都是 $x+y$。第一个右端重复 $x+y=2$，有一条解直线。第二个右端要求同一数量同时取两个不同的值，故无解。
 
@@ -2921,10 +3389,36 @@ For $A=\operatorname{diag}(2,0)$ find the adjugate and check the product.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Transpose the cofactor matrix; the adjugate identity can be checked even for a singular matrix.
+
+**Solution**
+
+$$
+\begin{gathered}
+\operatorname{adj}\begin{pmatrix}a&b\\c&d\end{pmatrix}=\begin{pmatrix}d&-b\\-c&a\end{pmatrix},\\
+A\operatorname{adj}A=\operatorname{diag}(2\cdot0,0\cdot2)
+\end{gathered}
+$$
+
 $\operatorname{adj}(A)=\operatorname{diag}(0,2)$. Their product is the zero matrix, as required by $\det A=0$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先取代数余子式再转置；对奇异矩阵也能直接检验伴随恒等式。
+
+**解答**
+
+$$
+\begin{gathered}
+\operatorname{adj}\begin{pmatrix}a&b\\c&d\end{pmatrix}=\begin{pmatrix}d&-b\\-c&a\end{pmatrix},\\
+A\operatorname{adj}A=\operatorname{diag}(2\cdot0,0\cdot2)
+\end{gathered}
+$$
 
 $\operatorname{adj}(A)=\operatorname{diag}(0,2)$。两者乘积为零矩阵，与 $\det A=0$ 相符。
 
@@ -3036,10 +3530,26 @@ In the same system change the first right-hand side to $8$. Find $y$ by replacin
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+For the second unknown substitute the right-hand side into the second column and retain the original determinant below.
+
+**Solution**
+
+$\displaystyle y=\frac{\det A_y}{\det A}=\frac{2\cdot1-8\cdot1}{-3}.$
+
 The numerator is $\det\begin{pmatrix}2&8\\1&1\end{pmatrix}=-6$. Divide by $-3$ to obtain $y=2$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+求第二个未知量只替换第二列，以原系数行列式作分母。
+
+**解答**
+
+$\displaystyle y=\frac{\det A_y}{\det A}=\frac{2\cdot1-8\cdot1}{-3}.$
 
 分子为 $\det\begin{pmatrix}2&8\\1&1\end{pmatrix}=-6$。除以 $-3$ 可得 $y=2$。
 

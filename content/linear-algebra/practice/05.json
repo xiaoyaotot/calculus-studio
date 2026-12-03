@@ -1,0 +1,331 @@
+[
+  {
+    "paper": 120,
+    "number": "一（5）",
+    "page": 333,
+    "kind": "填空题",
+    "topics": [
+      "la-map-matrix",
+      "la-basis-images"
+    ],
+    "title": "左乘映射在矩阵单位基下的表示",
+    "prompt": "在二阶矩阵空间中按 $E_{11},E_{12},E_{21},E_{22}$ 排列标准基。设 $T(X)=MX$，$M=\\begin{pmatrix}1&0\\\\-1&2\\end{pmatrix}$。在该基下的矩阵为 $\\underline{\\qquad}$。",
+    "promptEn": "Use the matrix units in the order $E_{11},E_{12},E_{21},E_{22}$. Let $T(X)=MX$ with $M=\\begin{pmatrix}1&0\\\\-1&2\\end{pmatrix}$. Its matrix in this basis is $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n每次只作用于一个矩阵单位，把所得矩阵的四个系数填进相应的一列。\n\n**解答**\n\n$$\n ME_{11}=E_{11}-E_{21},\\quad ME_{12}=E_{12}-E_{22},\\quad ME_{21}=2E_{21},\\quad ME_{22}=2E_{22}.\n$$\n\n第 $j$ 列取第 $j$ 个基矩阵左乘 $M$ 后的基坐标，得到 $[T]=\\begin{pmatrix}1&0&0&0\\\\0&1&0&0\\\\-1&0&2&0\\\\0&-1&0&2\\end{pmatrix}$。",
+    "answerEn": "**Approach**\n\nApply the operator to one matrix unit at a time and put its four coefficients in the corresponding column.\n\n**Solution**\n\n$$\n ME_{11}=E_{11}-E_{21},\\quad ME_{12}=E_{12}-E_{22},\\quad ME_{21}=2E_{21},\\quad ME_{22}=2E_{22}.\n$$\n\nColumn $j$ lists the coordinates of $M$ times the $j$th matrix unit. This gives $[T]=\\begin{pmatrix}1&0&0&0\\\\0&1&0&0\\\\-1&0&2&0\\\\0&-1&0&2\\end{pmatrix}$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 98,
+    "number": "一（8）",
+    "page": 266,
+    "kind": "填空题",
+    "topics": [
+      "la-similarity",
+      "la-basis-images"
+    ],
+    "title": "重换一组基后读矩阵",
+    "prompt": "$P=(a_1,a_2,a_3)$ 可逆，$P^{-1}AP=\\operatorname{diag}(1,1,2)$。若 $Q=(a_1+a_2,a_2,a_3)$，则 $Q^{-1}AQ=$ $\\underline{\\qquad}$。",
+    "promptEn": "Let $P=(a_1,a_2,a_3)$ be invertible with $P^{-1}AP=\\operatorname{diag}(1,1,2)$. For $Q=(a_1+a_2,a_2,a_3)$, the matrix $Q^{-1}AQ$ is $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n逐一检验新基向量的像是否是自身的倍数。\n\n**解答**\n\n等于 $\\operatorname{diag}(1,1,2)$。映射固定 $a_1+a_2$ 与 $a_2$，并将 $a_3$ 变为 $2a_3$。\n\n以这三个向量为基，像的坐标依次给出三列。",
+    "answerEn": "**Approach**\n\nCheck whether each vector of the new ordered basis maps to a scalar multiple of itself.\n\n**Solution**\n\nIt is $\\operatorname{diag}(1,1,2)$. The map fixes $a_1+a_2$ and $a_2$ and doubles $a_3$; writing the images in the new basis gives the columns.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 104,
+    "number": "一（8）",
+    "page": 284,
+    "kind": "填空题",
+    "topics": [
+      "la-similarity"
+    ],
+    "title": "相似与特征多项式",
+    "prompt": "$A$ 与 $\\begin{pmatrix}1&1&-3\\\\0&-2&4\\\\0&0&5\\end{pmatrix}$ 相似，则 $\\det(\\lambda I-A)=$ $\\underline{\\qquad}$。",
+    "promptEn": "If $A$ is similar to $\\begin{pmatrix}1&1&-3\\\\0&-2&4\\\\0&0&5\\end{pmatrix}$, then $\\det(\\lambda I-A)=$ $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n先说明特征多项式与基无关，再沿三角矩阵对角线求积。\n\n**解答**\n\n$$\n B=P^{-1}AP\\ \\Longrightarrow\\ \\lambda I-B=P^{-1}(\\lambda I-A)P,\\quad \\det(\\lambda I-B)=\\det(\\lambda I-A).\n$$\n\n相似变换保持此行列式。在给定上三角矩阵处计算，三个对角元相乘得 $(\\lambda-1)(\\lambda+2)(\\lambda-5)$。",
+    "answerEn": "**Approach**\n\nEstablish invariance under a change of basis, then use the triangular representative.\n\n**Solution**\n\n$$\n B=P^{-1}AP\\ \\Longrightarrow\\ \\lambda I-B=P^{-1}(\\lambda I-A)P,\\quad \\det(\\lambda I-B)=\\det(\\lambda I-A).\n$$\n\nSimilarity leaves this determinant unchanged. For the given triangular matrix, multiplying the diagonal factors gives $(\\lambda-1)(\\lambda+2)(\\lambda-5)$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 113,
+    "number": "一（2）",
+    "page": 312,
+    "kind": "填空题",
+    "topics": [
+      "la-composition-matrix",
+      "la-kernel-image"
+    ],
+    "title": "移位映射复合三次",
+    "prompt": "设 $A$ 为四阶矩阵，恰在主对角线上方紧邻的三个位置为 $1$，其他元素为零。$\\operatorname{rank}(A^3)=$ $\\underline{\\qquad}$。",
+    "promptEn": "A $4\\times4$ matrix $A$ has ones immediately above the diagonal and zeros elsewhere. Then $\\operatorname{rank}(A^3)=$ $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n跟踪每个标准基向量经过三次移位后的位置，数出不同的非零像。\n\n**解答**\n\n$$\n A^3e_j=0\\ (1\\le j\\le3),\\qquad A^3e_4=e_1,\\qquad \\operatorname{im}A^3=\\operatorname{span}\\{e_1\\}.\n$$\n\n$Ae_1=0$，$Ae_j=e_{j-1}$（$j>1$）。复合三次仅 $e_4$ 被映到 $e_1$，其他基向量都映到零，故秩为 $1$。",
+    "answerEn": "**Approach**\n\nFollow each standard basis vector through the three shifts and count the distinct nonzero image directions.\n\n**Solution**\n\n$$\n A^3e_j=0\\ (1\\le j\\le3),\\qquad A^3e_4=e_1,\\qquad \\operatorname{im}A^3=\\operatorname{span}\\{e_1\\}.\n$$\n\nWe have $Ae_1=0$ and $Ae_j=e_{j-1}$ for $j>1$. Only $e_4$ survives three shifts; it maps to $e_1$. Hence the rank is $1$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 119,
+    "number": "一（9）",
+    "page": 331,
+    "kind": "填空题",
+    "topics": [
+      "la-kernel-image",
+      "la-composition-matrix"
+    ],
+    "title": "复合映射为零",
+    "prompt": "非零矩阵 $A,B$ 可相乘且 $AB=0$。$A$ 的列向量组与 $B$ 的行向量组是否分别线性相关？依次填 $\\underline{\\qquad}$。",
+    "promptEn": "Let $A,B$ be nonzero matrices with $AB=0$. Are the columns of $A$ and the rows of $B$ each dependent? Answer in order: $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n分别读取零乘积的一列与一行。非零因子保证可取非平凡的系数向量。\n\n**解答**\n\n$$\n AB_{:j}=0,\\qquad A_{i:}B=0.\n$$\n\n两者都相关。$B$ 的任一非零列落入 $\\ker A$，给出 $A$ 列的非平凡关系；$A$ 的任一非零行乘 $B$ 为零，给出 $B$ 行的非平凡关系。",
+    "answerEn": "**Approach**\n\nRead the zero product one column and one row at a time; the nonzero factors supply nontrivial coefficients.\n\n**Solution**\n\n$$\n AB_{:j}=0,\\qquad A_{i:}B=0.\n$$\n\nYes, yes. A nonzero column of $B$ lies in the kernel of $A$, giving a nontrivial column relation.\n\nA nonzero row of $A$ annihilates $B$ and gives a nontrivial row relation for $B$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 117,
+    "number": "一（8）",
+    "page": 324,
+    "kind": "填空题",
+    "topics": [
+      "la-similarity"
+    ],
+    "title": "用相似不变量确定对角元",
+    "prompt": "已知 $\\begin{pmatrix}1&-2&-4\\\\-2&4&-2\\\\-4&-2&1\\end{pmatrix}$ 与 $\\operatorname{diag}(5,t,-4)$ 相似，则 $t=$ $\\underline{\\qquad}$。",
+    "promptEn": "The matrix $\\begin{pmatrix}1&-2&-4\\\\-2&4&-2\\\\-4&-2&1\\end{pmatrix}$ is similar to $\\operatorname{diag}(5,t,-4)$. Thus $t=$ $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n相似保持迹，因此可以直接从对角线恢复唯一未知量。\n\n**解答**\n\n$$\n \\operatorname{tr}(P^{-1}AP)=\\operatorname{tr}(APP^{-1})=\\operatorname{tr}A.\n$$\n\n迹相等，故 $6=5+t-4$，得 $t=5$。",
+    "answerEn": "**Approach**\n\nUse invariance of trace under similarity to recover the unknown diagonal entry.\n\n**Solution**\n\n$$\n \\operatorname{tr}(P^{-1}AP)=\\operatorname{tr}(APP^{-1})=\\operatorname{tr}A.\n$$\n\nThe traces agree, so $6=5+t-4$ and $t=5$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 115,
+    "number": "七",
+    "page": 319,
+    "kind": "计算题",
+    "topics": [
+      "la-basis-images",
+      "la-change-general"
+    ],
+    "title": "循环基下的向量坐标",
+    "prompt": "设 $A$ 是三阶方阵，$\\mathcal B=(x,Ax,A^2x)$ 为一组基，且 $A^3x=A^2x+Ax-x$。求 $A^4x$ 在 $\\mathcal B$ 下的坐标，并据此说明矩阵 $(x,Ax,A^4x)$ 可逆。",
+    "promptEn": "Let $A$ be a $3\\times3$ matrix and let $\\mathcal B=(x,Ax,A^2x)$ be a basis. Suppose $A^3x=A^2x+Ax-x$. Find the coordinates of $A^4x$ in $\\mathcal B$ and use them to show that $(x,Ax,A^4x)$ is invertible.",
+    "answer": "**思路**\n\n先用已知的三次关系消去高次项，再检验换坐标所得三列是否独立。\n\n**解答**\n\n$$\n A^4x=A(A^2x+Ax-x)=A^3x+A^2x-Ax=2A^2x-x.\n$$\n\n将等式左乘 $A$ 得 $A^4x=A^3x+A^2x-Ax=2A^2x-x$，故坐标为 $(-1,0,2)^{\\mathsf T}$。矩阵 $(x,Ax,A^4x)$ 等于基矩阵 $(x,Ax,A^2x)$ 右乘 $\\begin{pmatrix}1&0&-1\\\\0&1&0\\\\0&0&2\\end{pmatrix}$。\n\n右侧上三角矩阵的行列式为 $2$，所以乘积可逆。",
+    "answerEn": "**Approach**\n\nReduce the fourth iterate with the given cubic relation and test independence in the cyclic basis.\n\n**Solution**\n\n$$\n A^4x=A(A^2x+Ax-x)=A^3x+A^2x-Ax=2A^2x-x.\n$$\n\nMultiplying the relation by $A$ gives $A^4x=A^3x+A^2x-Ax=2A^2x-x$, whose coordinates are $(-1,0,2)^{\\mathsf T}$. The matrix $(x,Ax,A^4x)$ is the product of the basis matrix $(x,Ax,A^2x)$ and $\\begin{pmatrix}1&0&-1\\\\0&1&0\\\\0&0&2\\end{pmatrix}$.\n\nThe triangular factor has determinant $2$, so the product is invertible.",
+    "solutionOrigin": "本站编写",
+    "adaptation": "据原题改编",
+    "adaptationNote": "在原题证明可逆前增加计算坐标的一步。",
+    "sourceSolution": "证明略（附提示）"
+  },
+  {
+    "paper": 101,
+    "number": "五（1）",
+    "page": 277,
+    "kind": "计算题",
+    "topics": [
+      "la-similarity"
+    ],
+    "title": "由相似求三个未知元素",
+    "prompt": "设 $A=\\begin{pmatrix}2&0&a\\\\a&0&2\\\\0&4&b\\end{pmatrix}$ 与 $B=\\operatorname{diag}(2,c,2)$ 相似。求 $a,b,c$。",
+    "promptEn": "Suppose $A=\\begin{pmatrix}2&0&a\\\\a&0&2\\\\0&4&b\\end{pmatrix}$ is similar to $B=\\operatorname{diag}(2,c,2)$. Find $a,b,c$.",
+    "answer": "**思路**\n\n先用 $A-2I$ 秩至多一的条件确定非对角参数，再用迹补足最后一个参数。\n\n**解答**\n\n$$\n \\det\\begin{pmatrix}0&a\\\\-2&2\\end{pmatrix}=2a,\\qquad \\det\\begin{pmatrix}-2&2\\\\4&b-2\\end{pmatrix}=-2(b-2)-8.\n$$\n\n$B-2I$ 的秩至多一，故 $A-2I$ 的二阶子式均为零。取前两行、后两列得 $2a=0$；再取右下块得 $-2(b-2)-8=0$。\n\n因而 $a=0,b=-2$；比较迹得 $c=-4$。此时特征值 $2$ 的特征空间二维，确可相似。",
+    "answerEn": "**Approach**\n\nUse the rank bound for $A-2I$ to determine the entries, then use the trace.\n\n**Solution**\n\n$$\n \\det\\begin{pmatrix}0&a\\\\-2&2\\end{pmatrix}=2a,\\qquad \\det\\begin{pmatrix}-2&2\\\\4&b-2\\end{pmatrix}=-2(b-2)-8.\n$$\n\nEvery $2\\times2$ minor of $A-2I$ must vanish since $B-2I$ has rank at most one. The first two rows and last two columns give $2a=0$; the bottom-right block gives $-2(b-2)-8=0$.\n\nThus $a=0,b=-2$, and the trace yields $c=-4$. The eigenspace for $2$ then has dimension two, so similarity is attained.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 101,
+    "number": "五（2）",
+    "page": 277,
+    "kind": "计算题",
+    "topics": [
+      "la-similarity",
+      "la-basis-images"
+    ],
+    "title": "显式构造换基矩阵",
+    "prompt": "对 $A=\\begin{pmatrix}2&0&0\\\\0&0&2\\\\0&4&-2\\end{pmatrix}$、$B=\\operatorname{diag}(2,-4,2)$，求可逆矩阵 $P$ 使 $P^{-1}AP=B$。",
+    "promptEn": "For $A=\\begin{pmatrix}2&0&0\\\\0&0&2\\\\0&4&-2\\end{pmatrix}$ and $B=\\operatorname{diag}(2,-4,2)$, find an invertible $P$ such that $P^{-1}AP=B$.",
+    "answer": "**思路**\n\n按 $B$ 的对角元顺序排列特征向量，重特征值须取两个独立方向。\n\n**解答**\n\n依次取 $P$ 的列为 $e_1,(0,1,-2)^{\\mathsf T},(0,1,1)^{\\mathsf T}$。\n\n$$\n \\det\\begin{pmatrix}1&0&0\\\\0&1&1\\\\0&-2&1\\end{pmatrix}=3\\ne0.\n$$\n\n后两列在线性映射下分别乘 $-4,2$，第一列乘 $2$。\n\n三列独立且 $AP=PB$，故满足。",
+    "answerEn": "**Approach**\n\nArrange eigenvectors in the order prescribed by $B$, choosing two independent vectors for the repeated eigenvalue.\n\n**Solution**\n\nUse columns $e_1,(0,1,-2)^{\\mathsf T},(0,1,1)^{\\mathsf T}$.\n\n$$\n \\det\\begin{pmatrix}1&0&0\\\\0&1&1\\\\0&-2&1\\end{pmatrix}=3\\ne0.\n$$\n\nTheir images are respectively $2,-4,2$ times themselves; the columns are independent and $AP=PB$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 120,
+    "number": "四（2）",
+    "page": 333,
+    "kind": "计算题",
+    "topics": [
+      "la-map-matrix",
+      "la-similarity"
+    ],
+    "title": "在复向量空间中改选表示基",
+    "prompt": "线性算子在复基 $a_1,a_2,a_3,a_4$ 中把 $a_1$ 映到 $a_1+a_3$，把 $a_2,a_3$ 映到零，把 $a_4$ 映到自身。求一组基使表示矩阵对角，并写出该矩阵。",
+    "promptEn": "On a complex basis $a_1,a_2,a_3,a_4$ an operator sends $a_1$ to $a_1+a_3$, annihilates $a_2,a_3$ and fixes $a_4$. Find a basis in which its matrix is diagonal and give that matrix.",
+    "answer": "**思路**\n\n把空间拆成映射固定的方向与映射消去的方向，并验证两部分合在一起构成基。\n\n**解答**\n\n取 $a_1+a_3,a_4,a_2,a_3$。\n\n$$\n T(a_1+a_3)=a_1+a_3,\\quad a_1=(a_1+a_3)-a_3.\n$$\n\n它们线性无关，前两个被固定，后两个被消去，因此新矩阵为 $\\operatorname{diag}(1,1,0,0)$。",
+    "answerEn": "**Approach**\n\nBuild the basis from fixed vectors and kernel vectors, checking that together they span.\n\n**Solution**\n\nUse $a_1+a_3,a_4,a_2,a_3$.\n\n$$\n T(a_1+a_3)=a_1+a_3,\\quad a_1=(a_1+a_3)-a_3.\n$$\n\nThey are independent, the first two are fixed and the last two vanish.\n\nThe new matrix is $\\operatorname{diag}(1,1,0,0)$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 121,
+    "number": "六（1）",
+    "page": 337,
+    "kind": "计算题",
+    "topics": [
+      "la-basis-images",
+      "la-map-matrix"
+    ],
+    "title": "求导算子在降幂基下的矩阵",
+    "prompt": "在次数小于 $n$ 的多项式空间（含零多项式，$n>1$）中，令 $D(p)=p'$。求 $D$ 在有序基 $x^{n-1},x^{n-2},\\ldots,x,1$ 中的矩阵。",
+    "promptEn": "On polynomials of degree below $n$ (including zero, $n>1$), let $D(p)=p'$. Find the matrix in the ordered basis $x^{n-1},x^{n-2},\\ldots,x,1$.",
+    "answer": "**思路**\n\n幂次按降序排列，微分后在基中的位置向后移动一格。\n\n**解答**\n\n$$\n D(1)=0,\\qquad D(x^k)=kx^{k-1}\\quad(1\\le k\\le n-1).\n$$\n\n第 $j$ 个基向量为 $x^{n-j}$，当 $j<n$ 时其导数为 $(n-j)x^{n-j-1}$。\n\n因此仅次对角线有非零元素：$[D]_{j+1,j}=n-j$，$1\\le j<n$；最后一列为零。",
+    "answerEn": "**Approach**\n\nDifferentiation moves each nonconstant basis element one place to the right in the descending-power order.\n\n**Solution**\n\n$$\n D(1)=0,\\qquad D(x^k)=kx^{k-1}\\quad(1\\le k\\le n-1).\n$$\n\nBasis element $j$ is $x^{n-j}$. For $j<n$ its image is $(n-j)x^{n-j-1}$. Thus only the first subdiagonal is nonzero: $[D]_{j+1,j}=n-j$ for $1\\le j<n$, and the last column is zero.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 106,
+    "number": "一（8）",
+    "page": 290,
+    "kind": "计算题",
+    "topics": [
+      "la-basis-images",
+      "la-map-matrix"
+    ],
+    "title": "按重排后的基书写像",
+    "prompt": "已知 $Aa_1=a_1,Aa_2=3a_2,Aa_3=-2a_3$，且 $P=(a_3,a_1,a_2)$ 可逆。求 $P^{-1}AP$。",
+    "promptEn": "Given $Aa_1=a_1,Aa_2=3a_2,Aa_3=-2a_3$ and invertible $P=(a_3,a_1,a_2)$, find $P^{-1}AP$.",
+    "answer": "**思路**\n\n基的列顺序决定对角元顺序；先对列作用，再换回基坐标。\n\n**解答**\n\n按 $P$ 的列顺序写像，依次是 $-2a_3,a_1,3a_2$，所以 $AP=P\\operatorname{diag}(-2,1,3)$。所求即该对角矩阵。",
+    "answerEn": "**Approach**\n\nApply the map column by column in the displayed order before returning to basis coordinates.\n\n**Solution**\n\nIn the order of the columns of $P$, the images are $-2a_3,a_1,3a_2$. Thus $AP=P\\operatorname{diag}(-2,1,3)$, giving the requested matrix.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 120,
+    "number": "二（3）",
+    "page": 333,
+    "kind": "计算题",
+    "topics": [
+      "la-linear-map",
+      "la-injective-surjective"
+    ],
+    "title": "给出复矩阵空间与实坐标空间的同构",
+    "prompt": "设 $H$ 是全体 $\\begin{pmatrix}a&b\\\\-\\bar b&\\bar a\\end{pmatrix}$（$a,b\\in\\mathbb C$）构成的实向量空间。写出一个到 $\\mathbb R^4$ 的实线性同构并证明。",
+    "promptEn": "Let $H$ be the real vector space of matrices $\\begin{pmatrix}a&b\\\\-\\bar b&\\bar a\\end{pmatrix}$ with $a,b\\in\\mathbb C$. Construct and verify an explicit real-linear isomorphism from $H$ to $\\mathbb R^4$.",
+    "answer": "**思路**\n\n把两个复参数实部、虚部分开记录。构造显式逆映射即可同时检验满射、单射。\n\n**解答**\n\n取 $T(M)=(\\Re a,\\Im a,\\Re b,\\Im b)$。实部与虚部对实线性组合可分配，故 $T$ 线性。给定 $(s,t,u,v)$，唯一原像取 $a=s+it,\\ b=u+iv$，因此同时单射、满射。",
+    "answerEn": "**Approach**\n\nSeparate the two complex parameters into real and imaginary parts and construct an inverse map.\n\n**Solution**\n\nSet $T(M)=(\\Re a,\\Im a,\\Re b,\\Im b)$. Real and imaginary parts are real-linear. Given $(s,t,u,v)$ the unique preimage uses $a=s+it,b=u+iv$, proving bijectivity.",
+    "solutionOrigin": "本站编写",
+    "sourceSolution": "证明略"
+  },
+  {
+    "paper": 114,
+    "number": "四",
+    "page": 315,
+    "kind": "计算题",
+    "topics": [
+      "la-kernel-image",
+      "la-basis-images"
+    ],
+    "title": "从列向量找像空间的基",
+    "prompt": "设 $A=(a_1,\\ldots,a_5)=\\begin{pmatrix}2&-1&-1&1&2\\\\1&1&-2&1&4\\\\4&-6&2&-2&4\\\\3&6&-9&7&9\\end{pmatrix}$。对 $T(x)=Ax$，求像空间的一组基及其维数。",
+    "promptEn": "Let $A=(a_1,\\ldots,a_5)=\\begin{pmatrix}2&-1&-1&1&2\\\\1&1&-2&1&4\\\\4&-6&2&-2&4\\\\3&6&-9&7&9\\end{pmatrix}$ and $T(x)=Ax$. Find a basis and the dimension of its image.",
+    "answer": "**思路**\n\n行化简用于找主元编号，像空间的基须从原矩阵取相应列。\n\n**解答**\n\n对 $A$ 行化简后，其非零行组成 $\\begin{pmatrix}1&0&-1&0&4\\\\0&1&-1&0&3\\\\0&0&0&1&-3\\end{pmatrix}$，主元列为 $1,2,4$。\n\n$$\n a_3=-a_1-a_2,\\qquad a_5=4a_1+3a_2-3a_4.\n$$\n\n像就是原列空间，原列 $a_{1},a_{2},a_{4}$ 是像的一组基，维数为 $3$。",
+    "answerEn": "**Approach**\n\nUse row reduction to locate the pivots and select the corresponding columns of the original matrix.\n\n**Solution**\n\nThe nonzero rows in reduced row echelon form give $\\begin{pmatrix}1&0&-1&0&4\\\\0&1&-1&0&3\\\\0&0&0&1&-3\\end{pmatrix}$. The pivot columns are $1,2,4$.\n\n$$\n a_3=-a_1-a_2,\\qquad a_5=4a_1+3a_2-3a_4.\n$$\n\nThe image is the original column space.\n\nIts basis is $a_{1},a_{2},a_{4}$ and its dimension is $3$.",
+    "solutionOrigin": "本站编写",
+    "adaptation": "据原题改编",
+    "adaptationNote": "把原题的秩与极大无关组表述为列映射的像空间。"
+  },
+  {
+    "paper": 115,
+    "number": "四",
+    "page": 319,
+    "kind": "计算题",
+    "topics": [
+      "la-kernel-image",
+      "la-map-matrix"
+    ],
+    "title": "由列关系求映射的核",
+    "prompt": "设 $A=(a_1,\\ldots,a_4)=\\begin{pmatrix}1&1&1&1\\\\2&3&1&-3\\\\1&0&2&6\\\\4&5&3&-1\\end{pmatrix}$。求 $T(x)=Ax$ 的核的一组基。",
+    "promptEn": "Let $A=(a_1,\\ldots,a_4)=\\begin{pmatrix}1&1&1&1\\\\2&3&1&-3\\\\1&0&2&6\\\\4&5&3&-1\\end{pmatrix}$. Find a basis of the kernel of $T(x)=Ax$.",
+    "answer": "**思路**\n\n写出两个主元变量关于自由变量的方程，可以直接读出核的方向。\n\n**解答**\n\n$$\n x_1=-2x_3-6x_4,\\qquad x_2=x_3+5x_4.\n$$\n\n对 $A$ 行化简后，其非零行组成 $\\begin{pmatrix}1&0&2&6\\\\0&1&-1&-5\\end{pmatrix}$，主元列为 $1,2$。\n\n令自由变量依次取标准单位向量，得到核的一组基 $(-2,1,1,0)^{\\mathsf T},\\quad (-6,5,0,1)^{\\mathsf T}$。",
+    "answerEn": "**Approach**\n\nExpress the pivot variables in terms of the free ones and read off a kernel basis.\n\n**Solution**\n\n$$\n x_1=-2x_3-6x_4,\\qquad x_2=x_3+5x_4.\n$$\n\nThe nonzero rows in reduced row echelon form give $\\begin{pmatrix}1&0&2&6\\\\0&1&-1&-5\\end{pmatrix}$. The pivot columns are $1,2$. Let the free variables take standard unit values in turn.\n\nA kernel basis is $(-2,1,1,0)^{\\mathsf T},\\quad (-6,5,0,1)^{\\mathsf T}$.",
+    "solutionOrigin": "本站编写",
+    "adaptation": "据原题改编",
+    "adaptationNote": "把原题的列向量表示关系改写为求列映射的核。"
+  },
+  {
+    "paper": 103,
+    "number": "二",
+    "page": 281,
+    "kind": "计算题",
+    "topics": [
+      "la-basis-images",
+      "la-map-matrix"
+    ],
+    "title": "基向量循环映射的标准矩阵",
+    "prompt": "矩阵 $X=(a_1,a_2,a_3)=\\begin{pmatrix}2&-1&-1\\\\2&-2&-1\\\\-1&1&1\\end{pmatrix}$ 的三列满足 $Aa_1=a_2,Aa_2=a_3,Aa_3=a_1$。求 $A$。",
+    "promptEn": "The columns of $X=(a_1,a_2,a_3)=\\begin{pmatrix}2&-1&-1\\\\2&-2&-1\\\\-1&1&1\\end{pmatrix}$ satisfy $Aa_1=a_2,Aa_2=a_3,Aa_3=a_1$. Find $A$.",
+    "answer": "**思路**\n\n把三条向量恒等式合并成矩阵等式。右侧是原基矩阵的循环列置换。\n\n**解答**\n\n$$\n AX=[a_2,a_3,a_1],\\qquad\\det X=-1.\n$$\n\n按列取像，$AX=Y=\\begin{pmatrix}-1&-1&2\\\\-2&-1&2\\\\1&1&-1\\end{pmatrix}$。$X$ 可逆，因此 $A=YX^{-1}=\\begin{pmatrix}-2&3&3\\\\-3&3&2\\\\2&-2&-1\\end{pmatrix}$。所得矩阵与 $X$ 相乘可逐列核对。",
+    "answerEn": "**Approach**\n\nCollect the three vector equations in a matrix equation whose right side is a cyclic permutation of the basis columns.\n\n**Solution**\n\n$$\n AX=[a_2,a_3,a_1],\\qquad\\det X=-1.\n$$\n\nCollecting the images as columns gives $AX=Y=\\begin{pmatrix}-1&-1&2\\\\-2&-1&2\\\\1&1&-1\\end{pmatrix}$. Since $X$ is invertible, $A=YX^{-1}=\\begin{pmatrix}-2&3&3\\\\-3&3&2\\\\2&-2&-1\\end{pmatrix}$, which may be checked by multiplying by $X$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 114,
+    "number": "七",
+    "page": 316,
+    "kind": "综合解答题",
+    "topics": [
+      "la-injective-surjective",
+      "la-composition-matrix"
+    ],
+    "title": "有左逆的列映射",
+    "prompt": "设 $A$ 为 $n\\times m$ 矩阵、$B$ 为 $m\\times n$ 矩阵，$n<m$，且 $AB=I_n$。证明 $B$ 的列线性无关。",
+    "promptEn": "Let $A$ be $n\\times m$, and $B$ be $m\\times n$, where $n<m$ and $AB=I_n$. Prove the columns of $B$ are independent.",
+    "answer": "**思路**\n\n考察 $B$ 的核。左逆可以将方程中的 $B$ 消去。\n\n**解答**\n\n$$\n AB=I\\quad\\Longrightarrow\\quad\\ker B\\subseteq\\ker(AB)=\\{0\\}.\n$$\n\n若 $Bx=0$，左乘 $A$ 得 $x=ABx=0$。故 $B$ 的核为零，列向量之间只有平凡线性关系。",
+    "answerEn": "**Approach**\n\nTest the kernel of $B$ by applying the left inverse to an arbitrary homogeneous solution.\n\n**Solution**\n\n$$\n AB=I\\quad\\Longrightarrow\\quad\\ker B\\subseteq\\ker(AB)=\\{0\\}.\n$$\n\nIf $Bx=0$, applying $A$ gives $x=ABx=0$. The kernel of $B$ is trivial, which is precisely independence of its columns.",
+    "solutionOrigin": "本站编写",
+    "sourceSolution": "证明略"
+  },
+  {
+    "paper": 111,
+    "number": "八",
+    "page": 306,
+    "kind": "综合解答题",
+    "topics": [
+      "la-kernel-image",
+      "la-composition-matrix"
+    ],
+    "title": "满秩分解的构造",
+    "prompt": "设实 $m\\times n$ 矩阵 $A$ 的秩为 $r$。证明存在秩均为 $r$ 的 $m\\times r$ 矩阵 $B$ 与 $r\\times n$ 矩阵 $C$ 使 $A=BC$。",
+    "promptEn": "Given a real $m\\times n$ matrix $A$ of rank $r$, prove that $A=BC$ for an $m\\times r$ matrix $B$ and an $r\\times n$ matrix $C$, both of rank $r$.",
+    "answer": "**思路**\n\n从列空间选基，并解释为何坐标矩阵一定含有完整的一组单位向量。\n\n**解答**\n\n取 $A$ 的 $r$ 个独立列为 $B$。将 $A$ 的每一列用这组基展开，相应坐标列组成 $C$，遂有 $A=BC$。\n\n$$\n A_{:j}=Bc_j,\\quad C=[c_1,\\ldots,c_n],\\quad C_{:j_k}=e_k\\ (B_{:k}=A_{:j_k}).\n$$\n\n在被选列的位置，$C$ 含单位阵的全部列，故其秩为 $r$，$B$ 的秩由构造也是 $r$。\n\n$r=0$ 时取经零维空间的零映射分解。",
+    "answerEn": "**Approach**\n\nChoose pivot columns as a basis and identify the identity submatrix in the coordinate factor.\n\n**Solution**\n\nChoose $r$ independent columns of $A$ for $B$. Put the coordinates of each column of $A$ in that basis into $C$, giving $A=BC$.\n\n$$\n A_{:j}=Bc_j,\\quad C=[c_1,\\ldots,c_n],\\quad C_{:j_k}=e_k\\ (B_{:k}=A_{:j_k}).\n$$\n\nThe selected columns contribute the entire identity to $C$, so its rank, like that of $B$, is $r$.\n\nFor $r=0$ the factorization goes through the zero space.",
+    "solutionOrigin": "本站编写",
+    "sourceSolution": "证明略"
+  },
+  {
+    "paper": 187,
+    "number": "六",
+    "page": 554,
+    "kind": "综合解答题",
+    "topics": [
+      "la-linear-map",
+      "la-composition-matrix"
+    ],
+    "title": "超平面反射的线性与保内积",
+    "prompt": "设 $u$ 是实欧氏空间中的单位向量。证明 $T(x)=x-2\\langle u,x\\rangle u$ 是正交变换。",
+    "promptEn": "Let $u$ be a unit vector in a real Euclidean space. Prove $T(x)=x-2\\langle u,x\\rangle u$ is an orthogonal transformation.",
+    "answer": "**思路**\n\n沿单位法向和与它正交的方向分解。反射只把法向系数取负。\n\n**解答**\n\n内积对 $x$ 线性，故 $T$ 线性。\n\n$$\n c=\\langle x,u\\rangle,\\qquad x_\\perp=x-cu,\\qquad \\langle x_\\perp,u\\rangle=0.\n$$\n\n写 $x=x_\\perp+cu$，其中 $x_\\perp\\perp u$，则 $T(x)=x_\\perp-cu$。\n\n与 $z=z_\\perp+du$ 的像取内积得 $\\langle x_\\perp,z_\\perp\\rangle+cd=\\langle x,z\\rangle$。\n\n又 $T^2=I$，所以该保内积映射可逆。",
+    "answerEn": "**Approach**\n\nSplit each vector into its normal and tangential parts; the reflection negates only the normal coefficient.\n\n**Solution**\n\nThe map is linear by linearity of the inner product in $x$. Write $x=x_\\perp+cu$ and $z=z_\\perp+du$ relative to $u$.\n\n$$\n c=\\langle x,u\\rangle,\\qquad x_\\perp=x-cu,\\qquad \\langle x_\\perp,u\\rangle=0.\n$$\n\nIt reverses only the $u$ components, so $\\langle Tx,Tz\\rangle=\\langle x_\\perp,z_\\perp\\rangle+cd=\\langle x,z\\rangle$.\n\nAlso $T^2=I$, giving invertibility.",
+    "solutionOrigin": "本站编写",
+    "sourceSolution": "证明略（附提示）"
+  },
+  {
+    "paper": 188,
+    "number": "二",
+    "page": 556,
+    "kind": "综合解答题",
+    "topics": [
+      "la-composition-matrix",
+      "la-linear-map"
+    ],
+    "title": "复合交换子的幂次恒等式",
+    "prompt": "设线性算子 $T,S$ 满足 $TS-ST=I$，其中 $I$ 为恒等算子。证明对所有整数 $k>1$，$T^kS-ST^k=kT^{k-1}$。",
+    "promptEn": "Suppose linear operators $T,S$ satisfy $TS-ST=I$, with $I$ the identity operator. Prove $T^kS-ST^k=kT^{k-1}$ for every integer $k>1$.",
+    "answer": "**思路** 从 $k$ 到 $k+1$ 时，在差式中加减同一项 $TST^k$。一部分用归纳假设，另一部分恰好出现题给的 $TS-ST$。\n\n**证明**\n\n把结论连同 $k=1$ 一起证明。此时右端是 $I$，等式正是题设。假设对某个 $k\\ge1$ 有 $T^kS-ST^k=kT^{k-1}$。利用复合运算的结合律，\n\n$$\n\\begin{aligned}\nT^{k+1}S-ST^{k+1}\n &=T(T^kS-ST^k)+(TS-ST)T^k\\\\\n &=T(kT^{k-1})+IT^k\\\\\n &=(k+1)T^k.\n\\end{aligned}\n$$\n\n第一行展开时，$-TST^k$ 与 $+TST^k$ 抵消。第二行分别代入归纳假设和题设，算子的相对次序始终保持。因此命题对 $k+1$ 成立。由数学归纳法，结论对所有 $k>1$ 成立。",
+    "answerEn": "**Approach** To pass from $k$ to $k+1$, insert and subtract $TST^k$. One resulting difference is governed by the induction hypothesis, and the other contains the given commutator $TS-ST$.\n\n**Proof**\n\nInclude $k=1$ in the induction. The right-hand side is then $I$, so the base case is the hypothesis. Suppose $T^kS-ST^k=kT^{k-1}$ for some $k\\ge1$. By associativity of composition,\n\n$$\n\\begin{aligned}\nT^{k+1}S-ST^{k+1}\n &=T(T^kS-ST^k)+(TS-ST)T^k\\\\\n &=T(kT^{k-1})+IT^k\\\\\n &=(k+1)T^k.\n\\end{aligned}\n$$\n\nExpanding the first line cancels the terms $-TST^k$ and $+TST^k$. The second line applies the induction hypothesis and $TS-ST=I$ in their indicated positions. This proves the induction step without interchanging the operators. The identity follows for every $k>1$.",
+    "solutionOrigin": "本站编写",
+    "sourceSolution": "证明略（附提示）"
+  }
+]

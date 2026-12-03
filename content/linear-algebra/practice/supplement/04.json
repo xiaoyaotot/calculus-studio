@@ -1,0 +1,153 @@
+[
+  {
+    "paper": 89,
+    "number": "一（4）",
+    "page": 241,
+    "kind": "填空题",
+    "topics": [
+      "la-norm"
+    ],
+    "title": "旋转面的单位外法向量",
+    "solutionOrigin": "本站编写",
+    "prompt": "将 $3x^2+2y^2=12,\\ z=0$ 绕 $y$ 轴旋转一周。所得曲面在 $(0,\\sqrt3,\\sqrt2)$ 处指向外侧的单位法向量为 $\\underline{\\qquad}$。",
+    "promptEn": "Rotate $3x^2+2y^2=12,\\ z=0$ about the $y$-axis. Its outward unit normal at $(0,\\sqrt3,\\sqrt2)$ is $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n由旋转轴确定曲面的方程，取梯度并归一化，检验增大方向为外侧。\n\n**解答**\n\n旋转面为 $3x^2+2y^2+3z^2=12$。\n\n$$\n \\nabla F=(6x,4y,6z),\\qquad \\lVert(0,4\\sqrt3,6\\sqrt2)\\rVert=\\sqrt{120}.\n$$\n\n在给定点展开左边，线性部分系数为 $(0,4\\sqrt3,6\\sqrt2)$，它指向二次式增大的一侧，即外侧。\n\n归一化得 $(0,2\\sqrt3,3\\sqrt2)/\\sqrt{30}$。",
+    "answerEn": "**Approach**\n\nWrite the rotated surface equation and normalize its outward gradient.\n\n**Solution**\n\nThe surface satisfies $3x^2+2y^2+3z^2=12$.\n\n$$\n \\nabla F=(6x,4y,6z),\\qquad \\lVert(0,4\\sqrt3,6\\sqrt2)\\rVert=\\sqrt{120}.\n$$\n\nThe linear part of the change at the given point has coefficients $(0,4\\sqrt3,6\\sqrt2)$, pointing toward larger values, hence outward.\n\nIts unit vector is $(0,2\\sqrt3,3\\sqrt2)/\\sqrt{30}$."
+  },
+  {
+    "paper": 110,
+    "number": "一（9）",
+    "page": 302,
+    "kind": "填空题",
+    "topics": [
+      "la-space-coordinates"
+    ],
+    "title": "两抛物面的交线投影",
+    "solutionOrigin": "本站编写",
+    "prompt": "曲线 $z=6-x^2-y^2,\\ z=2x^2+y^2$ 在 $xOy$ 平面上的投影曲线，用空间方程表示为 $\\underline{\\qquad}$。",
+    "promptEn": "Write the spatial equations for the projection of the intersection $z=6-x^2-y^2,\\ z=2x^2+y^2$ onto the $xy$-plane: $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n在同一点上令两个高度相等，消元后写出投影所在平面。\n\n**解答**\n\n$$\n 6-x^2-y^2=2x^2+y^2\\ \\Longleftrightarrow\\ 3x^2+2y^2=6.\n$$\n\n令两高度相等得 $3x^2+2y^2=6$。这条椭圆上的每一点都有共同高度，投影的空间方程即 $3x^2+2y^2=6,\\ z=0$。",
+    "answerEn": "**Approach**\n\nEquate the two heights and specify the plane containing the projected curve.\n\n**Solution**\n\n$$\n 6-x^2-y^2=2x^2+y^2\\ \\Longleftrightarrow\\ 3x^2+2y^2=6.\n$$\n\nEquating the heights gives $3x^2+2y^2=6$. Every point of that ellipse lifts to the intersection. In space its projection is $3x^2+2y^2=6,\\ z=0$."
+  },
+  {
+    "paper": 61,
+    "number": "一（3）",
+    "page": 159,
+    "kind": "填空题",
+    "topics": [
+      "la-plane-equation"
+    ],
+    "title": "曲线法平面的方向",
+    "solutionOrigin": "本站编写",
+    "adaptation": "原选择题改为填空",
+    "prompt": "曲线 $(x,y,z)=(t,2t^2,3t^3)$ 在 $(1,2,3)$ 处的法平面为 $\\underline{\\qquad}$。",
+    "promptEn": "The normal plane to $(x,y,z)=(t,2t^2,3t^3)$ at $(1,2,3)$ is $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n法平面垂直于曲线切线。由参数对应关系选对求导位置。\n\n**解答**\n\n该点对应 $t=1$。\n\n$$\n (1,4,9)\\cdot(x-1,y-2,z-3)=0.\n$$\n\n切向量为 $(1,4t,9t^2)|_{t=1}=(1,4,9)$，也是法平面的法向量，故平面为 $(x-1)+4(y-2)+9(z-3)=0$。",
+    "answerEn": "**Approach**\n\nThe normal plane is perpendicular to the tangent; identify the parameter before evaluating the derivative.\n\n**Solution**\n\nThe point corresponds to $t=1$.\n\n$$\n (1,4,9)\\cdot(x-1,y-2,z-3)=0.\n$$\n\nThe tangent vector $(1,4,9)$ is normal to the requested plane, so $(x-1)+4(y-2)+9(z-3)=0$."
+  },
+  {
+    "paper": 192,
+    "number": "一（10）",
+    "page": 570,
+    "kind": "计算题",
+    "topics": [
+      "la-vector-geometry"
+    ],
+    "title": "由两组平行向量确定系数",
+    "solutionOrigin": "本站编写",
+    "prompt": "设 $a,b,c$ 为两两不平行的非零向量，且 $a+3b$、$2a+kc$ 都平行于 $b+c$。求实数 $k$。",
+    "promptEn": "Let $a,b,c$ be nonzero, pairwise nonparallel vectors. Both $a+3b$ and $2a+kc$ are parallel to $b+c$. Find $k$.",
+    "answer": "**思路**\n\n用独立的 $b,c$ 作基。平行于 $b+c$ 的向量在这两方向上的系数相等。\n\n**解答**\n\n写 $a+3b=s(b+c)$，则 $2a+kc=(2s-6)b+(2s+k)c$。\n\n$$\n 2s-6=2s+k\\ \\Longleftrightarrow\\ k=-6.\n$$\n\n由于 $b,c$ 线性无关，要使它平行于 $b+c$，两系数必须相等，故 $k=-6$。",
+    "answerEn": "**Approach**\n\nIn the independent pair $b,c$, a multiple of $b+c$ has equal coefficients.\n\n**Solution**\n\nWrite $a+3b=s(b+c)$. Then $2a+kc=(2s-6)b+(2s+k)c$.\n\n$$\n 2s-6=2s+k\\ \\Longleftrightarrow\\ k=-6.\n$$\n\nIndependence of $b,c$ forces the two coefficients to agree, hence $k=-6$."
+  },
+  {
+    "paper": 96,
+    "number": "一（6）",
+    "page": 260,
+    "kind": "计算题",
+    "topics": [
+      "la-line-plane"
+    ],
+    "title": "用法向量筛选曲线的切线",
+    "solutionOrigin": "本站编写",
+    "prompt": "曲线 $(x,y,z)=(t,-t^2,t^3)$ 的切线中，有多少条与平面 $x+2y+z=4$ 平行？写出对应参数。",
+    "promptEn": "How many tangents to $(t,-t^2,t^3)$ are parallel to $x+2y+z=4$? Give their parameter values.",
+    "answer": "**思路**\n\n将速度与平面法向量作点积，再排除切线本身包含在平面内的情况。\n\n**解答**\n\n切线方向 $(1,-2t,3t^2)$ 必须与 $(1,2,1)$ 正交，即 $(3t-1)(t-1)=0$。\n\n$$\n x+2y+z=t(1-t)^2,\\quad t=1/3,1\\ \\Longrightarrow\\ x+2y+z=4/27,0.\n$$\n\n在 $t=1/3,1$，方向不同，且切点均不在给定平面上，故有两条。",
+    "answerEn": "**Approach**\n\nUse the tangent direction and plane normal, then verify that neither tangent is contained in the plane.\n\n**Solution**\n\nOrthogonality of $(1,-2t,3t^2)$ to $(1,2,1)$ gives $(3t-1)(t-1)=0$.\n\n$$\n x+2y+z=t(1-t)^2,\\quad t=1/3,1\\ \\Longrightarrow\\ x+2y+z=4/27,0.\n$$\n\nAt $t=1/3$ and $1$ the directions differ and neither point lies on the plane, so there are two lines."
+  },
+  {
+    "paper": 44,
+    "number": "一（4）",
+    "page": 113,
+    "kind": "计算题",
+    "topics": [
+      "la-plane-equation"
+    ],
+    "title": "双曲抛物面的切向位移",
+    "solutionOrigin": "本站编写",
+    "prompt": "求曲面 $z=x^2-y^2$ 在 $(1,-1,0)$ 处的切平面。",
+    "promptEn": "Find the tangent plane to $z=x^2-y^2$ at $(1,-1,0)$.",
+    "answer": "**思路**\n\n把位移写成一次项加高阶余项，由线性部分求切面。\n\n**解答**\n\n$$\n \\frac{\\lvert h^2-k^2\\rvert}{\\sqrt{h^2+k^2}}\\le\\sqrt{h^2+k^2}\\ \\longrightarrow\\ 0.\n$$\n\n置 $x=1+h,\\ y=-1+k$，则 $z=2h+2k+h^2-k^2$。保留线性部分给出切平面 $z=2(x-1)+2(y+1)=2x+2y$。",
+    "answerEn": "**Approach**\n\nSeparate the increment into its linear part and a higher-order remainder.\n\n**Solution**\n\n$$\n \\frac{\\lvert h^2-k^2\\rvert}{\\sqrt{h^2+k^2}}\\le\\sqrt{h^2+k^2}\\ \\longrightarrow\\ 0.\n$$\n\nSubstitution of $x=1+h$ and $y=-1+k$ gives $z=2h+2k+h^2-k^2$. Keeping the linear part gives $z=2x+2y$."
+  },
+  {
+    "paper": 86,
+    "number": "三",
+    "page": 233,
+    "kind": "计算题",
+    "topics": [
+      "la-line-plane"
+    ],
+    "title": "由法线和已知平面的关系找切点",
+    "solutionOrigin": "本站编写",
+    "prompt": "在曲面 $z=xy$ 上，点 $P$ 处的法线垂直于平面 $x+3y+z=0$。求 $P$ 处的切平面和法线。",
+    "promptEn": "The normal line to $z=xy$ at $P$ is perpendicular to $x+3y+z=0$. Find the tangent plane and normal line at $P$.",
+    "answer": "**思路**\n\n梯度给出曲面法向，把平行条件逐坐标比较。\n\n**解答**\n\n设 $P=(a,b,ab)$。\n\n$$\n (-b,-a,1)=t(1,3,1)\\ \\Longrightarrow\\ t=1,\\ b=-1,\\ a=-3.\n$$\n\n曲面的法向量 $(-b,-a,1)$ 须与 $(1,3,1)$ 平行，由第三分量知它们相等。\n\n故 $P=(-3,-1,3)$。\n\n切平面为 $(x+3)+3(y+1)+(z-3)=0$，法线为 $P+t(1,3,1)$。",
+    "answerEn": "**Approach**\n\nUse the gradient as a surface normal and compare its coordinates with the prescribed normal.\n\n**Solution**\n\nAt $P=(a,b,ab)$ the normal $(-b,-a,1)$ is parallel to $(1,3,1)$.\n\n$$\n (-b,-a,1)=t(1,3,1)\\ \\Longrightarrow\\ t=1,\\ b=-1,\\ a=-3.\n$$\n\nThe last coordinates force equality, so $P=(-3,-1,3)$.\n\nThe plane is $(x+3)+3(y+1)+(z-3)=0$, and the line is $P+t(1,3,1)$."
+  },
+  {
+    "paper": 88,
+    "number": "二",
+    "page": 238,
+    "kind": "计算题",
+    "topics": [
+      "la-cross-product"
+    ],
+    "title": "由交曲面的法向量求切线",
+    "solutionOrigin": "本站编写",
+    "prompt": "求曲线 $2x^2+y^2+z^2=4,\\ 2x-3y+5z-4=0$ 在 $(1,1,1)$ 处的切线与法平面。",
+    "promptEn": "Find the tangent line and normal plane to $2x^2+y^2+z^2=4,\\ 2x-3y+5z-4=0$ at $(1,1,1)$.",
+    "answer": "**思路**\n\n非零叉积保证正则相交。交线切向量同时垂直于两法向量。\n\n**解答**\n\n两曲面在该点的法向量可取 $(2,1,1)$ 和 $(2,-3,5)$。\n\n$$\n (1,-1,-1)\\cdot(2,1,1)=(1,-1,-1)\\cdot(2,-3,5)=0.\n$$\n\n叉积为 $(8,-8,-8)$，故切线为 $(1,1,1)+t(1,-1,-1)$，垂直于该方向的法平面为 $x-y-z+1=0$。",
+    "answerEn": "**Approach**\n\nA nonzero cross product certifies a regular intersection and supplies a direction orthogonal to both normals.\n\n**Solution**\n\nNormals to the two surfaces are $(2,1,1)$ and $(2,-3,5)$. Their cross product is $(8,-8,-8)$.\n\n$$\n (1,-1,-1)\\cdot(2,1,1)=(1,-1,-1)\\cdot(2,-3,5)=0.\n$$\n\nThe tangent is $(1,1,1)+t(1,-1,-1)$, and the normal plane is $x-y-z+1=0$."
+  },
+  {
+    "paper": 89,
+    "number": "七",
+    "page": 242,
+    "kind": "综合解答题",
+    "topics": [
+      "la-point-distances"
+    ],
+    "title": "配方求曲面到平面的最短距离",
+    "solutionOrigin": "本站编写",
+    "prompt": "在 $S:z=(x^2+y^2)/2$ 上求离 $\\Pi:2x+2y+z+6=0$ 最近的点和最短距离，并求该点处曲面的法线和切平面。",
+    "promptEn": "Find the point on $S:z=(x^2+y^2)/2$ nearest to $\\Pi:2x+2y+z+6=0$, its distance, and the normal line and tangent plane to $S$ there.",
+    "answer": "**思路**\n\n将点面距离限制在曲面上，先确定绝对值内的符号，再配方取等。\n\n**解答**\n\n在 $S$ 上，平面方程的左边等于 $[(x+2)^2+(y+2)^2]/2+2$，始终为正。\n\n$$\n \\lVert(2,2,1)\\rVert=3,\\qquad d=\\frac{(x+2)^2+(y+2)^2+4}{6}.\n$$\n\n它在 $P=(-2,-2,4)$ 取最小值 $2$，距离即 $2/3$。\n\n此时 $(2,2,1)$ 是曲面的法向量，法线为 $P+t(2,2,1)$，切平面为 $2x+2y+z+4=0$。",
+    "answerEn": "**Approach**\n\nRestrict the distance to the surface and establish the sign inside the absolute value before completing squares.\n\n**Solution**\n\nOn $S$ the plane expression becomes $[(x+2)^2+(y+2)^2]/2+2$.\n\n$$\n \\lVert(2,2,1)\\rVert=3,\\qquad d=\\frac{(x+2)^2+(y+2)^2+4}{6}.\n$$\n\nIts minimum is $2$ at $P=(-2,-2,4)$, so the distance is $2/3$.\n\nA surface normal there is $(2,2,1)$; the normal line is $P+t(2,2,1)$ and the tangent plane is $2x+2y+z+4=0$."
+  },
+  {
+    "paper": 196,
+    "number": "三（17）",
+    "page": 589,
+    "kind": "综合解答题",
+    "topics": [
+      "la-triple-product"
+    ],
+    "title": "同一正方体中的垂直、二面角与体积",
+    "solutionOrigin": "本站编写",
+    "prompt": "正方体 $ABCD-A_1B_1C_1D_1$ 棱长为 $4$。$E,F$ 分别是 $A_1D_1,C_1B_1$ 的中点，$G$ 在 $CC_1$ 上且 $CG=3C_1G$。（1）证明 $GF\\perp$ 平面 $EBF$。（2）求平面 $EBF$ 与 $EBG$ 夹角的余弦。（3）求四面体 $D-BEF$ 的体积。",
+    "promptEn": "A cube $ABCD-A_1B_1C_1D_1$ has edge length $4$. Points $E,F$ are the midpoints of $A_1D_1,C_1B_1$, and $G\\in CC_1$ satisfies $CG=3C_1G$. Prove that $GF$ is perpendicular to plane $EBF$, find the cosine of the angle between planes $EBF$ and $EBG$, and compute the volume of $D-BEF$.",
+    "answer": "**思路**\n\n三个小问可共用一组位移。点积检验垂直，叉积给出面法向量，混合积给出体积。\n\n**解答**\n\n以 $A$ 为原点，以 $AB,AD,AA_1$ 为坐标轴。于是 $B=(4,0,0),D=(0,4,0),E=(0,2,4),F=(4,2,4),G=(4,4,3)$。\n\n**（1）垂直。** 有 $F-G=(0,-2,1),F-E=(4,0,0),B-E=(4,-2,-4)$。后两向量不共线，且分别与 $F-G$ 作点积得 $0$ 和 $4-4=0$，所以 $GF\\perp$ 平面 $EBF$。\n\n**（2）面角。** 第一问给出 $n_1=(0,-2,1)$。又 $G-E=(4,2,-1)$，所以 $(B-E)\\times(G-E)=(10,-12,16)$，可取 $n_2=(5,-6,8)$。两平面夹角的余弦为\n\n$$\n\\frac{\\lvert n_1\\cdot n_2\\rvert}{\\lVert n_1\\rVert\\lVert n_2\\rVert}\n=\\frac{12+8}{\\sqrt5\\sqrt{125}}=\\frac45 .\n$$\n\n**（3）体积。** $D-E=(0,2,-4)$ 且 $(B-E)\\times(F-E)=(0,-16,8)$。混合积等于 $-32-32=-64$，四面体体积为其绝对值的六分之一，即 $32/3$。",
+    "answerEn": "**Approach**\n\nReuse the displacement vectors: dot products test perpendicularity, cross products give normals, and a scalar triple product gives volume.\n\n**Solution**\n\nTake $A$ as origin and $AB,AD,AA_1$ as coordinate axes. Then $B=(4,0,0),D=(0,4,0),E=(0,2,4),F=(4,2,4),G=(4,4,3)$.\n\n**(1) Perpendicularity.** We have $F-G=(0,-2,1),F-E=(4,0,0),B-E=(4,-2,-4)$. The latter two vectors are nonparallel and their dot products with $F-G$ are $0$ and $4-4=0$. Hence $GF$ is perpendicular to plane $EBF$.\n\n**(2) Angle.** Part (1) gives the normal $n_1=(0,-2,1)$. Since $G-E=(4,2,-1)$, the cross product $(B-E)\\times(G-E)=(10,-12,16)$ supplies $n_2=(5,-6,8)$. The cosine of the angle between the planes is\n\n$$\n\\frac{\\lvert n_1\\cdot n_2\\rvert}{\\lVert n_1\\rVert\\lVert n_2\\rVert}\n=\\frac{12+8}{\\sqrt5\\sqrt{125}}=\\frac45 .\n$$\n\n**(3) Volume.** Since $D-E=(0,2,-4)$ and $(B-E)\\times(F-E)=(0,-16,8)$, the scalar triple product is $-32-32=-64$. The volume is one sixth of its absolute value, namely $32/3$."
+  }
+]

@@ -11,8 +11,8 @@
     "title": "线性换元的系数",
     "prompt": "已知 $F'=f$，常数 $a,b$ 均非零。用 $F$ 填空：$\\displaystyle\\int f(ax+b)\\,dx=\\underline{\\qquad}$。",
     "promptEn": "Let $F$ be an antiderivative of $f$, and let $a$ and $b$ be nonzero constants. In terms of $F$, $\\displaystyle\\int f(ax+b)\\,dx=\\underline{\\qquad}$.",
-    "answer": "$F(ax+b)/a+C$。对 $F(ax+b)$ 求导会产生因子 $a$，因此原函数需除以 $a$。",
-    "answerEn": "$F(ax+b)/a+C$, since differentiation of the inner function gives the factor $a$."
+    "answer": "**思路** 内函数是一次函数，换元时需除以其斜率。\n\n**解答**\n\n$$\nu=ax+b,\\quad du=a\\,dx,\\quad \\int f(ax+b)\\,dx=\\frac1a\\int F'(u)\\,du=\\frac1aF(u)+C.\n$$\n\n$F(ax+b)/a+C$。对 $F(ax+b)$ 求导会产生因子 $a$，因此原函数需除以 $a$。",
+    "answerEn": "**Approach** The inner function is affine. Divide by its slope when changing the differential.\n\n**Solution**\n\n$$\nu=ax+b,\\quad du=a\\,dx,\\quad \\int f(ax+b)\\,dx=\\frac1a\\int F'(u)\\,du=\\frac1aF(u)+C.\n$$\n\n$F(ax+b)/a+C$, since differentiation of the inner function gives the factor $a$."
   },
   {
     "paper": 28,
@@ -26,8 +26,8 @@
     "title": "从原函数的信息还原被积函数",
     "prompt": "已知 $e^{-t}$ 是 $f(t)$ 的一个原函数。对 $x>0$，$\\displaystyle\\int x^2 f(\\ln x)\\,dx=\\underline{\\qquad}$。",
     "promptEn": "Suppose $e^{-t}$ is an antiderivative of $f(t)$. For $x>0$, $\\displaystyle\\int x^2f(\\ln x)\\,dx=\\underline{\\qquad}$.",
-    "answer": "$f(t)=-e^{-t}$，所以 $x^2f(\\ln x)=-x$。结果为 $-x^2/2+C$。",
-    "answerEn": "$-x^2/2+C$. Differentiating gives $f(t)=-e^{-t}$, hence $x^2f(\\ln x)=-x$."
+    "answer": "**思路** 从已知原函数求导得到 $f$，再代入对数，注意求导产生的负号。\n\n**解答**\n\n$$\nf(\\ln x)=-e^{-\\ln x}=-\\frac1x,\\qquad \\int x^2 f(\\ln x)\\,dx=-\\int x\\,dx.\n$$\n\n$f(t)=-e^{-t}$，所以 $x^2f(\\ln x)=-x$。结果为 $-x^2/2+C$。",
+    "answerEn": "**Approach** Differentiate the given antiderivative to recover $f$ before substituting the logarithm; keep the minus sign.\n\n**Solution**\n\n$$\nf(\\ln x)=-e^{-\\ln x}=-\\frac1x,\\qquad \\int x^2 f(\\ln x)\\,dx=-\\int x\\,dx.\n$$\n\n$-x^2/2+C$. Differentiating gives $f(t)=-e^{-t}$, hence $x^2f(\\ln x)=-x$."
   },
   {
     "paper": 28,
@@ -41,8 +41,8 @@
     "title": "双重指数的微分因子",
     "prompt": "$\\displaystyle\\int e^{e^x+x}\\,dx=\\underline{\\qquad}$。",
     "promptEn": "$\\displaystyle\\int e^{e^x+x}\\,dx=\\underline{\\qquad}$.",
-    "answer": "$e^{e^x}+C$。将被积函数写成 $e^{e^x}e^x$ 即可。",
-    "answerEn": "$e^{e^x}+C$, since the integrand is $e^{e^x}e^x$."
+    "answer": "**思路** 指数中的加法可拆成乘法，恰好出现内函数的微分。\n\n**解答**\n\n$$\nu=e^x,\\quad du=e^x\\,dx,\\quad \\int e^{e^x+x}\\,dx=\\int e^u\\,du=e^u+C.\n$$\n\n$e^{e^x}+C$。将被积函数写成 $e^{e^x}e^x$ 即可。",
+    "answerEn": "**Approach** Split the exponential of a sum into a product and absorb the inner derivative into the differential.\n\n**Solution**\n\n$$\nu=e^x,\\quad du=e^x\\,dx,\\quad \\int e^{e^x+x}\\,dx=\\int e^u\\,du=e^u+C.\n$$\n\n$e^{e^x}+C$, since the integrand is $e^{e^x}e^x$."
   },
   {
     "paper": 22,
@@ -56,8 +56,8 @@
     "title": "分部积分的入门选择",
     "prompt": "对 $x>0$，$\\displaystyle\\int x\\ln x\\,dx=\\underline{\\qquad}$。",
     "promptEn": "For $x>0$, $\\displaystyle\\int x\\ln x\\,dx=\\underline{\\qquad}$.",
-    "answer": "$\\dfrac{x^2}{2}\\ln x-\\dfrac{x^2}{4}+C$。分部积分时取 $u=\\ln x$，$dv=x\\,dx$。",
-    "answerEn": "$(x^2/2)\\ln x-x^2/4+C$. Integrate by parts with $u=\\ln x$ and $dv=x\\,dx$."
+    "answer": "**思路** 让对数承担求导的一方，其导数会约去幂函数的一次因子。\n\n**解答**\n\n$$\ndu=\\frac{dx}{x},\\qquad v=\\frac{x^2}{2},\\qquad \\int x\\ln x\\,dx=\\frac{x^2}{2}\\ln x-\\frac12\\int x\\,dx.\n$$\n\n$\\dfrac{x^2}{2}\\ln x-\\dfrac{x^2}{4}+C$。分部积分时取 $u=\\ln x$，$dv=x\\,dx$。",
+    "answerEn": "**Approach** Differentiate the logarithm in integration by parts so its derivative cancels a power of $x$.\n\n**Solution**\n\n$$\ndu=\\frac{dx}{x},\\qquad v=\\frac{x^2}{2},\\qquad \\int x\\ln x\\,dx=\\frac{x^2}{2}\\ln x-\\frac12\\int x\\,dx.\n$$\n\n$(x^2/2)\\ln x-x^2/4+C$. Integrate by parts with $u=\\ln x$ and $dv=x\\,dx$."
   },
   {
     "paper": 35,
@@ -71,8 +71,8 @@
     "title": "将正切三次幂降次",
     "prompt": "在 $\\cos x\\ne0$ 的区间上，$\\displaystyle\\int\\tan^3x\\,dx=\\underline{\\qquad}$。",
     "promptEn": "On an interval where $\\cos x\\ne0$, $\\displaystyle\\int\\tan^3x\\,dx=\\underline{\\qquad}$.",
-    "answer": "$\\dfrac12\\tan^2x+\\ln|\\cos x|+C$。写成 $\\tan^3x=\\tan x(\\sec^2x-1)$ 后逐项积分。",
-    "answerEn": "Write $\\tan^3x=\\tan x(\\sec^2x-1)$ and integrate term by term. The result is $\\tfrac12\\tan^2x+\\ln|\\cos x|+C$."
+    "answer": "**思路** 留下一个正切因子，用恒等式把另一个平方改写成正割平方减一。\n\n**解答**\n\n$$\n\\int\\tan x\\sec^2x\\,dx=\\tfrac12\\tan^2x,\\qquad -\\int\\tan x\\,dx=\\int\\frac{-\\sin x}{\\cos x}\\,dx=\\ln|\\cos x|\n$$\n\n$\\dfrac12\\tan^2x+\\ln|\\cos x|+C$。写成 $\\tan^3x=\\tan x(\\sec^2x-1)$ 后逐项积分。",
+    "answerEn": "**Approach** Keep one tangent factor and replace the remaining square with secant squared minus one.\n\n**Solution**\n\n$$\n\\int\\tan x\\sec^2x\\,dx=\\tfrac12\\tan^2x,\\qquad -\\int\\tan x\\,dx=\\int\\frac{-\\sin x}{\\cos x}\\,dx=\\ln|\\cos x|\n$$\n\nWrite $\\tan^3x=\\tan x(\\sec^2x-1)$ and integrate term by term. The result is $\\tfrac12\\tan^2x+\\ln|\\cos x|+C$."
   },
   {
     "paper": 34,
@@ -86,8 +86,8 @@
     "title": "一次因子和不可约二次因子",
     "prompt": "在 $x\\ne0$ 的区间上，$\\displaystyle\\int\\frac{dx}{x(x^2+1)}=\\underline{\\qquad}$。",
     "promptEn": "On any interval that does not contain $0$, $\\displaystyle\\int\\frac{dx}{x(x^2+1)}=\\underline{\\qquad}$.",
-    "answer": "$\\ln|x|-\\dfrac12\\ln(1+x^2)+C$，因为被积函数等于 $1/x-x/(x^2+1)$。",
-    "answerEn": "$\\ln|x|-\\tfrac12\\ln(1+x^2)+C$. Split the integrand as $1/x-x/(x^2+1)$."
+    "answer": "**思路** 利用分母中的一次因子和不可约二次因子分别产生两个对数。\n\n**解答**\n\n$$\n\\frac{1}{x}-\\frac{x}{1+x^2}=\\frac{1+x^2-x^2}{x(1+x^2)},\\qquad \\int\\frac{x}{1+x^2}\\,dx=\\tfrac12\\ln(1+x^2)+C.\n$$\n\n$\\ln|x|-\\dfrac12\\ln(1+x^2)+C$，因为被积函数等于 $1/x-x/(x^2+1)$。",
+    "answerEn": "**Approach** Separate the linear and irreducible quadratic factors in the denominator to obtain two logarithmic derivatives.\n\n**Solution**\n\n$$\n\\frac{1}{x}-\\frac{x}{1+x^2}=\\frac{1+x^2-x^2}{x(1+x^2)},\\qquad \\int\\frac{x}{1+x^2}\\,dx=\\tfrac12\\ln(1+x^2)+C.\n$$\n\n$\\ln|x|-\\tfrac12\\ln(1+x^2)+C$. Split the integrand as $1/x-x/(x^2+1)$."
   },
   {
     "paper": 40,
@@ -101,8 +101,8 @@
     "title": "识别分子中的分母",
     "prompt": "求 $\\int \\dfrac{(1+x)^2}{1+x^2}\\,dx$。",
     "promptEn": "Evaluate $\\displaystyle\\int\\frac{(1+x)^2}{1+x^2}\\,dx$.",
-    "answer": "$(1+x)^2=(1+x^2)+2x$，逐项积分得 $x+\\ln(1+x^2)+C$。",
-    "answerEn": "Writing the integrand as $1+2x/(1+x^2)$ and integrating term by term gives $x+\\ln(1+x^2)+C$."
+    "answer": "**思路** 分子和分母同次，先分离常数部分，再识别分母的导数。\n\n**解答**\n\n$$\n\\frac{(1+x)^2}{1+x^2}=1+\\frac{2x}{1+x^2},\\quad u=1+x^2>0,\\quad du=2x\\,dx.\n$$\n\n$(1+x)^2=(1+x^2)+2x$，逐项积分得 $x+\\ln(1+x^2)+C$。",
+    "answerEn": "**Approach** The numerator and denominator have the same degree. Separate the constant quotient and recognize the logarithmic derivative.\n\n**Solution**\n\n$$\n\\frac{(1+x)^2}{1+x^2}=1+\\frac{2x}{1+x^2},\\quad u=1+x^2>0,\\quad du=2x\\,dx.\n$$\n\nWriting the integrand as $1+2x/(1+x^2)$ and integrating term by term gives $x+\\ln(1+x^2)+C$."
   },
   {
     "paper": 22,
@@ -116,8 +116,8 @@
     "title": "三角分式中的对数导数",
     "prompt": "在分母非零的区间上，求 $\\int \\dfrac{3\\sin x+\\cos x}{\\sin x-\\cos x}\\,dx$。",
     "promptEn": "On any interval where the denominator is nonzero, find $\\displaystyle\\int\\frac{3\\sin x+\\cos x}{\\sin x-\\cos x}\\,dx$.",
-    "answer": "分子可拆成 $(\\sin x-\\cos x)+2(\\cos x+\\sin x)$。第二项含分母的导数，结果为 $x+2\\ln|\\sin x-\\cos x|+C$。",
-    "answerEn": "Write the numerator as $(\\sin x-\\cos x)+2(\\cos x+\\sin x)$. Integration gives $x+2\\ln|\\sin x-\\cos x|+C$."
+    "answer": "**思路** 把三角分子按分母本身和分母导数分解，系数由正弦、余弦各自对齐确定。\n\n**解答**\n\n$$\nD=\\sin x-\\cos x,\\quad uD+vD'=(u+v)\\sin x+(-u+v)\\cos x,\\quad u=1,\\ v=2.\n$$\n\n分子可拆成 $(\\sin x-\\cos x)+2(\\cos x+\\sin x)$。第二项含分母的导数，结果为 $x+2\\ln|\\sin x-\\cos x|+C$。",
+    "answerEn": "**Approach** Express the numerator as a linear combination of the denominator and its derivative by matching sine and cosine coefficients.\n\n**Solution**\n\n$$\nD=\\sin x-\\cos x,\\quad uD+vD'=(u+v)\\sin x+(-u+v)\\cos x,\\quad u=1,\\ v=2.\n$$\n\nWrite the numerator as $(\\sin x-\\cos x)+2(\\cos x+\\sin x)$. Integration gives $x+2\\ln|\\sin x-\\cos x|+C$."
   },
   {
     "paper": 21,
@@ -131,8 +131,8 @@
     "title": "根式分母的三角换元",
     "prompt": "在根式有意义且分母非零的区间上，求 $\\int \\dfrac{dx}{x+\\sqrt{1-x^2}}$。",
     "promptEn": "On each interval where the radical is real and the denominator is nonzero, evaluate $\\displaystyle\\int\\frac{dx}{x+\\sqrt{1-x^2}}$.",
-    "answer": "在 $-1<x<1$ 内，令 $x=\\sin t$，取 $-\\pi/2<t<\\pi/2$，则 $\\sqrt{1-x^2}=\\cos t$。记 $D=\\sin t+\\cos t$，有 $\\cos t=(D+D')/2$。在 $D\\ne0$ 的各区间上积分，得到 $\\tfrac12\\arcsin x+\\tfrac12\\ln|x+\\sqrt{1-x^2}|+C$。若区间含端点 $x=\\pm1$，公式在该端点连续延拓，导数取相应的单侧导数。",
-    "answerEn": "For $-1<x<1$, let $x=\\sin t$ with $-\\pi/2<t<\\pi/2$, so $\\sqrt{1-x^2}=\\cos t$. Write $D=\\sin t+\\cos t$. Since $\\cos t=(D+D')/2$, integration gives $\\tfrac12\\arcsin x+\\tfrac12\\ln|x+\\sqrt{1-x^2}|+C$ on each interval where $D\\ne0$. At an included endpoint $x=\\pm1$, the formula extends by continuity and its derivative is understood one-sidedly."
+    "answer": "**思路** 用反正弦主值确定三角换元的区间，再把换元后的分子拆成分母与它导数的和。\n\n**解答**\n\n根式要求 $|x|\\le1$。分母为零等价于 $\\sqrt{1-x^2}=-x$，这要求 $x\\le0$，平方后得 $x^2=1/2$。故定义域分成 $[-1,-1/\\sqrt2)$ 和 $(-1/\\sqrt2,1]$ 两个连通分支。\n\n在各分支的内部令 $x=\\sin t$，取 $t=\\arcsin x\\in(-\\pi/2,\\pi/2)$，则 $\\sqrt{1-x^2}=\\cos t$ 且 $dx=\\cos t\\,dt$。记 $D(t)=\\sin t+\\cos t$，则 $D+D'=2\\cos t$。由此\n\n$$\n\\begin{aligned}\n\\int\\frac{\\cos t}{D(t)}\\,dt\n&=\\tfrac12\\int\\left(1+\\frac{D'(t)}{D(t)}\\right)dt\\\\\n&=\\tfrac12\\bigl(t+\\ln|D(t)|\\bigr)+C.\n\\end{aligned}\n$$\n\n回代得到 $F(x)=\\tfrac12\\arcsin x+\\tfrac12\\ln|x+\\sqrt{1-x^2}|+C$。两个分支上的 $C$ 可以独立选取。\n\n该公式可连续延拓至各自的外端点。取端点 $a=-1$ 或 $a=1$，以及同一分支内趋于 $a$ 的 $x$，由中值定理，$[F(x)-F(a)]/(x-a)=F'(\\xi)$，其中 $\\xi$ 在 $x$ 与 $a$ 之间。因 $\\xi\\to a$，被积函数在 $a$ 单侧连续，故 $F'_+(-1)=-1$、$F'_-(1)=1$。",
+    "answerEn": "**Approach** Use the principal arcsine to fix the substitution interval. Split the transformed numerator into multiples of the denominator and its derivative.\n\n**Solution**\n\nThe radical requires $|x|\\le1$. A zero denominator means $\\sqrt{1-x^2}=-x$, which requires $x\\le0$; squaring gives $x^2=1/2$. Thus the domain has two connected components, $[-1,-1/\\sqrt2)$ and $(-1/\\sqrt2,1]$.\n\nIn the interior of either component set $x=\\sin t$ with $t=\\arcsin x\\in(-\\pi/2,\\pi/2)$. Then $\\sqrt{1-x^2}=\\cos t$ and $dx=\\cos t\\,dt$. Let $D(t)=\\sin t+\\cos t$; it satisfies $D+D'=2\\cos t$. Therefore\n\n$$\n\\begin{aligned}\n\\int\\frac{\\cos t}{D(t)}\\,dt\n&=\\tfrac12\\int\\left(1+\\frac{D'(t)}{D(t)}\\right)dt\\\\\n&=\\tfrac12\\bigl(t+\\ln|D(t)|\\bigr)+C.\n\\end{aligned}\n$$\n\nSubstitution yields $F(x)=\\tfrac12\\arcsin x+\\tfrac12\\ln|x+\\sqrt{1-x^2}|+C$. The constants may be chosen independently on the two components.\n\nThe formula extends continuously to the respective outer endpoints. Let $a=-1$ or $a=1$ and let $x$ approach $a$ from within its component. The mean value theorem gives $[F(x)-F(a)]/(x-a)=F'(\\xi)$ for some $\\xi$ between $x$ and $a$. As $\\xi\\to a$, one-sided continuity of the integrand gives $F'_+(-1)=-1$ and $F'_-(1)=1$."
   },
   {
     "paper": 27,
@@ -146,8 +146,8 @@
     "title": "根式与二次式同时出现",
     "prompt": "计算 $\\int \\dfrac{dx}{(2x^2+1)\\sqrt{x^2+1}}$。",
     "promptEn": "Evaluate $\\displaystyle\\int\\frac{dx}{(2x^2+1)\\sqrt{x^2+1}}$.",
-    "answer": "$\\arctan\\!\\left(\\dfrac{x}{\\sqrt{1+x^2}}\\right)+C$。以 $x=\\tan t$ 换元后被积式为 $\\cos t\\,dt/(1+\\sin^2 t)$。",
-    "answerEn": "Set $x=\\tan t$, $|t|<\\pi/2$. The transformed integrand is $\\cos t/(1+\\sin^2t)$, giving $\\arctan(x/\\sqrt{1+x^2})+C$."
+    "answer": "**思路** 观察无量纲比值 $u=x/\\sqrt{1+x^2}$，其导数与 $1+u^2$ 的商恰为被积函数。\n\n**解答**\n\n$$\ndu=\\frac{dx}{(1+x^2)^{3/2}},\\quad 1+u^2=\\frac{1+2x^2}{1+x^2},\\quad \\int\\frac{du}{1+u^2}=\\arctan u+C.\n$$\n\n$\\arctan\\!\\left(\\dfrac{x}{\\sqrt{1+x^2}}\\right)+C$。以 $x=\\tan t$ 换元后被积式为 $\\cos t\\,dt/(1+\\sin^2 t)$。",
+    "answerEn": "**Approach** Try the ratio $u=x/\\sqrt{1+x^2}$. Its derivative divided by $1+u^2$ gives precisely the integrand.\n\n**Solution**\n\n$$\ndu=\\frac{dx}{(1+x^2)^{3/2}},\\quad 1+u^2=\\frac{1+2x^2}{1+x^2},\\quad \\int\\frac{du}{1+u^2}=\\arctan u+C.\n$$\n\nSet $x=\\tan t$, $|t|<\\pi/2$. The transformed integrand is $\\cos t/(1+\\sin^2t)$, giving $\\arctan(x/\\sqrt{1+x^2})+C$."
   },
   {
     "paper": 40,
@@ -161,8 +161,8 @@
     "title": "指数换元后处理二次根式",
     "prompt": "求 $\\int \\dfrac{dx}{\\sqrt{2e^{2x}+2e^x+1}}$。",
     "promptEn": "Compute $\\displaystyle\\int\\frac{dx}{\\sqrt{2e^{2x}+2e^x+1}}$.",
-    "answer": "$-\\ln\\!\\left(e^{-x}+1+\\sqrt{(e^{-x}+1)^2+1}\\right)+C$。令 $u=e^{-x}$，原式变为 $-\\int du/\\sqrt{(u+1)^2+1}$。",
-    "answerEn": "Set $u=e^{-x}$. The integral becomes $-\\int du/\\sqrt{(u+1)^2+1}$, so the result is $-\\ln\\!\\big(e^{-x}+1+\\sqrt{(e^{-x}+1)^2+1}\\big)+C$."
+    "answer": "**思路** 用正数 $u=e^{-x}$ 同时消去指数和根式分母中的尺度，再配方。\n\n**解答**\n\n$$\n\\sqrt{2e^{2x}+2e^x+1}=\\frac{\\sqrt{(u+1)^2+1}}{u},\\quad dx=-\\frac{du}{u},\\quad \\frac{d}{dv}\\ln(v+\\sqrt{v^2+1})=\\frac1{\\sqrt{v^2+1}}.\n$$\n\n$-\\ln\\!\\left(e^{-x}+1+\\sqrt{(e^{-x}+1)^2+1}\\right)+C$。令 $u=e^{-x}$，原式变为 $-\\int du/\\sqrt{(u+1)^2+1}$。",
+    "answerEn": "**Approach** With positive $u=e^{-x}$ the exponential scale cancels out of the radical. Complete the square.\n\n**Solution**\n\n$$\n\\sqrt{2e^{2x}+2e^x+1}=\\frac{\\sqrt{(u+1)^2+1}}{u},\\quad dx=-\\frac{du}{u},\\quad \\frac{d}{dv}\\ln(v+\\sqrt{v^2+1})=\\frac1{\\sqrt{v^2+1}}.\n$$\n\nSet $u=e^{-x}$. The integral becomes $-\\int du/\\sqrt{(u+1)^2+1}$, so the result is $-\\ln\\!\\big(e^{-x}+1+\\sqrt{(e^{-x}+1)^2+1}\\big)+C$."
   },
   {
     "paper": 27,
@@ -176,8 +176,8 @@
     "title": "反正弦与根式微分配对",
     "prompt": "求 $\\int \\dfrac{x\\arcsin x}{\\sqrt{1-x^2}}\\,dx$，取 $|x|<1$。",
     "promptEn": "For $|x|<1$, evaluate $\\displaystyle\\int\\frac{x\\arcsin x}{\\sqrt{1-x^2}}\\,dx$.",
-    "answer": "取 $u=\\arcsin x$、$v=-\\sqrt{1-x^2}$，分部积分后余下 $\\int 1\\,dx$，得 $x-\\sqrt{1-x^2}\\arcsin x+C$。",
-    "answerEn": "Integrate by parts with $u=\\arcsin x$ and $v=-\\sqrt{1-x^2}$. The remaining integral is $\\int 1\\,dx$, giving $x-\\sqrt{1-x^2}\\arcsin x+C$."
+    "answer": "**思路** 让反正弦求导，剩下的因子可以直接积分成为负根式。\n\n**解答**\n\n$$\ndv=\\frac{x\\,dx}{\\sqrt{1-x^2}},\\quad v=-\\sqrt{1-x^2},\\quad \\int u\\,dv=uv-\\int\\left(-\\sqrt{1-x^2}\\right)\\frac{dx}{\\sqrt{1-x^2}}.\n$$\n\n取 $u=\\arcsin x$、$v=-\\sqrt{1-x^2}$，分部积分后余下 $\\int 1\\,dx$，得 $x-\\sqrt{1-x^2}\\arcsin x+C$。",
+    "answerEn": "**Approach** Differentiate the arcsine and integrate the other factor to a negative square root.\n\n**Solution**\n\n$$\ndv=\\frac{x\\,dx}{\\sqrt{1-x^2}},\\quad v=-\\sqrt{1-x^2},\\quad \\int u\\,dv=uv-\\int\\left(-\\sqrt{1-x^2}\\right)\\frac{dx}{\\sqrt{1-x^2}}.\n$$\n\nIntegrate by parts with $u=\\arcsin x$ and $v=-\\sqrt{1-x^2}$. The remaining integral is $\\int 1\\,dx$, giving $x-\\sqrt{1-x^2}\\arcsin x+C$."
   },
   {
     "paper": 27,
@@ -191,8 +191,8 @@
     "title": "给对数补上分部因子",
     "prompt": "求 $\\int \\ln(x+\\sqrt{1+x^2})\\,dx$。",
     "promptEn": "Find $\\displaystyle\\int\\ln(x+\\sqrt{1+x^2})\\,dx$.",
-    "answer": "$x\\ln(x+\\sqrt{1+x^2})-\\sqrt{1+x^2}+C$。对数因子的导数为 $1/\\sqrt{1+x^2}$。",
-    "answerEn": "Use integration by parts, taking the logarithm as $u$. Its derivative is $1/\\sqrt{1+x^2}$. The result is $x\\ln(x+\\sqrt{1+x^2})-\\sqrt{1+x^2}+C$."
+    "answer": "**思路** 先算对数的导数，再把被积式与 $1\\,dx$ 分部积分。\n\n**解答**\n\n$$\n\\frac{1+x/\\sqrt{1+x^2}}{x+\\sqrt{1+x^2}}=\\frac1{\\sqrt{1+x^2}},\\qquad \\int\\frac{x}{\\sqrt{1+x^2}}\\,dx=\\sqrt{1+x^2}+C.\n$$\n\n$x\\ln(x+\\sqrt{1+x^2})-\\sqrt{1+x^2}+C$。对数因子的导数为 $1/\\sqrt{1+x^2}$。",
+    "answerEn": "**Approach** Compute the derivative of the logarithm, then integrate by parts against $1\\,dx$.\n\n**Solution**\n\n$$\n\\frac{1+x/\\sqrt{1+x^2}}{x+\\sqrt{1+x^2}}=\\frac1{\\sqrt{1+x^2}},\\qquad \\int\\frac{x}{\\sqrt{1+x^2}}\\,dx=\\sqrt{1+x^2}+C.\n$$\n\nUse integration by parts, taking the logarithm as $u$. Its derivative is $1/\\sqrt{1+x^2}$. The result is $x\\ln(x+\\sqrt{1+x^2})-\\sqrt{1+x^2}+C$."
   },
   {
     "paper": 25,
@@ -206,8 +206,8 @@
     "title": "反正切与负次幂的乘积",
     "prompt": "求 $\\int \\dfrac{\\arctan x}{x^3}\\,dx$，其中 $x\\ne0$。",
     "promptEn": "For $x\\ne0$, find $\\displaystyle\\int\\frac{\\arctan x}{x^3}\\,dx$.",
-    "answer": "$-\\dfrac{(1+x^2)\\arctan x+x}{2x^2}+C$。分部后利用 $1/[x^2(1+x^2)]=1/x^2-1/(1+x^2)$。",
-    "answerEn": "Take $u=\\arctan x$ and $v=-1/(2x^2)$. Use $1/[x^2(1+x^2)]=1/x^2-1/(1+x^2)$ in the remaining integral. The result is $-[(1+x^2)\\arctan x+x]/(2x^2)+C$."
+    "answer": "**思路** 把反正切微分后，余项可以拆成幂函数和反正切导数。\n\n**解答**\n\n$$\n\\begin{aligned}I&=-\\frac{\\arctan x}{2x^2}+\\frac12\\int\\frac{dx}{x^2(1+x^2)}\\\\&=-\\frac{\\arctan x}{2x^2}+\\frac12\\left(-\\frac1x-\\arctan x\\right)+C.\\end{aligned}\n$$\n\n$-\\dfrac{(1+x^2)\\arctan x+x}{2x^2}+C$。分部后利用 $1/[x^2(1+x^2)]=1/x^2-1/(1+x^2)$。",
+    "answerEn": "**Approach** Differentiate the arctangent by parts to leave a rational term that splits into a power and the arctangent derivative.\n\n**Solution**\n\n$$\n\\begin{aligned}I&=-\\frac{\\arctan x}{2x^2}+\\frac12\\int\\frac{dx}{x^2(1+x^2)}\\\\&=-\\frac{\\arctan x}{2x^2}+\\frac12\\left(-\\frac1x-\\arctan x\\right)+C.\\end{aligned}\n$$\n\nTake $u=\\arctan x$ and $v=-1/(2x^2)$. Use $1/[x^2(1+x^2)]=1/x^2-1/(1+x^2)$ in the remaining integral. The result is $-[(1+x^2)\\arctan x+x]/(2x^2)+C$."
   },
   {
     "paper": 39,
@@ -221,8 +221,8 @@
     "title": "配方后同时出现对数和反正切",
     "prompt": "在被积函数的各连续区间上，求 $\\int \\dfrac{2x^2-3x-3}{(x-1)(x^2-2x+5)}\\,dx$。",
     "promptEn": "Find $\\displaystyle\\int\\frac{2x^2-3x-3}{(x-1)(x^2-2x+5)}\\,dx$ on each interval of continuity.",
-    "answer": "$\\dfrac32\\ln(x^2-2x+5)-\\ln|x-1|+\\dfrac12\\arctan\\!\\dfrac{x-1}{2}+C$。拆分为 $-1/(x-1)+(3x-2)/(x^2-2x+5)$ 后分别积分。",
-    "answerEn": "The partial fraction decomposition is $-1/(x-1)+(3x-2)/(x^2-2x+5)$. Complete the square, $x^2-2x+5=(x-1)^2+4$, and integrate term by term. The result is $\\tfrac32\\ln(x^2-2x+5)-\\ln|x-1|+\\tfrac12\\arctan((x-1)/2)+C$."
+    "answer": "**思路** 先拆部分分式。把二次因子配成平方和，再将其分子拆成导数项与常数项。\n\n**解答**\n\n通分检验 $-Q+(3x-2)(x-1)=2x^2-3x-3$，所以拆分得到的两项和原被积函数相等。\n\n$$\nQ=(x-1)^2+4,\\quad 3x-2=\\tfrac32Q'+1,\\qquad \\int\\frac{dx}{Q}=\\tfrac12\\arctan\\frac{x-1}{2}+C.\n$$\n\n$\\dfrac32\\ln(x^2-2x+5)-\\ln|x-1|+\\dfrac12\\arctan\\!\\dfrac{x-1}{2}+C$。拆分为 $-1/(x-1)+(3x-2)/(x^2-2x+5)$ 后分别积分。",
+    "answerEn": "**Approach** Start with partial fractions. Complete the square in the quadratic denominator and split its numerator into a derivative and a constant.\n\n**Solution**\n\nRecombining numerators gives $-Q+(3x-2)(x-1)=2x^2-3x-3$, which verifies the decomposition.\n\n$$\nQ=(x-1)^2+4,\\quad 3x-2=\\tfrac32Q'+1,\\qquad \\int\\frac{dx}{Q}=\\tfrac12\\arctan\\frac{x-1}{2}+C.\n$$\n\nThe partial fraction decomposition is $-1/(x-1)+(3x-2)/(x^2-2x+5)$. Complete the square, $x^2-2x+5=(x-1)^2+4$, and integrate term by term. The result is $\\tfrac32\\ln(x^2-2x+5)-\\ln|x-1|+\\tfrac12\\arctan((x-1)/2)+C$."
   },
   {
     "paper": 29,
@@ -236,8 +236,8 @@
     "title": "藏在分母里的乘积及其导数",
     "prompt": "求 $\\int \\dfrac{x+1}{x(1+xe^x)}\\,dx$，取分母非零。",
     "promptEn": "On each interval where the denominator is nonzero, evaluate $\\displaystyle\\int\\frac{x+1}{x(1+xe^x)}\\,dx$.",
-    "answer": "$\\ln\\left|\\dfrac{xe^x}{1+xe^x}\\right|+C$。令 $u=xe^x$ 后积分为 $\\int du/[u(1+u)]$。",
-    "answerEn": "With $u=xe^x$, the integral becomes $\\int du/[u(1+u)]$. The partial fraction decomposition $1/[u(1+u)]=1/u-1/(1+u)$ gives $\\ln|xe^x/(1+xe^x)|+C$."
+    "answer": "**思路** 用 $xe^x$ 换元时，把缺少的 $e^x$ 与分母中的 $x$ 合并为对数微分。\n\n**解答**\n\n$$\nu=xe^x,\\quad \\frac{du}{u}=\\frac{x+1}{x}\\,dx,\\quad \\frac1{u(1+u)}=\\frac1u-\\frac1{1+u}.\n$$\n\n$\\ln\\left|\\dfrac{xe^x}{1+xe^x}\\right|+C$。令 $u=xe^x$ 后积分为 $\\int du/[u(1+u)]$。",
+    "answerEn": "**Approach** Substitute $xe^x$. Express the factor involving $x$ as the logarithmic differential of the new variable.\n\n**Solution**\n\n$$\nu=xe^x,\\quad \\frac{du}{u}=\\frac{x+1}{x}\\,dx,\\quad \\frac1{u(1+u)}=\\frac1u-\\frac1{1+u}.\n$$\n\nWith $u=xe^x$, the integral becomes $\\int du/[u(1+u)]$. The partial fraction decomposition $1/[u(1+u)]=1/u-1/(1+u)$ gives $\\ln|xe^x/(1+xe^x)|+C$."
   },
   {
     "paper": 23,
@@ -251,8 +251,8 @@
     "title": "分段函数怎样拼接原函数",
     "prompt": "函数 $f$ 在 $[0,2]$ 上分段定义：当 $0\\le x\\le1$ 时，$f(x)=x^2$；当 $1<x\\le2$ 时，$f(x)=2x-1$。求适用于整个区间的全部原函数。",
     "promptEn": "Let $f(x)=x^2$ on $[0,1]$ and $f(x)=2x-1$ on $(1,2]$. Find all antiderivatives on the whole interval $[0,2]$.",
-    "answer": "在 $0\\le x\\le1$ 上，$F(x)=x^3/3+C$；在 $1<x\\le2$ 上，$F(x)=x^2-x+1/3+C$，两段中的 $C$ 是同一个任意常数。在 $x=1$ 两侧函数值和导数分别衔接。",
-    "answerEn": "All antiderivatives have the form $F(x)=x^3/3+C$ on $[0,1]$ and $F(x)=x^2-x+1/3+C$ on $(1,2]$, with the same arbitrary constant $C$ in both expressions. The two formulas agree at the junction by continuity, and their one-sided derivatives at $1$ both equal $1$."
+    "answer": "**思路** 两段原函数可分别积分，但连接处的连续性决定两个积分常数之差。\n\n**解答**\n\n先在两段分别求原函数。记左段为 $x^3/3+C_1$，右段为 $x^2-x+C_2$。若二者拼成整个区间的原函数，就必须在 $1$ 处连续，故 $1/3+C_1=C_2$。\n\n$$\nF(x)=\\begin{cases}x^3/3+C,&0\\le x\\le1,\\\\x^2-x+1/3+C,&1<x\\le2.\\end{cases}\n$$\n\n所得函数在接点的左导数为 $1^2=1$，右导数为 $2\\cdot1-1=1$，所以在该处确有 $F'(1)=1=f(1)$。两端点取单侧导数。常数 $C$ 可任取，且连续性已固定两支之差，故上式给出全部原函数。",
+    "answerEn": "**Approach** Integrate on each subinterval. Continuity at the joining point determines the difference between the two constants.\n\n**Solution**\n\nIntegrate separately to obtain $x^3/3+C_1$ and $x^2-x+C_2$. A primitive on the entire interval must be continuous at the join, so $1/3+C_1=C_2$. Thus\n\n$$\nF(x)=\\begin{cases}x^3/3+C,&0\\le x\\le1,\\\\x^2-x+1/3+C,&1<x\\le2.\\end{cases}\n$$\n\nThe one-sided derivatives at the join are $1^2=1$ and $2\\cdot1-1=1$, giving $F'(1)=1=f(1)$. Use one-sided derivatives at the endpoints. The common constant $C$ is arbitrary, and continuity fixed the difference between the two branch constants, so all primitives are included."
   },
   {
     "paper": 38,
@@ -266,8 +266,8 @@
     "title": "从一个原函数推出另一个原函数",
     "prompt": "在 $0<|x|<1$ 的任一连通区间上，已知 $\\int xf(x)\\,dx=x/\\sqrt{1-x^2}+C$。先写出由此确定的 $f(x)$，再求 $\\int dx/f(x)$。",
     "promptEn": "On an interval where $0<|x|<1$, suppose $\\int xf(x)\\,dx=x/\\sqrt{1-x^2}+C$. Recover $f(x)$ and then find $\\int dx/f(x)$.",
-    "answer": "求导得 $xf(x)=(1-x^2)^{-3/2}$，因此 $f(x)=1/[x(1-x^2)^{3/2}]$。再令 $u=1-x^2$，得到 $\\int dx/f(x)=\\int x(1-x^2)^{3/2}\\,dx=-(1-x^2)^{5/2}/5+C$。",
-    "answerEn": "Differentiating gives $xf(x)=(1-x^2)^{-3/2}$, so $f(x)=1/[x(1-x^2)^{3/2}]$. Integrating its reciprocal with $u=1-x^2$ gives $-(1-x^2)^{5/2}/5+C$."
+    "answer": "**思路** 先对给定原函数求导，再除以非零的 $x$；所求倒数积分只剩一个根式换元。\n\n**解答**\n\n对给出的原函数求导，乘积法则给出\n\n$$\nxf(x)=\\frac{d}{dx}\\bigl[x(1-x^2)^{-1/2}\\bigr]=(1-x^2)^{-1/2}+x^2(1-x^2)^{-3/2}=(1-x^2)^{-3/2}.\n$$\n\n由于 $0<|x|<1$，可除以 $x$，故 $f(x)=1/[x(1-x^2)^{3/2}]$。其倒数为 $x(1-x^2)^{3/2}$。设 $u=1-x^2$，则 $du=-2x\\,dx$，从而 $\\int dx/f(x)=-\\tfrac12\\int u^{3/2}\\,du=-(1-x^2)^{5/2}/5+C$。常数在各连通区间上独立。",
+    "answerEn": "**Approach** Differentiate the given antiderivative and divide by the nonzero $x$. The reciprocal then admits a power substitution.\n\n**Solution**\n\nDifferentiate the given primitive. The product rule yields\n\n$$\nxf(x)=\\frac{d}{dx}\\bigl[x(1-x^2)^{-1/2}\\bigr]=(1-x^2)^{-1/2}+x^2(1-x^2)^{-3/2}=(1-x^2)^{-3/2}.\n$$\n\nSince $0<|x|<1$, divide by $x$ to obtain $f(x)=1/[x(1-x^2)^{3/2}]$. Its reciprocal is $x(1-x^2)^{3/2}$. Putting $u=1-x^2$ gives $du=-2x\\,dx$, so $\\int dx/f(x)=-\\tfrac12\\int u^{3/2}\\,du=-(1-x^2)^{5/2}/5+C$. The integration constant may be chosen independently on each connected interval."
   },
   {
     "paper": 23,
@@ -281,8 +281,8 @@
     "title": "一次拆分同时服务于导数和积分",
     "prompt": "设 $f(x)=\\dfrac{x-2}{2x^2+x-1}$。求任意整数 $n\\ge1$ 的 $f^{(n)}(0)$，以及 $f$ 在各连续区间上的不定积分。",
     "promptEn": "For $f(x)=(x-2)/(2x^2+x-1)$, determine $f^{(n)}(0)$ for all integers $n\\ge1$ and find the antiderivatives of $f$ on each interval of continuity.",
-    "answer": "$f(x)=1/(1-2x)+1/(1+x)$。因此 $f^{(n)}(0)=n!\\bigl(2^n+(-1)^n\\bigr)$，不定积分为 $\\ln|1+x|-\\tfrac12\\ln|1-2x|+C$。",
-    "answerEn": "The partial fraction decomposition is $f(x)=1/(1-2x)+1/(1+x)$. In the Maclaurin series of $f$, the coefficient of $x^n$ is $2^n+(-1)^n$, so $f^{(n)}(0)=n!(2^n+(-1)^n)$. Integrating the partial fractions gives $\\ln|1+x|-\\tfrac12\\ln|1-2x|+C$ on each interval of continuity."
+    "answer": "**思路** 同一部分分式分解既给出零点处的级数系数，也给出每一项的原函数。\n\n**解答**\n\n因 $2x^2+x-1=(2x-1)(x+1)$，部分分式分解给出 $f(x)=1/(1-2x)+1/(1+x)$（通分可验）。\n\n**高阶导数。** 对常数 $c$，反复求导有 $[(1-cx)^{-1}]^{(n)}=n!c^n(1-cx)^{-n-1}$。分别取 $c=2,-1$ 并令 $x=0$，得到 $f^{(n)}(0)=n!(2^n+(-1)^n)$。\n\n**原函数。** 两项分别换元积分，得\n\n$$\n\\int f(x)\\,dx=-\\tfrac12\\ln|1-2x|+\\ln|1+x|+C.\n$$\n\n定义域分成 $(-\\infty,-1),(-1,1/2),(1/2,\\infty)$，每个区间都可独立取积分常数。",
+    "answerEn": "**Approach** One partial-fraction expansion gives both the series coefficients at zero and the antiderivatives on the intervals of continuity.\n\n**Solution**\n\nFactor $2x^2+x-1=(2x-1)(x+1)$. Partial fractions give $f(x)=1/(1-2x)+1/(1+x)$, as can be checked by recombining.\n\n**Higher derivative.** Repeated differentiation gives $[(1-cx)^{-1}]^{(n)}=n!c^n(1-cx)^{-n-1}$. Substituting $c=2,-1$ and evaluating at zero yields $f^{(n)}(0)=n!(2^n+(-1)^n)$.\n\n**Antiderivative.** Integrate the two simple fractions independently to obtain\n\n$$\n\\int f(x)\\,dx=-\\tfrac12\\ln|1-2x|+\\ln|1+x|+C.\n$$\n\nIndependent constants may be chosen on $(-\\infty,-1)$, $(-1,1/2)$ and $(1/2,\\infty)$."
   },
   {
     "paper": 29,
@@ -297,7 +297,7 @@
     "title": "部分分式、分部积分与反正切",
     "prompt": "在不含 $0$ 的区间上求 $\\displaystyle\\int\\frac{\\arctan x}{x^2(1+x^2)}\\,dx$。给出拆分和各项积分的过程。",
     "promptEn": "On an interval excluding zero, evaluate $\\displaystyle\\int\\frac{\\arctan x}{x^2(1+x^2)}\\,dx$. Show how you split and integrate the terms.",
-    "answer": "利用 $1/[x^2(1+x^2)]=1/x^2-1/(1+x^2)$。第一项分部积分得 $-\\arctan x/x+\\int dx/[x(1+x^2)]$，后者等于 $\\ln|x|-\\tfrac12\\ln(1+x^2)$。第二项用 $u=\\arctan x$ 积分。合并得到 $-\\arctan x/x-\\tfrac12(\\arctan x)^2+\\ln|x|-\\tfrac12\\ln(1+x^2)+C$。",
-    "answerEn": "Use $1/[x^2(1+x^2)]=1/x^2-1/(1+x^2)$. Integration by parts gives $\\int(\\arctan x)/x^2\\,dx=-\\arctan x/x+\\int dx/[x(1+x^2)]$. The remaining rational integral is $\\ln|x|-\\tfrac12\\ln(1+x^2)$ up to a constant. In the second term of the decomposition, set $u=\\arctan x$. Combining the terms gives $-\\arctan x/x-\\tfrac12(\\arctan x)^2+\\ln|x|-\\tfrac12\\ln(1+x^2)+C$."
+    "answer": "**思路** 先拆有理因子。含 $x^{-2}$ 的一项分部积分，另一项直接以反正切换元。\n\n**解答**\n\n通分验证 $1/[x^2(1+x^2)]=1/x^2-1/(1+x^2)$，故原积分为 $I_1-I_2$，其中 $I_1=\\int\\arctan x\\,dx/x^2$，$I_2=\\int\\arctan x\\,dx/(1+x^2)$。\n\n在 $I_1$ 中取 $u=\\arctan x$、$dv=dx/x^2$，则 $du=dx/(1+x^2)$、$v=-1/x$。分部积分并拆开剩下的有理式，\n\n$$\n\\begin{aligned}I_1&=-\\frac{\\arctan x}{x}+\\int\\left(\\frac1x-\\frac{x}{1+x^2}\\right)dx\\\\&=-\\frac{\\arctan x}{x}+\\ln|x|-\\tfrac12\\ln(1+x^2).\\end{aligned}\n$$\n\n在 $I_2$ 中换元 $t=\\arctan x$，得 $I_2=(\\arctan x)^2/2$，以上均略去中间常数。相减得到 $-\\arctan x/x+\\ln|x|-\\tfrac12\\ln(1+x^2)-\\tfrac12(\\arctan x)^2+C$，其中区间不跨过零。",
+    "answerEn": "**Approach** Split the rational factor. Integrate the term containing $x^{-2}$ by parts and substitute the arctangent in the second term.\n\n**Solution**\n\nRecombining shows $1/[x^2(1+x^2)]=1/x^2-1/(1+x^2)$. Write the original integral as $I_1-I_2$, with $I_1=\\int\\arctan x\\,dx/x^2$ and $I_2=\\int\\arctan x\\,dx/(1+x^2)$.\n\nFor $I_1$, take $u=\\arctan x$ and $dv=dx/x^2$, so $du=dx/(1+x^2)$ and $v=-1/x$. Integration by parts and a second decomposition give\n\n$$\n\\begin{aligned}I_1&=-\\frac{\\arctan x}{x}+\\int\\left(\\frac1x-\\frac{x}{1+x^2}\\right)dx\\\\&=-\\frac{\\arctan x}{x}+\\ln|x|-\\tfrac12\\ln(1+x^2).\\end{aligned}\n$$\n\nFor $I_2$ substitute $t=\\arctan x$ to obtain $I_2=(\\arctan x)^2/2$; intermediate constants have been suppressed. Subtraction gives $-\\arctan x/x+\\ln|x|-\\tfrac12\\ln(1+x^2)-\\tfrac12(\\arctan x)^2+C$ on each interval avoiding zero."
   }
 ]

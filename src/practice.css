@@ -1,3 +1,5 @@
+/* A wide matrix can scroll inside its question without widening the chapter column. */
+.outline-list:has(.chapter-practice[open]) { grid-template-columns: minmax(0, 1fr); }
 .chapter-practice .exercise-count {
   margin-inline-start: .75rem;
   color: var(--muted);
@@ -125,6 +127,15 @@
 .exercise-source { color: var(--muted); }
 .exam-solution[open] { background: #f5f7f3; padding: .5rem .75rem; }
 .exam-solution .lesson-language-panel { margin-top: .5rem; }
+.exercise-concepts { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .85rem; border-top: 1px solid var(--border); margin-top: .8rem; padding-top: .55rem; font: .88rem/1.6 system-ui, sans-serif; }
+.exercise-concepts strong { font-size: .8rem; color: var(--muted); }
+.exercise-concepts a { max-width: 100%; overflow-wrap: anywhere; }
+.exercise-concepts a > [lang="en"] { font-family: var(--paper-serif); }
+.exam-paper .solution-steps p + p { margin-top: .65em; }
+@container bilingual (min-width: 38rem) {
+  .exam-solution .lesson-language-panels { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: 1rem; }
+  .exam-solution .lesson-language-panel:not([hidden]) ~ .lesson-language-panel:not([hidden]) { border-top: 0; border-inline-start: 1px solid var(--border); margin-top: .5rem; padding: 0 0 0 .8rem; }
+}
 .exam-footer { margin-top: 1rem; padding-top: .55rem; border-top: 1px solid var(--paper-line); font-size: .76rem; }
 .exam-footer a { color: inherit; }
 @media screen and (max-width: 680px) {
@@ -177,5 +188,9 @@
   .printing-exam .exam-paper:not([data-supplement]) .exam-section[data-part="2"] .exam-question:nth-of-type(8),
   .printing-exam .exam-paper:not([data-supplement]) .exam-section[data-part="3"] .exam-question:nth-of-type(2) { break-before: page; }
   .printing-exam [data-supplement] .exam-section[data-part="2"] .exam-question:nth-of-type(4) { break-before: page; }
+  /* Matrix prompts occupy part of the handwriting space in these sections. */
+  .printing-exam [data-linear-algebra] .exam-section[data-part="2"] .exam-workspace { height: 21mm; }
+  .printing-exam [data-linear-algebra] .exam-section[data-part="2"] .exam-question:nth-of-type(-n+3) .exam-workspace { height: 14mm; }
+  .printing-exam [data-linear-algebra][data-supplement] .exam-section[data-part="3"] .exam-workspace { height: 33mm; }
   .printing-exam .exam-footer { margin-top: 3mm; break-before: avoid-page; }
 }

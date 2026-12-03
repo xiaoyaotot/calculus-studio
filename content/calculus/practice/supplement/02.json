@@ -11,8 +11,8 @@
     "title": "把两项的导数合并为一点的微分",
     "prompt": "设 $y=e^x\\sin(2x)+\\ln(1+x-x^2)$，则 $\\left.\\mathrm dy\\right|_{x=0}=$ $\\underline{\\qquad}$。",
     "promptEn": "For $y=e^x\\sin(2x)+\\ln(1+x-x^2)$, the differential $\\left.\\mathrm dy\\right|_{x=0}$ is $\\underline{\\qquad}$.",
-    "answer": "$3\\,\\mathrm dx$。乘积项的导数在零点为 $\\sin 0+2\\cos 0=2$，对数项的导数在零点为 $1$；最后乘上 $\\mathrm dx$。",
-    "answerEn": "$3\\,\\mathrm dx$. At zero the derivative of the product is $\\sin 0+2\\cos 0=2$, and that of the logarithm is $1$. Multiply the total by $\\mathrm dx$.",
+    "answer": "**思路** 微分等于导数乘以自变量增量。将乘积项和对数项分别求导后再代入零。\n\n**解答**\n\n$$\ny'=e^x(\\sin2x+2\\cos2x)+\\frac{1-2x}{1+x-x^2}.\n$$\n\n$3\\,\\mathrm dx$。乘积项的导数在零点为 $\\sin 0+2\\cos 0=2$，对数项的导数在零点为 $1$；最后乘上 $\\mathrm dx$。",
+    "answerEn": "**Approach** Differentiate the product and logarithm separately before evaluating and multiplying by the increment.\n\n**Solution**\n\n$$\ny'=e^x(\\sin2x+2\\cos2x)+\\frac{1-2x}{1+x-x^2}.\n$$\n\n$3\\,\\mathrm dx$. At zero the derivative of the product is $\\sin 0+2\\cos 0=2$, and that of the logarithm is $1$. Multiply the total by $\\mathrm dx$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -27,8 +27,8 @@
     "title": "微分的公式与几何含义",
     "prompt": "设 $f$ 在 $x_0$ 处可导。当横坐标增加 $\\mathrm dx$ 时，$y=f(x)$ 在该点的微分为 $\\underline{\\qquad}$，它的几何意义是 $\\underline{\\qquad}$。",
     "promptEn": "Let $f$ be differentiable at $x_0$. When the horizontal coordinate changes by $\\mathrm dx$, the differential of $y=f(x)$ there is $\\underline{\\qquad}$. Its geometric meaning is $\\underline{\\qquad}$.",
-    "answer": "$\\mathrm dy=f'(x_0)\\,\\mathrm dx$；它是切线上对应的纵坐标改变量。切线方程为 $Y=f(x_0)+f'(x_0)(X-x_0)$，故 $X$ 从 $x_0$ 变到 $x_0+\\mathrm dx$ 时，$Y$ 恰好变化 $\\mathrm dy$。",
-    "answerEn": "$\\mathrm dy=f'(x_0)\\,\\mathrm dx$; it is the vertical change along the tangent line. On that line, $Y=f(x_0)+f'(x_0)(X-x_0)$, so a horizontal change of $\\mathrm dx$ changes $Y$ by exactly $\\mathrm dy$.",
+    "answer": "**思路** 从线性近似中提取与横向增量成正比的一项，并与切线的方程比较。\n\n**解答**\n\n$$\nf(x_0+\\Delta x)-f(x_0)=f'(x_0)\\Delta x+o(\\Delta x),\\qquad dx=\\Delta x.\n$$\n\n$\\mathrm dy=f'(x_0)\\,\\mathrm dx$；它是切线上对应的纵坐标改变量。切线方程为 $Y=f(x_0)+f'(x_0)(X-x_0)$，故 $X$ 从 $x_0$ 变到 $x_0+\\mathrm dx$ 时，$Y$ 恰好变化 $\\mathrm dy$。",
+    "answerEn": "**Approach** Isolate the linear term in the increment and compare it with the tangent-line equation.\n\n**Solution**\n\n$$\nf(x_0+\\Delta x)-f(x_0)=f'(x_0)\\Delta x+o(\\Delta x),\\qquad dx=\\Delta x.\n$$\n\n$\\mathrm dy=f'(x_0)\\,\\mathrm dx$; it is the vertical change along the tangent line. On that line, $Y=f(x_0)+f'(x_0)(X-x_0)$, so a horizontal change of $\\mathrm dx$ changes $Y$ by exactly $\\mathrm dy$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -43,8 +43,8 @@
     "title": "在拼接点匹配二阶导数",
     "prompt": "设 $f(x)=\\cos x$（$x\\ge0$），$f(x)=e^{ax^2}$（$x<0$）。若 $f''(0)$ 存在，则 $a=$ $\\underline{\\qquad}$。",
     "promptEn": "Let $f(x)=\\cos x$ for $x\\ge0$ and $f(x)=e^{ax^2}$ for $x<0$. If $f''(0)$ exists, then $a=$ $\\underline{\\qquad}$.",
-    "answer": "$-\\tfrac12$。两支在零点的函数值均趋于 $1$，一阶导数均趋于 $0$，且 $f'(0)=0$。右侧差商 $-\\sin x/x\\to-1$，左侧差商 $2ax e^{ax^2}/x\\to2a$，所以 $2a=-1$。",
-    "answerEn": "$-\\tfrac12$. The branches agree in value and slope at zero, with $f'(0)=0$. The right difference quotient of $f'$ is $-\\sin x/x\\to-1$, whereas the left quotient is $2ax e^{ax^2}/x\\to 2a$. Equating them gives $a=-1/2$.",
+    "answer": "**思路** 先由定义确定 $f'(0)$，然后检查导函数在零点的两侧差商。\n\n**解答**\n\n$$\n\\frac{\\cos h-1}{h}\\to0,\\quad \\frac{e^{ah^2}-1}{h}\\to0,\\qquad f'(h)=\\begin{cases}-\\sin h,&h>0,\\\\2ah e^{ah^2},&h<0.\\end{cases}\n$$\n\n$-\\tfrac12$。两支在零点的函数值均趋于 $1$，一阶导数均趋于 $0$，且 $f'(0)=0$。右侧差商 $-\\sin x/x\\to-1$，左侧差商 $2ax e^{ax^2}/x\\to2a$，所以 $2a=-1$。",
+    "answerEn": "**Approach** Establish the first derivative at zero before computing the one-sided difference quotients of that derivative.\n\n**Solution**\n\n$$\n\\frac{\\cos h-1}{h}\\to0,\\quad \\frac{e^{ah^2}-1}{h}\\to0,\\qquad f'(h)=\\begin{cases}-\\sin h,&h>0,\\\\2ah e^{ah^2},&h<0.\\end{cases}\n$$\n\n$-\\tfrac12$. The branches agree in value and slope at zero, with $f'(0)=0$. The right difference quotient of $f'$ is $-\\sin x/x\\to-1$, whereas the left quotient is $2ax e^{ax^2}/x\\to 2a$. Equating them gives $a=-1/2$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -59,8 +59,8 @@
     "title": "一项为零的长乘积求导",
     "prompt": "设 $\\displaystyle y=\\prod_{k=1}^{2024}\\left(\\tan\\frac{\\pi x^k}{4}-k\\right)$，求 $y'(1)$。",
     "promptEn": "For $\\displaystyle y=\\prod_{k=1}^{2024}\\left(\\tan\\frac{\\pi x^k}{4}-k\\right)$, find $y'(1)$.",
-    "answer": "在 $x=1$ 处，第一个因子为 $0$，其余因子的值为 $1-k$。按乘积法则，只有对第一个因子求导的那一项能留下。于是 $y'(1)=(\\pi/2)\\prod_{k=2}^{2024}(1-k)=-\\tfrac{\\pi}{2}\\,2023!$。",
-    "answerEn": "At $x=1$ only the first factor vanishes. In the product rule the only surviving term therefore differentiates this factor, whose derivative is $\\pi/2$ there. The result is $(\\pi/2)\\prod_{k=2}^{2024}(1-k)=-(\\pi/2)\\,2023!$.",
+    "answer": "**思路** 乘积含一个零因子，直接使用乘积法则，避免除以这个因子。\n\n**解答**\n\n$$\nu_k(x)=\\tan(\\pi x^k/4)-k,\\qquad u'_1(1)=\\tfrac\\pi4\\sec^2(\\pi/4)=\\tfrac\\pi2,\\qquad u_k(1)=1-k.\n$$\n\n在 $x=1$ 处，第一个因子为 $0$，其余因子的值为 $1-k$。按乘积法则，只有对第一个因子求导的那一项能留下。于是 $y'(1)=(\\pi/2)\\prod_{k=2}^{2024}(1-k)=-\\tfrac{\\pi}{2}\\,2023!$。",
+    "answerEn": "**Approach** Use the product rule without dividing by the vanishing factor.\n\n**Solution**\n\n$$\nu_k(x)=\\tan(\\pi x^k/4)-k,\\qquad u'_1(1)=\\tfrac\\pi4\\sec^2(\\pi/4)=\\tfrac\\pi2,\\qquad u_k(1)=1-k.\n$$\n\nAt $x=1$ only the first factor vanishes. In the product rule the only surviving term therefore differentiates this factor, whose derivative is $\\pi/2$ there. The result is $(\\pi/2)\\prod_{k=2}^{2024}(1-k)=-(\\pi/2)\\,2023!$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -75,8 +75,8 @@
     "title": "由部分分式得到任意阶导数",
     "prompt": "函数 $f(x)=x/(x^2-3x+2)$ 在零点的 $n$ 阶导数是多少？其中 $n$ 为正整数。",
     "promptEn": "For a positive integer $n$, find the $n$th derivative at zero of $f(x)=x/(x^2-3x+2)$.",
-    "answer": "部分分式给出 $f(x)=(1-x)^{-1}-(1-x/2)^{-1}$。对任意常数 $c$，$(1-cx)^{-1}$ 的 $n$ 阶导数为 $n!c^n(1-cx)^{-n-1}$。分别取 $c=1,1/2$ 后代入 $x=0$，得到 $f^{(n)}(0)=n!(1-2^{-n})$。",
-    "answerEn": "Write $f(x)=(1-x)^{-1}-(1-x/2)^{-1}$. The $n$th derivative of $(1-cx)^{-1}$ is $n!c^n(1-cx)^{-n-1}$. Using $c=1$ and $c=1/2$ at zero gives $f^{(n)}(0)=n!(1-2^{-n})$.",
+    "answer": "**思路** 将二次分母拆成两个一次因子，这样每一项都可直接用高阶导数公式。\n\n**解答**\n\n$$\n\\frac{x}{(x-1)(x-2)}=-\\frac1{x-1}+\\frac2{x-2},\\qquad \\frac{d^n}{dx^n}(1-cx)^{-1}=\\frac{n!c^n}{(1-cx)^{n+1}}.\n$$\n\n部分分式给出 $f(x)=(1-x)^{-1}-(1-x/2)^{-1}$。对任意常数 $c$，$(1-cx)^{-1}$ 的 $n$ 阶导数为 $n!c^n(1-cx)^{-n-1}$。分别取 $c=1,1/2$ 后代入 $x=0$，得到 $f^{(n)}(0)=n!(1-2^{-n})$。",
+    "answerEn": "**Approach** Factor the denominator into linear factors whose reciprocals admit a simple derivative formula.\n\n**Solution**\n\n$$\n\\frac{x}{(x-1)(x-2)}=-\\frac1{x-1}+\\frac2{x-2},\\qquad \\frac{d^n}{dx^n}(1-cx)^{-1}=\\frac{n!c^n}{(1-cx)^{n+1}}.\n$$\n\nWrite $f(x)=(1-x)^{-1}-(1-x/2)^{-1}$. The $n$th derivative of $(1-cx)^{-1}$ is $n!c^n(1-cx)^{-n-1}$. Using $c=1$ and $c=1/2$ at zero gives $f^{(n)}(0)=n!(1-2^{-n})$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -91,8 +91,8 @@
     "title": "在原点两次求导",
     "prompt": "隐函数 $y=y(x)$ 由 $x^3+y^3-\\sin(3x)+4y=0$ 确定。求 $y'(0)$ 和 $y''(0)$。",
     "promptEn": "The equation $x^3+y^3-\\sin(3x)+4y=0$ defines $y$ near zero. Find its first and second derivatives at $x=0$.",
-    "answer": "由 $y(0)^3+4y(0)=0$ 得 $y(0)=0$。求导有 $(3y^2+4)y'=3\\cos(3x)-3x^2$，代入得 $y'(0)=3/4$。再求导有 $(3y^2+4)y''+6y(y')^2=-9\\sin(3x)-6x$，故 $y''(0)=0$。",
-    "answerEn": "At $x=0$ the only real root is $y=0$. Differentiation gives $(3y^2+4)y'=3\\cos(3x)-3x^2$, hence $y'(0)=3/4$. Differentiating again gives $(3y^2+4)y^{\\prime\\prime}+6y(y')^2=-9\\sin(3x)-6x$, so $y^{\\prime\\prime}(0)=0$.",
+    "answer": "**思路** 隐函数的一阶、二阶导数应先保留为变量表达式，微分完成后再代入原点。\n\n**解答**\n\n$$\nF_y(0,0)=4,\\qquad \\frac d{dx}\\!\\left((3y^2+4)y'\\right)=6y(y')^2+(3y^2+4)y''.\n$$\n\n由 $y(0)^3+4y(0)=0$ 得 $y(0)=0$。求导有 $(3y^2+4)y'=3\\cos(3x)-3x^2$，代入得 $y'(0)=3/4$。再求导有 $(3y^2+4)y''+6y(y')^2=-9\\sin(3x)-6x$，故 $y''(0)=0$。",
+    "answerEn": "**Approach** Differentiate the implicit relation before evaluating at the origin, so that the dependence of $y$ is retained.\n\n**Solution**\n\n$$\nF_y(0,0)=4,\\qquad \\frac d{dx}\\!\\left((3y^2+4)y'\\right)=6y(y')^2+(3y^2+4)y''.\n$$\n\nAt $x=0$ the only real root is $y=0$. Differentiation gives $(3y^2+4)y'=3\\cos(3x)-3x^2$, hence $y'(0)=3/4$. Differentiating again gives $(3y^2+4)y^{\\prime\\prime}+6y(y')^2=-9\\sin(3x)-6x$, so $y^{\\prime\\prime}(0)=0$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -107,8 +107,8 @@
     "title": "由立方根极限恢复差商",
     "prompt": "已知 $f$ 在零点连续，$f(0)=0$，且 $\\displaystyle\\lim_{x\\to0}\\frac{\\sqrt[3]{1-f(x)+\\sin x}-1}{\\ln(1-x)}=1$。求 $f'(0)$。",
     "promptEn": "Suppose $f$ is continuous at zero, $f(0)=0$, and $\\displaystyle\\lim_{x\\to0}\\frac{\\sqrt[3]{1-f(x)+\\sin x}-1}{\\ln(1-x)}=1$. Find the derivative at zero.",
-    "answer": "记 $u=\\sqrt[3]{1-f(x)+\\sin x}$，则 $u\\to1$，$(u-1)/x\\to-1$。由 $\\sin x-f(x)=(u-1)(u^2+u+1)$，两边除以 $x$ 得 $1-\\lim f(x)/x=-3$，即 $f'(0)=4$。",
-    "answerEn": "Put $u=(1-f(x)+\\sin x)^{1/3}$. Then $u\\to1$ and $(u-1)/x\\to-1$, since $\\ln(1-x)/x\\to-1$. The identity $f(x)=\\sin x-(u-1)(u^2+u+1)$ gives $f(x)/x\\to1-(-1)\\cdot3=4$. This is the derivative at zero.",
+    "answer": "**思路** 连续性使立方根趋于一。用立方差恢复 $f(x)$ 的差商，并直接证明其极限存在。\n\n**解答**\n\n$$\n\\frac{f(x)}x=\\frac{\\sin x}x-\\frac{u-1}{\\ln(1-x)}\\frac{\\ln(1-x)}x(u^2+u+1)\\longrightarrow 1-1(-1)3=4,\\quad u=\\sqrt[3]{1-f(x)+\\sin x}.\n$$\n\n记 $u=\\sqrt[3]{1-f(x)+\\sin x}$，则 $u\\to1$，$(u-1)/x\\to-1$。由 $\\sin x-f(x)=(u-1)(u^2+u+1)$，两边除以 $x$ 得 $1-\\lim f(x)/x=-3$，即 $f'(0)=4$。",
+    "answerEn": "**Approach** Continuity makes the cube root tend to one. Recover the difference quotient of $f$ using a difference of cubes.\n\n**Solution**\n\n$$\n\\frac{f(x)}x=\\frac{\\sin x}x-\\frac{u-1}{\\ln(1-x)}\\frac{\\ln(1-x)}x(u^2+u+1)\\longrightarrow 1-1(-1)3=4,\\quad u=\\sqrt[3]{1-f(x)+\\sin x}.\n$$\n\nPut $u=(1-f(x)+\\sin x)^{1/3}$. Then $u\\to1$ and $(u-1)/x\\to-1$, since $\\ln(1-x)/x\\to-1$. The identity $f(x)=\\sin x-(u-1)(u^2+u+1)$ gives $f(x)/x\\to1-(-1)\\cdot3=4$. This is the derivative at zero.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -123,8 +123,8 @@
     "title": "参数恰好等于切线斜率",
     "prompt": "设 $x=f'(t)$，$y=t f'(t)-f(t)$，其中 $f''(t)$ 存在且非零。用 $f$ 的导数求 $\\mathrm d^2y/\\mathrm dx^2$。",
     "promptEn": "Let $x=f'(t)$ and $y=t f'(t)-f(t)$, where $f^{\\prime\\prime}(t)$ exists and is nonzero. Express $\\mathrm d^2y/\\mathrm dx^2$ in terms of the derivatives of $f$.",
-    "answer": "参数导数为 $\\mathrm dx/\\mathrm dt=f''(t)$，$\\mathrm dy/\\mathrm dt=t f''(t)$，所以 $\\mathrm dy/\\mathrm dx=t$。再对 $x$ 求导，得 $\\mathrm d^2y/\\mathrm dx^2=1/f''(t)$。",
-    "answerEn": "The parameter derivatives are $\\mathrm dx/\\mathrm dt=f^{\\prime\\prime}(t)$ and $\\mathrm dy/\\mathrm dt=t f^{\\prime\\prime}(t)$. Their quotient is $t$, so differentiating once more with respect to $x$ gives $1/f^{\\prime\\prime}(t)$.",
+    "answer": "**思路** 第一次参数求导后斜率恰为 $t$；第二次求导要把 $t$ 视为横坐标的函数。\n\n**解答**\n\n$$\n\\frac{dy}{dx}=\\frac{f'(t)+tf''(t)-f'(t)}{f''(t)},\\qquad \\frac{dt}{dx}\\frac{dx}{dt}=1.\n$$\n\n参数导数为 $\\mathrm dx/\\mathrm dt=f''(t)$，$\\mathrm dy/\\mathrm dt=t f''(t)$，所以 $\\mathrm dy/\\mathrm dx=t$。再对 $x$ 求导，得 $\\mathrm d^2y/\\mathrm dx^2=1/f''(t)$。",
+    "answerEn": "**Approach** Once the first derivative reduces to $t$, differentiate it as a function of the abscissa.\n\n**Solution**\n\n$$\n\\frac{dy}{dx}=\\frac{f'(t)+tf''(t)-f'(t)}{f''(t)},\\qquad \\frac{dt}{dx}\\frac{dx}{dt}=1.\n$$\n\nThe parameter derivatives are $\\mathrm dx/\\mathrm dt=f^{\\prime\\prime}(t)$ and $\\mathrm dy/\\mathrm dt=t f^{\\prime\\prime}(t)$. Their quotient is $t$, so differentiating once more with respect to $x$ gives $1/f^{\\prime\\prime}(t)$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -140,8 +140,8 @@
     "title": "参数由另一个隐式关系确定",
     "prompt": "设 $x=e^t+t$，$e^t+e^y=2$。（1）求 $x=1$ 处的切线与法线方程。（2）求该点的 $\\mathrm d^2y/\\mathrm dx^2$。",
     "promptEn": "A curve is given by $x=e^t+t$ and $e^t+e^y=2$. (1) Find its tangent and normal at $x=1$. (2) Evaluate $\\mathrm d^2y/\\mathrm dx^2$ there.",
-    "answer": "$x(t)$ 严格递增，$x=1$ 对应 $t=0$，此时 $y=0$。由 $y=\\ln(2-e^t)$ 得 $y_t(0)=-1$、$y_{tt}(0)=-2$，且 $x_t(0)=2$、$x_{tt}(0)=1$。斜率为 $-1/2$，故切线 $y=-(x-1)/2$，法线 $y=2(x-1)$。二阶导数为 $(y_{tt}x_t-y_t x_{tt})/x_t^3=(-4+1)/8=-3/8$。",
-    "answerEn": "Since $x(t)$ is strictly increasing, $x=1$ gives $t=0$, hence $y=0$. From $y=\\ln(2-e^t)$ obtain $y_t(0)=-1$ and $y_{tt}(0)=-2$. Also $x_t(0)=2$, $x_{tt}(0)=1$. The slope is $-1/2$, so the tangent is $y=-(x-1)/2$ and the normal is $y=2(x-1)$. The second derivative is $(y_{tt}x_t-y_t x_{tt})/x_t^3=(-4+1)/8=-3/8$.",
+    "answer": "**思路** 先确定所求点的参数，再求两个坐标函数关于参数的一阶与二阶导数。\n\n**解答**\n\n函数 $x(t)=e^t+t$ 严格递增，且 $x(0)=1$，所以指定点对应 $t=0$。由 $y=\\ln(2-e^t)$ 知 $y(0)=0$。在该点附近，$x_t=e^t+1,\\ x_{tt}=e^t$，且\n\n$$\ny_t=-\\frac{e^t}{2-e^t},\\qquad y_{tt}=-\\frac{2e^t}{(2-e^t)^2}.\n$$\n\n于是 $x_t(0)=2,\\ x_{tt}(0)=1,\\ y_t(0)=-1,\\ y_{tt}(0)=-2$。切线斜率 $y_t/x_t=-1/2$，经过 $(1,0)$ 的切线为 $y=-(x-1)/2$，法线为 $y=2(x-1)$。\n\n对斜率再作一次参数求导，得 $d^2y/dx^2=(y_{tt}x_t-y_tx_{tt})/x_t^3$。代入上述四个导数，其值为 $(-4+1)/8=-3/8$。",
+    "answerEn": "**Approach** Determine the parameter at the given abscissa; use the first and second parameter derivatives for the line and curvature calculations.\n\n**Solution**\n\nSince $x(t)=e^t+t$ is strictly increasing and $x(0)=1$, the parameter is zero at the specified point. The relation $y=\\ln(2-e^t)$ gives $y(0)=0$. Locally $x_t=e^t+1,\\ x_{tt}=e^t$, and\n\n$$\ny_t=-\\frac{e^t}{2-e^t},\\qquad y_{tt}=-\\frac{2e^t}{(2-e^t)^2}.\n$$\n\nThus $x_t(0)=2,\\ x_{tt}(0)=1,\\ y_t(0)=-1,\\ y_{tt}(0)=-2$. The tangent slope is $y_t/x_t=-1/2$. Through $(1,0)$ the tangent is $y=-(x-1)/2$ and the normal is $y=2(x-1)$.\n\nApplying parameter differentiation once more yields $d^2y/dx^2=(y_{tt}x_t-y_tx_{tt})/x_t^3$. Substitution gives $(-4+1)/8=-3/8$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -157,8 +157,8 @@
     "title": "仅有两阶光滑性时求三阶导数",
     "prompt": "设 $f(x)=(x-a)^3\\varphi(x)$，其中 $\\varphi$ 在 $a$ 的邻域内有二阶连续导数。求 $f^{\\prime\\prime\\prime}(a)$，并在给定的光滑性条件下说明它为何存在。",
     "promptEn": "Let $f(x)=(x-a)^3\\varphi(x)$, where $\\varphi$ has two continuous derivatives near $a$. Find the third derivative of $f$ at $a$ and justify its existence under the given assumptions.",
-    "answer": "令 $h=x-a$。两次求导得 $f''(x)=6h\\varphi(x)+6h^2\\varphi'(x)+h^3\\varphi''(x)$，特别地 $f''(a)=0$。用定义求第三阶导数：$[f''(a+h)-f''(a)]/h=6\\varphi(a+h)+6h\\varphi'(a+h)+h^2\\varphi''(a+h)\\to6\\varphi(a)$。这一步只用到了 $\\varphi,\\varphi',\\varphi''$ 在 $a$ 处的连续性。",
-    "answerEn": "Write $h=x-a$. Twice differentiating gives $f^{\\prime\\prime}(x)=6h\\varphi(x)+6h^2\\varphi^{\\prime}(x)+h^3\\varphi^{\\prime\\prime}(x)$, so $f^{\\prime\\prime}(a)=0$. Divide the expression at $a+h$ by $h$ and take the limit. Continuity of $\\varphi$ and its first two derivatives gives $f^{\\prime\\prime\\prime}(a)=6\\varphi(a)$, without needing a third derivative of $\\varphi$.",
+    "answer": "**思路** 只知道 $\\varphi$ 二次连续可导。在邻域内求两次导数，第三次仅在指定点用定义。\n\n**解答**\n\n写 $h=x-a$。由乘积法则，$f'(x)=3h^2\\varphi(x)+h^3\\varphi'(x)$。在邻域内再求导得到 $f''(x)=6h\\varphi(x)+6h^2\\varphi'(x)+h^3\\varphi''(x)$，特别地 $f''(a)=0$。\n\n现在只在点 $a$ 用导数定义。对 $h\\ne0$ 有\n\n$$\n\\frac{f''(a+h)-f''(a)}{h}=6\\varphi(a+h)+6h\\varphi'(a+h)+h^2\\varphi''(a+h).\n$$\n\n第一项趋于 $6\\varphi(a)$。另两项趋于零，因为 $\\varphi',\\varphi''$ 在 $a$ 附近连续、局部有界。因此差商收敛，$f'''(a)=6\\varphi(a)$。",
+    "answerEn": "**Approach** Differentiate twice on the neighborhood, then use the definition at the point; a third derivative of the factor is unavailable.\n\n**Solution**\n\nPut $h=x-a$. The product rule gives $f'(x)=3h^2\\varphi(x)+h^3\\varphi'(x)$. A second differentiation in the neighborhood gives $f''(x)=6h\\varphi(x)+6h^2\\varphi'(x)+h^3\\varphi''(x)$, so $f''(a)=0$.\n\nUse the derivative definition at $a$ itself. For $h\\ne0$,\n\n$$\n\\frac{f''(a+h)-f''(a)}{h}=6\\varphi(a+h)+6h\\varphi'(a+h)+h^2\\varphi''(a+h).\n$$\n\nThe first term tends to $6\\varphi(a)$. The other two vanish because $\\varphi'$ and $\\varphi''$ are continuous and locally bounded at $a$. The difference quotient therefore converges, giving $f'''(a)=6\\varphi(a)$.",
     "solutionOrigin": "本站编写"
   }
 ]

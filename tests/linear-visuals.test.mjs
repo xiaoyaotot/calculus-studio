@@ -38,6 +38,25 @@ function states(controls) {
 }
 
 const text = (markup) => markup.replace(/<[^>]*>/gu, ' ').replaceAll('−', '-').replace(/\s+/gu, ' ').trim();
+
+test('Gaussian elimination checks the previous rows and substitutes the correct right-hand sides', () => {
+  const spec = structuredClone(specs.get('row-operation-player'));
+  const d = spec.data;
+  const reference = () => text(toolkit.staticFigure(spec));
+  assert.match(reference(), /5 - 2 × 2 = 1/u);
+  assert.match(reference(), /1 \+ 3 = 4/u);
+  assert.match(reference(), /y \+ z = 3 ⇒ y = 3 - 2 = 1/u);
+
+  // Keep the coefficient matrices and select a different consistent right-hand side.
+  d.solution = [2, 1, 3];
+  for (const matrix of [d.initial, ...d.states]) {
+    for (const row of matrix) row[row.length - 1] = d.solution.reduce((sum, x, i) => sum + row[i] * x, 0);
+  }
+  assert.match(reference(), /8 - 2 × 3 = 2/u);
+  assert.match(reference(), /2 \+ 4 = 6/u);
+  assert.match(reference(), /2z = 6 ⇒ z = 6 \/ 2 = 3/u);
+});
+
 function draw(kind, state) {
   const view = models.get(kind).draw(specs.get(kind).data, state);
   return { html: view.html, scene: text(view.html), status: text(view.status) };

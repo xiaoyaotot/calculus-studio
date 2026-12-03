@@ -4,6 +4,7 @@ import { math, mathHtml } from 'micromark-extension-math';
 import '../src/components.js';
 import '../src/linear-visuals.js';
 import { buildPractice } from './practice.mjs';
+import { searchPassages } from './search-passages.mjs';
 
 const contentRoot = new URL('../content/', import.meta.url);
 const output = new URL('../dist/', import.meta.url);
@@ -37,6 +38,15 @@ const languageLabels = {
   answer: ['解析语言', '中文解析', '英文解析'],
 };
 
+function solutionBody(source) {
+  const sections = /^\s*\*\*(思路|Approach)\*\*\s*([\s\S]*?)\s*^\*\*(解答|证明|Solution|Proof)\*\*\s*([\s\S]+)$/mu.exec(source);
+  if (!sections) return markdownBody(source);
+  const [, hintTitle, hint, title, steps] = sections;
+  return '<div class="solution-guidance"><strong>' + hintTitle + '</strong>' + markdownBody(hint) + '</div>' +
+    '<details class="solution-derivation" open><summary>' + title + '</summary><div class="solution-steps">' +
+    markdownBody(steps) + '</div></details>';
+}
+
 function bilingualPanels({ chinese, english }, id, type, initial = 'zh') {
   const [group, zhLabel, enLabel] = languageLabels[type];
   const languages = [
@@ -49,7 +59,7 @@ function bilingualPanels({ chinese, english }, id, type, initial = 'zh') {
         data-toggle-lesson-language aria-expanded="${code === initial}" aria-controls="${id}-${code}">${label}</button>`).join('')}
     </div>
     <div class="lesson-language-panels">${languages.map(({ code, lang, source }) =>
-      `<div class="lesson-language-panel" id="${id}-${code}" lang="${lang}"${code === initial ? '' : ' hidden'}>${markdownBody(source)}</div>`).join('')}
+      `<div class="lesson-language-panel" id="${id}-${code}" lang="${lang}"${code === initial ? '' : ' hidden'}>${type === 'answer' ? solutionBody(source) : markdownBody(source)}</div>`).join('')}
     </div></div>`;
 }
 
@@ -66,6 +76,7 @@ function splitBilingual(source, context) {
 function parseBlocks(source, id, componentIds) {
   const markers = [...source.matchAll(/^<!-- site:block ([a-z]+) -->[ \t]*$/gmu)];
   const components = [];
+  const passages = [];
   let checks = 0;
   if (!markers.length) throw new Error('No teaching blocks for ' + id);
   const html = markers.map((marker, index) => {
@@ -77,6 +88,8 @@ function parseBlocks(source, id, componentIds) {
     const { english, chinese, tail } = contents;
     const chineseTitle = /^\*\*(.+?)\*\*[ \t]*\n(?:[ \t]*\n)+/u.exec(chinese);
     if (!chineseTitle) throw new Error('Missing Chinese block heading in ' + id + '/' + kind);
+    if (kind !== 'check') passages.push(...searchPassages(chinese.slice(chineseTitle[0].length), 'zh', kind),
+      ...searchPassages(english, 'en', kind));
     const blockId = `lesson-${id}-${index}`;
     const figures = [...english.matchAll(/<!-- site:component\s+([\s\S]*?)-->/gu)].map((match) => {
       const spec = JSON.parse(match[1]);
@@ -119,7 +132,7 @@ function parseBlocks(source, id, componentIds) {
       ${figures.join('\n')}${answer}</section>`;
   }).join('\n');
   if (checks !== 1) throw new Error('Expected one self-check for ' + id);
-  return { html, components };
+  return { html, components, passages };
 }
 
 function parseOutline(source) {
@@ -303,9 +316,13 @@ async function buildCourse(listing) {
     }
   }
   await mkdir(new URL('lectures/', courseOutput), { recursive: true });
+  await mkdir(new URL('search/', courseOutput), { recursive: true });
+  const search = Object.fromEntries(tasks.map(t => [t.id, t.lecture.passages]));
+  await writeFile(new URL('search/body.js', courseOutput),
+    `(globalThis.notebookChunks ??= {})[${serialize(listing.id + '/search/body')}] = ${serialize(search)};\n`);
   await Promise.all(chapters.map(({ number }) => {
     const lectures = Object.fromEntries(tasks.filter((task) => task.sectionNumber.startsWith(number + '.'))
-      .map(({ id, lecture }) => [id, lecture]));
+      .map(({ id, lecture: { html, components } }) => [id, { html, components }]));
     const key = listing.id + '/lectures/' + number;
     return writeFile(new URL('lectures/' + number + '.js', courseOutput),
       `(globalThis.notebookChunks ??= {})[${serialize(key)}] = ${serialize(lectures)};\n`);
@@ -327,6 +344,7 @@ await mkdir(new URL('math/', output), { recursive: true });
 await Promise.all([
   cp(new URL('../src/', import.meta.url), output, { recursive: true }),
   cp(new URL('katex.min.css', katexDist), new URL('math/katex.min.css', output)),
+  cp(new URL('katex.min.js', katexDist), new URL('math/katex.min.js', output)),
   cp(new URL('fonts/', katexDist), new URL('math/fonts/', output), { recursive: true }),
   cp(new URL('../node_modules/katex/LICENSE', import.meta.url), new URL('math/LICENSE', output)),
   writeFile(new URL('course.js', output), 'globalThis.mathCourses = ' + serialize(courses) + ';\n'),

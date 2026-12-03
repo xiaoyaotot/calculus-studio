@@ -11,8 +11,8 @@
     "title": "分离变量得到反正切积分",
     "prompt": "微分方程 $dy-2x(1+y^2)\\,dx=0$ 的通解为 $\\underline{\\qquad}$。",
     "promptEn": "The general solution of $dy-2x(1+y^2)\\,dx=0$ is $\\underline{\\qquad}$.",
-    "answer": "因 $1+y^2>0$，可写为 $dy/(1+y^2)=2x\\,dx$。积分并取正切，得 $y=\\tan(x^2+C)$，解在正切有定义的各个区间上成立。",
-    "answerEn": "Since $1+y^2>0$, integrate $dy/(1+y^2)=2x\\,dx$. Thus $y=\\tan(x^2+C)$ on intervals where this expression is defined.",
+    "answer": "**思路** 将只含 $y$ 的正因子移到微分一侧，积分得到反正切，再指定正切连续的区间。\n\n**解答**\n\n$$\n(\\arctan y)'=\\frac{y'}{1+y^2}=2x,\\qquad \\arctan y-x^2=C,\\quad \\cos(x^2+C)\\ne0.\n$$\n\n因 $1+y^2>0$，可写为 $dy/(1+y^2)=2x\\,dx$。积分并取正切，得 $y=\\tan(x^2+C)$，解在正切有定义的各个区间上成立。",
+    "answerEn": "**Approach** Separate the positive factor involving $y$, integrate to an arctangent, and use intervals on which the resulting tangent is defined.\n\n**Solution**\n\n$$\n(\\arctan y)'=\\frac{y'}{1+y^2}=2x,\\qquad \\arctan y-x^2=C,\\quad \\cos(x^2+C)\\ne0.\n$$\n\nSince $1+y^2>0$, integrate $dy/(1+y^2)=2x\\,dx$. Thus $y=\\tan(x^2+C)$ on intervals where this expression is defined.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -27,8 +27,8 @@
     "title": "识别对数导数的导数",
     "prompt": "若 $yy''-(y')^2=0$，且 $y(0)=y'(0)=1$，则满足初值的解为 $y=\\underline{\\qquad}$。",
     "promptEn": "If $yy''-(y')^2=0$ with $y(0)=y'(0)=1$, the solution is $y=\\underline{\\qquad}$.",
-    "answer": "在初始点附近 $y\\ne0$，于是 $(y'/y)'=[yy''-(y')^2]/y^2=0$。由初值得 $y'/y=1$，再用 $y(0)=1$ 得 $y=e^x$。它在整个实轴上满足原方程。",
-    "answerEn": "Near the initial point $y\\ne0$, so $(y'/y)'=0$. The initial data give $y'/y=1$ and then $y=e^x$. This solution satisfies the equation on all of $\\mathbb R$.",
+    "answer": "**思路** 分子具有商函数求导的形式。先固定对数导数，再用函数初值确定比例常数。\n\n**解答**\n\n$$\n\\frac{y'(x)}{y(x)}=\\frac{y'(0)}{y(0)}=1,\\qquad (e^{-x}y)'=0,\\quad e^0 y(0)=1.\n$$\n\n在初始点附近 $y\\ne0$，于是 $(y'/y)'=[yy''-(y')^2]/y^2=0$。由初值得 $y'/y=1$，再用 $y(0)=1$ 得 $y=e^x$。它在整个实轴上满足原方程。",
+    "answerEn": "**Approach** Recognize a quotient derivative. Determine the logarithmic derivative first and then fix the multiplicative constant from the initial value.\n\n**Solution**\n\n$$\n\\frac{y'(x)}{y(x)}=\\frac{y'(0)}{y(0)}=1,\\qquad (e^{-x}y)'=0,\\quad e^0 y(0)=1.\n$$\n\nNear the initial point $y\\ne0$, so $(y'/y)'=0$. The initial data give $y'/y=1$ and then $y=e^x$. This solution satisfies the equation on all of $\\mathbb R$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -43,8 +43,8 @@
     "title": "以正切变量求特解",
     "prompt": "设 $x\\cos^2 y\\,dx+(1+x^2)\\,dy=0$ 且 $y(0)=\\pi/4$，则 $y=\\underline{\\qquad}$。",
     "promptEn": "For $x\\cos^2 y\\,dx+(1+x^2)\\,dy=0$ with $y(0)=\\pi/4$, find $y=\\underline{\\qquad}$.",
-    "answer": "将方程写成 $\\sec^2 y\\,dy=-x\\,dx/(1+x^2)$，积分得 $\\tan y=C-\\tfrac12\\ln(1+x^2)$。初值给出 $C=1$ 且选定主值分支，故 $y=\\arctan(1-\\tfrac12\\ln(1+x^2))$。",
-    "answerEn": "Rewrite as $\\sec^2 y\\,dy=-x\\,dx/(1+x^2)$. Integration gives $\\tan y=C-\\tfrac12\\ln(1+x^2)$. The initial value fixes $C=1$ and the principal branch, so $y=\\arctan(1-\\tfrac12\\ln(1+x^2))$.",
+    "answer": "**思路** 初始点处余弦非零，可以分离变量。用 $\\tan(\\pi/4)$ 固定常数，并取穿过初始点的主值分支。\n\n**解答**\n\n$$\n\\tan y-\\tan(\\pi/4)=-\\int_0^x\\frac{s}{1+s^2}\\,ds=-\\tfrac12\\ln(1+x^2).\n$$\n\n将方程写成 $\\sec^2 y\\,dy=-x\\,dx/(1+x^2)$，积分得 $\\tan y=C-\\tfrac12\\ln(1+x^2)$。初值给出 $C=1$ 且选定主值分支，故 $y=\\arctan(1-\\tfrac12\\ln(1+x^2))$。",
+    "answerEn": "**Approach** Cosine is nonzero at the initial point, allowing separation. Fix the constant with $\\tan(\\pi/4)$ and select the inverse branch through the initial point.\n\n**Solution**\n\n$$\n\\tan y-\\tan(\\pi/4)=-\\int_0^x\\frac{s}{1+s^2}\\,ds=-\\tfrac12\\ln(1+x^2).\n$$\n\nRewrite as $\\sec^2 y\\,dy=-x\\,dx/(1+x^2)$. Integration gives $\\tan y=C-\\tfrac12\\ln(1+x^2)$. The initial value fixes $C=1$ and the principal branch, so $y=\\arctan(1-\\tfrac12\\ln(1+x^2))$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -59,8 +59,8 @@
     "title": "从积分因子读出通解",
     "prompt": "在不含 $0$ 的区间上，求 $y'=y(1+2x^2)/x$ 的通解。",
     "promptEn": "Solve $y'=y(1+2x^2)/x$ on an interval that excludes $0$.",
-    "answer": "写成 $y'-(1/x+2x)y=0$。用积分因子 $e^{-x^2}/x$ 后，左端化为 $(y e^{-x^2}/x)'$。所以 $y=Cxe^{x^2}$，其中 $C=0$ 也给出零解。",
-    "answerEn": "Write $y'-(1/x+2x)y=0$ and use the integrating factor $e^{-x^2}/x$. Then $(y e^{-x^2}/x)'=0$, giving $y=Cxe^{x^2}$, including the zero solution.",
+    "answer": "**思路** 把方程视为一阶齐次线性方程，直接用积分因子可保留恒零解。\n\n**解答**\n\n$$\n\\mu=\\frac{e^{-x^2}}x,\\qquad \\frac{\\mu'}{\\mu}=-2x-\\frac1x,\\qquad (\\mu y)'=\\mu\\bigl(y'-(1/x+2x)y\\bigr)=0.\n$$\n\n写成 $y'-(1/x+2x)y=0$。用积分因子 $e^{-x^2}/x$ 后，左端化为 $(y e^{-x^2}/x)'$。所以 $y=Cxe^{x^2}$，其中 $C=0$ 也给出零解。",
+    "answerEn": "**Approach** Regard the equation as first-order homogeneous linear. An integrating factor keeps the identically zero solution in the family.\n\n**Solution**\n\n$$\n\\mu=\\frac{e^{-x^2}}x,\\qquad \\frac{\\mu'}{\\mu}=-2x-\\frac1x,\\qquad (\\mu y)'=\\mu\\bigl(y'-(1/x+2x)y\\bigr)=0.\n$$\n\nWrite $y'-(1/x+2x)y=0$ and use the integrating factor $e^{-x^2}/x$. Then $(y e^{-x^2}/x)'=0$, giving $y=Cxe^{x^2}$, including the zero solution.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -75,8 +75,8 @@
     "title": "含仿射组合的方程",
     "prompt": "求微分方程 $y'=(x+y+1)^2$ 的通解。",
     "promptEn": "Find the general solution of $y'=(x+y+1)^2$.",
-    "answer": "置 $u=x+y+1$，则 $u'=1+u^2$。分离变量得 $\\arctan u=x+C$，于是 $y=\\tan(x+C)-x-1$，定义在相邻正切极点之间。",
-    "answerEn": "With $u=x+y+1$ we have $u'=1+u^2$. Separation gives $\\arctan u=x+C$, so $y=\\tan(x+C)-x-1$ on intervals between consecutive poles.",
+    "answer": "**思路** 平移替换将右侧平方化为单一未知量的函数，同时左边多出常数导数 $1$。\n\n**解答**\n\n$$\nu'=1+y'=1+u^2,\\qquad \\int\\frac{du}{1+u^2}=\\int dx,\\qquad y=u-x-1.\n$$\n\n置 $u=x+y+1$，则 $u'=1+u^2$。分离变量得 $\\arctan u=x+C$，于是 $y=\\tan(x+C)-x-1$，定义在相邻正切极点之间。",
+    "answerEn": "**Approach** A shifted dependent variable turns the square into a function of that variable; differentiating the shift contributes one.\n\n**Solution**\n\n$$\nu'=1+y'=1+u^2,\\qquad \\int\\frac{du}{1+u^2}=\\int dx,\\qquad y=u-x-1.\n$$\n\nWith $u=x+y+1$ we have $u'=1+u^2$. Separation gives $\\arctan u=x+C$, so $y=\\tan(x+C)-x-1$ on intervals between consecutive poles.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -91,8 +91,8 @@
     "title": "消去二重特征根对应的指数因子",
     "prompt": "求 $y''-2y'+y=e^x\\sin x$ 的通解。",
     "promptEn": "Find the general solution of $y''-2y'+y=e^x\\sin x$.",
-    "answer": "置 $y=e^xu$，则 $y''-2y'+y=e^xu''$，故 $u''=\\sin x$。两次积分得到 $u=C_1+C_2x-\\sin x$，所以 $y=e^x(C_1+C_2x-\\sin x)$。",
-    "answerEn": "Put $y=e^xu$. Then $y''-2y'+y=e^xu''$, hence $u''=\\sin x$. Integrating twice yields $y=e^x(C_1+C_2x-\\sin x)$.",
+    "answer": "**思路** 重复特征根 $1$ 提示提出因子 $e^x$，剩下的二阶方程可以直接积分。\n\n**解答**\n\n$$\ny'=e^x(u+u'),\\quad y''=e^x(u+2u'+u''),\\quad u'=-\\cos x+C_2,\\quad u=-\\sin x+C_2x+C_1.\n$$\n\n置 $y=e^xu$，则 $y''-2y'+y=e^xu''$，故 $u''=\\sin x$。两次积分得到 $u=C_1+C_2x-\\sin x$，所以 $y=e^x(C_1+C_2x-\\sin x)$。",
+    "answerEn": "**Approach** The repeated root one suggests factoring out $e^x$, leaving a second derivative that can be integrated directly.\n\n**Solution**\n\n$$\ny'=e^x(u+u'),\\quad y''=e^x(u+2u'+u''),\\quad u'=-\\cos x+C_2,\\quad u=-\\sin x+C_2x+C_1.\n$$\n\nPut $y=e^xu$. Then $y''-2y'+y=e^xu''$, hence $u''=\\sin x$. Integrating twice yields $y=e^x(C_1+C_2x-\\sin x)$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -107,8 +107,8 @@
     "title": "区分共振指数项和三角项",
     "prompt": "求 $y''-3y'+2y=\\sin x+e^x$ 的通解。",
     "promptEn": "Solve $y''-3y'+2y=\\sin x+e^x$.",
-    "answer": "特征根为 $1,2$。对 $\\sin x$，试取 $A\\sin x+B\\cos x$，比较系数得 $A+3B=1,\\ B-3A=0$，故 $A=1/10,\\ B=3/10$。对 $e^x$ 须试取 $Kxe^x$，代入得 $-Ke^x=e^x$。于是 $y=C_1e^x+C_2e^{2x}-xe^x+(\\sin x+3\\cos x)/10$。",
-    "answerEn": "The characteristic roots are $1,2$. A trigonometric trial $A\\sin x+B\\cos x$ gives $A+3B=1,\\ B-3A=0$, so $A=1/10,\\ B=3/10$. For the resonant term use $Kxe^x$; substitution gives $-K=1$. Therefore $y=C_1e^x+C_2e^{2x}-xe^x+(\\sin x+3\\cos x)/10$.",
+    "answer": "**思路** 分别处理两项强迫。指数 $e^x$ 对应单特征根，故将指数试解乘以一次因子。\n\n**解答**\n\n$$\nL=(D-1)(D-2),\\quad L(xe^x)=-e^x,\\quad L(A\\sin x+B\\cos x)=(A+3B)\\sin x+(B-3A)\\cos x.\n$$\n\n特征根为 $1,2$。对 $\\sin x$，试取 $A\\sin x+B\\cos x$，比较系数得 $A+3B=1,\\ B-3A=0$，故 $A=1/10,\\ B=3/10$。对 $e^x$ 须试取 $Kxe^x$，代入得 $-Ke^x=e^x$。于是 $y=C_1e^x+C_2e^{2x}-xe^x+(\\sin x+3\\cos x)/10$。",
+    "answerEn": "**Approach** Treat the forcing terms separately. Since one is a simple characteristic root, multiply the exponential trial by $x$.\n\n**Solution**\n\n$$\nL=(D-1)(D-2),\\quad L(xe^x)=-e^x,\\quad L(A\\sin x+B\\cos x)=(A+3B)\\sin x+(B-3A)\\cos x.\n$$\n\nThe characteristic roots are $1,2$. A trigonometric trial $A\\sin x+B\\cos x$ gives $A+3B=1,\\ B-3A=0$, so $A=1/10,\\ B=3/10$. For the resonant term use $Kxe^x$; substitution gives $-K=1$. Therefore $y=C_1e^x+C_2e^{2x}-xe^x+(\\sin x+3\\cos x)/10$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -123,8 +123,8 @@
     "title": "为两种驱动分别求特解",
     "prompt": "求方程 $y''+2y'+2y=x(e^x+1)$ 的通解。",
     "promptEn": "Find the general solution of $y''+2y'+2y=x(e^x+1)$.",
-    "answer": "齐次特征根为 $-1\\pm i$。对 $xe^x$ 置 $y=e^xu$，有 $u''+4u'+5u=x$，以一次多项式试解得 $u=x/5-4/25$。对 $x$ 可取特解 $x/2-1/2$。叠加可得 $y=e^{-x}(C_1\\cos x+C_2\\sin x)+e^x(x/5-4/25)+x/2-1/2$。",
-    "answerEn": "The homogeneous roots are $-1\\pm i$. For $xe^x$, put $y=e^xu$; then $u''+4u'+5u=x$ has the linear particular solution $u=x/5-4/25$. For $x$, a particular solution is $x/2-1/2$. Thus $y=e^{-x}(C_1\\cos x+C_2\\sin x)+e^x(x/5-4/25)+x/2-1/2$.",
+    "answer": "**思路** 把右边分为指数乘多项式与单独的多项式，两种试解均只需一次多项式的系数。\n\n**解答**\n\n$$\n\\begin{aligned}u=Ax+B:&\\quad 5A=1,\\quad 4A+5B=0,\\\\v=Cx+E:&\\quad 2C=1,\\quad 2C+2E=0.\\end{aligned}\n$$\n\n齐次特征根为 $-1\\pm i$。对 $xe^x$ 置 $y=e^xu$，有 $u''+4u'+5u=x$，以一次多项式试解得 $u=x/5-4/25$。对 $x$ 可取特解 $x/2-1/2$。叠加可得 $y=e^{-x}(C_1\\cos x+C_2\\sin x)+e^x(x/5-4/25)+x/2-1/2$。",
+    "answerEn": "**Approach** Split the right side into an exponential times a polynomial and a polynomial alone. Each trial requires only two linear coefficients.\n\n**Solution**\n\n$$\n\\begin{aligned}u=Ax+B:&\\quad 5A=1,\\quad 4A+5B=0,\\\\v=Cx+E:&\\quad 2C=1,\\quad 2C+2E=0.\\end{aligned}\n$$\n\nThe homogeneous roots are $-1\\pm i$. For $xe^x$, put $y=e^xu$; then $u''+4u'+5u=x$ has the linear particular solution $u=x/5-4/25$. For $x$, a particular solution is $x/2-1/2$. Thus $y=e^{-x}(C_1\\cos x+C_2\\sin x)+e^x(x/5-4/25)+x/2-1/2$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -140,8 +140,8 @@
     "title": "用法线的横截距建立方程",
     "prompt": "一条曲线经过 $(0,1)$。在曲线上每一点 $(x,y)$ 处，法线在 $x$ 轴上的截距等于 $y^2$。求过给定点的曲线方程。",
     "promptEn": "A curve passes through $(0,1)$. At every point $(x,y)$, the $x$-intercept of the normal equals $y^2$. Find the branch through the given point.",
-    "answer": "法线的方向向量可取 $(y',-1)$，它与 $x$ 轴相交于 $(x+yy',0)$。故 $x+yy'=y^2$。令 $z=y^2$，得到 $z'-2z=-2x,\\ z(0)=1$；通解 $z=x+1/2+Ce^{2x}$，初值确定 $C=1/2$。取过 $(0,1)$ 的正根支，得到 $y=\\sqrt{x+(1+e^{2x})/2}$，在根号内为正且包含 $0$ 的区间上成立。",
-    "answerEn": "A normal direction is $(y',-1)$, so the intercept is $x+yy'$. Hence $x+yy'=y^2$. Put $z=y^2$; then $z'-2z=-2x$ and $z(0)=1$. The solution is $z=x+1/2+Ce^{2x}$ with $C=1/2$. Take the positive branch $y=\\sqrt{x+(1+e^{2x})/2}$ on the interval containing $0$ where the radicand is positive.",
+    "answer": "**思路** 用法线的方向向量写交点，比使用法线斜率更直接。纵坐标与导数的乘积提示换元 $z=y^2$。\n\n**解答**\n\n切向量可取 $(1,y')$，故法向量为 $(y',-1)$。从 $(x,y)$ 沿法线移动参数距离 $s$ 得 $(x+sy',y-s)$。令 $s=y$，落在横轴上的点为 $(x+yy',0)$，从而 $x+yy'=y^2$。\n\n设 $z=y^2$，则 $z'=2yy'$，满足 $z'-2z=-2x$、$z(0)=1$。乘积分因子 $e^{-2x}$ 并积分，得\n\n$$\n(ze^{-2x})'=-2xe^{-2x}=\\bigl[(x+1/2)e^{-2x}\\bigr]',\\qquad z=x+\\tfrac12+Ce^{2x}.\n$$\n\n初值给出 $C=1/2$。经过 $(0,1)$ 的分支必须取正根，故 $y=\\sqrt{x+(1+e^{2x})/2}$。取根号内为正并含 $0$ 的连通区间；在该区间内可导，且因 $z'=2yy'$，所得曲线满足原截距等式。",
+    "answerEn": "**Approach** Use a direction vector to locate the intercept of the normal. The product of the ordinate and its derivative suggests $z=y^2$.\n\n**Solution**\n\nA tangent vector is $(1,y')$, so a normal direction is $(y',-1)$. A point on the normal is $(x+sy',y-s)$. Taking $s=y$ gives the intercept $(x+yy',0)$, hence $x+yy'=y^2$.\n\nLet $z=y^2$, so that $z'=2yy'$. Then $z'-2z=-2x$ and $z(0)=1$. Multiply by the integrating factor $e^{-2x}$ and integrate:\n\n$$\n(ze^{-2x})'=-2xe^{-2x}=\\bigl[(x+1/2)e^{-2x}\\bigr]',\\qquad z=x+\\tfrac12+Ce^{2x}.\n$$\n\nThe initial value fixes $C=1/2$. The branch through $(0,1)$ takes the positive square root, so $y=\\sqrt{x+(1+e^{2x})/2}$ on the connected interval containing zero where the radicand is positive. There the function is differentiable, and $z'=2yy'$ shows that it satisfies the intercept condition.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -157,8 +157,8 @@
     "title": "从积分关系恢复方程和两个初值",
     "prompt": "已知 $f(0)=1$，并且 $\\displaystyle f'(x)+f(x)-2\\int_0^x f(t)\\,dt=\\sin x$。求 $f(x)$。",
     "promptEn": "Given $f(0)=1$ and $\\displaystyle f'(x)+f(x)-2\\int_0^x f(t)\\,dt=\\sin x$, determine $f(x)$.",
-    "answer": "取 $x=0$ 得 $f'(0)=-1$。微分得 $f''+f'-2f=\\cos x$，特征根为 $1,-2$；代入 $A\\cos x+B\\sin x$ 得 $A=-3/10,\\ B=1/10$。故 $f=C_1e^x+C_2e^{-2x}-(3/10)\\cos x+(1/10)\\sin x$，初值给出 $C_1=1/2,\\ C_2=4/5$。这个解代回原式时，两端之差导数恒为零且在 $0$ 为零，故满足原积分关系。",
-    "answerEn": "Set $x=0$ to get $f'(0)=-1$, then differentiate to obtain $f''+f'-2f=\\cos x$. The characteristic roots are $1,-2$ and a trigonometric trial gives $-(3/10)\\cos x+(1/10)\\sin x$. Applying both initial conditions yields $f=\\tfrac12 e^x+\\tfrac45e^{-2x}-\\tfrac3{10}\\cos x+\\tfrac1{10}\\sin x$. The residual in the original equation has derivative zero and vanishes at $0$, which verifies the integral relation.",
+    "answer": "**思路** 先在积分起点读出第二个初值；微分得到常系数方程后，还要用起点验证导回的积分关系。\n\n**解答**\n\n在 $x=0$ 处原式给出 $f'(0)=-1$。由于 $f'=\\sin x-f+2\\int_0^x f(t)\\,dt$，右侧可导，故 $f''$ 存在。求导得到 $f''+f'-2f=\\cos x$。齐次特征根为 $1,-2$。\n\n试取 $A\\cos x+B\\sin x$，比较两项系数得 $-3A+B=1$ 和 $-A-3B=0$，故 $A=-3/10,\\ B=1/10$。再用 $f(0)=1$ 和 $f'(0)=-1$，得到 $C_1+C_2=13/10$、$C_1-2C_2=-11/10$，解得 $C_1=1/2,\\ C_2=4/5$。于是\n\n$$\nf(x)=\\tfrac12e^x+\\tfrac45e^{-2x}-\\tfrac3{10}\\cos x+\\tfrac1{10}\\sin x.\n$$\n\n验证原积分式。令 $R(x)=f'(x)+f(x)-2\\int_0^x f(t)\\,dt-\\sin x$。由二阶方程 $R'=0$，而初值使 $R(0)=0$，所以 $R$ 恒为零。",
+    "answerEn": "**Approach** Read off the second initial value at the lower limit. After solving the differentiated equation, use that initial point to recover the original integral identity.\n\n**Solution**\n\nSetting $x=0$ gives $f'(0)=-1$. Since $f'=\\sin x-f+2\\int_0^x f(t)\\,dt$ has a differentiable right-hand side, $f''$ exists. Differentiation yields $f''+f'-2f=\\cos x$. The homogeneous characteristic roots are $1,-2$.\n\nFor a trial $A\\cos x+B\\sin x$, equating coefficients gives $-3A+B=1$ and $-A-3B=0$, so $A=-3/10,\\ B=1/10$. The data $f(0)=1$ and $f'(0)=-1$ then give $C_1+C_2=13/10$ and $C_1-2C_2=-11/10$, whence $C_1=1/2,\\ C_2=4/5$. Therefore\n\n$$\nf(x)=\\tfrac12e^x+\\tfrac45e^{-2x}-\\tfrac3{10}\\cos x+\\tfrac1{10}\\sin x.\n$$\n\nTo verify the original equation, set $R(x)=f'(x)+f(x)-2\\int_0^x f(t)\\,dt-\\sin x$. The second-order equation gives $R'=0$, and the initial data give $R(0)=0$. Hence the residual vanishes identically.",
     "solutionOrigin": "本站编写"
   }
 ]

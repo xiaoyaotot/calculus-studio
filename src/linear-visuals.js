@@ -316,36 +316,128 @@
     const swap = /^swap\((\d+),(\d+)\)$/u.exec(step);
     if (swap) {
       const rows = [Number(swap[1]), Number(swap[2])];
-      return { rows, formula: `R${subscript(rows[0])} ↔ R${subscript(rows[1])}` };
+      return { kind: 'swap', rows, formula: `R${subscript(rows[0])} ↔ R${subscript(rows[1])}` };
     }
-    const change = /^R(\d+)\s*=\s*R\d+\s*([+-])\s*(\d+)?\s*R(\d+)$/u.exec(step);
-    if (!change) return { rows: [], formula: step };
+    const change = /^R(\d+)\s*=\s*R\1\s*([+-])\s*(\d+)?\s*R(\d+)$/u.exec(step);
+    if (!change) return { kind: 'other', rows: [], formula: step };
     const [target, source] = [Number(change[1]), Number(change[4])];
-    return { rows: [target, source], formula: `R${subscript(target)} ← R${subscript(target)} ${change[2] === '-' ? '−' : '+'} ${change[3] || ''}R${subscript(source)}` };
+    const factor = Number(change[3] ?? 1) * (change[2] === '-' ? -1 : 1);
+    return { kind: 'replace', rows: [target, source], factor,
+      formula: `R${subscript(target)} ← R${subscript(target)} ${factor < 0 ? '−' : '+'} ${change[3] || ''}R${subscript(source)}` };
+  }
+
+  function rowEquation(row, names) {
+    let lhs = '';
+    names.forEach((name, i) => {
+      const coefficient = row[i];
+      if (!coefficient) return;
+      const sign = lhs ? (coefficient < 0 ? ' − ' : ' + ') : (coefficient < 0 ? '−' : '');
+      const magnitude = Math.abs(coefficient);
+      lhs += sign + (magnitude === 1 ? '' : number(magnitude)) + name;
+    });
+    return (lhs || '0') + ' = ' + number(row.at(-1));
+  }
+
+  function entryCalculation(old, source, factor) {
+    const term = source < 0 ? '(' + number(source) + ')' : number(source);
+    return number(old) + (factor < 0 ? ' − ' : ' + ') +
+      (Math.abs(factor) === 1 ? '' : number(Math.abs(factor)) + ' × ') + term;
+  }
+
+  const rowName = (index) => 'R' + subscript(index + 1);
+  const workTitle = (zh, en) => `<p class="la-work-title">${bil(zh, en)}</p>`;
+  function backSubstitution(data, echelon) {
+    const variables = data.columnNames.slice(0, -1);
+    if (echelon.length !== variables.length || echelon.some((row, i) =>
+      row[i] === 0 || row.slice(0, i).some(v => v !== 0))) return '';
+    const items = echelon.map((row, i) => {
+      let rhs = number(row.at(-1));
+      const contributions = row.slice(i + 1, -1).map((v, j) => v * data.solution[i + j + 1]).filter(v => v !== 0);
+      for (const value of contributions) rhs += (value < 0 ? ' + ' : ' − ') + number(Math.abs(value));
+      if (row[i] !== 1) rhs = (contributions.length ? '(' + rhs + ')' : rhs) + ' / ' + number(row[i]);
+      const answer = number(data.solution[i]);
+      const line = variables[i] + ' = ' + rhs + (rhs === answer ? '' : ' = ' + answer);
+      return `<li>${expression(rowEquation(row, variables) + '  ⇒  ' + line)}</li>`;
+    });
+    return workTitle('由末行回代', 'Back substitution') + '<ol class="la-row-equations">' + items.reverse().join('') + '</ol>';
+  }
+
+  function gaussianWork(d, states, operations, step) {
+    const variables = d.columnNames.slice(0, -1);
+    const current = states[step];
+    const equations = (indices) => '<ul class="la-row-equations">' + indices.map((i) =>
+      `<li><span class="la-row-id">${rowName(i)}</span> ${expression(rowEquation(current[i], variables))}</li>`).join('') + '</ul>';
+    if (step === 0) {
+      return workTitle('每行对应一个方程', 'One equation per row') + equations(current.map((_, i) => i)) +
+        '<p class="la-work-note">' + bil('竖线左边是各未知量的系数，右边是方程的常数项。',
+          'The entries to the left of the bar are coefficients. The entry to its right is the right-hand side.') + '</p>';
+    }
+    const op = operations[step - 1], before = states[step - 1];
+    if (op.kind === 'other') return workTitle('变换后的方程', 'Equations after the operation') + equations(current.map((_, i) => i));
+    const [target, source] = op.rows.map(n => n - 1);
+    if (op.kind === 'swap') {
+      return workTitle('换行后的方程', 'Equations after the interchange') + equations([target, source]) +
+        '<p class="la-work-note">' + bil('两个方程交换位置，常数项跟随各自的系数行。',
+          'The equations exchange places. Each right-hand side moves with its own coefficients.') + '</p>';
+    }
+    const entries = d.columnNames.map((label, j) => {
+      const rhs = j === variables.length;
+      const calculation = entryCalculation(before[target][j], before[source][j], op.factor);
+      return `<div${rhs ? ' class="la-rhs-check"' : ''}><dt>${rhs ? bil('右端项', 'RHS') : escape(label)}</dt>
+        <dd>${expression(calculation + ' = ' + number(current[target][j]))}</dd></div>`;
+    });
+    return workTitle('用上一步的两行逐列计算', 'Compute each entry from the two previous rows') +
+      '<dl class="la-entry-checks">' + entries.join('') + '</dl>' + equations([target]) +
+      (step === operations.length ? backSubstitution(d, current) : '');
   }
 
   const gaussianTitle = ['行变换', 'Elementary row operations'];
   function gaussian(spec) {
     const d = spec.data, states = [d.initial, ...d.states], operations = d.steps.map(readOperation);
     const figure = interactiveFigure(spec, gaussianTitle,
-      '<div class="la-stage" aria-live="polite" aria-atomic="true"></div><div class="la-controls">' +
-      `<button type="button" data-la-action="back">${bil('上一步', 'Back')}</button><button type="button" data-la-action="next">${bil('下一步', 'Next')}</button><button type="button" data-la-action="reset">${bil('复位', 'Reset')}</button></div>`);
+      '<div class="la-controls">' +
+      `<button type="button" data-la-action="back">${bil('上一步', 'Back')}</button><button type="button" data-la-action="next">${bil('下一步', 'Next')}</button><button type="button" data-la-action="reset">${bil('复位', 'Reset')}</button></div>
+       <div class="la-stage"></div><div class="la-step-work"></div><div class="la-next"></div>
+       <p class="la-sr" role="status" aria-atomic="true"></p>`);
     const stage = figure.querySelector('.la-stage');
+    const work = figure.querySelector('.la-step-work'), announcement = figure.querySelector('[role="status"]');
     const buttons = Object.fromEntries([...figure.querySelectorAll('button')].map((button) => [button.dataset.laAction, button]));
     let step = 0;
     const paint = () => {
       const upcoming = operations[step], completed = operations[step - 1];
       const header = '<th scope="col"><span class="la-sr">Row / 行</span></th>' + d.columnNames.map((x) => `<th scope="col">${escape(x)}</th>`).join('');
       const rows = states[step].map((row, i) => {
-        const rowName = 'R' + subscript(i + 1);
-        return `<tr class="${upcoming?.rows.includes(i + 1) ? 'la-next-row' : ''}"><th scope="row">${rowName}</th>${row.map((v, j) => `<td class="${step > 0 && v !== states[step - 1][i][j] ? 'la-updated-cell' : ''}">${number(v)}</td>`).join('')}</tr>`;
+        const operation = completed ?? upcoming;
+        let style = '', role = '';
+        if (operation?.rows.includes(i + 1)) {
+          if (operation.kind === 'replace' && operation.rows[0] === i + 1) {
+            style = 'la-target-row'; role = '目标行 / Target row';
+          } else if (operation.kind === 'replace') {
+            style = 'la-source-row'; role = '参照行 / Source row';
+          } else {
+            style = 'la-swap-row'; role = '交换行 / Row in the interchange';
+          }
+        }
+        return `<tr class="${style}"><th scope="row" aria-label="${escape([rowName(i), role].filter(Boolean).join(' · '))}">${rowName(i)}</th>${row.map((v, j) => `<td class="${step > 0 && v !== states[step - 1][i][j] ? 'la-updated-cell' : ''}">${number(v)}</td>`).join('')}</tr>`;
       }).join('');
       const status = step === 0 ? bil('初始增广矩阵', 'Initial augmented matrix') : bil('已执行', 'Applied') + expression(completed.formula);
-      const next = upcoming ? bil('下一次行变换', 'Next row operation') + expression(upcoming.formula) : bil('回代得解', 'Back substitution') + expression(`(x, y, z) = ${tuple(d.solution)}`);
+      const next = upcoming ? bil('下一次行变换', 'Next row operation') + expression(upcoming.formula) : bil('方程组的解', 'Solution') + expression(`(${d.columnNames.slice(0, -1).join(', ')}) = ${tuple(d.solution)}`);
       stage.innerHTML = `<div class="la-step-heading"><span>${status}</span><span class="la-step-count">${step} / ${operations.length}</span></div>` +
-        `<div class="la-operation-matrix"><table aria-label="增广矩阵 / Augmented matrix"><thead><tr>${header}</tr></thead><tbody>${rows}</tbody></table></div><div class="la-next">${next}</div>`;
+        `<div class="la-operation-matrix"><table aria-label="增广矩阵 / Augmented matrix"><thead><tr>${header}</tr></thead><tbody>${rows}</tbody></table></div>`;
+      work.innerHTML = gaussianWork(d, states, operations, step);
+      figure.querySelector('.la-next').innerHTML = next;
+      const active = document.activeElement;
       buttons.back.disabled = buttons.reset.disabled = step === 0;
       buttons.next.disabled = step === states.length - 1;
+      if (active === buttons.next && buttons.next.disabled) buttons.back.focus({ preventScroll: true });
+      if ((active === buttons.back || active === buttons.reset) && step === 0) buttons.next.focus({ preventScroll: true });
+      if (completed) {
+        const row = states[step][completed.rows[0] - 1];
+        const equation = row ? rowEquation(row, d.columnNames.slice(0, -1)) : '';
+        announcement.textContent = `第 ${step} 步 / Step ${step}. ${completed.formula}. ${equation}`;
+      } else {
+        announcement.textContent = '初始增广矩阵 / Initial augmented matrix';
+      }
       figure.dataset.laStep = String(step);
     };
     buttons.back.addEventListener('click', () => { step = Math.max(step - 1, 0); paint(); });
@@ -470,11 +562,20 @@
   }
 
   function gaussianReference(d) {
-    const tiles = [d.initial, ...d.states].map((state, i) => {
-      const label = i ? escape(readOperation(d.steps[i - 1]).formula) : bil('初始矩阵', 'Initial matrix');
+    const states = [d.initial, ...d.states], operations = d.steps.map(readOperation);
+    const tiles = states.map((state, i) => {
+      const label = i ? escape(operations[i - 1].formula) : bil('初始矩阵', 'Initial matrix');
       return tile(matrix(state, { cutCol: state[0].length - 1, label: '增广矩阵 / Augmented matrix' }), label);
     });
-    return '<div class="la-tiles">' + tiles.join('') + '</div>';
+    const checks = operations.flatMap((op, i) => {
+      if (op.kind !== 'replace') return [];
+      const [target, source] = op.rows.map(n => n - 1);
+      const arithmetic = entryCalculation(states[i][target].at(-1), states[i][source].at(-1), op.factor);
+      return `<li>${expression(op.formula)} · ${expression(arithmetic + ' = ' + number(states[i + 1][target].at(-1)))}</li>`;
+    });
+    return '<div class="la-tiles">' + tiles.join('') + '</div>' +
+      '<div class="la-step-work">' + workTitle('核对右端项', 'Check the right-hand side') +
+      '<ul class="la-row-equations">' + checks.join('') + '</ul>' + backSubstitution(d, states.at(-1)) + '</div>';
   }
 
   function staticFigure(spec) {

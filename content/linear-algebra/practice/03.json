@@ -1,0 +1,324 @@
+[
+  {
+    "paper": 98,
+    "number": "一（1）",
+    "page": 266,
+    "kind": "填空题",
+    "topics": [
+      "la-span",
+      "la-dimension"
+    ],
+    "title": "三个生成向量的张成维数",
+    "prompt": "$(1,1,1),(1,0,1),(2,1,2)$ 的张成空间维数是 $\\underline{\\qquad}$。",
+    "promptEn": "The span of $(1,1,1),(1,0,1),(2,1,2)$ has dimension $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n维数需要上下界：找到两个无关向量，再检验第三个是否增添方向。\n\n**解答**\n\n$$\n(2,1,2)=(1,1,1)+(1,0,1).\n$$\n\n维数为 $2$。前两个向量不成比例，第三个是它们的和。",
+    "answerEn": "**Approach**\n\nBound the dimension below with two independent vectors and above by expressing the third in their span.\n\n**Solution**\n\n$$\n(2,1,2)=(1,1,1)+(1,0,1).\n$$\n\nThe dimension is $2$: the first two vectors are independent and the third is their sum.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 105,
+    "number": "一（6）",
+    "page": 287,
+    "kind": "填空题",
+    "topics": [
+      "la-basis-coordinates",
+      "la-change-general"
+    ],
+    "title": "在三角形基下读坐标",
+    "prompt": "在有序基 $(1,0,0),(1,1,0),(1,1,1)$ 下，向量 $(1,-1,2)$ 的坐标为 $\\underline{\\qquad}$。",
+    "promptEn": "The coordinates of $(1,-1,2)$ in the ordered basis $(1,0,0),(1,1,0),(1,1,1)$ are $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n把基向量按给定顺序排成列，利用三角结构从末分量回代。\n\n**解答**\n\n$$\n c_3=2,\\qquad c_2+c_3=-1,\\qquad c_1+c_2+c_3=1.\n$$\n\n由第三个分量得 $c_3=2$，再由第二个分量得 $c_2=-3$，最后由第一个分量得 $c_1=2$。\n\n坐标是 $(2,-3,2)^{\\mathsf T}$。",
+    "answerEn": "**Approach**\n\nUse the ordered basis as columns and solve from the last coordinate upward.\n\n**Solution**\n\n$$\n c_3=2,\\qquad c_2+c_3=-1,\\qquad c_1+c_2+c_3=1.\n$$\n\nCompare components from last to first: $c_3=2$, $c_2=-3$, $c_1=2$. The coordinate column is $(2,-3,2)^{\\mathsf T}$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 110,
+    "number": "一（10）",
+    "page": 302,
+    "kind": "填空题",
+    "topics": [
+      "la-space-examples",
+      "la-vector-space"
+    ],
+    "title": "矩阵集合与向量空间",
+    "prompt": "全体 $m\\times n$ 实矩阵配备通常的加法和数乘，$\\underline{\\qquad}$（填“是”或“不是”）实向量空间。",
+    "promptEn": "Under usual addition and scalar multiplication, the real $m\\times n$ matrices $\\underline{\\qquad}$ a real vector space (are / are not).",
+    "answer": "**思路**\n\n寻找与熟悉的实向量空间之间保持运算的一一对应。\n\n**解答**\n\n令 $\\Phi$ 把矩阵逐行排成坐标列。按原行列尺寸排回即可得到逆映射。\n\n$$\n \\Phi(rA+sB)=r\\Phi(A)+s\\Phi(B).\n$$\n\n是。按固定顺序列出 $mn$ 个元素，使两种运算分别成为 $\\mathbb R^{mn}$ 中的逐分量加法、数乘。",
+    "answerEn": "**Approach**\n\nIdentify a bijection that preserves addition and scalar multiplication with a familiar real vector space.\n\n**Solution**\n\nLet $\\Phi$ list the entries row by row. Reshaping the resulting vector gives the inverse map.\n\n$$\n \\Phi(rA+sB)=r\\Phi(A)+s\\Phi(B).\n$$\n\nThey are. Listing the entries in a fixed order identifies the operations with componentwise addition and scaling in $\\mathbb R^{mn}$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 109,
+    "number": "一（8）",
+    "page": 299,
+    "kind": "填空题",
+    "topics": [
+      "la-null-basis",
+      "la-subspace-test"
+    ],
+    "title": "一个平面的一组基",
+    "prompt": "子空间 $V=\\{(x,y,z)\\in\\mathbb R^3:x+y+z=0\\}$ 的一组基为 $\\underline{\\qquad}$。",
+    "promptEn": "A basis of $V=\\{(x,y,z)\\in\\mathbb R^3:x+y+z=0\\}$ is $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n任选两个自由坐标，解出余下坐标，再检验两个参数方向无关。\n\n**解答**\n\n$$\n x=-y-z,\\qquad s(-1,1,0)+t(-1,0,1)=0\\ \\Longrightarrow\\ s=t=0.\n$$\n\n令 $y=s,z=t$，则任一向量等于 $s(-1,1,0)+t(-1,0,1)$。这两个向量线性无关，故可取它们为基。",
+    "answerEn": "**Approach**\n\nChoose two free coordinates, solve for the third, and verify independence of the two parameter directions.\n\n**Solution**\n\n$$\n x=-y-z,\\qquad s(-1,1,0)+t(-1,0,1)=0\\ \\Longrightarrow\\ s=t=0.\n$$\n\nTaking $y=s,z=t$ gives $s(-1,1,0)+t(-1,0,1)$. The two displayed vectors are independent, so they form a basis.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 121,
+    "number": "一（1）",
+    "page": 336,
+    "kind": "填空题",
+    "topics": [
+      "la-dimension",
+      "la-space-examples"
+    ],
+    "title": "实对称矩阵空间的维数",
+    "prompt": "全体三阶实对称矩阵构成的实向量空间的维数是 $\\underline{\\qquad}$。",
+    "promptEn": "The dimension of the real vector space of symmetric $3\\times3$ matrices is $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n把不同的对角位置与不同的对称位置对分别作为独立参数。\n\n**解答**\n\n记 $E_{ij}$ 为矩阵单位。下列矩阵具有互不重叠的非零位置，每个实对称矩阵均可按其元素唯一展开。\n\n$$\n \\{E_{11},E_{22},E_{33},E_{12}+E_{21},E_{13}+E_{31},E_{23}+E_{32}\\}.\n$$\n\n维数为 $6$。三个对角元、三个上三角元可独立选择，下三角元随之确定。",
+    "answerEn": "**Approach**\n\nAssign one independent parameter to each diagonal entry and one to each symmetric pair.\n\n**Solution**\n\nWith $E_{ij}$ denoting a matrix unit, the following matrices have disjoint supports and give a unique expansion of every real symmetric matrix.\n\n$$\n \\{E_{11},E_{22},E_{33},E_{12}+E_{21},E_{13}+E_{31},E_{23}+E_{32}\\}.\n$$\n\nIt is $6$. There are three free diagonal entries and three free entries above the diagonal; symmetry fixes the rest.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 115,
+    "number": "一（5）",
+    "page": 318,
+    "kind": "填空题",
+    "topics": [
+      "la-independence"
+    ],
+    "title": "找出四个和差向量的关系",
+    "prompt": "设 $a_1,\\ldots,a_4$ 线性无关。向量组 $a_1+a_2,a_2+a_3,a_3-a_4,a_4-a_1$ 线性 $\\underline{\\qquad}$（填“相关”或“无关”）。",
+    "promptEn": "If $a_1,\\ldots,a_4$ are independent, the vectors $a_1+a_2,a_2+a_3,a_3-a_4,a_4-a_1$ are linearly $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n直接寻找能让每个原向量的系数相消的符号组合。\n\n**解答**\n\n$$\n (a_1+a_2)-(a_2+a_3)+(a_3-a_4)+(a_4-a_1)=0.\n$$\n\n相关。按给定次序记为 $b_i$，则 $b_1-b_2+b_3+b_4=0$ 是非平凡关系。",
+    "answerEn": "**Approach**\n\nLook for signs that cancel the coefficient of every original vector.\n\n**Solution**\n\n$$\n (a_1+a_2)-(a_2+a_3)+(a_3-a_4)+(a_4-a_1)=0.\n$$\n\nDependent: writing the vectors in order as $b_i$, we have the nontrivial relation $b_1-b_2+b_3+b_4=0$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 100,
+    "number": "一（7）",
+    "page": 273,
+    "kind": "计算题",
+    "topics": [
+      "la-independence",
+      "la-rank"
+    ],
+    "title": "整组相关而任意两列无关",
+    "prompt": "向量 $(a,1,-1,1),(1,1,b,a),(1,a,-1,1)$ 线性相关，但任意两个线性无关。求 $ab$。",
+    "promptEn": "The vectors $(a,1,-1,1),(1,1,b,a),(1,a,-1,1)$ are dependent but every pair is independent. Find $ab$.",
+    "answer": "**思路**\n\n先找不含 $b$ 的三阶子式，再用剩下一行和“两两无关”筛掉伪解。\n\n**解答**\n\n三个向量作列，线性相关便要求每个三阶子式为零。取分量 $1,2,4$ 得到的行列式为 $-(a-1)^2(a+2)$，故 $a=1$ 或 $-2$。若 $a=1$，第一、三列相等，违反两两无关。\n\n现取 $a=-2$。设三列以系数 $u,v,w$ 线性组合为零。第一、二分量分别给出 $-2u+v+w=0,\\ u+v-2w=0$，所以 $u=v=w$。非平凡关系要求 $u\\ne0$，第三分量因此给出 $(b-2)u=0$，即 $b=2$。\n\n此时三列之和为零。它们分别以 $(-2,1),(1,1),(1,-2)$ 为前两分量，任意两对的二阶行列式非零，所以任意两列独立。综上 $ab=-4$。",
+    "answerEn": "**Approach**\n\nUse a three-by-three minor independent of $b$, then enforce the remaining component and pairwise independence.\n\n**Solution**\n\nPlace the vectors in columns. Dependence forces every three-by-three minor to vanish. Using components $1,2,4$ gives determinant $-(a-1)^2(a+2)$, so $a=1$ or $a=-2$. The first and third columns coincide when $a=1$, contradicting pairwise independence.\n\nFor $a=-2$, let $u,v,w$ be coefficients in a dependence relation. Components one and two give $-2u+v+w=0$ and $u+v-2w=0$, so $u=v=w$. A nontrivial relation has $u\\ne0$, and component three then gives $(b-2)u=0$, hence $b=2$.\n\nAt these values the columns sum to zero. Their first two components are $(-2,1),(1,1),(1,-2)$; any pair has nonzero determinant, proving pairwise independence. Thus $ab=-4$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 104,
+    "number": "一（5）",
+    "page": 284,
+    "kind": "计算题",
+    "topics": [
+      "la-basis-coordinates",
+      "la-independence"
+    ],
+    "title": "通过坐标判相关",
+    "prompt": "$a_1,a_2,a_3$ 线性无关。求 $t$ 使 $a_1+a_2+2a_3,-3a_1+2a_2+a_3,a_1+6a_2+ta_3$ 线性相关。",
+    "promptEn": "Let $a_1,a_2,a_3$ be independent. For what $t$ are $a_1+a_2+2a_3,-3a_1+2a_2+a_3,a_1+6a_2+ta_3$ dependent?",
+    "answer": "**思路**\n\n在独立组的坐标下检验列关系，把向量问题化为三阶行列式。\n\n**解答**\n\n在原向量组下取坐标，三个坐标列构成矩阵 $\\begin{pmatrix}1&-3&1\\\\1&2&6\\\\2&1&t\\end{pmatrix}$。\n\n$$\n 1(2t-6)+3(t-12)+(1-4)=5t-45.\n$$\n\n其行列式 $5t-45=0$，故 $t=9$。",
+    "answerEn": "**Approach**\n\nTest dependence in coordinates relative to the given independent set and expand the resulting determinant.\n\n**Solution**\n\nIn the original basis of the span, the coordinate columns form $\\begin{pmatrix}1&-3&1\\\\1&2&6\\\\2&1&t\\end{pmatrix}$.\n\n$$\n 1(2t-6)+3(t-12)+(1-4)=5t-45.\n$$\n\nIts determinant $5t-45$ vanishes exactly at $t=9$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 108,
+    "number": "一（6）",
+    "page": 296,
+    "kind": "计算题",
+    "topics": [
+      "la-span",
+      "la-row-column-spaces"
+    ],
+    "title": "判断两个张成平面是否相同",
+    "prompt": "求 $t$，使向量组 $(1,2,3),(1,0,1)$ 与 $(-1,2,t),(4,1,5)$ 张成同一空间。",
+    "promptEn": "Find $t$ such that $(1,2,3),(1,0,1)$ and $(-1,2,t),(4,1,5)$ span the same space.",
+    "answer": "**思路**\n\n先求第一组张成平面的方程，再验证第二组既在平面中又能张满。\n\n**解答**\n\n第一组张成平面 $z=x+y$，因为两向量均在面内且不成比例。$(4,1,5)$ 在面内；另一个在面内当且仅当 $t=1$。\n\n此时二者独立，故 $t=1$。",
+    "answerEn": "**Approach**\n\nFind an equation for the first span, then check both containment and independence of the second pair.\n\n**Solution**\n\nThe first pair is independent and lies in $z=x+y$, so it spans that plane. The vector $(4,1,5)$ already lies in it.\n\nThe other lies in it only for $t=1$, and the second pair is then independent.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 109,
+    "number": "一（7）",
+    "page": 299,
+    "kind": "计算题",
+    "topics": [
+      "la-span",
+      "la-independence"
+    ],
+    "title": "线性表示的唯一性",
+    "prompt": "设 $a_1=(1,4,0,2),a_2=(2,7,1,3),a_3=(0,1,-1,a)$。求 $a,b$ 使 $(3,10,b,4)$ 可由它们唯一线性表示。",
+    "promptEn": "For $a_1=(1,4,0,2),a_2=(2,7,1,3),a_3=(0,1,-1,a)$, find all $a,b$ for which $(3,10,b,4)$ has a unique representation by these vectors.",
+    "answer": "**思路**\n\n将“能表示”和“表示唯一”分开。前者检查目标是否在张成空间中，后者检查生成元的核。\n\n**解答**\n\n$$\n \\sum c_i a_i=\\sum d_i a_i\\quad\\Longleftrightarrow\\quad\\sum(c_i-d_i)a_i=0.\n$$\n\n三个向量的前三分量均满足 $4x-y-z=0$，故必须 $b=2$。此时目标等于 $2a_2-a_1$。\n\n又 $a_3-(2a_1-a_2)=(0,0,0,a-1)$，前两向量独立且其张成空间不含第四坐标轴，故唯一性等价于 $a\\ne1$。",
+    "answerEn": "**Approach**\n\nTreat existence and uniqueness separately by testing membership in the span and independence of the generators.\n\n**Solution**\n\n$$\n \\sum c_i a_i=\\sum d_i a_i\\quad\\Longleftrightarrow\\quad\\sum(c_i-d_i)a_i=0.\n$$\n\nThe first three components obey $4x-y-z=0$, forcing $b=2$. Then the target is $2a_2-a_1$. Moreover $a_3-(2a_1-a_2)=(0,0,0,a-1)$, and the span of the independent first two vectors intersects the fourth coordinate axis only at zero.\n\nThus uniqueness is equivalent to $a\\ne1$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 103,
+    "number": "三",
+    "page": 281,
+    "kind": "计算题",
+    "topics": [
+      "la-independence",
+      "la-rank"
+    ],
+    "title": "两种退化参数",
+    "prompt": "判断 $(1,1,1,2),(2,1,1,6),(1,2,a-3,-2),(1,2,5,a)$ 随 $a$ 变化的线性相关性。",
+    "promptEn": "Classify the dependence of $(1,1,1,2),(2,1,1,6),(1,2,a-3,-2),(1,2,5,a)$ as $a$ varies.",
+    "answer": "**思路**\n\n把四个向量排成行，用第一、二主元把行列式降到二阶。\n\n**解答**\n\n$$\n D=-\\det\\begin{pmatrix}a-5&-2\\\\3&a\\end{pmatrix}=-(a^2-5a+6).\n$$\n\n以四向量为列，行列式为 $-(a-2)(a-3)$。因此恰在 $a=2$ 或 $3$ 时线性相关，其他情形线性无关。",
+    "answerEn": "**Approach**\n\nPlace the four vectors in rows and use the first two pivots to reduce the determinant to order two.\n\n**Solution**\n\n$$\n D=-\\det\\begin{pmatrix}a-5&-2\\\\3&a\\end{pmatrix}=-(a^2-5a+6).\n$$\n\nExpanding the determinant with these four vectors as columns yields $-(a-2)(a-3)$. Dependence occurs exactly at $a=2,3$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 107,
+    "number": "一（7）",
+    "page": 293,
+    "kind": "计算题",
+    "topics": [
+      "la-null-basis",
+      "la-rank-nullity"
+    ],
+    "title": "已知一组列关系求全部零向量",
+    "prompt": "$3\\times4$ 矩阵 $A=(a_1,a_2,a_3,a_4)$ 的行线性无关，且 $a_1+2a_2-a_3-3a_4=0$。求 $\\ker A$。",
+    "promptEn": "A $3\\times4$ matrix $A=(a_1,a_2,a_3,a_4)$ has independent rows, with $a_1+2a_2-a_3-3a_4=0$. Find $\\ker A$.",
+    "answer": "**思路**\n\n把已知列关系转为核向量，用秩与列数确定还有没有其他独立方向。\n\n**解答**\n\n$$\n A(1,2,-1,-3)^{\\mathsf T}=a_1+2a_2-a_3-3a_4=0.\n$$\n\n秩为 $3$，零空间维数为 $4-3=1$。已给列关系产生非零解 $(1,2,-1,-3)^{\\mathsf T}$，它张成整个核。",
+    "answerEn": "**Approach**\n\nTranslate the column relation into a kernel vector and compare its span with the nullity.\n\n**Solution**\n\n$$\n A(1,2,-1,-3)^{\\mathsf T}=a_1+2a_2-a_3-3a_4=0.\n$$\n\nRank is $3$, so nullity is $1$. The given relation supplies the nonzero null vector $(1,2,-1,-3)^{\\mathsf T}$, which spans the kernel.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 102,
+    "number": "二",
+    "page": 278,
+    "kind": "计算题",
+    "topics": [
+      "la-minimal-span",
+      "la-basis"
+    ],
+    "title": "从主元列找极大无关组",
+    "prompt": "设 $A=(a_1,\\ldots,a_4)=\\begin{pmatrix}-1&1&1&2\\\\-1&2&3&6\\\\0&1&2&4\\\\0&-1&1&1\\end{pmatrix}$。求一个极大线性无关组，并用它表示其余列。",
+    "promptEn": "Let $A=(a_1,\\ldots,a_4)=\\begin{pmatrix}-1&1&1&2\\\\-1&2&3&6\\\\0&1&2&4\\\\0&-1&1&1\\end{pmatrix}$. Find a maximal independent subset of its columns and express the other columns in this subset.",
+    "answer": "**思路**\n\n找三个独立列后，按原列逐项核对第四列的表示。\n\n**解答**\n\n$$\n \\det\\begin{pmatrix}-1&1&1\\\\-1&2&3\\\\0&-1&1\\end{pmatrix}=-3,\\qquad 3a_4=a_1+2a_2+5a_3.\n$$\n\n对 $A$ 行化简后，其非零行组成 $\\begin{pmatrix}1&0&0&1/3\\\\0&1&0&2/3\\\\0&0&1&5/3\\end{pmatrix}$，主元列为 $1,2,3$。\n\n原矩阵的 $a_{1},a_{2},a_{3}$ 为一组基，且 $a_{4}=1/3a_{1}+2/3a_{2}+5/3a_{3}$。",
+    "answerEn": "**Approach**\n\nCertify three independent columns, then check the fourth-column relation in the original coordinates.\n\n**Solution**\n\n$$\n \\det\\begin{pmatrix}-1&1&1\\\\-1&2&3\\\\0&-1&1\\end{pmatrix}=-3,\\qquad 3a_4=a_1+2a_2+5a_3.\n$$\n\nThe nonzero rows in reduced row echelon form give $\\begin{pmatrix}1&0&0&1/3\\\\0&1&0&2/3\\\\0&0&1&5/3\\end{pmatrix}$. The pivot columns are $1,2,3$. The original columns $a_{1},a_{2},a_{3}$ form a basis and $a_{4}=1/3a_{1}+2/3a_{2}+5/3a_{3}$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 110,
+    "number": "四",
+    "page": 302,
+    "kind": "计算题",
+    "topics": [
+      "la-basis-coordinates",
+      "la-basis",
+      "la-dimension"
+    ],
+    "title": "在所求基下写出全部坐标",
+    "prompt": "设 $A=(a_1,\\ldots,a_4)=\\begin{pmatrix}1&2&0&-5\\\\1&-1&3&4\\\\-2&0&-4&-2\\\\1&1&1&-2\\end{pmatrix}$，$V$ 是这些列的张成空间。求其维数和一组基，并写出各列在该基下的坐标。",
+    "promptEn": "Let $A=(a_1,\\ldots,a_4)=\\begin{pmatrix}1&2&0&-5\\\\1&-1&3&4\\\\-2&0&-4&-2\\\\1&1&1&-2\\end{pmatrix}$ and let $V$ be its column span. Find its dimension and a basis, then the coordinates of all columns in this basis.",
+    "answer": "**思路**\n\n用前两个分量先判断 $a_1,a_2$ 无关，再验证其余列能由它们表示。\n\n**解答**\n\n$$\n \\det\\begin{pmatrix}1&2\\\\1&-1\\end{pmatrix}=-3,\\qquad a_3=2a_1-a_2,\\quad a_4=a_1-3a_2.\n$$\n\n对 $A$ 行化简后，其非零行组成 $\\begin{pmatrix}1&0&2&1\\\\0&1&-1&-3\\end{pmatrix}$，主元列为 $1,2$。\n\n维数为 $2$。取原主元列 $a_{1},a_{2}$ 为基。上述矩阵各列即所求坐标。",
+    "answerEn": "**Approach**\n\nCheck independence in the first two coordinates, then express the remaining columns in the same pair.\n\n**Solution**\n\n$$\n \\det\\begin{pmatrix}1&2\\\\1&-1\\end{pmatrix}=-3,\\qquad a_3=2a_1-a_2,\\quad a_4=a_1-3a_2.\n$$\n\nThe nonzero rows in reduced row echelon form give $\\begin{pmatrix}1&0&2&1\\\\0&1&-1&-3\\end{pmatrix}$. The pivot columns are $1,2$. The dimension is $2$.\n\nIn the basis of original pivot columns $a_{1},a_{2}$, the columns of the displayed reduced matrix are the coordinates.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 119,
+    "number": "一（3）",
+    "page": 330,
+    "kind": "计算题",
+    "topics": [
+      "la-dimension",
+      "la-span"
+    ],
+    "title": "由生成元确定空间维数",
+    "prompt": "设 $A=(a_1,\\ldots,a_5)=\\begin{pmatrix}1&0&3&1&2\\\\-1&3&0&-2&1\\\\2&1&7&2&5\\\\4&2&14&0&10\\end{pmatrix}$。求列向量张成空间的维数。",
+    "promptEn": "Let $A=(a_1,\\ldots,a_5)=\\begin{pmatrix}1&0&3&1&2\\\\-1&3&0&-2&1\\\\2&1&7&2&5\\\\4&2&14&0&10\\end{pmatrix}$. Find the dimension of its column span.",
+    "answer": "**思路**\n\n先用两个列关系给秩一个上界，再用非零子式给出相同的下界。\n\n**解答**\n\n$$\n a_3=3a_1+a_2,\\quad a_5=2a_1+a_2,\\quad \\det\\begin{pmatrix}1&0&1\\\\-1&3&-2\\\\2&1&2\\end{pmatrix}=1.\n$$\n\n对 $A$ 行化简后，其非零行组成 $\\begin{pmatrix}1&0&3&0&2\\\\0&1&1&0&1\\\\0&0&0&1&0\\end{pmatrix}$，主元列为 $1,2,4$。\n\n所以维数为 $3$。",
+    "answerEn": "**Approach**\n\nUse two column relations for an upper bound and a nonzero minor for a matching lower bound.\n\n**Solution**\n\n$$\n a_3=3a_1+a_2,\\quad a_5=2a_1+a_2,\\quad \\det\\begin{pmatrix}1&0&1\\\\-1&3&-2\\\\2&1&2\\end{pmatrix}=1.\n$$\n\nThe nonzero rows in reduced row echelon form give $\\begin{pmatrix}1&0&3&0&2\\\\0&1&1&0&1\\\\0&0&0&1&0\\end{pmatrix}$. The pivot columns are $1,2,4$. Thus the dimension is $3$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 188,
+    "number": "一",
+    "page": 556,
+    "kind": "计算题",
+    "topics": [
+      "la-change-general",
+      "la-basis-coordinates"
+    ],
+    "title": "矩阵空间中的换基",
+    "prompt": "在 $2\\times2$ 实矩阵空间中，取 $E=(E_{11},E_{12},E_{21},E_{22})$。另一基的第 $j$ 项 $F_j$ 是 $E$ 的前 $j$ 项之和。求 $F=EP$ 中的 $P$ 及 $\\begin{pmatrix}-3&5\\\\4&2\\end{pmatrix}$ 在 $F$ 下的坐标。",
+    "promptEn": "Let $E=(E_{11},E_{12},E_{21},E_{22})$ and let $F_j$ be the sum of the first $j$ basis matrices of $E$. Find $P$ in $F=EP$ and the $F$-coordinates of $\\begin{pmatrix}-3&5\\\\4&2\\end{pmatrix}$.",
+    "answer": "**思路**\n\n把新基的各元素用旧基坐标排成列，由上三角矩阵逐项回代。\n\n**解答**\n\n按列取坐标得 $P=\\begin{pmatrix}1&1&1&1\\\\0&1&1&1\\\\0&0&1&1\\\\0&0&0&1\\end{pmatrix}$。\n\n$$\n c_4=2,\\quad c_3=4-2=2,\\quad c_2=5-4=1,\\quad c_1=-3-5=-8.\n$$\n\n解 $Pc=(-3,5,4,2)^{\\mathsf T}$ 得 $c=(-8,1,2,2)^{\\mathsf T}$。",
+    "answerEn": "**Approach**\n\nExpress each new basis element in old coordinates and back-substitute in the triangular system.\n\n**Solution**\n\nWriting coordinates in columns gives $P=\\begin{pmatrix}1&1&1&1\\\\0&1&1&1\\\\0&0&1&1\\\\0&0&0&1\\end{pmatrix}$.\n\n$$\n c_4=2,\\quad c_3=4-2=2,\\quad c_2=5-4=1,\\quad c_1=-3-5=-8.\n$$\n\nBack substitution in $Pc=(-3,5,4,2)^{\\mathsf T}$ gives $c=(-8,1,2,2)^{\\mathsf T}$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 98,
+    "number": "四",
+    "page": 267,
+    "kind": "综合解答题",
+    "topics": [
+      "la-minimal-span",
+      "la-dimension"
+    ],
+    "title": "参数矩阵退化后的列关系",
+    "prompt": "令 $e=(1,1,1,1)^{\\mathsf T}$，$e_j$ 为标准单位列，$v_j=je+ae_j$，$j=1,2,3,4$。求使四列相关的 $a$；在每种情形给出极大无关组并表示其余列。",
+    "promptEn": "Let $e=(1,1,1,1)^{\\mathsf T}$, let $e_j$ be the standard unit columns, and put $v_j=je+ae_j$ for $1\\le j\\le4$. When are these columns dependent? In each case give a maximal independent subset and express the other columns.",
+    "answer": "**思路** 把线性相关转化为系数方程。每个分量中都有同一个和，因而只需先区分 $a=0$ 与 $a\\ne0$。求出所有关系以后，还可以据此证明所选的列确实无关。\n\n**解答**\n\n设 $\\sum_{j=1}^4c_jv_j=0$，记 $s=\\sum_{j=1}^4 jc_j$。代入 $v_j=je+ae_j$，其第 $i$ 个分量给出 $s+ac_i=0$，其中 $i=1,2,3,4$。\n\n**当 $a=0$ 时，** $v_1=e\\ne0$，而 $v_2=2v_1,\\ v_3=3v_1,\\ v_4=4v_1$。所以 $\\{v_1\\}$ 是极大无关组，列秩为 $1$。\n\n**当 $a\\ne0$ 时，** 任取两条分量方程相减，得 $a(c_i-c_j)=0$，故四个系数必同为某个 $c$。这时 $s=(1+2+3+4)c=10c$，原方程化为 $(a+10)c=0$。\n\n若 $a=-10$，所有系数关系恰为 $(c,c,c,c)$。取 $c=1$ 便得 $v_4=-v_1-v_2-v_3$。前三列之间的任何关系都可以补上第四个系数 $0$，而四个系数必须相等，因此前三个系数也只能是 $0$。故 $\\{v_1,v_2,v_3\\}$ 是极大无关组，列秩为 $3$。\n\n若 $a\\notin\\{0,-10\\}$，则 $c=0$，四列无关。综上，使四列相关的参数恰为 $0$ 和 $-10$。",
+    "answerEn": "**Approach** Express dependence as a system for the coefficients of a linear relation. The same scalar sum occurs in every component. Finding all relations also shows which subsets of columns are independent.\n\n**Solution**\n\nSuppose $\\sum_{j=1}^4c_jv_j=0$ and set $s=\\sum_{j=1}^4jc_j$. Substituting $v_j=je+ae_j$ into the $i$th component gives $s+ac_i=0$ for $i=1,2,3,4$.\n\n**If $a=0$,** then $v_1=e\\ne0$, and $v_2=2v_1,\\ v_3=3v_1,\\ v_4=4v_1$. Hence $\\{v_1\\}$ is a maximal linearly independent subset of the columns, and the rank is $1$.\n\n**If $a\\ne0$,** subtract any two component equations to get $a(c_i-c_j)=0$. All four coefficients must have a common value $c$. Now $s=(1+2+3+4)c=10c$, so the equations reduce to $(a+10)c=0$.\n\nFor $a=-10$, the coefficient vectors of all relations are precisely $(c,c,c,c)$. Taking $c=1$ gives $v_4=-v_1-v_2-v_3$. Any relation among the first three columns extends to a relation among all four by setting the fourth coefficient to zero. Since the coefficients must be equal, the first three must then also vanish. Thus $\\{v_1,v_2,v_3\\}$ is a maximal independent subset, and the rank is $3$.\n\nFor $a\\notin\\{0,-10\\}$ we must have $c=0$, so the four columns are independent. The two parameter values giving dependence are therefore $0$ and $-10$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 102,
+    "number": "六",
+    "page": 279,
+    "kind": "综合解答题",
+    "topics": [
+      "la-independence"
+    ],
+    "title": "循环相邻和的奇偶性",
+    "prompt": "$a_1,\\ldots,a_s$ 无关，$s\\ge1$，下标按模 $s$ 循环。讨论 $a_1+a_2,a_2+a_3,\\ldots,a_s+a_1$ 的相关性。",
+    "promptEn": "Let $a_1,\\ldots,a_s$ be independent with cyclic indices, $s\\ge1$. Classify the dependence of the $s$ sums $a_i+a_{i+1}$.",
+    "answer": "**思路**\n\n把下标首尾相接，比较原基中每个向量的系数。\n\n**解答**\n\n若 $\\sum c_i(a_i+a_{i+1})=0$，比较系数得 $c_i=-c_{i-1}$。\n\n$$\n c_0=c_s,\\qquad c_i+c_{i-1}=0\\quad(1\\le i\\le s).\n$$\n\n绕一周后 $c_1=(-1)^sc_1$。\n\n奇数 $s$ 时系数全零，故无关；偶数 $s$ 时交替取 $1,-1$ 就是非平凡关系。",
+    "answerEn": "**Approach**\n\nUse cyclic indices and compare each coefficient in the original independent family.\n\n**Solution**\n\nComparing the coefficients in a relation gives $c_i=-c_{i-1}$.\n\n$$\n c_0=c_s,\\qquad c_i+c_{i-1}=0\\quad(1\\le i\\le s).\n$$\n\nA full cycle gives $c_1=(-1)^sc_1$.\n\nOdd $s$ forces zero coefficients; for even $s$ alternating coefficients $1,-1$ give a nontrivial relation.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 120,
+    "number": "二（1–2）",
+    "page": 333,
+    "kind": "综合解答题",
+    "topics": [
+      "la-subspace-test",
+      "la-basis",
+      "la-dimension"
+    ],
+    "title": "复矩阵集合的实维数",
+    "prompt": "记 $M(a,b)=\\begin{pmatrix}a&b\\\\-\\bar b&\\bar a\\end{pmatrix}$，其中 $a,b\\in\\mathbb C$。证明所有这样的矩阵组成 $M_2(\\mathbb C)$ 的实子空间，并求一组实基及实维数。",
+    "promptEn": "Let $M(a,b)=\\begin{pmatrix}a&b\\\\-\\bar b&\\bar a\\end{pmatrix}$ for $a,b\\in\\mathbb C$. Prove that these matrices form a real subspace of $M_2(\\mathbb C)$ and find a real basis and its dimension.",
+    "answer": "**思路**\n\n实标量与复共轭可交换。用两个复参数的四个实坐标同时证明生成与无关。\n\n**解答**\n\n$$\n M(u+iv,p+iq)=uM(1,0)+vM(i,0)+pM(0,1)+qM(0,i).\n$$\n\n共轭对实线性组合可分配，故 $rM(a,b)+sM(c,d)=M(ra+sc,rb+sd)$；$M(0,0)=0$。取 $M(1,0),M(i,0),M(0,1),M(0,i)$。任一元素按 $a,b$ 的实部、虚部唯一展开，故实维数为 $4$。",
+    "answerEn": "**Approach**\n\nReal scalars commute with conjugation. The four real components of the two complex parameters prove spanning and independence at once.\n\n**Solution**\n\n$$\n M(u+iv,p+iq)=uM(1,0)+vM(i,0)+pM(0,1)+qM(0,i).\n$$\n\nConjugation is real-linear, so $rM(a,b)+sM(c,d)=M(ra+sc,rb+sd)$ for real scalars, and zero is included. A basis is $M(1,0),M(i,0),M(0,1),M(0,i)$. Coefficients are uniquely the real and imaginary parts of $a,b$, so the real dimension is $4$.",
+    "solutionOrigin": "本站编写",
+    "sourceSolution": "证明略"
+  },
+  {
+    "paper": 121,
+    "number": "三",
+    "page": 336,
+    "kind": "综合解答题",
+    "topics": [
+      "la-change-general",
+      "la-basis-coordinates"
+    ],
+    "title": "从基向量的两两和恢复坐标",
+    "prompt": "设 $a_1,a_2,a_3$ 是一组基，$b_1+b_3=a_1+a_2+a_3$，$b_1+b_2=a_2+a_3$，$b_2+b_3=a_1+a_3$。证明 $b_1,b_2,b_3$ 是基，并求 $a_1+2a_2-a_3$ 在此基下的坐标。",
+    "promptEn": "Let $a_1,a_2,a_3$ be a basis and suppose $b_1+b_3=a_1+a_2+a_3$, $b_1+b_2=a_2+a_3$, $b_2+b_3=a_1+a_3$. Prove the $b_i$ form a basis and find the coordinates of $a_1+2a_2-a_3$ in it.",
+    "answer": "**思路**\n\n先解出旧基关于新向量的表达式，再代入待求向量，避免把换基方向写反。\n\n**解答**\n\n联立得 $b_1=a_2+a_3/2,b_2=a_3/2,b_3=a_1+a_3/2$。故 $a_3=2b_2,a_2=b_1-b_2,a_1=b_3-b_2$。三向量张成三维空间，故为基。代入目标得 $2b_1-5b_2+b_3$，坐标 $(2,-5,1)^{\\mathsf T}$。",
+    "answerEn": "**Approach**\n\nSolve for the old basis in terms of the new vectors before substituting into the target vector.\n\n**Solution**\n\nSolving gives $b_1=a_2+a_3/2,b_2=a_3/2,b_3=a_1+a_3/2$. Thus $a_3=2b_2,a_2=b_1-b_2,a_1=b_3-b_2$. The $b_i$ span the three-dimensional space and form a basis. The target is $2b_1-5b_2+b_3$, with coordinates $(2,-5,1)^{\\mathsf T}$.",
+    "solutionOrigin": "本站编写",
+    "sourceSolution": "证明略"
+  }
+]

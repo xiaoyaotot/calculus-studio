@@ -178,10 +178,26 @@ Suppose $f$ is continuous on $[0,2]$, differentiable on $(0,2)$, and $f'(x)>0$ f
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Assume equal endpoint values and compare the interior derivative supplied by Rolle’s theorem with its prescribed sign.
+
+**Solution**
+
+$f(2)-f(0)=0\ \Longrightarrow\ \exists c\in(0,2): f'(c)=0.$
+
 No. If $f(0)=f(2)$, Rolle’s theorem would give an interior point with $f'(c)=0$. That contradicts the strict inequality $f'(x)>0$ throughout the interior.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+假设两端同高，再把定理保证的内点与导数的严格符号比较。
+
+**解答**
+
+$f(2)-f(0)=0\ \Longrightarrow\ \exists c\in(0,2): f'(c)=0.$
 
 不可能。若 $f(0)=f(2)$，罗尔定理就会给出一个满足 $f'(c)=0$ 的内点。这与内部恒有 $f'(x)>0$ 矛盾。
 
@@ -256,6 +272,8 @@ The secant has equation $\ell(x)=2x$. Form the vertical difference $h(x)=f(x)-\e
 
 Solving $h'(c)=2c-2=0$ gives $c=1$. In terms of the original function, $h'(1)=0$ says $f'(1)=\ell'(1)=2$. The tangent passes through $(1,1)$ and has equation $y-1=2(x-1)$, which verifies the claimed parallelism.
 
+Drag the point of tangency, or use the arrow keys on the slider. At $t=0.6$, subtract the secant slope from the tangent slope to obtain $\Delta m$. Keep $t$ fixed and switch to the difference function. Which slopes change, and what happens to $\Delta m$?
+
 <!-- site:component
 {"id":"mvt-secant-flatten","kind":"interactive-plot","mount":"after-current-paragraph","prototype":"work/mean-value-theorem.html","data":{"domain":[0,2],"original":"x*x","secant":"2*x","difference":"x*x-2*x","tangentPosition":{"min":0.05,"max":1.95,"step":0.05,"initial":0.6}},"behavior":["Use one keyboard-accessible slider for the tangent point and one original/difference toggle. Toggling preserves the chosen x value.","Original view reads out secant slope 2 and tangent slope 2*x. Difference view reads out 0 and 2*x-2.","At x=1 both slopes agree in either view. Endpoints in difference view are (0,0) and (2,0). Draw curve, secant and tangent with different line patterns as well as color."],"a11y":{"en":"Switching views subtracts the same slope from the secant and tangent. Their match at x=1 persists.","zh":"切换视图会从割线和切线的斜率上减去同一个数。在 x=1 处，斜率相等的关系依然成立。"},"fallback":"Two shared labeled plots, f(x)=x^2 with secant y=2x and tangent at x=1, and h(x)=x^2-2x with horizontal secant and tangent at x=1."}
 -->
@@ -270,6 +288,8 @@ Solving $h'(c)=2c-2=0$ gives $c=1$. In terms of the original function, $h'(1)=0$
 割线的方程为 $\ell(x)=2x$。令 $h(x)=f(x)-\ell(x)=x^2-2x$，表示曲线与割线的纵坐标之差。两条图线在两端重合，故 $h(0)=h(2)=0$。多项式 $h$ 在 $[0,2]$ 上连续，在 $(0,2)$ 内可导，依罗尔定理存在内点 $c$ 使 $h'(c)=0$。
 
 由 $h'(c)=2c-2=0$ 得 $c=1$。回到原函数，$h'(1)=0$ 即 $f'(1)=\ell'(1)=2$。过 $(1,1)$ 的切线为 $y-1=2(x-1)$，与割线 $y=2x$ 的斜率相同。
+
+可以直接拖动图中的切点，也可以在滑块上按方向键。在 $t=0.6$ 处，用切线斜率减去割线斜率，记所得的差为 $\Delta m$。保持横坐标切换到差函数，两条斜率各改变了多少？$\Delta m$ 是否改变？
 
 </details>
 
@@ -310,10 +330,26 @@ Let $f(x)=x^3$ on $[0,2]$. Find the slope of the secant line through the endpoin
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Compare the average rate on the full interval with the instantaneous rate at its midpoint.
+
+**Solution**
+
+$f(2)=8,\quad f(0)=0,\quad f'(x)=3x^2.$
+
 The secant slope is $(8-0)/(2-0)=4$. The midpoint has derivative $f'(1)=3$, so it does not work. The equation $3c^2=4$ gives $c=2/\sqrt3$ in $(0,2)$. The midpoint worked for the preceding parabola because of that particular function.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+分别计算全区间的平均变化率和中点的瞬时变化率。
+
+**解答**
+
+$f(2)=8,\quad f(0)=0,\quad f'(x)=3x^2.$
 
 割线斜率是 $(8-0)/(2-0)=4$。中点的导数为 $f'(1)=3$，因此中点不符合要求。解 $3c^2=4$，在 $(0,2)$ 内得到 $c=2/\sqrt3$。前面抛物线的中点刚好成立，是那个具体函数的特点。
 
@@ -450,10 +486,26 @@ Let $f(x)=x$ and $g(x)=(x-1)^2$ on $[0,2]$. Does the conclusion of Cauchy’s me
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Start with the identity without division and then test both proposed denominators.
+
+**Solution**
+
+$f'(c)[g(2)-g(0)]=g'(c)[f(2)-f(0)]\ \Longleftrightarrow\ 0=4(c-1).$
+
 The identity applies because both functions are polynomials. Here $\Delta g=0$ and $\Delta f=2$, so it becomes $0=2g'(c)$ and holds at $c=1$. The ratio statement cannot be formed because $\Delta g=0$, and $g'(1)=0$ at the identified point.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先保留无除法的等式，再检查两个拟作分母的量。
+
+**解答**
+
+$f'(c)[g(2)-g(0)]=g'(c)[f(2)-f(0)]\ \Longleftrightarrow\ 0=4(c-1).$
 
 两个函数都是多项式，因此可使用交叉相乘形式。此时 $\Delta g=0$、$\Delta f=2$，等式化为 $0=2g'(c)$，在 $c=1$ 成立。因为 $\Delta g=0$，且所找到的点满足 $g'(1)=0$，所以不能写成比值形式。
 
@@ -568,10 +620,26 @@ For $(2+x)/(1+3x)$ at zero, differentiating numerator and denominator would give
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Evaluate the two limits before differentiating either term.
+
+**Solution**
+
+$\displaystyle\lim_{x\to0}(2+x)=2,\quad\lim_{x\to0}(1+3x)=1\ne0.$
+
 No. The denominator tends to $1$, so the quotient law already gives the limit $2$. The zero-over-zero condition fails.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+在分别求导之前直接检查分子和分母的极限。
+
+**解答**
+
+$\displaystyle\lim_{x\to0}(2+x)=2,\quad\lim_{x\to0}(1+3x)=1\ne0.$
 
 没有。分母趋于 $1$，商的极限法则直接给出极限 $2$，零比零条件并不成立。
 
@@ -669,10 +737,30 @@ For $x^2/e^x$ as $x\to+\infty$, after one application you see $2x/e^x$. What do 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Check the form and denominator derivative afresh at each application of l’Hôpital’s rule.
+
+**Solution**
+
+$$
+\displaystyle\lim_{x\to\infty}\frac{x^2}{e^x}=\lim_{x\to\infty}\frac{2x}{e^x}=\lim_{x\to\infty}\frac{2}{e^x}
+$$
+
 The new numerator and denominator still tend to $+\infty$. Both are differentiable, and the derivative of the denominator is $e^x\ne0$. A second application gives $2/e^x\to0$, so the original limit is zero.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+每次应用洛必达法则前都检查新商的类型和分母导数。
+
+**解答**
+
+$$
+\displaystyle\lim_{x\to\infty}\frac{x^2}{e^x}=\lim_{x\to\infty}\frac{2x}{e^x}=\lim_{x\to\infty}\frac{2}{e^x}
+$$
 
 新分子分母仍无界增长，均可导，新分母的导数为 $e^x\ne0$。再求一次导数之商得到 $2/e^x\to0$，所以原极限为零。
 
@@ -762,10 +850,26 @@ Before differentiating anything, how would you rewrite $x\sin(1/x)$ as $x\to+\in
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Use the reciprocal as the small parameter and identify the standard radian limit.
+
+**Solution**
+
+$\displaystyle x\sin(1/x)=\frac{\sin(1/x)}{1/x},\qquad x>0.$
+
 Set $u=1/x$. The product becomes $\sin u/u$ with $u\to0^+$. The important sine ratio limit then gives $1$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+将无穷大变量的倒数作为小量，识别弧度制下的标准极限。
+
+**解答**
+
+$\displaystyle x\sin(1/x)=\frac{\sin(1/x)}{1/x},\qquad x>0.$
 
 令 $u=1/x$，乘积变为 $\sin u/u$，且 $u\to0^+$。用正弦比值的重要极限直接得到 $1$。
 
@@ -864,10 +968,26 @@ Is the approximation $\sin h=h+o(h)$ enough to determine $\lim_{h\to0}(\sin h-h)
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Compare the known remainder order with the denominator and test sufficiency by varying a cubic coefficient.
+
+**Solution**
+
+$h+kh^3=h+o(h),\qquad \dfrac{(h+kh^3)-h}{h^3}=k.$
+
 No. It only controls the remainder relative to $h$. The cubic expansion gives a remainder $o(h^3)$ after its cubic term, so the requested quotient tends to $-1/6$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+比较已知余项的阶与分母的阶；用一个可调三次项测试信息是否足够。
+
+**解答**
+
+$h+kh^3=h+o(h),\qquad \dfrac{(h+kh^3)-h}{h^3}=k.$
 
 不能。它只保证余项相对于 $h$ 趋于零。展开到三次项后，剩余量为 $o(h^3)$，才能读出所求极限为 $-1/6$。
 
@@ -957,10 +1077,30 @@ If $n=0$, what does the remainder identity say?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Write the constant polynomial and its first-order Lagrange remainder, locating the intermediate point.
+
+**Solution**
+
+$$
+R_0(x)=\dfrac{f^{(1)}(\xi)}{1!}(x-a),\qquad \min(a,x)<\xi<\max(a,x)\quad(x\ne a)
+$$
+
 Now $P_0(x)=f(a)$. The identity gives $f(x)-f(a)=f'(\xi)(x-a)$, the usual mean value theorem written as a total change.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+写出零次多项式和一阶拉格朗日余项，并指出中间点的位置。
+
+**解答**
+
+$$
+R_0(x)=\dfrac{f^{(1)}(\xi)}{1!}(x-a),\qquad \min(a,x)<\xi<\max(a,x)\quad(x\ne a)
+$$
 
 此时 $P_0(x)=f(a)$。公式变为 $f(x)-f(a)=f'(\xi)(x-a)$，就是写成总变化量形式的拉格朗日中值定理。
 
@@ -1066,10 +1206,26 @@ $(e^x-1-x)/x^2$ 的极限是多少？第一个保留下来的项是哪一项？
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Expand the exponential to the order of the denominator before canceling.
+
+**Solution**
+
+$\displaystyle\frac{1+x+x^2/2+o(x^2)-1-x}{x^2}=\frac12+o(1).$
+
 The constant and linear terms cancel. The first surviving term is $x^2/2$, so the limit is $1/2$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+把指数函数展开到分母的阶数，观察相减后哪些项仍存在。
+
+**解答**
+
+$\displaystyle\frac{1+x+x^2/2+o(x^2)-1-x}{x^2}=\frac12+o(1).$
 
 常数项和一次项抵消。首个保留项为 $x^2/2$，所以极限为 $1/2$。
 
@@ -1173,10 +1329,30 @@ Why does replacing the unknown intermediate point by the center usually fail to 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Bound the higher derivative on the entire segment to cover the unknown intermediate point.
+
+**Solution**
+
+$$
+\displaystyle |f^{(n+1)}(t)|\le M\quad(\min(a,x)<t<\max(a,x))\ \Longrightarrow\ |R_n(x)|\le\frac{M|x-a|^{n+1}}{(n+1)!}
+$$
+
 The absolute value of the relevant derivative can be larger elsewhere in the interval than at the center. The formula only places the intermediate point somewhere in that interval, so the bound must cover all its possible locations.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+误差估计必须约束整段上的高阶导数，以覆盖未知的中间点。
+
+**解答**
+
+$$
+\displaystyle |f^{(n+1)}(t)|\le M\quad(\min(a,x)<t<\max(a,x))\ \Longrightarrow\ |R_n(x)|\le\frac{M|x-a|^{n+1}}{(n+1)!}
+$$
 
 相关高阶导数的绝对值在区间其他位置可能比在展开中心处更大。余项公式只说明中间点在哪个区间，所以界必须覆盖它的所有可能位置。
 
@@ -1275,10 +1451,26 @@ For $f(x)=x^3$, we have $f'(0)=0$. Does this single zero prevent strict increase
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Factor the difference in values for two arbitrary ordered inputs.
+
+**Solution**
+
+$v^3-u^3=(v-u)\left[(u+v/2)^2+3v^2/4\right]>0\quad(u<v).$
+
 No. The derivative is positive on each open half, so the function strictly increases up to zero and away from zero. For a pair crossing zero, its negative-input value is negative and its positive-input value is positive. Together these give strict increase across all inputs.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+取任意两个不同自变量，把函数值之差因式分解。
+
+**解答**
+
+$v^3-u^3=(v-u)\left[(u+v/2)^2+3v^2/4\right]>0\quad(u<v).$
 
 不会。导数在每个开半轴上为正，所以函数严格递增地走向零，也严格递增地离开零。若两个输入跨越零，负输入的值为负、正输入的值为正。结合起来，函数在全体输入上严格递增。
 
@@ -1368,10 +1560,26 @@ For $f(x)=x^3$, why is the stationary point at zero neither type of local extrem
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Compare the stationary value with values arbitrarily close on either side.
+
+**Solution**
+
+$f(-h)=-h^3<f(0)=0<h^3=f(h)\quad(h>0).$
+
 The sign of $3x^2$ is positive on both open sides of zero. The graph increases through the point instead of changing direction.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+直接以驻点为中心，取任意近的左右各一点与之比较。
+
+**解答**
+
+$f(-h)=-h^3<f(0)=0<h^3=f(h)\quad(h>0).$
 
 零的两个开侧上，$3x^2$ 都为正。图形递增地通过该点，没有改变方向。
 
@@ -1465,10 +1673,26 @@ What should you conclude from $f'(c)=f''(c)=0$ alone?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Test functions with the same first two derivatives but different local behavior.
+
+**Solution**
+
+At zero, $x^4$ has a strict minimum, $-x^4$ a strict maximum, and $x^3$ neither.
+
 The second-derivative test is inconclusive. Look for a higher-order nonzero term under valid Taylor hypotheses, or inspect the sign of the first derivative on each side.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+寻找满足相同导数条件、但局部行为不同的简单函数。
+
+**解答**
+
+在零处，$x^4$ 取严格极小值，$-x^4$ 取严格极大值，$x^3$ 两者都不取。
 
 二阶导数判别无法定论。若满足泰勒展开条件，可以找更高阶的首个非零项，也可以检查两侧的一阶导数符号。
 
@@ -1554,10 +1778,26 @@ For $f(x)=x^3-3x$, extend the interval from $[-2,2]$ to $[-2,3]$. Does $f$ still
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+On a closed interval compare both endpoints with every interior critical point.
+
+**Solution**
+
+$f'(x)=3(x^2-1),\quad f(-2)=-2,\ f(-1)=2,\ f(1)=-2,\ f(3)=18.$
+
 No. The new endpoint gives $f(3)=18$, greater than the earlier peak value $2$. Changing the feasible interval can change the global result without changing the local peak.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+闭区间比较两个端点和所有内部临界点。
+
+**解答**
+
+$f'(x)=3(x^2-1),\quad f(-2)=-2,\ f(-1)=2,\ f(1)=-2,\ f(3)=18.$
 
 不是。新端点有 $f(3)=18$，大于原来的峰值 $2$。改动可行区间可以改变全局结论，而局部峰顶本身没有改变。
 
@@ -1656,10 +1896,30 @@ Suppose $f'(x)<0$ and $f''(x)>0$ throughout an interval. As $x$ increases, how d
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Use the mean value theorem first on the function and then on its derivative.
+
+**Solution**
+
+$$
+u<v:\qquad f(v)-f(u)=f'(s)(v-u)<0,\quad f'(v)-f'(u)=f''(t)(v-u)>0,\quad s,t\in(u,v)
+$$
+
 The function values decrease. The tangent slopes increase while remaining negative. The function is strictly convex and its graph is concave up.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+分别对函数与其一阶导数应用中值定理判断变化方向。
+
+**解答**
+
+$$
+u<v:\qquad f(v)-f(u)=f'(s)(v-u)<0,\quad f'(v)-f'(u)=f''(t)(v-u)>0,\quad s,t\in(u,v)
+$$
 
 高度下降，但斜率增大，变得没有原来那么负。图形严格下凸。
 
@@ -1745,10 +2005,26 @@ Suppose $f$ is undefined at $c$ and the graph has opposite concavities on the tw
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Check membership in the graph before testing the change of concavity.
+
+**Solution**
+
+For example, $1/(x-c)$ has second derivative $2/(x-c)^3$ of opposite signs on the two sides, but no point of its graph over $c$.
+
 No. The definition refers to an actual point of a continuous graph. You would first need to establish a continuous extension, if one is possible.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先核对拐点必须属于原函数图像，再检查凹凸性。
+
+**解答**
+
+以 $1/(x-c)$ 为例，二阶导数 $2/(x-c)^3$ 换号，两支之间却没有图点。
 
 不能。定义要求连续图形上的实际点。若能够延拓，需要先证明连续延拓成立。
 
@@ -1834,10 +2110,30 @@ $(x^2-1)/(x-1)$ 在 $1$ 处无定义。这一事实会迫使它有竖直渐近�
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+A vertical asymptote requires an infinite one-sided limit, so simplify away from the missing point.
+
+**Solution**
+
+$$
+\displaystyle\frac{(x-1)(x+1)}{x-1}=x+1\ (x\ne1),\qquad \lim_{x\to1^\pm}(x+1)=2
+$$
+
 No. For $x\ne1$, it reduces to $x+1$, whose limit at $1$ is the finite value $2$. There is a hole rather than infinite divergence.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+竖直渐近线需要至少一个单侧极限无界，在去心邻域化简即可检验。
+
+**解答**
+
+$$
+\displaystyle\frac{(x-1)(x+1)}{x-1}=x+1\ (x\ne1),\qquad \lim_{x\to1^\pm}(x+1)=2
+$$
 
 不会。对 $x\ne1$，约分后为 $x+1$，在 $1$ 处的极限是有限值 $2$。这里是缺口，没有无穷发散。
 
@@ -1923,10 +2219,30 @@ For $f(x)=x+1/x$, why does the change in concavity across $x=0$ fail to give an 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Differentiate twice on the two domain intervals and inspect the boundary point.
+
+**Solution**
+
+$$
+f''(x)=2/x^3,\qquad \lim_{x\to0^-}f(x)=-\infty,\quad\lim_{x\to0^+}f(x)=+\infty
+$$
+
 There is no graph point at zero. The branches are separated by a vertical asymptote, so the change occurs across a break rather than through a continuous point.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+在各自的定义区间内求二阶导数，然后核对分界处是否有图点。
+
+**解答**
+
+$$
+f''(x)=2/x^3,\qquad \lim_{x\to0^-}f(x)=-\infty,\quad\lim_{x\to0^+}f(x)=+\infty
+$$
 
 零处没有图点。两个分支被竖直渐近线分开，变化发生在断开处，没有经过一个连续的图点。
 

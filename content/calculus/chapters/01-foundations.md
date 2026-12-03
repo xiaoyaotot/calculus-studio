@@ -169,10 +169,26 @@ If the ambient set in $\{x\in\mathbb Z:x^2<5\}$ is changed to $\mathbb R$, does 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Check the ambient number system and the square inequality separately, then describe the whole solution set.
+
+**Solution**
+
+$1.5=3/2\in\mathbb R,\qquad (3/2)^2=9/4<5.$
+
 Yes. The ambient set now allows real numbers, and $1.5^2<5$. The new set is the open interval $(-\sqrt5,\sqrt5)$, which contains infinitely many real numbers.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+分别检查元素所在的数系和平方不等式，再判断解集含有多少点。
+
+**解答**
+
+$1.5=3/2\in\mathbb R,\qquad (3/2)^2=9/4<5.$
 
 属于。现在允许实数，而且 $1.5^2<5$。新集合是开区间 $(-\sqrt5,\sqrt5)$，其中包含无穷多个实数。
 
@@ -258,10 +274,26 @@ Must $A=B$ if every element of $A$ lies in $B$? What else would make that conclu
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Test equality by mutual inclusion. A proper subset tests whether one direction alone suffices.
+
+**Solution**
+
+$A=\{1\},\ B=\{1,2\}:\quad A\subseteq B,\quad 2\in B\setminus A.$
+
 That proves $A\subseteq B$. You also need $B\subseteq A$, meaning every element of $B$ belongs to $A$. Together they guarantee that any element belongs to one set exactly when it belongs to the other.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+用双向包含判定相等；可用一个真子集检验单向条件。
+
+**解答**
+
+$A=\{1\},\ B=\{1,2\}:\quad A\subseteq B,\quad 2\in B\setminus A.$
 
 这只证明了 $A\subseteq B$。还需 $B\subseteq A$，即 $B$ 的每个元素也属于 $A$。两条合在一起，才保证同一个元素属于任意一边时必然也属于另一边。
 
@@ -353,10 +385,30 @@ In the same example, enlarge $U$ by adding $5$ without changing $A$ and $B$. Com
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Write the membership test for each of the two sets and apply it to the new element.
+
+**Solution**
+
+$$
+5\notin A\ \Longrightarrow\ 5\notin A\setminus B;\qquad 5\in U,\ 5\notin A\ \Longrightarrow\ 5\in A^c
+$$
+
 The difference remains $\{1\}$ because it starts from $A$ and uses only the membership test for $B$. The complement becomes $\{3,4,5\}$ because the new $5$ lies in $U$ and outside $A$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+对新元素分别写出差集与补集的成员条件。
+
+**解答**
+
+$$
+5\notin A\ \Longrightarrow\ 5\notin A\setminus B;\qquad 5\in U,\ 5\notin A\ \Longrightarrow\ 5\in A^c
+$$
 
 差集仍是 $\{1\}$，因为它从 $A$ 出发，只检查是否属于 $B$。补集成为 $\{3,4,5\}$，因为新加的 $5$ 属于 $U$ 且不属于 $A$。
 
@@ -450,10 +502,30 @@ What goes wrong if you change the right side to $(A\cap B)\cup C$? Think of an e
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Choose an element satisfying only the union's second alternative, then test the intersection on the left.
+
+**Solution**
+
+$$
+t\in C\setminus A\ \Longrightarrow\ t\in(A\cap B)\cup C,\quad t\notin A\cap(B\cup C)
+$$
+
 That element qualifies for $(A\cap B)\cup C$ because it is in $C$. It does not qualify for $A\cap(B\cup C)$ because the left side still requires membership in $A$. One such element is enough to disprove the changed identity.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+让元素只满足并集右支，检查左式是否仍要求它属于 A。
+
+**解答**
+
+$$
+t\in C\setminus A\ \Longrightarrow\ t\in(A\cap B)\cup C,\quad t\notin A\cap(B\cup C)
+$$
 
 这个元素因为属于 $C$，会进入 $(A\cap B)\cup C$。它进不了 $A\cap(B\cup C)$，因为左边仍要求属于 $A$。只要找到一个这样的元素，就能否定改过的恒等式。
 
@@ -551,10 +623,26 @@ Keep $A=[0,2]$ but change $B$ to $(1,3]$. Is $(2,1)$ included? Which edge disapp
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+An ordered pair belongs to a Cartesian product exactly when each coordinate meets its own interval condition.
+
+**Solution**
+
+$(x,y)\in A\times B\iff 0\le x\le2,\quad 1<y\le3.$
+
 The vertical coordinate $1$ is excluded. Thus $(2,1)$ is excluded and the entire bottom edge at height $1$ disappears. The other edges keep their points whose vertical coordinates satisfy $1<y\le3$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+有序对属于积当且仅当两个坐标分别满足对应区间的条件。
+
+**解答**
+
+$(x,y)\in A\times B\iff 0\le x\le2,\quad 1<y\le3.$
 
 纵坐标 $1$ 被排除。因此 $(2,1)$ 不在积里，高度为 $1$ 的整条底边也被排除。其余三条边保留其中满足 $1<y\le3$ 的点。
 
@@ -636,10 +724,26 @@ If the condition changes to $x^2>4$, what exactly changes in the interval notati
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Solve the absolute-value inequality, then test the two finite endpoints.
+
+**Solution**
+
+$x^2>4\iff |x|>2\iff x\in(-\infty,-2)\cup(2,\infty).$
+
 The direction and the two pieces are the same, but $-2$ and $2$ now fail the strict inequality. Change the two square brackets to parentheses, giving $(-\infty,-2)\cup(2,+\infty)$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先解绝对值不等式，再决定两个有限端点能否取到。
+
+**解答**
+
+$x^2>4\iff |x|>2\iff x\in(-\infty,-2)\cup(2,\infty).$
 
 两个方向和两段区间都相同，但 $-2$ 和 $2$ 不满足严格不等式。把两个方括号改成圆括号，得到 $(-\infty,-2)\cup(2,+\infty)$。
 
@@ -733,10 +837,26 @@ The center is $3$ and the radius is reduced to $0.5$. Is $2.5$ still in the punc
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Substitute the distance of each candidate from the center into the punctured-neighborhood inequality.
+
+**Solution**
+
+$0<|x-3|<1/2,\qquad |2.5-3|=1/2,\quad |3-3|=0.$
+
 Neither point qualifies. The distance from $2.5$ to the center is exactly $0.5$. Membership requires a distance strictly less than the radius. The distance of $3$ is zero, so it remains excluded by puncturing. The punctured neighborhood is $(2.5,3)\cup(3,3.5)$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+把两个候选点到中心的距离代进去心邻域的双重不等式。
+
+**解答**
+
+$0<|x-3|<1/2,\qquad |2.5-3|=1/2,\quad |3-3|=0.$
 
 两点都不在其中。$2.5$ 的距离恰好为 $0.5$，不能通过严格的外侧限制。$3$ 的距离为零，仍被去心条件排除。去心邻域为 $(2.5,3)\cup(3,3.5)$。
 
@@ -830,10 +950,30 @@ If the given domain of $f(x)=\sqrt{x-1}$ is restricted to $[1,5]$, what is the r
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Use monotonicity for the endpoint values, then solve for the input to verify that the entire interval is attained.
+
+**Solution**
+
+$$
+1\le x\le5\ \Longrightarrow\ 0\le x-1\le4\ \Longrightarrow\ 0\le\sqrt{x-1}\le2
+$$
+
 The range is $[0,2]$. For each $y$ in this interval, $x=y^2+1$ belongs to $[1,5]$. The output $3$ would require $x=10$, which is outside the assigned domain.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先由单调性取得端点值，再反解输入以验证中间每个输出均能取得。
+
+**解答**
+
+$$
+1\le x\le5\ \Longrightarrow\ 0\le x-1\le4\ \Longrightarrow\ 0\le\sqrt{x-1}\le2
+$$
 
 值域是 $[0,2]$。其中每个 $y$ 对应的 $x=y^2+1$ 都在 $[1,5]$。若输出 $3$，就需要 $x=10$，超出了指定定义域。
 
@@ -923,10 +1063,26 @@ With natural domains, is $(\sqrt{x})^2$ the same function as $x$? What domain re
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Compare the natural domains first. A single negative input distinguishes the original functions.
+
+**Solution**
+
+$x=-1:\quad x\in\mathbb R,\quad \sqrt{x}\notin\mathbb R.$
+
 The square-root expression requires $x\ge0$, but $x$ alone is defined on all of $\mathbb R$. Restrict the second function to $[0,+\infty)$. There the domains match and squaring the real square root gives the same output.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+比较函数前先比较自然定义域，一个负输入即可区分原来的两者。
+
+**解答**
+
+$x=-1:\quad x\in\mathbb R,\quad \sqrt{x}\notin\mathbb R.$
 
 含平方根的式子要求 $x\ge0$，但单独的 $x$ 在整个 $\mathbb R$ 上有定义。把第二个函数限制在 $[0,+\infty)$ 后，定义域一致，平方根再平方也会给出相同的输出。
 
@@ -1032,10 +1188,26 @@ The right-hand branch is changed to $4-x$. Someone extends the left-hand line to
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Locate the branch whose inequality includes equality before substituting the breakpoint.
+
+**Solution**
+
+$1\ge1,\qquad 4-1=3.$
+
 The left formula requires $x<1$ and cannot be used at the breakpoint. The right condition $x\ge1$ includes it, so $f(1)=3$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+观察分段条件中等号属于哪一边，再代入分界点。
+
+**解答**
+
+$1\ge1,\qquad 4-1=3.$
 
 左式要求 $x<1$，在分界点不能用。右边条件 $x\ge1$ 包含该点，所以 $f(1)=3$。
 
@@ -1125,10 +1297,26 @@ For $f(x)=x$ on $(0,1)$, is $1$ an upper bound? Is it a maximum value?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+An upper bound bounds every output. A maximum must also be attained at an admissible input.
+
+**Solution**
+
+$0<x<1\ \Longrightarrow\ x<(x+1)/2<1.$
+
 It is an upper bound because every output is below $1$. It is not a maximum because the input $1$ is excluded. For any allowed input $x$, the next input $(x+1)/2$ is still allowed and produces a larger output.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+上界只要求不被超过，最大值还必须是某个实取函数值。
+
+**解答**
+
+$0<x<1\ \Longrightarrow\ x<(x+1)/2<1.$
 
 它是上界，因为每个输出都小于 $1$。它不是最大值，因为输入 $1$ 被排除。对任意允许的输入 $x$，$(x+1)/2$ 仍是允许的，并且会产生更大的输出。
 
@@ -1218,10 +1406,26 @@ Can $f(x)=x^2$ be nondecreasing on $[-1,2]$ just because $f(-1)<f(2)$? Give a pa
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Monotonicity quantifies over every ordered pair. Look for a pair whose outputs reverse that order.
+
+**Solution**
+
+$-1<0,\qquad (-1)^2=1>0^2=0.$
+
 No. Take $x_1=-1$ and $x_2=0$. Then $x_1<x_2$ but $f(x_1)>f(x_2)$. One failing pair disproves the universal claim.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+区间单调性涉及所有有序输入对，找一对违反次序的输入即可。
+
+**解答**
+
+$-1<0,\qquad (-1)^2=1>0^2=0.$
 
 不能。取 $x_1=-1$、$x_2=0$，就有 $x_1<x_2$，但 $f(x_1)>f(x_2)$。一个不符合条件的点对足以否定这条全称判断。
 
@@ -1303,10 +1507,26 @@ Can a real function on a symmetric domain be both even and odd? What must it loo
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Combine the parity identities at the same pair of inputs, then verify the candidate.
+
+**Solution**
+
+$f(x)=f(-x)=-f(x)\ \Longrightarrow\ 2f(x)=0.$
+
 Yes. The two equations give $f(x)=-f(x)$ for every input, which forces $f(x)=0$. The zero function on any symmetric domain satisfies both.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+把奇性和偶性对同一对输入给出的等式相连，再检验所得候选。
+
+**解答**
+
+$f(x)=f(-x)=-f(x)\ \Longrightarrow\ 2f(x)=0.$
 
 可以。两个等式合起来给出对每个输入都有 $f(x)=-f(x)$，从而只能有 $f(x)=0$。任意对称定义域上的零函数都满足两条要求。
 
@@ -1388,10 +1608,26 @@ For the same $f$, $f(0)=f(\pi/2)$. Does that make $\pi/2$ a period? Check at $x=
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Periodicity requires agreement at every input and its translate. Test a point besides zero.
+
+**Solution**
+
+$\pi/4+\pi/2=3\pi/4,\qquad 1\ne-1.$
+
 No. At $x=\pi/4$ the output is $1$, while adding the proposed shift gives $f(3\pi/4)=-1$. One pair of unequal outputs rules out the period.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+检验周期需要比较每个输入与其平移后的输出，不能只看零处。
+
+**解答**
+
+$\pi/4+\pi/2=3\pi/4,\qquad 1\ne-1.$
 
 不能。$x=\pi/4$ 时的输出为 $1$，平移建议的距离后却有 $f(3\pi/4)=-1$。一对不相等的输出就能排除这个周期。
 
@@ -1493,10 +1729,26 @@ For $f(u)=1/u$ and $g(x)=x^2-1$, why are both $x=1$ and $x=-1$ excluded from $f\
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Find the input excluded by the outer function, then find its preimages under the inner function.
+
+**Solution**
+
+$g(x)=0\iff (x-1)(x+1)=0.$
+
 Both inputs pass the first stage but produce $g(x)=0$. The second stage requires $u\ne0$. The domain is therefore $\mathbb R\setminus\{-1,1\}$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先列出外函数禁止的输入，再反求哪些原输入会产生它。
+
+**解答**
+
+$g(x)=0\iff (x-1)(x+1)=0.$
 
 两个输入都通过第一步，但都得到 $g(x)=0$。第二步要求 $u\ne0$，所以定义域是 $\mathbb R\setminus\{-1,1\}$。
 
@@ -1590,10 +1842,26 @@ Why does checking only $(\sqrt y)^2=y$ fail to prove that the square function on
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+An inverse must recover a unique input. Examine what happens to the sign after squaring.
+
+**Solution**
+
+$(-2)^2=2^2=4,\qquad \sqrt4=2.$
+
 The other composition is $\sqrt{x^2}=|x|$. It gives $-x$ for $x<0$, so it does not recover the original negative input. The fact that two inputs share an output prevents an inverse on the whole domain.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+反函数要能从输出唯一还原输入，检查平方后丢失的符号。
+
+**解答**
+
+$(-2)^2=2^2=4,\qquad \sqrt4=2.$
 
 另一方向得到 $\sqrt{x^2}=|x|$。当 $x<0$ 时，它给出 $-x$，不能还原原来的负数输入。两个输入共用一个输出，导致整个定义域上无法定义反函数。
 
@@ -1685,10 +1953,30 @@ $\arcsin x$ 与 $\log_2 x$ 中，哪个能接受 $x=0$？哪个能接受 $x=2$�
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Use the ranges of sine and of the exponential function to obtain the domains of their inverses.
+
+**Solution**
+
+$$
+\operatorname{dom}(\arcsin)=[-1,1],\qquad \operatorname{dom}(\log_2)=(0,\infty)
+$$
+
 At $x=0$, only $\arcsin x$ is defined. At $x=2$, only $\log_2 x$ is defined. Their domains are determined by the ranges of the corresponding one-to-one functions.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+分别从正弦的值域和正指数函数的值域确定反函数的定义域。
+
+**解答**
+
+$$
+\operatorname{dom}(\arcsin)=[-1,1],\qquad \operatorname{dom}(\log_2)=(0,\infty)
+$$
 
 $x=0$ 时只有 $\arcsin x$ 有定义；$x=2$ 时只有 $\log_2 x$ 有定义。它们接受输入的范围来自不同的反函数关系。
 
@@ -1774,10 +2062,26 @@ Find the domain of $1/\sqrt{1-x^2}$. Is the condition on the radicand the same a
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Intersect the real-square-root condition with the nonzero-denominator condition.
+
+**Solution**
+
+$1-x^2\ge0,\ \sqrt{1-x^2}\ne0\iff x^2<1.$
+
 Here the square root is also the denominator, so it must exist and be nonzero. Together these require $1-x^2>0$, giving $(-1,1)$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+把实平方根的存在条件与分母非零条件求交。
+
+**解答**
+
+$1-x^2\ge0,\ \sqrt{1-x^2}\ne0\iff x^2<1.$
 
 这里平方根还作分母，所以它既要有定义，又必须非零。两条合起来要求 $1-x^2>0$，得到 $(-1,1)$。
 
@@ -1879,10 +2183,26 @@ Can $\tanh x$ ever equal $1$ for finite real $x$? Use the identity to decide.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Divide the hyperbolic identity by a positive square and check whether the remaining term can vanish.
+
+**Solution**
+
+$\cosh^2x-\sinh^2x=1,\qquad \cosh x=(e^x+e^{-x})/2>0.$
+
 No. Dividing the identity by $\cosh^2 x$ gives $1-\tanh^2 x=1/\cosh^2 x>0$. Hence $|\tanh x|<1$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+从双曲恒等式除以正的平方，判断所得余项能否为零。
+
+**解答**
+
+$\cosh^2x-\sinh^2x=1,\qquad \cosh x=(e^x+e^{-x})/2>0.$
 
 不能。恒等式两边除以 $\cosh^2 x$，得到 $1-\tanh^2 x=1/\cosh^2 x>0$，所以 $|\tanh x|<1$。
 
@@ -1984,10 +2304,26 @@ Why is there no real value of $\operatorname{arcosh}(1/2)$, regardless of the br
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Bound the real hyperbolic cosine from below before testing the proposed inverse argument.
+
+**Solution**
+
+$\cosh y-1=(e^{y/2}-e^{-y/2})^2/2\ge0.$
+
 Every real output of $\cosh$ satisfies $\cosh y\ge1$, so no real input can map to $1/2$. The inverse input must lie in the original range.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先求双曲余弦在实轴上的下界，再检查可能的反函数输入。
+
+**解答**
+
+$\cosh y-1=(e^{y/2}-e^{-y/2})^2/2\ge0.$
 
 $\cosh$ 的每个实数输出都满足 $\cosh y\ge1$，所以找不到映到 $1/2$ 的实数输入。反函数的输入必须来自原值域。
 
@@ -2086,10 +2422,26 @@ If the first ten terms of a sequence are exactly $1$, does that prove that its l
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Keep the same ten initial terms and construct two continuations with different limits.
+
+**Solution**
+
+$a_n=1\ (n\ge1);\qquad b_n=1\ (n\le10),\quad b_n=4\ (n>10).$
+
 No. The later terms could all be $4$, in which case the limit is $4$. To prove a limit you need information about the tail, however convincing the first ten values look.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+固定前十项后可以自由构造尾部；试造两个极限不同的延拓。
+
+**解答**
+
+$a_n=1\ (n\ge1);\qquad b_n=1\ (n\le10),\quad b_n=4\ (n>10).$
 
 不能。后面的项可以全部等于 $4$，此时极限为 $4$。无论前十项看起来多么一致，证明极限都需要了解尾部。
 
@@ -2175,10 +2527,26 @@ With $b_1=2$ and $b_{n+1}=b_n+3$, what are the first three terms? How many addit
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Iterate twice, then count the increments between the first index and the requested index.
+
+**Solution**
+
+$b_2=2+3,\qquad b_3=(2+3)+3,\qquad b_n-b_1=\sum_{k=1}^{n-1}3.$
+
 The terms are $2,5,8$. From index $1$ to index $n$ there are $n-1$ moves, so $b_n=2+3(n-1)$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先迭代两次，再数从第一个下标到目标下标之间的间隔。
+
+**解答**
+
+$b_2=2+3,\qquad b_3=(2+3)+3,\qquad b_n-b_1=\sum_{k=1}^{n-1}3.$
 
 前三项为 $2,5,8$。从下标 $1$ 到下标 $n$ 一共走 $n-1$ 步，所以 $b_n=2+3(n-1)$。
 
@@ -2270,10 +2638,30 @@ For $b_n=2-1/(n+1)$, use the same idea to choose a cutoff proving $b_n\to2$. Doe
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+The definition asks for a strict error bound at every index beyond the threshold.
+
+**Solution**
+
+$$
+n>N=\lceil1/\varepsilon\rceil\ \Longrightarrow\ |b_n-2|=1/(n+1)<1/n<\varepsilon
+$$
+
 Yes. The distance is $1/(n+1)$, which is smaller than $1/n$. For $n>N$, the old guarantee $1/n<\varepsilon$ still works. A valid cutoff need not be the smallest.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+极限定义要求所有阈值之后的误差严格小于给定容差。
+
+**解答**
+
+$$
+n>N=\lceil1/\varepsilon\rceil\ \Longrightarrow\ |b_n-2|=1/(n+1)<1/n<\varepsilon
+$$
 
 可以。距离是 $1/(n+1)$，它比 $1/n$ 更小。当 $n>N$ 时，之前的保证 $1/n<\varepsilon$ 仍然有效。定义不要求选最小的阈值。
 
@@ -2367,10 +2755,26 @@ If the proposed limits are $0$ and $2$, could you run the same contradiction wit
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+If a tail term is close to both candidates, the triangle inequality bounds the distance between them.
+
+**Solution**
+
+$2=|2-0|\le|2-a_n|+|a_n-0|<2\varepsilon.$
+
 The first choice works because $2(0.9)<2$. The second does not provide a contradiction from the distance bound, since $2(2)>2$. A limit must satisfy every positive tolerance, so you are free to choose one that separates the proposed targets.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+若尾项同时靠近两候选极限，用三角不等式限制候选极限的间距。
+
+**解答**
+
+$2=|2-0|\le|2-a_n|+|a_n-0|<2\varepsilon.$
 
 第一个选择可以，因为 $2(0.9)<2$。第二个不能靠距离界得到矛盾，因为 $2(2)>2$。极限必须满足每个正误差要求，因此你可以选一个足以分开两个候选值的误差。
 
@@ -2460,10 +2864,26 @@ A convergent sequence has limit $0$, its first term is $100$, and all remaining 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Bound the initial term and the tail separately, then take the larger bound.
+
+**Solution**
+
+$\max\{|a_1|,1\}=\max\{100,1\}=100.$
+
 Use $K=100$. The bound $1$ describes the tail but misses the first term. Changing that one term would not alter the limit.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+把有限的首项与已受控的尾部分别估计，再取两个界中较大的一个。
+
+**解答**
+
+$\max\{|a_1|,1\}=\max\{100,1\}=100.$
 
 取 $K=100$。界 $1$ 能描述尾部，但漏掉首项。改变这个首项不会改变极限。
 
@@ -2553,10 +2973,26 @@ Suppose $a_n\to A$ and $b_n\to B$. If $a_n<b_n$ for every $n$, must $A<B$? Try $
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Take the two limits separately and test whether their positive difference can shrink to zero.
+
+**Solution**
+
+$b_n-a_n=1/n>0,\qquad \lim_{n\to\infty}(b_n-a_n)=0.$
+
 Both limits are $0$ despite the strict comparison at each index. The weak inequality $A\le B$ is what survives in general.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+分别取极限，观察两个数列之间的严格差能否趋于零。
+
+**解答**
+
+$b_n-a_n=1/n>0,\qquad \lim_{n\to\infty}(b_n-a_n)=0.$
 
 尽管每一项的比较都是严格的，两者的极限都为 $0$。一般只能保证 $A\le B$。
 
@@ -2638,10 +3074,26 @@ A learner shows that the subsequence of even-indexed terms tends to $1$ and stop
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Compare an odd-indexed tail tending to 1 with one fixed at a different constant.
+
+**Solution**
+
+Let $a_{2k}=b_{2k}=1$, with $a_{2k-1}=1$ but $b_{2k-1}=3$. The first sequence converges to $1$, whereas the even and odd subsequences of the second have different limits.
+
 The remaining terms could also tend to $1$, or could follow a different pattern. The proof for convergence must control all sufficiently late terms. For this divergence method, a second subsequence with a different limit is decisive.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+分别构造一个奇数项也趋于 1 的数列和一个奇数项恒为其他常数的数列。
+
+**解答**
+
+设两个数列都有 $a_{2k}=b_{2k}=1$，但 $a_{2k-1}=1,\ b_{2k-1}=3$。前者收敛到 $1$，后者的奇、偶子列极限不同。
 
 尚未检查的项可能也趋于 $1$，也可能按另一种规律变化。要证明收敛，必须控制所有充分靠后的项。用这里的方法证明发散时，关键是找出极限不同的第二条子列。
 
@@ -2735,10 +3187,26 @@ Both numerator and denominator tend to $0$ in $(1/n)/(1/n^2)$. What does simplif
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Every denominator is nonzero, so simplify the expression before taking its limit.
+
+**Solution**
+
+$\dfrac{1/n}{1/n^2}=\dfrac{n^2}{n}=n\quad(n\ge1).$
+
 The quotient is $n$, which grows without bound. A zero denominator limit does not determine the behavior of the quotient.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+分母每项非零，可以在取极限前做代数化简。
+
+**解答**
+
+$\dfrac{1/n}{1/n^2}=\dfrac{n^2}{n}=n\quad(n\ge1).$
 
 原商等于 $n$，它无界增长。分母极限为零时，不能据此确定商的行为。
 
@@ -2832,10 +3300,26 @@ If $-1\le a_n\le1$ for every $n$, can you use the squeeze theorem to conclude th
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Check that the bounding sequences have the same limit. If not, test the claim using a constant sequence within the bounds.
+
+**Solution**
+
+$-1\le1\le1,\qquad \lim_{n\to\infty}1=1.$
+
 No. These bounds tend to $-1$ and $1$, which are different. For instance the constant sequence $a_n=1$ also stays between them. You need tighter bounds that tend to the same value.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+夹逼时核对两界是否趋于同一值；否则用满足原界的常数列检验结论。
+
+**解答**
+
+$-1\le1\le1,\qquad \lim_{n\to\infty}1=1.$
 
 不能。这两个界分别趋于 $-1$、$1$，极限不同。例如常数列 $a_n=1$ 也夹在其中。要用夹逼准则，需找到趋于同一个值的更紧的界。
 
@@ -2929,10 +3413,26 @@ Let $a_1=3$ and $a_{n+1}=(a_n+2)/2$. Determine whether the sequence is increasin
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Track the distance from the fixed point to see the lower bound and direction of motion together.
+
+**Solution**
+
+$a_{n+1}-2=(a_n-2)/2,\quad a_1-2=1\ \Longrightarrow\ a_n=2+2^{1-n}.$
+
 Averaging with $2$ keeps every term at least $2$. Then $a_{n+1}-a_n=(2-a_n)/2\le0$, so the sequence is nonincreasing and bounded below. It converges, and the same limit equation gives $L=2$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先写出每步到不动点的距离，这同时给出下界与逼近方向。
+
+**解答**
+
+$a_{n+1}-2=(a_n-2)/2,\quad a_1-2=1\ \Longrightarrow\ a_n=2+2^{1-n}.$
 
 和 $2$ 取平均，使每一项都不低于 $2$。于是 $a_{n+1}-a_n=(2-a_n)/2\le0$，数列单调不增且有下界。它收敛，同一个极限方程仍给出 $L=2$。
 
@@ -3026,10 +3526,26 @@ Let $a_n=1+1/2+\cdots+1/n$. The difference between consecutive terms is $a_{n+1}
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+The Cauchy condition controls every pair of sufficiently large indices, including nonconsecutive ones.
+
+**Solution**
+
+$a_{2n}-a_n=\sum_{k=n+1}^{2n}1/k\ge n/(2n)=1/2.$
+
 The difference contains $n$ summands, each at least $1/(2n)$, so $a_{2n}-a_n\ge1/2$. You can take both indices beyond every proposed cutoff and still fail a tolerance of $1/2$. The sequence is not Cauchy.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+柯西条件控制任意两个足够靠后的下标，不限于相邻项。
+
+**解答**
+
+$a_{2n}-a_n=\sum_{k=n+1}^{2n}1/k\ge n/(2n)=1/2.$
 
 这个差含有 $n$ 项，每项至少为 $1/(2n)$，所以 $a_{2n}-a_n\ge1/2$。任意阈值之后都能找出这两个下标，却仍通不过 $1/2$ 的误差要求。因此数列不是柯西数列。
 
@@ -3152,10 +3668,26 @@ You have proved both tail limits for $f(x)=2+1/x$. Suppose the allowed error dro
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Convert the output tolerance into a lower bound on the input magnitude, then test the old threshold.
+
+**Solution**
+
+$|f(x)-2|=1/|x|<1/100\iff |x|>100.$
+
 Use $M=100$. Then $|x|>100$ guarantees $1/|x|<0.01$. The previous choice $M=10$ would still allow $x=20$, whose error $0.05$ exceeds $0.01$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先把输出容差改写为输入绝对值的下界，再用反例检验旧阈值。
+
+**解答**
+
+$|f(x)-2|=1/|x|<1/100\iff |x|>100.$
 
 取 $M=100$。此时 $|x|>100$ 能保证 $1/|x|<0.01$。若仍取 $M=10$，$x=20$ 仍算在内，但误差 $0.05$ 超过 $0.01$。
 
@@ -3284,10 +3816,26 @@ For $g(x)=5x-1$, prove that $\lim_{x\to2}g(x)=9$. Given $\varepsilon>0$, choose 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Express the output error as an exact multiple of the input error and solve backward for the radius.
+
+**Solution**
+
+$5x-1-9=5(x-2).$
+
 Take $\delta=\varepsilon/5$. For $0<|x-2|<\delta$, the inequality $|g(x)-9|=5|x-2|<5\delta=\varepsilon$ gives the required guarantee.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+把输出误差精确写成输入误差的倍数，从目标不等式倒推半径。
+
+**解答**
+
+$5x-1-9=5(x-2).$
 
 取 $\delta=\varepsilon/5$。当 $0<|x-2|<\delta$ 时，有 $|g(x)-9|=5|x-2|<5\delta=\varepsilon$，这就是所需的保证。
 
@@ -3317,7 +3865,7 @@ f(x)=
 x+1,& x>3.
 \end{cases}
 $$
-From the left, inputs such as $2.9$ and $2.99$ produce $4.9$ and $4.99$. From the right, $3.1$ and $3.01$ produce $4.1$ and $4.01$. The samples suggest two candidate limits. To verify each one, use the formula on the corresponding side of $3$.
+Write $h=|x-3|$. Choose the left branch and reduce $h$ from $0.1$ to $0.01$. The sample moves from $(2.9,4.9)$ to $(2.99,4.99)$. Now switch sides at the same distance. Which open circle does the sample approach? Use the branch formulas to explain the two limiting heights and distinguish them from the value marked at $x=3$.
 
 <!-- site:component
 {"id":"one-sided-branch-approach","kind":"interactive-plot","mount":"after-current-paragraph","data":{"breakpoint":3,"left":"x+2 for x<3","right":"x+1 for x>3","pointValue":8,"distanceOptions":[0.1,0.01,0.001],"initialDistance":0.1,"initialSide":"left"},"behavior":["Use separate paths and open dots at (3,5) and (3,4). Draw the filled point at (3,8) with a distinct shape or label.","Let the learner choose the side and reduce distance to 3. Show both x and f(x) of the selected sample.","Keep opposite-side samples accessible with a side toggle and in the static fallback. Keep the graph scale fixed across side switches."],"a11y":{"en":"The two branches approach different heights at x=3. A separate filled point shows f(3)=8.","zh":"两条分支在 x=3 处趋于不同高度。单独的实心点表示 f(3)=8。"},"fallback":"A shared bilingual sample table showing x=2.9,2.99,3.01,3.1 and outputs 4.9,4.99,4.01,4.1, plus a separate labeled row for (3,8)."}
@@ -3339,7 +3887,7 @@ f(x)=
 x+1,& x>3.
 \end{cases}
 $$
-从左边取 $2.9$、$2.99$，得到 $4.9$、$4.99$。从右边取 $3.1$、$3.01$，得到 $4.1$、$4.01$。采样值提示了两个候选极限。要验证它们，须分别考察 $3$ 左右两侧的函数表达式。
+记 $h=|x-3|$。选择左支，把 $h$ 从 $0.1$ 缩到 $0.01$，取样点从 $(2.9,4.9)$ 移到 $(2.99,4.99)$。保持距离，切换到右侧，取样点现在靠近哪个空心点？分别用两支的表达式解释这两个极限，并与 $x=3$ 处标出的函数值比较。
 
 </details>
 
@@ -3423,10 +3971,26 @@ Keep the left-hand branch. Replace the right-hand branch $x+1$ with $x+2$, and s
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Use the respective branch formulas on the two punctured sides, then compare their limits.
+
+**Solution**
+
+$\lim_{x\to3^-}(x+2)=5,\qquad \lim_{x\to3^+}(x+2)=5.$
+
 The right-hand limit changes from $4$ to $5$. The left-hand limit remains $5$, so the two-sided limit equals $5$. Neither one-sided limit uses the assigned value $f(3)=0$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+单侧极限只读对应一侧的公式，最后再比较两侧结果。
+
+**解答**
+
+$\lim_{x\to3^-}(x+2)=5,\qquad \lim_{x\to3^+}(x+2)=5.$
 
 右极限由 $4$ 变成 $5$。左极限仍是 $5$，因此双侧极限现在等于 $5$。点值 $f(3)=0$ 未进入任何一侧的计算。
 
@@ -3516,10 +4080,30 @@ If $f(x)>0$ for all sufficiently small nonzero $x$, must $\lim_{x\to0}f(x)$ be s
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Look for a positive function that can come arbitrarily close to zero.
+
+**Solution**
+
+$$
+0<|x|<\sqrt\varepsilon\ \Longrightarrow\ 0<x^2<\varepsilon\qquad(\varepsilon>0)
+$$
+
 No. The comparison only gives a nonnegative limit. For example, $f(x)=x^2$ is strictly positive at every nonzero input and has limit $0$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+寻找始终为正但可以任意接近零的函数。
+
+**解答**
+
+$$
+0<|x|<\sqrt\varepsilon\ \Longrightarrow\ 0<x^2<\varepsilon\qquad(\varepsilon>0)
+$$
 
 不一定。比较只能推出极限非负。例如 $f(x)=x^2$ 在每个非零输入处都严格为正，极限却是 $0$。
 
@@ -3613,10 +4197,26 @@ Can you use the same bounds to evaluate the limit of $4+x\sin(1/x)$ at zero?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Estimate the absolute error from the candidate using the global bound on sine.
+
+**Solution**
+
+$-\,|x|\le x\sin(1/x)\le |x|\quad(x\ne0).$
+
 Yes. Its error from $4$ equals $|x\sin(1/x)|\le|x|$, which tends to $0$. Thus the requested limit is $4$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+把求极限化为估计到目标值的绝对误差，利用正弦的全局界。
+
+**解答**
+
+$-\,|x|\le x\sin(1/x)\le |x|\quad(x\ne0).$
 
 能。它到 $4$ 的距离就是 $|x\sin(1/x)|\le|x|$，而这个界趋于 $0$，故极限为 $4$。
 
@@ -3720,10 +4320,26 @@ $1/x$ 在 $(0,1)$ 上递减。为什么这条准则不能在 $0$ 处给出有限
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+For a decreasing function approaching the left endpoint, test the required upper bound along a sequence inside the interval.
+
+**Solution**
+
+$x_n=1/n\downarrow0,\qquad f(x_n)=n\to+\infty.$
+
 At the left endpoint of a nonincreasing graph, the candidate would be the supremum. But values at $x=1/n$ for $n>1$ are $n$, so there is no finite upper bound. The required boundedness fails.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+递减函数靠近左端时要控制上界，用区间内一列输入试探它的函数值。
+
+**解答**
+
+$x_n=1/n\downarrow0,\qquad f(x_n)=n\to+\infty.$
 
 对单调不增的图形，左端相应的候选是上确界。但 $n>1$ 时，$x=1/n$ 对应的函数值为 $n$，所以没有有限上界，无法满足有界性条件。
 
@@ -3815,10 +4431,26 @@ If $f(1/n)\to0$, is that alone enough to prove $\lim_{x\to0}f(x)=0$?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+The sequential criterion quantifies over all admissible sequences. Test one approaching from the opposite direction.
+
+**Solution**
+
+$x_n=1/n\to0,\qquad y_n=-1/n\to0.$
+
 No. One sequence checks only selected inputs. For example, take $f(x)=0$ for $x>0$ and $f(x)=1$ for $x<0$. The chosen inputs are all on the right, while the left side has a different limit.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+数列判别法量化的是所有合格的数列；另取一条从相反方向靠近的数列。
+
+**解答**
+
+$x_n=1/n\to0,\qquad y_n=-1/n\to0.$
 
 不能。一条数列只检查选中的输入。例如 $x>0$ 时令 $f(x)=0$，$x<0$ 时令 $f(x)=1$。选中的输入都在右侧，而左侧极限不同。
 
@@ -3908,10 +4540,26 @@ Compare $(x-2)^2/(x-2)$ and $(x-2)/(x-2)^2$ at $2$. Both produce the same symbol
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Cancel on the punctured neighborhood, then check whether the remaining factor is in the numerator or denominator.
+
+**Solution**
+
+$x=2+1/n:\qquad x-2=1/n,\quad 1/(x-2)=n.$
+
 For $x\ne2$, the first reduces to $x-2$ and tends to $0$. The second reduces to $1/(x-2)$, which grows in magnitude without bound and changes sign across the point. It has no finite limit there.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+在去心邻域内约分，再判断剩余因子是在分子还是分母。
+
+**解答**
+
+$x=2+1/n:\qquad x-2=1/n,\quad 1/(x-2)=n.$
 
 对 $x\ne2$，第一个约成 $x-2$，趋于 $0$。第二个约成 $1/(x-2)$，绝对值无界增长，而且过该点会变号，所以在此处没有有限极限。
 
@@ -3993,10 +4641,26 @@ Let $f(0)=1$, let $f(u)=0$ for $u\ne0$, and take $g(x)=0$ for every $x$. Is the 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Check whether the inner function actually takes the exceptional input of the outer function.
+
+**Solution**
+
+$f(g(x))=f(0)=1\quad(\forall x),\qquad f(u)=0\quad(u\ne0).$
+
 No. The composite constantly reads $f(0)=1$, while the outer limit is $0$. The inner values never reach the punctured neighborhood used by the outer limit.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+判断内函数输出是否碰到了外函数定义中的特殊点。
+
+**解答**
+
+$f(g(x))=f(0)=1\quad(\forall x),\qquad f(u)=0\quad(u\ne0).$
 
 不等于。复合函数始终读到 $f(0)=1$，外层极限却为 $0$。内层输出始终没有进入外层极限考察的去心邻域。
 
@@ -4102,10 +4766,26 @@ If the angle is measured in degrees, can the sector area on the unit circle be c
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Use the fraction of a full circle to compute the sector area and check the angular unit.
+
+**Solution**
+
+$A=\pi\cdot t/360=\tfrac12(t\pi/180).$
+
 No. Convert it first to $t\pi/180$ radians. The area formula uses the radian numerical value, which is why the lesson specifies the unit.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+用整圆的角度比例计算扇形面积，核对公式要求的角度单位。
+
+**解答**
+
+$A=\pi\cdot t/360=\tfrac12(t\pi/180).$
 
 不能。先换算成 $t\pi/180$ 弧度。面积公式使用的是弧度数值，所以讲解必须明确角度单位。
 
@@ -4199,10 +4879,26 @@ Evaluate $\lim_{x\to0}\sin(5x)/(2x)$ with angles measured in radians.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Match the denominator to the entire argument of sine, then apply the standard radian limit.
+
+**Solution**
+
+$u=5x\to0,\qquad 2x=2u/5.$
+
 For nonzero $x$, write $\sin(5x)/(2x)=(5/2)\sin(5x)/(5x)$. Its limit is $5/2$. The coefficient comes from matching the angle rather than dropping it.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+让分母与正弦的整个自变量一致，再使用弧度制的基本极限。
+
+**解答**
+
+$u=5x\to0,\qquad 2x=2u/5.$
 
 对非零 $x$，写成 $\sin(5x)/(2x)=(5/2)\sin(5x)/(5x)$。极限是 $5/2$。这个系数来自配对整个角度，不能把它省掉。
 
@@ -4333,10 +5029,30 @@ What is the limit of $(1-2x)^{1/x}$ as $x\to0$?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Write the base as one plus a small increment and express the exponent as a multiple of the standard exponent.
+
+**Solution**
+
+$$
+u=-2x\quad\Longrightarrow\quad 1/x=-2/u,\qquad (1-2x)^{1/x}=\big[(1+u)^{1/u}\big]^{-2}
+$$
+
 Use $u=-2x$, so $1/x=-2/u$. Near zero the base is positive and the expression equals $[(1+u)^{1/u}]^{-2}$, giving $e^{-2}$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先把底数写成一加一个无穷小，再把指数改成标准极限指数的倍数。
+
+**解答**
+
+$$
+u=-2x\quad\Longrightarrow\quad 1/x=-2/u,\qquad (1-2x)^{1/x}=\big[(1+u)^{1/u}\big]^{-2}
+$$
 
 取 $u=-2x$，则 $1/x=-2/u$。零附近底数为正，原式等于 $[(1+u)^{1/u}]^{-2}$，所以结果为 $e^{-2}$。
 
@@ -4435,10 +5151,26 @@ If $f(x)-3\to0$ as $x\to a$, do you need the value of $f(a)$ to recover the limi
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Express the distance from the candidate as the absolute value of the given vanishing error.
+
+**Solution**
+
+$|f(x)-3|=|[f(x)-3]-0|\longrightarrow0.$
+
 No. The error form $f(x)=3+[f(x)-3]$ gives the limit $3$ from the nearby values. The value at the center can be different or absent.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+直接把函数到候选极限的距离写成已知趋零量的绝对值。
+
+**解答**
+
+$|f(x)-3|=|[f(x)-3]-0|\longrightarrow0.$
 
 不需要。由误差形式 $f(x)=3+[f(x)-3]$，从附近值就能得到极限 $3$。中心值可以不同，也可以没有定义。
 
@@ -4532,10 +5264,26 @@ $(-1)^n n$ 最终会始终超过每一个正阈值吗？它的绝对值怎样变
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Tending to positive infinity requires every sufficiently late term to exceed the threshold. Separate the odd and even terms.
+
+**Solution**
+
+$a_{2k}=2k,\qquad a_{2k-1}=-(2k-1).$
+
 The signs alternate, so it does not tend to $+\infty$. Its magnitude is $n$, which tends to $+\infty$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+趋于正无穷要求所有充分靠后的项都超过阈值，分开看奇偶项。
+
+**解答**
+
+$a_{2k}=2k,\qquad a_{2k-1}=-(2k-1).$
 
 符号交替，所以它不趋于 $+\infty$。它的绝对值为 $n$，趋于 $+\infty$。
 
@@ -4621,10 +5369,26 @@ If $|g(x)|\to+\infty$ but $g(x)$ does not keep one sign, must $1/g(x)$ still ten
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+For a given error tolerance, rewrite the bound on the reciprocal as a lower bound on the original magnitude.
+
+**Solution**
+
+$|g(x)|>1/\varepsilon\ \Longrightarrow\ |1/g(x)|<\varepsilon.$
+
 Yes. Eventually $g(x)\ne0$ and $|1/g(x)|=1/|g(x)|\to0$. The sign may vary without affecting this bound.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+给定误差后，把倒数误差的上界变为原函数绝对值的下界。
+
+**解答**
+
+$|g(x)|>1/\varepsilon\ \Longrightarrow\ |1/g(x)|<\varepsilon.$
 
 会。尾部有 $g(x)\ne0$，且 $|1/g(x)|=1/|g(x)|\to0$。符号可以变化，但不影响这个绝对值界。
 
@@ -4710,10 +5474,26 @@ At $+\infty$, $x$ grows without bound and $\sin x/x$ tends to zero. Does their p
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Cancel the common factor and evaluate on two sequences tending to positive infinity.
+
+**Solution**
+
+$\sin(\pi/2+2n\pi)=1,\qquad \sin(3\pi/2+2n\pi)=-1.$
+
 The product simplifies to $\sin x$, which keeps oscillating. The separate behaviors of the factors do not settle such a product.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+约去公共因子，在两列趋向正无穷的输入上比较结果。
+
+**解答**
+
+$\sin(\pi/2+2n\pi)=1,\qquad \sin(3\pi/2+2n\pi)=-1.$
 
 乘积化简为 $\sin x$，它一直振荡。仅凭两个因子各自的行为，不能确定这种乘积的极限。
 
@@ -4803,10 +5583,30 @@ As $x\to0$, are $1-\cos x$ and $x^2$ asymptotically equivalent? Are they of the 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Compute the ratio limit with the half-angle identity and compare it with the two definitions.
+
+**Solution**
+
+$$
+\dfrac{1-\cos x}{x^2}=\tfrac12\left(\dfrac{\sin(x/2)}{x/2}\right)^2\longrightarrow\tfrac12
+$$
+
 Their ratio tends to $1/2$. They are of the same order, but equivalence would require a limit of $1$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+用半角恒等式算出商的极限，再分别对照同阶和等价的定义。
+
+**解答**
+
+$$
+\dfrac{1-\cos x}{x^2}=\tfrac12\left(\dfrac{\sin(x/2)}{x/2}\right)^2\longrightarrow\tfrac12
+$$
 
 比值趋于 $1/2$，所以同阶。要等价，比值的极限必须为 $1$。
 
@@ -4892,10 +5692,30 @@ For $(1-\cos x)/\sin^2x$ near zero, may you replace the whole numerator by $x^2/
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Write each equivalence as a ratio tending to one and factor the original quotient.
+
+**Solution**
+
+$$
+\dfrac{1-\cos x}{\sin^2x}=\dfrac{1-\cos x}{x^2/2}\,\dfrac12\,\dfrac{x^2}{\sin^2x}
+$$
+
 Yes. The established equivalences compare each whole factor of the quotient. No new cancellation is introduced by replacing those factors, and the limit is $1/2$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+把两个等价关系分别写成比值趋于一，再将原商分解。
+
+**解答**
+
+$$
+\dfrac{1-\cos x}{\sin^2x}=\dfrac{1-\cos x}{x^2/2}\,\dfrac12\,\dfrac{x^2}{\sin^2x}
+$$
 
 可以。已证明的等价关系作用在商的整个分子和整个分母上。替换这两个因子没有引入新的抵消，极限为 $1/2$。
 
@@ -4987,10 +5807,26 @@ As $x\to+\infty$, compare the growth rates of $x^2+1$ and $2x^2$. Are the two fu
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Normalize by the highest power and distinguish a positive finite ratio from a ratio of one.
+
+**Solution**
+
+$\dfrac{x^2+1}{2x^2}=\dfrac12+\dfrac{1}{2x^2}.$
+
 The ratio tends to $1/2$ after dividing numerator and denominator by $x^2$. The quantities are of the same order but are not equivalent.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+用最高次幂归一化，区分比值为正常数和比值为一。
+
+**解答**
+
+$\dfrac{x^2+1}{2x^2}=\dfrac12+\dfrac{1}{2x^2}.$
 
 分子分母同除以 $x^2$ 后，比值趋于 $1/2$。两者同阶，但不等价。
 
@@ -5089,10 +5925,26 @@ If the left-hand and right-hand limits at a point are $2$ and $4$, can you make 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Check for a two-sided limit before comparing it with the point value.
+
+**Solution**
+
+$f(a^-)=2\ne4=f(a^+).$
+
 No. Different one-sided limits mean there is no two-sided limit at that point. Any change at the point leaves the one-sided limits unchanged.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先检查双侧极限是否存在，再把极限与点值比较。
+
+**解答**
+
+$f(a^-)=2\ne4=f(a^+).$
 
 不能。左右极限不同，意味着该点没有双侧极限。无论怎样改变点值，两侧极限都不会变。
 
@@ -5186,10 +6038,26 @@ $1/x$ 在 $(0,1]$ 上有定义。$0$ 处没有有限右极限，会妨碍它在�
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Identify the points belonging to the interval and the approach direction required at its included endpoint.
+
+**Solution**
+
+At any interior point $a\in(0,1)$ the denominator is nonzero, so the reciprocal is continuous there. At the included endpoint it suffices that $\lim_{x\to1^-}1/x=1=f(1)$.
+
 No. The point $0$ is excluded. Continuity on this interval concerns its interior points and the left-hand approach at $1$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先确定哪些点属于给定区间，再决定端点需要从哪一侧检查。
+
+**解答**
+
+任一内点 $a\in(0,1)$ 满足 $a\ne0$，故倒数函数在 $a$ 连续。在所含端点只需检验 $\lim_{x\to1^-}1/x=1=f(1)$。
 
 不会。$0$ 不在区间内。这里的连续性只考察内点以及 $1$ 处从左侧的趋近。
 
@@ -5283,10 +6151,26 @@ For $G(x)=(x-2)^2/(x-2)$, does the failure of the quotient continuity rule at $2
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Distinguish the value at the center from the behavior of the quotient on its punctured neighborhood.
+
+**Solution**
+
+$0<|x-2|<\delta\ \Longrightarrow\ |G(x)|=|x-2|<\delta.$
+
 No. Off $2$, cancellation gives $G(x)=x-2$. The limit is $0$, even though the original quotient is not defined at the point. A limit can exist when direct continuity of the original formula cannot be invoked.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+区分原分式在中心处的定义与它在去心邻域内的行为。
+
+**解答**
+
+$0<|x-2|<\delta\ \Longrightarrow\ |G(x)|=|x-2|<\delta.$
 
 不会。在 $2$ 以外约分得到 $G(x)=x-2$，极限为 $0$，而原分式在该点没有定义。即使不能对原公式直接使用连续性，极限仍可能存在。
 
@@ -5372,10 +6256,26 @@ Why can you not apply the theorem to $x^2$ on all of $\mathbb R$ even though the
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Check injectivity first. Continuity alone cannot recover the sign lost under squaring.
+
+**Solution**
+
+$(-1)^2=1^2,\qquad -1\ne1.$
+
 It is not strictly monotone on the whole line and has different inputs with the same output, for instance $-1$ and $1$. A branch must be chosen before an inverse function exists.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先核对反函数存在所需的单射性，连续性本身不能恢复丢失的符号。
+
+**解答**
+
+$(-1)^2=1^2,\qquad -1\ne1.$
 
 它在整个实轴上不严格单调，而且有不同输入取相同输出，例如 $-1$ 与 $1$。先选定分支，才可能有反函数。
 
@@ -5457,10 +6357,26 @@ Does the same reasoning make $\ln(x^2)$ continuous at $x=0$? Start by checking t
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Compare the inner value at the point with the domain of the outer function.
+
+**Solution**
+
+$0^2=0\notin(0,\infty)=\operatorname{dom}\ln.$
+
 The inner value is $0$ at the proposed point, but the logarithm accepts only positive inputs. The composite is not defined at that point, so the continuity theorem cannot be applied there.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+把内函数在考察点的值与外函数定义域直接比较。
+
+**解答**
+
+$0^2=0\notin(0,\infty)=\operatorname{dom}\ln.$
 
 在所考察点，内层值为 $0$，但对数只接受正输入。复合函数在该点没有定义，因此不能在那里使用连续性定理。
 
@@ -5558,10 +6474,26 @@ $\ln(1-x^2)$ 能直接代入 $x=0$ 吗？为什么在 $x=1$ 用不了这个方�
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Find the real domain by imposing strict positivity of the logarithm's argument.
+
+**Solution**
+
+$1-x^2>0\iff -1<x<1.$
+
 At $x=0$ the logarithm receives $1$, so substitution gives $\ln1=0$. At $x=1$ it would receive $0$, which is outside its real domain. Direct substitution is unavailable there.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先从对数真数严格为正解出复合函数的实定义域。
+
+**解答**
+
+$1-x^2>0\iff -1<x<1.$
 
 $x=0$ 时对数收到 $1$，直接代入得 $\ln1=0$。$x=1$ 时它会收到 $0$，超出实数定义域，所以不能直接代入。
 
@@ -5578,7 +6510,7 @@ $x=0$ 时对数收到 $1$，直接代入得 $\ln1=0$。$x=1$ 时它会收到 $0$
 
 #### Types of discontinuity / 间断点分类
 
-<!-- site:lesson {"id":"continuity-discontinuity-types","status":"deep","phase":2,"prerequisites":["continuity-at-point","limit-infinite-quantity","limit-sequential-criterion"]} -->
+<!-- site:lesson {"id":"continuity-discontinuity-types","status":"deep","phase":2,"prerequisites":["continuity-at-point","limit-infinite-quantity","limit-sequential-criterion"],"aliases":["跳跃间断点","jump discontinuity","无穷间断点","infinite discontinuity","振荡间断点","oscillatory discontinuity"]} -->
 
 <!-- site:block why -->
 
@@ -5661,10 +6593,26 @@ A function is undefined at a point, but both one-sided limits there equal $6$. I
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Compare the one-sided limits, then determine what point value would make the function continuous.
+
+**Solution**
+
+$f(a^-)=f(a^+)=6\ \Longrightarrow\ \lim_{x\to a}f(x)=6.$
+
 No. The equal finite one-sided limits make the discontinuity removable. A jump discontinuity has unequal finite one-sided limits.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+比较两侧极限，再判断补上哪个点值能恢复连续性。
+
+**解答**
+
+$f(a^-)=f(a^+)=6\ \Longrightarrow\ \lim_{x\to a}f(x)=6.$
 
 不是。两侧有共同的有限极限，属于可去间断。跳跃间断要求两侧有限极限不同。
 
@@ -5746,10 +6694,26 @@ What value should fill the hole at $0$ in $g(x)=2+\sin x/x$ for $x\ne0$?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+A continuous extension must assign the limiting value of the punctured function at the missing input.
+
+**Solution**
+
+$\displaystyle\lim_{x\to0}g(x)=2+\lim_{x\to0}\frac{\sin x}{x}=3.$
+
 The ratio tends to $1$, so the whole function tends to $2+1=3$. Fill it with $g(0)=3$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+连续延拓必须把缺口处的点值取成原函数在那里的极限。
+
+**解答**
+
+$\displaystyle\lim_{x\to0}g(x)=2+\lim_{x\to0}\frac{\sin x}{x}=3.$
 
 比值趋于 $1$，所以整个函数趋于 $2+1=3$。应填 $g(0)=3$。
 
@@ -5854,10 +6818,26 @@ On $[0,1]$, define $f(x)=x$ for $x<1$ and $f(1)=0$. Does the closed interval alo
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Treat the right endpoint separately and check the continuity hypothesis of the extreme value theorem.
+
+**Solution**
+
+$\lim_{x\to1^-}f(x)=1\ne f(1),\qquad f([0,1])=[0,1).$
+
 No. The function is not left-continuous at $1$. Its outputs have supremum $1$ and never attain it, so a maximum does not exist.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+把右端点与内点分别考察，核对最值定理的连续性假设。
+
+**解答**
+
+$\lim_{x\to1^-}f(x)=1\ne f(1),\qquad f([0,1])=[0,1).$
 
 不能。函数在 $1$ 处不左连续。输出的上确界是 $1$，却从未被取到，所以没有最大值。
 
@@ -5966,10 +6946,26 @@ If two endpoint values are both positive, can you conclude that there is no zero
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+A sign change is one guarantee of a zero. Evaluate the proposed same-sign example in the interior.
+
+**Solution**
+
+$f(0)=f(1)=1/4,\qquad f(1/2)=0.$
+
 No. That example is positive at both endpoints and zero at $x=1/2$. For a continuous function on a closed interval, opposite signs at the endpoints are sufficient for an interior zero, but are not necessary.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+端点异号是存在零点的一种保证；试算同号例子的内点值。
+
+**解答**
+
+$f(0)=f(1)=1/4,\qquad f(1/2)=0.$
 
 不能。这个例子在两个端点都为正，却在 $x=1/2$ 处等于零。对闭区间上的连续函数，两端函数值异号是区间内有零点的充分条件，并非必要条件。
 

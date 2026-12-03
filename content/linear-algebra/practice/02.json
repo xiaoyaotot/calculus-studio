@@ -1,0 +1,327 @@
+[
+  {
+    "paper": 101,
+    "number": "一（7）",
+    "page": 276,
+    "kind": "填空题",
+    "topics": [
+      "la-identity",
+      "la-inverse"
+    ],
+    "title": "循环置换三个方阵",
+    "prompt": "同阶方阵满足 $ABC=I$，则 $BCA=$ $\\underline{\\qquad}$。",
+    "promptEn": "If square matrices of the same order satisfy $ABC=I$, then $BCA=$ $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n把 $BC$ 看成方阵 $A$ 的右逆，说明它也是左逆后再循环置换。\n\n**解答**\n\n$$\n1=\\det(ABC)=\\det A\\det B\\det C\\quad\\Longrightarrow\\quad\\det A\\ne0.\n$$\n\n$I$。方阵 $A$ 有右逆 $BC$，故可逆且 $BC=A^{-1}$。所以 $BCA=A^{-1}A=I$。",
+    "answerEn": "**Approach**\n\nRegard $BC$ as a right inverse of the square matrix $A$, and justify why it is also a left inverse.\n\n**Solution**\n\n$$\n1=\\det(ABC)=\\det A\\det B\\det C\\quad\\Longrightarrow\\quad\\det A\\ne0.\n$$\n\n$I$. The square matrix $A$ has right inverse $BC$, so $BC=A^{-1}$ and hence $BCA=I$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 101,
+    "number": "一（6）",
+    "page": 276,
+    "kind": "填空题",
+    "topics": [
+      "la-inverse",
+      "la-matrix-laws"
+    ],
+    "title": "从矩阵多项式找逆",
+    "prompt": "$A^2-A-4I=0$，则 $(A-I)^{-1}=$ $\\underline{\\qquad}$。",
+    "promptEn": "Given $A^2-A-4I=0$, find $(A-I)^{-1}=$ $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n将多项式恒等式整理成目标矩阵乘上候选逆等于单位阵的形式。\n\n**解答**\n\n$$\n(A-I)(A/4)=(A^2-A)/4=I=(A/4)(A-I).\n$$\n\n$\\tfrac14A$。由 $A(A-I)=(A-I)A=4I$，把两边乘以 $1/4$ 即验证双侧逆。",
+    "answerEn": "**Approach**\n\nRearrange the polynomial identity as a product involving the matrix whose inverse is sought.\n\n**Solution**\n\n$$\n(A-I)(A/4)=(A^2-A)/4=I=(A/4)(A-I).\n$$\n\n$\\tfrac14A$. The identity $A(A-I)=(A-I)A=4I$ verifies the inverse on both sides.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 105,
+    "number": "一（2）",
+    "page": 287,
+    "kind": "填空题",
+    "topics": [
+      "la-adjugate",
+      "la-laplace"
+    ],
+    "title": "先转置再找伴随矩阵元素",
+    "prompt": "设 $A=\\begin{pmatrix}1&3&-2\\\\5&2&-3\\\\4&1&7\\end{pmatrix}$，$\\operatorname{adj}(A)=(b_{ij})$，则 $b_{23}=$ $\\underline{\\qquad}$。",
+    "promptEn": "For $A=\\begin{pmatrix}1&3&-2\\\\5&2&-3\\\\4&1&7\\end{pmatrix}$ and $\\operatorname{adj}(A)=(b_{ij})$, find $b_{23}=$ $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n伴随矩阵要将余子式矩阵转置。先交换下标，再计算符号。\n\n**解答**\n\n由伴随矩阵的定义，$b_{23}=C_{32}$。删去 $A$ 的第三行、第二列，得到的二阶子矩阵为 $\\begin{pmatrix}1&-2\\\\5&-3\\end{pmatrix}$，其行列式是 $1(-3)-(-2)5=7$。乘上代数余子式的符号 $(-1)^{3+2}=-1$，即得 $b_{23}=-7$。",
+    "answerEn": "**Approach**\n\nTranspose the cofactor indices before applying the checkerboard sign.\n\n**Solution**\n\nBy definition of the adjugate, $b_{23}=C_{32}$. Deleting row three and column two of $A$ leaves $\\begin{pmatrix}1&-2\\\\5&-3\\end{pmatrix}$, whose determinant is $1(-3)-(-2)5=7$. The cofactor sign is $(-1)^{3+2}=-1$, giving $b_{23}=-7$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 100,
+    "number": "一（5）",
+    "page": 273,
+    "kind": "填空题",
+    "topics": [
+      "la-adjugate",
+      "la-det-rules"
+    ],
+    "title": "连续取两次伴随矩阵",
+    "prompt": "$A$ 为 $n$ 阶方阵且 $\\det A=3$。$\\det(\\operatorname{adj}(\\operatorname{adj}(A)))=$ $\\underline{\\qquad}$。",
+    "promptEn": "An $n\\times n$ matrix has $\\det A=3$. Find $\\det(\\operatorname{adj}(\\operatorname{adj}(A)))=$ $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n先推导一次伴随运算对行列式的影响，再把结果用于第二次运算。\n\n**解答**\n\n$$\n \\det((\\det X)X^{-1})=(\\det X)^n(\\det X)^{-1}=(\\det X)^{n-1}.\n$$\n\n$3^{(n-1)^2}$。对可逆矩阵 $X$，从 $\\operatorname{adj}(X)=(\\det X)X^{-1}$ 得 $\\det\\operatorname{adj}(X)=(\\det X)^{n-1}$；连用两次即可。",
+    "answerEn": "**Approach**\n\nDerive the effect of one adjugation on the determinant and apply it a second time.\n\n**Solution**\n\n$$\n \\det((\\det X)X^{-1})=(\\det X)^n(\\det X)^{-1}=(\\det X)^{n-1}.\n$$\n\n$3^{(n-1)^2}$. The identity $\\operatorname{adj}(X)=(\\det X)X^{-1}$ gives $\\det\\operatorname{adj}(X)=(\\det X)^{n-1}$ for invertible $X$. Apply it twice.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 112,
+    "number": "一（2）",
+    "page": 308,
+    "kind": "填空题",
+    "topics": [
+      "la-laplace-minors",
+      "la-det-permutations"
+    ],
+    "title": "区分余子式与代数余子式",
+    "prompt": "$2n$ 阶行列式的某一列元素及这些元素的余子式全部等于 $a$。该行列式的值为 $\\underline{\\qquad}$。",
+    "promptEn": "In a determinant of order $2n$, all entries of one column and all their unsigned minors equal $a$. The determinant equals $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n先把普通余子式乘上符号，再沿已知的列展开。\n\n**解答**\n\n$$\nC_{ij}=(-1)^{i+j}M_{ij},\\qquad \\sum_{i=1}^{2n}(-1)^{i+j}=0.\n$$\n\n$0$。沿第 $j$ 列展开，得 $a^2\\sum_{i=1}^{2n}(-1)^{i+j}$；正负项数目相同。",
+    "answerEn": "**Approach**\n\nConvert each minor to a signed cofactor before expanding down the specified column.\n\n**Solution**\n\n$$\nC_{ij}=(-1)^{i+j}M_{ij},\\qquad \\sum_{i=1}^{2n}(-1)^{i+j}=0.\n$$\n\n$0$. Expanding along column $j$ gives $a^2\\sum_{i=1}^{2n}(-1)^{i+j}$, with equal numbers of positive and negative terms.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 113,
+    "number": "一（1）",
+    "page": 312,
+    "kind": "填空题",
+    "topics": [
+      "la-column-combination",
+      "la-det-rules"
+    ],
+    "title": "由列的线性组合还原行列式",
+    "prompt": "$A=(2a_1+a_2,\\ a_1-a_2)$，$B=(a_1,a_2)$，其中 $a_1,a_2$ 是二维列向量。若 $\\det A=6$，则 $\\det B=$ $\\underline{\\qquad}$。",
+    "promptEn": "Let $A=[2a_1+a_2,\\ a_1-a_2]$ and $B=[a_1,a_2]$ for two-dimensional columns $a_1,a_2$. If $\\det A=6$, then $\\det B=$ $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n把两次列组合写成右乘同一个二阶矩阵，再使用行列式的乘法性。\n\n**解答**\n\n$$\n \\det\\begin{pmatrix}2&1\\\\1&-1\\end{pmatrix}=2(-1)-1=-3.\n$$\n\n$-2$。有 $A=B\\begin{pmatrix}2&1\\\\1&-1\\end{pmatrix}$，系数矩阵的行列式为 $-3$，故 $6=-3\\det B$。",
+    "answerEn": "**Approach**\n\nRepresent the two column combinations by a single right factor and use multiplicativity.\n\n**Solution**\n\n$$\n \\det\\begin{pmatrix}2&1\\\\1&-1\\end{pmatrix}=2(-1)-1=-3.\n$$\n\n$-2$. The column coefficients give $A=B\\begin{pmatrix}2&1\\\\1&-1\\end{pmatrix}$. The second determinant is $-3$, so $6=-3\\det B$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 98,
+    "number": "一（2）",
+    "page": 266,
+    "kind": "计算题",
+    "topics": [
+      "la-det-three",
+      "la-det-rules"
+    ],
+    "title": "对角元相同的三阶行列式",
+    "prompt": "求 $\\det\\begin{pmatrix}a&b&b\\\\b&a&b\\\\b&b&a\\end{pmatrix}$，并写成因式乘积。",
+    "promptEn": "Factor $\\det\\begin{pmatrix}a&b&b\\\\b&a&b\\\\b&b&a\\end{pmatrix}$.",
+    "answer": "**思路**\n\n先让第一列出现公共因子，再通过行差露出两个相同的对角因子。\n\n**解答**\n\n将第二、三列加到第一列，第一列各项变为 $a+2b$。提出该因子后，第二、三行各减第一行，剩下的矩阵为上三角。\n\n$$\nD=(a+2b)\\det\\begin{pmatrix}1&b&b\\\\0&a-b&0\\\\0&0&a-b\\end{pmatrix}.\n$$\n\n故结果为 $(a+2b)(a-b)^2$。",
+    "answerEn": "**Approach**\n\nMake a common first-column factor, then expose the repeated diagonal factor by row subtraction.\n\n**Solution**\n\nAdd columns two and three to column one, whose entries are now $a+2b$. Factor this out, then subtract the first row from each lower row.\n\n$$\nD=(a+2b)\\det\\begin{pmatrix}1&b&b\\\\0&a-b&0\\\\0&0&a-b\\end{pmatrix}.\n$$\n\nThe resulting triangular determinant gives $(a+2b)(a-b)^2$.",
+    "solutionOrigin": "本站编写",
+    "adaptation": "原选择题改作计算"
+  },
+  {
+    "paper": 100,
+    "number": "一（1）",
+    "page": 273,
+    "kind": "计算题",
+    "topics": [
+      "la-det-rules",
+      "la-laplace"
+    ],
+    "title": "四阶循环排列行列式",
+    "prompt": "计算 $D=\\det\\begin{pmatrix}1&2&3&4\\\\2&3&4&1\\\\3&4&1&2\\\\4&1&2&3\\end{pmatrix}$。",
+    "promptEn": "Evaluate $D=\\det\\begin{pmatrix}1&2&3&4\\\\2&3&4&1\\\\3&4&1&2\\\\4&1&2&3\\end{pmatrix}$.",
+    "answer": "**思路**\n\n利用每行和相同的特点降到三阶，再核算三阶展开的符号。\n\n**解答**\n\n把第 $2,3,4$ 列分别加到第一列，第一列成为 $(10,10,10,10)^{\\mathsf T}$。从第一列提出 $10$，再把第一行从后三行分别减去。此时第一列为 $(1,0,0,0)^{\\mathsf T}$，按该列展开得\n\n$$\nD=10\\det\\begin{pmatrix}1&1&-3\\\\2&-2&-2\\\\-1&-1&-1\\end{pmatrix}.\n$$\n\n沿剩余方阵第一行展开，三个二阶子式为 $2-2=0,\\,-2-2=-4,\\,-2-2=-4$。计入交替符号后得到 $1\\cdot0-1(-4)+(-3)(-4)=16$。故 $D=10\\cdot16=160$。",
+    "answerEn": "**Approach**\n\nExploit the common row sum to reduce to order three, then track the signs in the remaining expansion.\n\n**Solution**\n\nAdd columns two, three and four to column one, making it $(10,10,10,10)^{\\mathsf T}$. Factor out $10$ there, then subtract row one from each remaining row. Expanding down the new column $(1,0,0,0)^{\\mathsf T}$ gives\n\n$$\nD=10\\det\\begin{pmatrix}1&1&-3\\\\2&-2&-2\\\\-1&-1&-1\\end{pmatrix}.\n$$\n\nThe three first-row minors are $2-2=0,\\,-2-2=-4,\\,-2-2=-4$. Including the alternating signs gives $1\\cdot0-1(-4)+(-3)(-4)=16$. Hence $D=10\\cdot16=160$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 100,
+    "number": "二（2）",
+    "page": 274,
+    "kind": "计算题",
+    "topics": [
+      "la-transpose",
+      "la-matrix-arithmetic"
+    ],
+    "title": "取出矩阵中的反对称部分",
+    "prompt": "已知 $N=\\begin{pmatrix}1&-2&3\\\\-4&5&-6\\\\7&-8&9\\end{pmatrix}=A+C$，且 $A^{\\mathsf T}=A,\\ C^{\\mathsf T}=-C$。求 $C$。",
+    "promptEn": "Let $N=\\begin{pmatrix}1&-2&3\\\\-4&5&-6\\\\7&-8&9\\end{pmatrix}=A+C$ with $A^{\\mathsf T}=A,\\ C^{\\mathsf T}=-C$. Find $C$.",
+    "answer": "**思路**\n\n对称部分转置不变，反对称部分转置变号，两式相减即可隔离所求部分。\n\n**解答**\n\n转置原式得 $N^{\\mathsf T}=A-C$，相减即有 $C=(N-N^{\\mathsf T})/2=\\begin{pmatrix}0&1&-2\\\\-1&0&1\\\\2&-1&0\\end{pmatrix}$。\n\n$$\nN=A+C,\\quad N^{\\mathsf T}=A-C\\quad\\Longrightarrow\\quad N-N^{\\mathsf T}=2C.\n$$",
+    "answerEn": "**Approach**\n\nSubtract the transpose to cancel the symmetric summand and double the skew-symmetric summand.\n\n**Solution**\n\nTransposing gives $N^{\\mathsf T}=A-C$.\n\n$$\nN=A+C,\\quad N^{\\mathsf T}=A-C\\quad\\Longrightarrow\\quad N-N^{\\mathsf T}=2C.\n$$\n\nSubtract and halve to obtain $C=(N-N^{\\mathsf T})/2=\\begin{pmatrix}0&1&-2\\\\-1&0&1\\\\2&-1&0\\end{pmatrix}$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 101,
+    "number": "一（3）",
+    "page": 276,
+    "kind": "计算题",
+    "topics": [
+      "la-matrix-laws",
+      "la-column-combination"
+    ],
+    "title": "正交列产生的幂零外积",
+    "prompt": "设 $A=I+\\alpha\\beta^{\\mathsf T}$，$\\alpha,\\beta\\in\\mathbb R^n$ 满足 $\\alpha^{\\mathsf T}\\beta=0$。求 $A^n$。",
+    "promptEn": "Let $A=I+\\alpha\\beta^{\\mathsf T}$ with $\\alpha,\\beta\\in\\mathbb R^n$ and $\\alpha^{\\mathsf T}\\beta=0$. Compute $A^n$.",
+    "answer": "**思路**\n\n外积再乘一次会在中间产生标量内积。先检查这个标量。\n\n**解答**\n\n令 $P=\\alpha\\beta^{\\mathsf T}$，则 $P^2=\\alpha(\\beta^{\\mathsf T}\\alpha)\\beta^{\\mathsf T}=0$。\n\n$$\n(I+P)^n=\\sum_{k=0}^{n}\\binom nkP^k,\\qquad P^k=0\\quad(k\\ge2).\n$$\n\n因 $I$ 与 $P$ 可交换，二项式展开只剩 $I+nP$。",
+    "answerEn": "**Approach**\n\nSquaring the outer product places a scalar inner product between its factors. Evaluate that scalar first.\n\n**Solution**\n\nFor $P=\\alpha\\beta^{\\mathsf T}$, $P^2=\\alpha(\\beta^{\\mathsf T}\\alpha)\\beta^{\\mathsf T}=0$.\n\n$$\n(I+P)^n=\\sum_{k=0}^{n}\\binom nkP^k,\\qquad P^k=0\\quad(k\\ge2).\n$$\n\nExpanding $(I+P)^n$ gives $I+n\\alpha\\beta^{\\mathsf T}$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 103,
+    "number": "一（2）",
+    "page": 281,
+    "kind": "计算题",
+    "topics": [
+      "la-det-permutations",
+      "la-det-equal-rows"
+    ],
+    "title": "四个节点的范德蒙德行列式",
+    "prompt": "求 $\\det\\begin{pmatrix}1&1&1&1\\\\8&4&2&1\\\\27&9&3&1\\\\a^3&a^2&a&1\\end{pmatrix}$。",
+    "promptEn": "Evaluate $\\det\\begin{pmatrix}1&1&1&1\\\\8&4&2&1\\\\27&9&3&1\\\\a^3&a^2&a&1\\end{pmatrix}$.",
+    "answer": "**思路**\n\n先检查幂次是否按标准范德蒙德顺序排列，并计入列倒序的符号。\n\n**解答**\n\n把四列倒序，共六次换位，符号不变。\n\n$$\n(-1)^{4\\cdot3/2}=1,\\qquad V(t_1,t_2,t_3,t_4)=\\prod_{i<j}(t_j-t_i).\n$$\n\n四个节点为 $1,2,3,a$，范德蒙德乘积给出 $(2-1)(3-1)(3-2)(a-1)(a-2)(a-3)=2(a-1)(a-2)(a-3)$。",
+    "answerEn": "**Approach**\n\nPut the powers in Vandermonde order and account for the sign of reversing four columns.\n\n**Solution**\n\nReversing four columns uses six transpositions, preserving the sign.\n\n$$\n(-1)^{4\\cdot3/2}=1,\\qquad V(t_1,t_2,t_3,t_4)=\\prod_{i<j}(t_j-t_i).\n$$\n\nThe Vandermonde product for $1,2,3,a$ is $2(a-1)(a-2)(a-3)$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 109,
+    "number": "一（2）",
+    "page": 299,
+    "kind": "计算题",
+    "topics": [
+      "la-cramer",
+      "la-det-rules"
+    ],
+    "title": "范德蒙德系统的第一分量",
+    "prompt": "$a_1,a_2,a_3,a_4$ 两两不同。方程组为 $\\sum_{j=1}^3 x_j=1,\\ \\sum_{j=1}^3a_jx_j=a_4,\\ \\sum_{j=1}^3a_j^2x_j=a_4^2$。求 $x_1$。",
+    "promptEn": "The scalars $a_1,a_2,a_3,a_4$ are distinct. Given $\\sum_{j=1}^3 x_j=1$, $\\sum_{j=1}^3a_jx_j=a_4$ and $\\sum_{j=1}^3a_j^2x_j=a_4^2$, find $x_1$.",
+    "answer": "**思路**\n\n求单个未知分量可只替换一列，注意节点差的次序。\n\n**解答**\n\n系数阵是节点 $a_1,a_2,a_3$ 的范德蒙德矩阵，行列式非零。\n\n$$\nx_1=\\frac{(a_2-a_4)(a_3-a_4)(a_3-a_2)}{(a_2-a_1)(a_3-a_1)(a_3-a_2)}.\n$$\n\n克拉默法则把第一节点换为 $a_4$；约去公共因子 $a_3-a_2$ 得 $x_1=(a_4-a_2)(a_4-a_3)/[(a_1-a_2)(a_1-a_3)]$。",
+    "answerEn": "**Approach**\n\nFor one unknown, replace just its column in Cramer's rule and preserve the order of the node differences.\n\n**Solution**\n\nBy Cramer’s rule, take the ratio of the Vandermonde determinants with nodes $(a_4,a_2,a_3)$ and $(a_1,a_2,a_3)$.\n\n$$\nx_1=\\frac{(a_2-a_4)(a_3-a_4)(a_3-a_2)}{(a_2-a_1)(a_3-a_1)(a_3-a_2)}.\n$$\n\nCancelling $a_3-a_2$ yields $x_1=(a_4-a_2)(a_4-a_3)/[(a_1-a_2)(a_1-a_3)]$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 112,
+    "number": "一（6）",
+    "page": 308,
+    "kind": "计算题",
+    "topics": [
+      "la-block-notation",
+      "la-block-product",
+      "la-inverse"
+    ],
+    "title": "块置换矩阵的逆",
+    "prompt": "各方块 $A_1,A_2,A_3$ 均可逆。求 $A=\\begin{pmatrix}0&A_1&0\\\\0&0&A_2\\\\A_3&0&0\\end{pmatrix}$ 的逆矩阵。",
+    "promptEn": "All square blocks $A_1,A_2,A_3$ are invertible. Find the inverse of $A=\\begin{pmatrix}0&A_1&0\\\\0&0&A_2\\\\A_3&0&0\\end{pmatrix}$.",
+    "answer": "**思路**\n\n用输出块反解输入块。非零逆块所在的位置由逆向映射确定。\n\n**解答**\n\n$A$ 把分块列 $(u,v,w)^{\\mathsf T}$ 变为 $(A_1v,A_2w,A_3u)^{\\mathsf T}$。\n\n$$\n(p,q,r)=(A_1v,A_2w,A_3u)\\quad\\Longrightarrow\\quad(u,v,w)=(A_3^{-1}r,A_1^{-1}p,A_2^{-1}q).\n$$\n\n逆向解出三块，得 $A^{-1}=\\begin{pmatrix}0&0&A_3^{-1}\\\\A_1^{-1}&0&0\\\\0&A_2^{-1}&0\\end{pmatrix}$。",
+    "answerEn": "**Approach**\n\nRecover each input block from an output block to determine the locations of the inverse blocks.\n\n**Solution**\n\nThe three output blocks are $A_1v,A_2w,A_3u$ for input $(u,v,w)^{\\mathsf T}$.\n\n$$\n(p,q,r)=(A_1v,A_2w,A_3u)\\quad\\Longrightarrow\\quad(u,v,w)=(A_3^{-1}r,A_1^{-1}p,A_2^{-1}q).\n$$\n\nSolving for the inputs gives $A^{-1}=\\begin{pmatrix}0&0&A_3^{-1}\\\\A_1^{-1}&0&0\\\\0&A_2^{-1}&0\\end{pmatrix}$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 113,
+    "number": "一（6）",
+    "page": 312,
+    "kind": "计算题",
+    "topics": [
+      "la-inverse-row-reduction",
+      "la-inverse"
+    ],
+    "title": "用增广矩阵求三阶逆阵",
+    "prompt": "求 $A=\\begin{pmatrix}0&1&1\\\\0&3&2\\\\2&0&0\\end{pmatrix}$ 的逆矩阵。",
+    "promptEn": "Find the inverse of $A=\\begin{pmatrix}0&1&1\\\\0&3&2\\\\2&0&0\\end{pmatrix}$.",
+    "answer": "**思路**\n\n把 $Ax=b$ 按分量解出，系数就是逆阵的各行。\n\n**解答**\n\n任取 $b=(b_1,b_2,b_3)^{\\mathsf T}$。方程 $Ax=b$ 的第三行给出 $x_1=b_3/2$。前两行分别是 $x_2+x_3=b_1$ 和 $3x_2+2x_3=b_2$。用第二式减去第一式的两倍，得\n\n$$\nx_2=b_2-2b_1,\\qquad x_3=b_1-x_2=3b_1-b_2 .\n$$\n\n每个 $b$ 都有唯一解，且解向量关于 $b$ 的系数构成逆矩阵\n\n$$\nA^{-1}=\\begin{pmatrix}0&0&1/2\\\\-2&1&0\\\\3&-1&0\\end{pmatrix}.\n$$",
+    "answerEn": "**Approach**\n\nSolve $Ax=b$ for a general right-hand side to read off the rows of the inverse.\n\n**Solution**\n\nLet $b=(b_1,b_2,b_3)^{\\mathsf T}$ be arbitrary. Row three of $Ax=b$ gives $x_1=b_3/2$. The first two equations are $x_2+x_3=b_1$ and $3x_2+2x_3=b_2$. Subtract twice the first from the second to get\n\n$$\nx_2=b_2-2b_1,\\qquad x_3=b_1-x_2=3b_1-b_2 .\n$$\n\nThere is a unique solution for every $b$. Reading off its coefficients as a function of $b$ gives\n\n$$\nA^{-1}=\\begin{pmatrix}0&0&1/2\\\\-2&1&0\\\\3&-1&0\\end{pmatrix}.\n$$",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 114,
+    "number": "一（2）",
+    "page": 315,
+    "kind": "计算题",
+    "topics": [
+      "la-matrix-arithmetic",
+      "la-matrix-laws"
+    ],
+    "title": "直接计算矩阵多项式",
+    "prompt": "给定 $A=\\begin{pmatrix}2&-1\\\\-3&3\\end{pmatrix}$，求 $A^2-5A+3I$。",
+    "promptEn": "For $A=\\begin{pmatrix}2&-1\\\\-3&3\\end{pmatrix}$, compute $A^2-5A+3I$.",
+    "answer": "**思路**\n\n先核对 $A^2$ 中一项的行乘列，再将常数项只加在对角线上。\n\n**解答**\n\n按行乘列求得 $A^2=\\begin{pmatrix}7&-5\\\\-15&12\\end{pmatrix}$。\n\n$$\n(A^2)_{12}=2(-1)+(-1)3=-5,\\qquad (A^2-5A+3I)_{11}=7-10+3=0.\n$$\n\n逐项减 $5A$、加上对角阵 $3I$，结果为 $\\begin{pmatrix}0&0\\\\0&0\\end{pmatrix}$。",
+    "answerEn": "**Approach**\n\nCheck the row-by-column rule on one entry of $A^2$ and add the constant term on the diagonal only.\n\n**Solution**\n\nMatrix multiplication gives $A^2=\\begin{pmatrix}7&-5\\\\-15&12\\end{pmatrix}$.\n\n$$\n(A^2)_{12}=2(-1)+(-1)3=-5,\\qquad (A^2-5A+3I)_{11}=7-10+3=0.\n$$\n\nSubtract $5A$ and add $3I$ to obtain $\\begin{pmatrix}0&0\\\\0&0\\end{pmatrix}$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 117,
+    "number": "一（1）",
+    "page": 324,
+    "kind": "计算题",
+    "topics": [
+      "la-transpose",
+      "la-matrix-arithmetic",
+      "la-matrix-entries"
+    ],
+    "title": "长方矩阵转置后相乘",
+    "prompt": "取 $A=\\begin{pmatrix}2&1&2\\\\-1&-2&0\\end{pmatrix}$，$B=\\begin{pmatrix}3&-2&1\\\\-3&0&4\\end{pmatrix}$。求 $A^{\\mathsf T}B$。",
+    "promptEn": "For $A=\\begin{pmatrix}2&1&2\\\\-1&-2&0\\end{pmatrix}$ and $B=\\begin{pmatrix}3&-2&1\\\\-3&0&4\\end{pmatrix}$, calculate $A^{\\mathsf T}B$.",
+    "answer": "**思路**\n\n先写乘积维数，再把每一项看作两列的点积。\n\n**解答**\n\n结果为 $3\\times3$ 矩阵。第 $(i,j)$ 项是 $A$ 的第 $i$ 列与 $B$ 的第 $j$ 列的内积；例如第一项为 $2\\cdot3+(-1)(-3)=9$。\n\n$$\n(A^{\\mathsf T}B)_{23}=1\\cdot1+(-2)\\cdot4=-7,\\qquad (A^{\\mathsf T}B)_{32}=2(-2)+0\\cdot0=-4.\n$$\n\n得到 $\\begin{pmatrix}9&-4&-2\\\\9&-2&-7\\\\6&-4&2\\end{pmatrix}$。",
+    "answerEn": "**Approach**\n\nDetermine the shape of the product and compute each entry as a dot product of two columns.\n\n**Solution**\n\nTake the dot product of column $i$ of $A$ with column $j$ of $B$. For instance the first entry is $2(3)+(-1)(-3)=9$.\n\n$$\n(A^{\\mathsf T}B)_{23}=1\\cdot1+(-2)\\cdot4=-7,\\qquad (A^{\\mathsf T}B)_{32}=2(-2)+0\\cdot0=-4.\n$$\n\nThe result is $\\begin{pmatrix}9&-4&-2\\\\9&-2&-7\\\\6&-4&2\\end{pmatrix}$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 98,
+    "number": "三",
+    "page": 267,
+    "kind": "综合解答题",
+    "topics": [
+      "la-inverse",
+      "la-matrix-laws",
+      "la-block-product"
+    ],
+    "title": "从乘积可逆性回求未知矩阵",
+    "prompt": "已知三阶矩阵满足 $2A^{-1}B=B-4I$。（1）证明 $A-2I$ 可逆。（2）若 $B=\\begin{pmatrix}1&-2&0\\\\1&2&0\\\\0&0&2\\end{pmatrix}$，求 $A$。",
+    "promptEn": "Square matrices of order three satisfy $2A^{-1}B=B-4I$. Prove $A-2I$ invertible. Then determine $A$ for $B=\\begin{pmatrix}1&-2&0\\\\1&2&0\\\\0&0&2\\end{pmatrix}$.",
+    "answer": "**思路**\n\n先证明所需逆阵存在，再隔离未知矩阵，保留因子左右顺序。\n\n**解答**\n\n**（1）证明可逆性。** 左乘 $A$，得 $2B=AB-4A$，即 $(A-2I)B=4A$。因为 $A^{-1}$ 存在，$\\det(4A)=4^3\\det A\\ne0$。由行列式的乘法性，$\\det(A-2I)\\det B\\ne0$，故 $A-2I$ 可逆。\n\n**（2）求矩阵。** 将同一等式改写为 $A(B-4I)=2B$。这里 $\\det(B-4I)=[(-3)(-2)-(-2)1](-2)=-16$，可以在右边乘逆阵。具体为\n\n$$\n(B-4I)^{-1}=\\tfrac18\\begin{pmatrix}-2&2&0\\\\-1&-3&0\\\\0&0&-4\\end{pmatrix},\\quad\nA=2B(B-4I)^{-1}=\\begin{pmatrix}0&2&0\\\\-1&-1&0\\\\0&0&-2\\end{pmatrix}.\n$$",
+    "answerEn": "**Approach**\n\nProve invertibility of the required factors before isolating the unknown, keeping the multiplication order.\n\n**Solution**\n\n**(1) Invertibility.** Multiplying on the left by $A$ gives $2B=AB-4A$, or $(A-2I)B=4A$. Since $A^{-1}$ exists, $\\det(4A)=4^3\\det A\\ne0$. Multiplicativity gives $\\det(A-2I)\\det B\\ne0$, proving that $A-2I$ is invertible.\n\n**(2) Determine the matrix.** Rearrange the same identity as $A(B-4I)=2B$. Here $\\det(B-4I)=[(-3)(-2)-(-2)1](-2)=-16$, so we may multiply on the right by its inverse. Thus\n\n$$\n(B-4I)^{-1}=\\tfrac18\\begin{pmatrix}-2&2&0\\\\-1&-3&0\\\\0&0&-4\\end{pmatrix},\\quad\nA=2B(B-4I)^{-1}=\\begin{pmatrix}0&2&0\\\\-1&-1&0\\\\0&0&-2\\end{pmatrix}.\n$$",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 100,
+    "number": "五（2）",
+    "page": 274,
+    "kind": "综合解答题",
+    "topics": [
+      "la-matrix-laws",
+      "la-inverse",
+      "la-column-combination"
+    ],
+    "title": "外积型矩阵何时互逆",
+    "prompt": "设非零列向量 $\\beta=(a,0,\\ldots,0,a)^{\\mathsf T}$（首末项为 $a$），$B=I-\\beta\\beta^{\\mathsf T}$，$D=I+\\frac1a\\beta\\beta^{\\mathsf T}$。若 $B,D$ 互逆，求 $a$。",
+    "promptEn": "Let the nonzero column $\\beta=(a,0,\\ldots,0,a)^{\\mathsf T}$ have first and last entries $a$. Set $B=I-\\beta\\beta^{\\mathsf T}$ and $D=I+a^{-1}\\beta\\beta^{\\mathsf T}$. For which $a$ are they inverses?",
+    "answer": "**思路**\n\n把两个矩阵都写为 $I$ 与同一个外积的线性组合，互逆条件便成为标量方程。\n\n**解答**\n\n令 $P=\\beta\\beta^{\\mathsf T}$。因 $\\beta^{\\mathsf T}\\beta=2a^2$，$P^2=2a^2P$。于是 $BD=DB=I+(1/a-1-2a)P$。\n\n$$\na(1/a-1-2a)=1-a-2a^2=-(2a-1)(a+1).\n$$\n\n$P\\ne0$，所以 $(2a-1)(a+1)=0$，两值 $a=1/2,-1$ 均满足。",
+    "answerEn": "**Approach**\n\nWrite both matrices as polynomials in one outer product so that the inverse condition reduces to a scalar equation.\n\n**Solution**\n\nWrite $P=\\beta\\beta^{\\mathsf T}$. Since $\\beta^{\\mathsf T}\\beta=2a^2$, $P^2=2a^2P$. Both products are $I+(1/a-1-2a)P$.\n\n$$\na(1/a-1-2a)=1-a-2a^2=-(2a-1)(a+1).\n$$\n\nWith $P\\ne0$ the condition is $(2a-1)(a+1)=0$, giving $a=1/2$ or $-1$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 104,
+    "number": "二",
+    "page": 284,
+    "kind": "综合解答题",
+    "topics": [
+      "la-det-permutations",
+      "la-det-triangular"
+    ],
+    "title": "环形双对角行列式",
+    "prompt": "设 $n\\ge2$。矩阵对角线元素全是 $x$，紧邻主对角线上方的 $n-1$ 个元素及左下角 $(n,1)$ 元素均为 $y$，其余元素为零。求其 $n$ 阶行列式。",
+    "promptEn": "An $n\\times n$ matrix ($n\\ge2$) has $x$ on the diagonal, $y$ on the first superdiagonal and at $(n,1)$, and zeros elsewhere. Determine its determinant.",
+    "answer": "**思路**\n\n在排列展开式中追踪一次选择非对角项后，下一行还有哪一列可选。\n\n**解答**\n\n$$\n \\operatorname{sgn}(1\\,2\\,\\cdots\\,n)=(-1)^{n-1}.\n$$\n\n按排列展开。若某行选择了 $y$，下一行的对角列已被占用，也必须选 $y$；沿环继续，最后全部选 $y$。\n\n否则全部选 $x$。前者为长 $n$ 的循环，符号 $(-1)^{n-1}$；后者为恒等排列。\n\n因此 $D_n=x^n+(-1)^{n-1}y^n$。",
+    "answerEn": "**Approach**\n\nIn the permutation expansion, track which column remains available after choosing an off-diagonal entry.\n\n**Solution**\n\n$$\n \\operatorname{sgn}(1\\,2\\,\\cdots\\,n)=(-1)^{n-1}.\n$$\n\nIn the permutation expansion, choosing a superdiagonal entry forces the next row off its diagonal.\n\nContinuing around the cycle forces all $y$ entries. The other term uses all diagonal entries. The $n$-cycle has sign $(-1)^{n-1}$, hence $D_n=x^n+(-1)^{n-1}y^n$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 105,
+    "number": "一（3）",
+    "page": 287,
+    "kind": "综合解答题",
+    "topics": [
+      "la-det-rules",
+      "la-inverse"
+    ],
+    "title": "交换逆矩阵所在的位置",
+    "prompt": "设 $A,B$ 为三阶方阵，$\\det A=3,\\det B=2,\\det(A^{-1}+B)=2$。求 $\\det(B^{-1}+A)$ 并说明次序变化如何处理。",
+    "promptEn": "Let $A,B$ have order three, with $\\det A=3$, $\\det B=2$ and $\\det(A^{-1}+B)=2$. Find $\\det(B^{-1}+A)$ and justify the change of order.",
+    "answer": "**思路**\n\n将两个待比较的乘积都化为 $I+BA$，行列式层面即可消去已知因子。\n\n**解答**\n\n$$\n \\det(A^{-1}+B)\\det A=\\det B\\,\\det(B^{-1}+A).\n$$\n\n由 $(A^{-1}+B)A=I+BA=B(B^{-1}+A)$，两边取行列式，得 $2\\cdot3=2\\det(B^{-1}+A)$，所以答案是 $3$。整个过程不要求 $AB=BA$。",
+    "answerEn": "**Approach**\n\nRewrite both products as $I+BA$ before equating their determinants.\n\n**Solution**\n\n$$\n \\det(A^{-1}+B)\\det A=\\det B\\,\\det(B^{-1}+A).\n$$\n\nUse $(A^{-1}+B)A=I+BA=B(B^{-1}+A)$. Determinants give $2\\cdot3=2\\det(B^{-1}+A)$, so the result is $3$. No commutativity assumption is needed.",
+    "solutionOrigin": "本站编写"
+  }
+]

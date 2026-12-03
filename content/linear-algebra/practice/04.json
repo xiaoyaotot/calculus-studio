@@ -1,0 +1,304 @@
+[
+  {
+    "paper": 121,
+    "number": "一（7）",
+    "page": 336,
+    "kind": "填空题",
+    "topics": [
+      "la-dot-product"
+    ],
+    "title": "正交坐标中的内积",
+    "solutionOrigin": "本站编写",
+    "prompt": "向量 $\\xi$ 在标准正交基 $\\varepsilon_1,\\varepsilon_2,\\varepsilon_3$ 下的坐标为 $(1,2,3)$，则 $\\langle\\xi,\\varepsilon_2\\rangle=$ $\\underline{\\qquad}$。",
+    "promptEn": "In the orthonormal basis $\\varepsilon_1,\\varepsilon_2,\\varepsilon_3$, the coordinates of $\\xi$ are $(1,2,3)$. Then $\\langle\\xi,\\varepsilon_2\\rangle=$ $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n用单位正交基的点积条件读出指定分量。\n\n**解答**\n\n$$\n \\langle\\xi,\\varepsilon_2\\rangle=1\\cdot0+2\\cdot1+3\\cdot0.\n$$\n\n答案为 $2$。将 $\\xi=\\varepsilon_1+2\\varepsilon_2+3\\varepsilon_3$ 与 $\\varepsilon_2$ 作内积，正交性消去其余两项。",
+    "answerEn": "**Approach**\n\nUse orthonormality to isolate the specified coordinate.\n\n**Solution**\n\n$$\n \\langle\\xi,\\varepsilon_2\\rangle=1\\cdot0+2\\cdot1+3\\cdot0.\n$$\n\nThe answer is $2$. Expand $\\xi$ in the given basis. Only $2\\langle\\varepsilon_2,\\varepsilon_2\\rangle$ survives."
+  },
+  {
+    "paper": 190,
+    "number": "一（2）",
+    "page": 562,
+    "kind": "填空题",
+    "topics": [
+      "la-dot-product"
+    ],
+    "title": "用和与差的长度恢复内积",
+    "solutionOrigin": "本站编写",
+    "adaptation": "原选择题改为填空",
+    "prompt": "若 $\\|a+b\\|=1$、$\\|a-b\\|=\\sqrt3$，则 $a\\cdot b=$ $\\underline{\\qquad}$。",
+    "promptEn": "If $\\|a+b\\|=1$ and $\\|a-b\\|=\\sqrt3$, then $a\\cdot b=$ $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n将两式平方后相减以消去各向量自己的长度。\n\n**解答**\n\n$$\n (a+b)\\cdot(a+b)-(a-b)\\cdot(a-b)=4a\\cdot b.\n$$\n\n两式平方后相减，得 $4a\\cdot b=1-3=-2$，故填 $-1/2$。",
+    "answerEn": "**Approach**\n\nSquare and subtract to cancel the individual squared norms.\n\n**Solution**\n\n$$\n (a+b)\\cdot(a+b)-(a-b)\\cdot(a-b)=4a\\cdot b.\n$$\n\nSubtract the squared norms to get $4a\\cdot b=1-3$, so the answer is $-1/2$."
+  },
+  {
+    "paper": 99,
+    "number": "一（9）",
+    "page": 270,
+    "kind": "填空题",
+    "topics": [
+      "la-line-equation"
+    ],
+    "title": "沿平面法向量写直线",
+    "solutionOrigin": "本站编写",
+    "adaptation": "原选择题改为填空",
+    "prompt": "过点 $(2,-3,1)$ 且垂直于平面 $3x+y+5z+6=0$ 的直线，写成点向式为 $\\underline{\\qquad}$。",
+    "promptEn": "Give a point–direction equation of the line through $(2,-3,1)$ perpendicular to $3x+y+5z+6=0$: $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n用平面方程中的一次项系数作直线方向。\n\n**解答**\n\n$$\n (x-2,y+3,z-1)=t(3,1,5).\n$$\n\n取平面法向量 $(3,1,5)$ 为直线方向，得到 $(x,y,z)=(2,-3,1)+t(3,1,5)$，$t\\in\\mathbb R$。",
+    "answerEn": "**Approach**\n\nUse the plane's normal as a direction for the perpendicular line.\n\n**Solution**\n\n$$\n (x-2,y+3,z-1)=t(3,1,5).\n$$\n\nUse the plane normal $(3,1,5)$ as the line direction: $(x,y,z)=(2,-3,1)+t(3,1,5)$, $t\\in\\mathbb R$."
+  },
+  {
+    "paper": 105,
+    "number": "一（5）",
+    "page": 287,
+    "kind": "填空题",
+    "topics": [
+      "la-plane-equation"
+    ],
+    "title": "由截距和两点确定平面",
+    "solutionOrigin": "本站编写",
+    "prompt": "平面在 $x$ 轴上的截距为 $2$，且过 $(0,-1,0)$ 与 $(2,1,3)$，其方程是 $\\underline{\\qquad}$。",
+    "promptEn": "A plane has $x$-intercept $2$ and contains $(0,-1,0)$ and $(2,1,3)$. Its equation is $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n先从截距得到第三点。平面法向必须垂直于面内的两条独立位移。\n\n**解答**\n\n截距给出第三点 $(2,0,0)$。从该点引出的位移为 $(-2,-1,0)$ 与 $(0,1,3)$，叉积与 $(3,-6,2)$ 平行。\n\n$$\n (-2,-1,0)\\times(0,1,3)=(-3,6,-2),\\qquad 3(x-2)-6y+2z=0.\n$$\n\n因此平面为 $3x-6y+2z=6$。",
+    "answerEn": "**Approach**\n\nConvert the intercept to a third point and find a normal to the two displacements.\n\n**Solution**\n\nThe third point is $(2,0,0)$.\n\n$$\n (-2,-1,0)\\times(0,1,3)=(-3,6,-2),\\qquad 3(x-2)-6y+2z=0.\n$$\n\nThe displacements $(-2,-1,0)$ and $(0,1,3)$ have a cross product parallel to $(3,-6,2)$, giving $3x-6y+2z=6$."
+  },
+  {
+    "paper": 106,
+    "number": "一（5）",
+    "page": 290,
+    "kind": "填空题",
+    "topics": [
+      "la-angle"
+    ],
+    "title": "直线与平面的夹角",
+    "solutionOrigin": "本站编写",
+    "prompt": "直线 $x-1=y+2=-z-4$ 与平面 $x-z-5=0$ 的夹角为 $\\underline{\\qquad}$。",
+    "promptEn": "The acute angle between $x-1=y+2=-z-4$ and $x-z-5=0$ is $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n线面角与方向向量和法向量所夹的锐角互余，宜用正弦。\n\n**解答**\n\n直线方向 $d=(1,1,-1)$，法向量 $n=(1,0,-1)$。\n\n$$\n d\\cdot n=2,\\qquad d\\cdot d=3,\\qquad n\\cdot n=2.\n$$\n\n若线面角为 $\\theta$，则 $\\sin\\theta=|d\\cdot n|/(\\|d\\|\\|n\\|)=2/\\sqrt6$，故填 $\\arcsin(2/\\sqrt6)$。",
+    "answerEn": "**Approach**\n\nThe angle with the plane complements the acute angle with its normal.\n\n**Solution**\n\nUse $d=(1,1,-1)$ and $n=(1,0,-1)$.\n\n$$\n d\\cdot n=2,\\qquad d\\cdot d=3,\\qquad n\\cdot n=2.\n$$\n\nThe sine of the line–plane angle is $|d\\cdot n|/(\\|d\\|\\|n\\|)=2/\\sqrt6$, giving $\\arcsin(2/\\sqrt6)$."
+  },
+  {
+    "paper": 111,
+    "number": "一（9）",
+    "page": 305,
+    "kind": "填空题",
+    "topics": [
+      "la-surface-traces"
+    ],
+    "title": "旋转时哪个坐标保持不变",
+    "solutionOrigin": "本站编写",
+    "prompt": "把 $xOz$ 平面内的曲线 $z=6-x^2,\\ y=0$ 绕 $z$ 轴旋转一周，所得曲面的方程为 $\\underline{\\qquad}$。",
+    "promptEn": "Rotate $z=6-x^2,\\ y=0$ about the $z$-axis through one full turn. The resulting surface satisfies $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n绕轴旋转时每一个水平截面都是以轴为圆心的圆。\n\n**解答**\n\n$$\n (x,y,z)=(r\\cos t,r\\sin t,6-r^2)\\ \\Longrightarrow\\ r^2=x^2+y^2.\n$$\n\n旋转保持高度与到 $z$ 轴的距离。原来的 $x^2$ 变成半径平方 $x^2+y^2$，故 $z=6-x^2-y^2$。",
+    "answerEn": "**Approach**\n\nEach horizontal section of the rotated surface is a circle centered on the axis.\n\n**Solution**\n\n$$\n (x,y,z)=(r\\cos t,r\\sin t,6-r^2)\\ \\Longrightarrow\\ r^2=x^2+y^2.\n$$\n\nRotation preserves height and distance to the axis. Replace the original $x^2$ by $x^2+y^2$ to get $z=6-x^2-y^2$."
+  },
+  {
+    "paper": 104,
+    "number": "一（3）",
+    "page": 284,
+    "kind": "计算题",
+    "topics": [
+      "la-triple-product"
+    ],
+    "title": "用混合积检验两直线共面",
+    "solutionOrigin": "本站编写",
+    "prompt": "直线 $L_1:x-1=y+2=-z-4$ 与 $L_2:(x,y,z)=(1,-3,-2)+t(2,a,1)$ 共面，求 $a$。",
+    "promptEn": "Find $a$ if $L_1:x-1=y+2=-z-4$ and $L_2:(x,y,z)=(1,-3,-2)+t(2,a,1)$ are coplanar.",
+    "answer": "**思路**\n\n两直线上各取一点，检验两条方向与两点的连线向量是否共面。\n\n**解答**\n\n方向向量为 $u=(1,1,-1),v=(2,a,1)$。分别取参数零的点，位移为 $w=(0,-1,2)$。混合积 $w\\cdot(u\\times v)=(0,-1,2)\\cdot(a+1,-3,a-2)=2a-1$。\n\n共面要求它为零，故 $a=1/2$。",
+    "answerEn": "**Approach**\n\nTest the scalar triple product of the two direction vectors and a displacement between the lines.\n\n**Solution**\n\nWith $u=(1,1,-1)$, $v=(2,a,1)$ and base-point displacement $w=(0,-1,2)$, coplanarity means $0=w\\cdot(u\\times v)=2a-1$. Hence $a=1/2$."
+  },
+  {
+    "paper": 107,
+    "number": "一（5）",
+    "page": 293,
+    "kind": "计算题",
+    "topics": [
+      "la-cross-product"
+    ],
+    "title": "由两条共面直线求平面",
+    "solutionOrigin": "本站编写",
+    "prompt": "求包含两条直线 $(x,y,z)=(-1,1,3)+t(1,3,-4)$ 和 $(x+1)/2=(y-2)/3=(1-z)/2$ 的平面。",
+    "promptEn": "Find the plane containing $(x,y,z)=(-1,1,3)+t(1,3,-4)$ and $(x+1)/2=(y-2)/3=(1-z)/2$.",
+    "answer": "**思路**\n\n两方向叉积给出法向量，代入两个基点检查同一平面确实包含两条线。\n\n**解答**\n\n两方向向量的叉积 $(1,3,-4)\\times(2,3,-2)=(6,-6,-3)$ 给出法向量 $(2,-2,-1)$。\n\n$$\n (2,-2,-1)\\cdot(1,3,-4)=0,\\qquad (2,-2,-1)\\cdot(2,3,-2)=0.\n$$\n\n代入第一条直线上的点，得 $2x-2y-z+7=0$。\n\n第二条直线的基点 $(-1,2,1)$ 也满足它。",
+    "answerEn": "**Approach**\n\nFind the normal by a cross product and use the base points to verify that the plane contains both lines.\n\n**Solution**\n\nThe directions have cross product $(6,-6,-3)$.\n\n$$\n (2,-2,-1)\\cdot(1,3,-4)=0,\\qquad (2,-2,-1)\\cdot(2,3,-2)=0.\n$$\n\nWith normal $(2,-2,-1)$ and point $(-1,1,3)$ the equation is $2x-2y-z+7=0$.\n\nThe other base point $(-1,2,1)$ lies on it as well."
+  },
+  {
+    "paper": 103,
+    "number": "一（6）",
+    "page": 281,
+    "kind": "计算题",
+    "topics": [
+      "la-line-plane"
+    ],
+    "title": "用平行条件找出交点",
+    "solutionOrigin": "本站编写",
+    "prompt": "一直线过原点，与 $x-1=y+2=-z-4$ 相交，且平行于 $x-y+2z=3$。求其方程。",
+    "promptEn": "Find the line through the origin that intersects $x-1=y+2=-z-4$ and is parallel to $x-y+2z=3$.",
+    "answer": "**思路**\n\n交点的位置向量就是过原点的待求直线方向，利用垂直于平面法向这一约束。\n\n**解答**\n\n交点可写为 $P=(1+s,-2+s,-4-s)$。向量 $OP$ 应与 $(1,-1,2)$ 正交，故 $-5-2s=0$。\n\n$$\n s=-5/2\\ \\Longrightarrow\\ P=(-3/2,-9/2,-3/2)=(-3/2)(1,3,1).\n$$\n\n所得交点与 $(1,3,1)$ 共线，所求直线为 $(x,y,z)=t(1,3,1)$。",
+    "answerEn": "**Approach**\n\nUse the intersection point's position vector as the line direction and impose orthogonality to the plane normal.\n\n**Solution**\n\nWrite the intersection as $P=(1+s,-2+s,-4-s)$. Orthogonality to $(1,-1,2)$ gives $-5-2s=0$.\n\n$$\n s=-5/2\\ \\Longrightarrow\\ P=(-3/2,-9/2,-3/2)=(-3/2)(1,3,1).\n$$\n\nThis makes $OP$ parallel to $(1,3,1)$, so $(x,y,z)=t(1,3,1)$."
+  },
+  {
+    "paper": 110,
+    "number": "一（5）",
+    "page": 302,
+    "kind": "计算题",
+    "topics": [
+      "la-plane-pairs"
+    ],
+    "title": "用两平面的交线作法向",
+    "solutionOrigin": "本站编写",
+    "prompt": "求过 $(-1,0,4)$ 且垂直于直线 $2x-y+z+1=0,\\ x-3y+2z+4=0$ 的平面。",
+    "promptEn": "Find the plane through $(-1,0,4)$ perpendicular to the intersection line of $2x-y+z+1=0$ and $x-3y+2z+4=0$.",
+    "answer": "**思路**\n\n两个平面法向量的叉积沿交线，正好给出待求平面的法向量。\n\n**解答**\n\n交线方向为 $(2,-1,1)\\times(1,-3,2)=(1,-3,-5)$，也是所求平面的法向量。\n\n$$\n (1,-3,-5)\\cdot(x+1,y,z-4)=0.\n$$\n\n点法式给出 $x-3y-5z+21=0$。",
+    "answerEn": "**Approach**\n\nThe cross product of the given normals points along the intersection, hence normal to the required plane.\n\n**Solution**\n\nThe intersection direction $(2,-1,1)\\times(1,-3,2)=(1,-3,-5)$ is normal to the desired plane.\n\n$$\n (1,-3,-5)\\cdot(x+1,y,z-4)=0.\n$$\n\nIts equation is $x-3y-5z+21=0$."
+  },
+  {
+    "paper": 111,
+    "number": "一（4）",
+    "page": 305,
+    "kind": "计算题",
+    "topics": [
+      "la-line-plane"
+    ],
+    "title": "同时平行于两个平面的直线",
+    "solutionOrigin": "本站编写",
+    "prompt": "求过 $(-1,0,4)$ 且平行于 $x+2y-3z=0$ 和 $2x-y-z=1$ 的直线的参数方程。",
+    "promptEn": "Find a parametric equation of the line through $(-1,0,4)$ parallel to both $x+2y-3z=0$ and $2x-y-z=1$.",
+    "answer": "**思路**\n\n找到同时垂直于两个给定法向量的非零方向，再过给定点作直线。\n\n**解答**\n\n$$\n (1,1,1)\\cdot(1,2,-3)=(1,1,1)\\cdot(2,-1,-1)=0.\n$$\n\n两法向量的叉积为 $(-5,-5,-5)$，可取方向 $(1,1,1)$。因此 $x=-1+t,\\ y=t,\\ z=4+t$。",
+    "answerEn": "**Approach**\n\nFind a nonzero direction orthogonal to both normals and pass the line through the specified point.\n\n**Solution**\n\n$$\n (1,1,1)\\cdot(1,2,-3)=(1,1,1)\\cdot(2,-1,-1)=0.\n$$\n\nThe cross product of the normals is $(-5,-5,-5)$. Take direction $(1,1,1)$ to obtain $x=-1+t,\\ y=t,\\ z=4+t$."
+  },
+  {
+    "paper": 104,
+    "number": "一（10）",
+    "page": 284,
+    "kind": "计算题",
+    "topics": [
+      "la-space-coordinates"
+    ],
+    "title": "把空间圆投影到坐标面",
+    "solutionOrigin": "本站编写",
+    "prompt": "求空间曲线 $x^2+y^2+z^2=9,\\ y-z=1$ 在 $xOy$ 平面上的投影曲线，用空间方程表示。",
+    "promptEn": "Write the spatial equations for the orthogonal projection of $x^2+y^2+z^2=9,\\ y-z=1$ onto the $xy$-plane.",
+    "answer": "**思路**\n\n先消去空间曲线上点的高度，再把投影点的高度设为零。\n\n**解答**\n\n$$\n x^2+y^2+(y-1)^2=9\\ \\Longleftrightarrow\\ x^2+2y^2-2y-8=0.\n$$\n\n原曲线上 $z=y-1$。消去它得到 $x^2+2y^2-2y-8=0$。投影点的第三坐标为零，故再联立 $z=0$。\n\n每一组满足前式的 $(x,y)$ 都能用 $z=y-1$ 提升回原曲线。",
+    "answerEn": "**Approach**\n\nEliminate the original height and assign height zero to the projected point.\n\n**Solution**\n\n$$\n x^2+y^2+(y-1)^2=9\\ \\Longleftrightarrow\\ x^2+2y^2-2y-8=0.\n$$\n\nEliminate the original height using $z=y-1$. The projected curve satisfies $x^2+2y^2-2y-8=0$ and $z=0$. Every such pair lifts to the original curve with height $y-1$."
+  },
+  {
+    "paper": 63,
+    "number": "二（2）",
+    "page": 166,
+    "kind": "计算题",
+    "topics": [
+      "la-plane-equation"
+    ],
+    "title": "球面切平面与法线",
+    "solutionOrigin": "本站编写",
+    "prompt": "求球面 $x^2+y^2+z^2=14$ 在 $(1,2,3)$ 处的切平面与法线。",
+    "promptEn": "Find the tangent plane and normal line to $x^2+y^2+z^2=14$ at $(1,2,3)$.",
+    "answer": "**思路**\n\n切点处的半径既垂直于球面切平面，又给出法线方向。\n\n**解答**\n\n半径方向 $(1,2,3)$ 垂直于球面切平面。\n\n$$\n (1,2,3)\\cdot(x-1,y-2,z-3)=0.\n$$\n\n点法式给出 $x+2y+3z=14$，法线是 $(x,y,z)=(1,2,3)+t(1,2,3)$。",
+    "answerEn": "**Approach**\n\nUse the radial direction as the tangent plane's normal and as the direction of the normal line.\n\n**Solution**\n\nThe radius $(1,2,3)$ is normal to the sphere.\n\n$$\n (1,2,3)\\cdot(x-1,y-2,z-3)=0.\n$$\n\nThe plane is $x+2y+3z=14$ and the normal line is $(1,2,3)+t(1,2,3)$."
+  },
+  {
+    "paper": 92,
+    "number": "四",
+    "page": 249,
+    "kind": "计算题",
+    "topics": [
+      "la-plane-coordinates"
+    ],
+    "title": "圆到定点的距离极值",
+    "solutionOrigin": "本站编写",
+    "prompt": "圆 $(x+1)^2+y^2=1$ 上的点与定点 $(0,1)$ 的距离最大、最小各是多少？",
+    "promptEn": "Find the greatest and least distances from $(0,1)$ to points on the circle $(x+1)^2+y^2=1$.",
+    "answer": "**思路**\n\n圆心将定点到动点的位移分成两段。沿过定点的直径，分别检验三角不等式的两个等号。\n\n**解答**\n\n$$\n \\sqrt2-1\\le d\\le \\sqrt2+1.\n$$\n\n圆心 $C=(-1,0)$ 到定点的距离是 $\\sqrt2$。由三角不等式与反三角不等式，最大值 $\\sqrt2+1$，最小值 $\\sqrt2-1$。\n\n取圆与圆心、定点连线的两个交点即可取等。",
+    "answerEn": "**Approach**\n\nSplit the displacement at the center and check both equality cases along the diameter through the fixed point.\n\n**Solution**\n\n$$\n \\sqrt2-1\\le d\\le \\sqrt2+1.\n$$\n\nThe distance from the center $(-1,0)$ to $(0,1)$ is $\\sqrt2$. Adding and subtracting the radius gives $\\sqrt2+1$ and $\\sqrt2-1$.\n\nBoth are attained on the line through the center and the fixed point."
+  },
+  {
+    "paper": 42,
+    "number": "一（11）",
+    "page": 107,
+    "kind": "计算题",
+    "topics": [
+      "la-plane-equation"
+    ],
+    "title": "平行支撑平面的切点",
+    "solutionOrigin": "本站编写",
+    "prompt": "平面 $2x+3y-z=\\lambda$ 与曲面 $z=2x^2+3y^2$ 相切，求切点。",
+    "promptEn": "The plane $2x+3y-z=\\lambda$ is tangent to $z=2x^2+3y^2$. Find the point of tangency.",
+    "answer": "**思路**\n\n把平面的线性式限制在抛物面上，配方求出唯一支撑点。\n\n**解答**\n\n$$\n 2x-2x^2=\\tfrac12-2(x-\\tfrac12)^2,\\quad 3y-3y^2=\\tfrac34-3(y-\\tfrac12)^2.\n$$\n\n在曲面上 $2x+3y-z=5/4-2(x-1/2)^2-3(y-1/2)^2$。支撑平面在最大值处接触曲面，故切点为 $(1/2,1/2,5/4)$。",
+    "answerEn": "**Approach**\n\nRestrict the plane's linear functional to the paraboloid and complete the squares.\n\n**Solution**\n\n$$\n 2x-2x^2=\\tfrac12-2(x-\\tfrac12)^2,\\quad 3y-3y^2=\\tfrac34-3(y-\\tfrac12)^2.\n$$\n\nOn the surface, $2x+3y-z=5/4-2(x-1/2)^2-3(y-1/2)^2$. Its maximum gives the unique contact point $(1/2,1/2,5/4)$."
+  },
+  {
+    "paper": 65,
+    "number": "一（6）",
+    "page": 171,
+    "kind": "计算题",
+    "topics": [
+      "la-plane-equation"
+    ],
+    "title": "椭球面切平面的法向量",
+    "solutionOrigin": "本站编写",
+    "prompt": "求 $x^2+2y^2+3z^2=21$ 在 $(1,-2,2)$ 处的切平面方程。",
+    "promptEn": "Find the tangent plane to $x^2+2y^2+3z^2=21$ at $(1,-2,2)$.",
+    "answer": "**思路**\n\n展开定义函数在切点的增量，二次余项除以位移长度后趋零，一次项决定切平面。\n\n**解答**\n\n$$\n (1+h)^2+2(-2+k)^2+3(2+l)^2-21=2h-8k+12l+h^2+2k^2+3l^2.\n$$\n\n在该点加位移 $(h,k,l)$，展开左边的一次项为 $2h-8k+12l$。切向位移满足 $h-4k+6l=0$，故切平面为 $x-4y+6z=21$。",
+    "answerEn": "**Approach**\n\nExpand the defining function at the given point; only its first-order increment determines the tangent plane.\n\n**Solution**\n\n$$\n (1+h)^2+2(-2+k)^2+3(2+l)^2-21=2h-8k+12l+h^2+2k^2+3l^2.\n$$\n\nFor displacement $(h,k,l)$ the linear part of the change is $2h-8k+12l$. The tangent plane therefore has equation $x-4y+6z=21$."
+  },
+  {
+    "paper": 98,
+    "number": "六",
+    "page": 267,
+    "kind": "综合解答题",
+    "topics": [
+      "la-surface-traces"
+    ],
+    "title": "从高度区间确定投影区域",
+    "solutionOrigin": "本站编写",
+    "prompt": "求锥面 $z=\\sqrt{x^2+y^2}$ 与柱面 $z^2=2x$ 所围有界立体在 $xOy$ 面上的正投影，并说明边界。",
+    "promptEn": "Find the orthogonal projection onto the $xy$-plane of the bounded solid enclosed by $z=\\sqrt{x^2+y^2}$ and $z^2=2x$, and identify its boundary.",
+    "answer": "**思路**\n\n投影要求存在一个实高度同时满足曲面上下界。先比较上下界再消去高度。\n\n**解答**\n\n$$\n x^2+y^2\\le2x\\ \\Longleftrightarrow\\ (x-1)^2+y^2\\le1.\n$$\n\n在有界部分，给定 $(x,y)$ 后高度满足 $\\sqrt{x^2+y^2}\\le z\\le\\sqrt{2x}$。这样的 $z$ 存在当且仅当 $x^2+y^2\\le2x$，即 $(x-1)^2+y^2\\le1$。\n\n投影为含边界的圆盘，等号对应两曲面相交。",
+    "answerEn": "**Approach**\n\nA projected point must admit a height between the two surfaces; compare these bounds before eliminating the height.\n\n**Solution**\n\n$$\n x^2+y^2\\le2x\\ \\Longleftrightarrow\\ (x-1)^2+y^2\\le1.\n$$\n\nA height exists exactly when $\\sqrt{x^2+y^2}\\le\\sqrt{2x}$. Equivalently $(x-1)^2+y^2\\le1$, which already forces $x\\ge0$. The boundary circle comes from equality of the two heights."
+  },
+  {
+    "paper": 48,
+    "number": "六",
+    "page": 126,
+    "kind": "综合解答题",
+    "topics": [
+      "la-point-distances"
+    ],
+    "title": "到三条直线的距离平方和",
+    "solutionOrigin": "本站编写",
+    "prompt": "在平面上求一点，使它到 $x=0$、$y=0$、$3x+y-12=0$ 三条直线的距离平方和最小。",
+    "promptEn": "Find the point minimizing the sum of squared distances to $x=0$, $y=0$ and $3x+y-12=0$.",
+    "answer": "**思路**\n\n固定法向分量，用柯西不等式给长度项下界，再检查取等条件。\n\n**解答**\n\n由点到直线的距离公式，令 $s=3x+y$，三项距离平方和为 $D=x^2+y^2+(s-12)^2/10$。因为 $s=(3,1)\\cdot(x,y)$，柯西不等式给出 $s^2\\le10(x^2+y^2)$。于是\n\n$$\nD\\ge\\frac{s^2+(s-12)^2}{10}=\\frac{(s-6)^2}{5}+\\frac{36}{5}.\n$$\n\n要达到 $36/5$，须同时有 $s=6$ 且 $(x,y)=t(3,1)$。这时 $s=10t$，所以 $t=3/5$，所求点为 $(9/5,3/5)$。它满足两个取等条件，且这两个条件唯一确定该点。",
+    "answerEn": "**Approach**\n\nFix the normal component, bound the squared length by Cauchy–Schwarz, and check equality.\n\n**Solution**\n\nSet $s=3x+y$. The point-to-line distance formula gives the sum of squares $D=x^2+y^2+(s-12)^2/10$. Because $s=(3,1)\\cdot(x,y)$, Cauchy–Schwarz gives $s^2\\le10(x^2+y^2)$. Hence\n\n$$\nD\\ge\\frac{s^2+(s-12)^2}{10}=\\frac{(s-6)^2}{5}+\\frac{36}{5}.\n$$\n\nAttaining $36/5$ requires both $s=6$ and $(x,y)=t(3,1)$. Since $s=10t$, one gets $t=3/5$ and the point $(9/5,3/5)$. It satisfies both equality conditions, which also prove uniqueness."
+  },
+  {
+    "paper": 79,
+    "number": "五",
+    "page": 212,
+    "kind": "综合解答题",
+    "topics": [
+      "la-point-distances"
+    ],
+    "title": "用支撑平面找最近点和最远点",
+    "solutionOrigin": "本站编写",
+    "prompt": "设 $S:x^2+2y^2+z^2=5/2$，$\\Pi:x-y+z+4=0$。求 $S$ 上与 $\\Pi$ 平行的切平面，以及 $S$ 上距 $\\Pi$ 最近和最远的点。",
+    "promptEn": "For $S:x^2+2y^2+z^2=5/2$ and $\\Pi:x-y+z+4=0$, find both tangent planes parallel to $\\Pi$ and the points on $S$ nearest to and farthest from $\\Pi$.",
+    "answer": "**思路**\n\n缩放第二坐标将椭球变为球，检验距离绝对值内的表达式在椭球上的符号。\n\n**解答**\n\n任一与 $\\Pi$ 平行的平面写成 $x-y+z=c$。记 $u=(x,\\sqrt2y,z)$、$v=(1,-1/\\sqrt2,1)$。椭球面上 $\\lVert u\\rVert^2=\\lVert v\\rVert^2=5/2$，故\n\n$$\n-\\tfrac52\\le x-y+z=u\\cdot v\\le\\tfrac52.\n$$\n\n两个等号分别在 $u=-v$ 与 $u=v$ 时成立。所得平面 $x-y+z=\\pm5/2$ 各与椭球有唯一公共点，且在该点椭球的梯度 $(2x,4y,2z)$ 等于 $\\pm2(1,-1,1)$，故都是切平面。其余平行位置或切过椭球内部或与椭球不交。\n\n点到 $\\Pi$ 的距离为 $\\lvert x-y+z+4\\rvert/\\sqrt3$，分子内至少为 $3/2>0$。因此最小距离对应 $u=-v$，最近点为 $(-1,1/2,-1)$；最大距离对应 $u=v$，最远点为 $(1,-1/2,1)$。",
+    "answerEn": "**Approach**\n\nRescale the second coordinate to obtain a sphere and track the sign inside the distance formula.\n\n**Solution**\n\nEvery plane parallel to $\\Pi$ has the form $x-y+z=c$. Put $u=(x,\\sqrt2 y,z)$ and $v=(1,-1/\\sqrt2,1)$. On the ellipsoid $\\lVert u\\rVert^2=\\lVert v\\rVert^2=5/2$, so\n\n$$\n-\\tfrac52\\le x-y+z=u\\cdot v\\le\\tfrac52 .\n$$\n\nThe two equality cases are $u=-v$ and $u=v$. Each plane $x-y+z=\\pm5/2$ meets the ellipsoid at a single point, where its gradient $(2x,4y,2z)$ is $\\pm2(1,-1,1)$. These are the tangent planes; other parallel levels cut through the interior or miss the ellipsoid.\n\nThe distance to $\\Pi$ is $\\lvert x-y+z+4\\rvert/\\sqrt3$, and the expression inside the absolute value is at least $3/2>0$. The nearest point is therefore $(-1,1/2,-1)$ from $u=-v$, and the farthest point is $(1,-1/2,1)$ from $u=v$."
+  },
+  {
+    "paper": 76,
+    "number": "四",
+    "page": 204,
+    "kind": "综合解答题",
+    "topics": [
+      "la-triple-product"
+    ],
+    "title": "椭球切平面的截距四面体",
+    "solutionOrigin": "本站编写",
+    "prompt": "在第一卦限为椭球面 $x^2+y^2/4+z^2/9=1$ 作切平面。求使此平面和三个坐标面所围四面体体积最小的切点，以及最小体积。",
+    "promptEn": "A plane tangent to $x^2+y^2/4+z^2/9=1$ in the first octant cuts a tetrahedron from the three coordinate planes. Find the contact point giving minimum volume and the minimum volume.",
+    "answer": "**思路**\n\n由切平面求截距，把体积的最小化转为三个正坐标乘积的最大化。\n\n**解答**\n\n设切点为 $(a,b,c)$，其中 $a,b,c>0$。椭球在该点的法向量是 $(2a,b/2,2c/9)$，切平面的点法式结合 $a^2+b^2/4+c^2/9=1$，化为 $ax+by/4+cz/9=1$。\n\n三个截距为 $1/a,4/b,9/c$，所围四面体体积 $V=6/(abc)$。对正数 $a^2,b^2/4,c^2/9$ 用算术几何平均不等式得\n\n$$\n\\frac{a^2b^2c^2}{36}\\le\\left(\\frac{a^2+b^2/4+c^2/9}{3}\\right)^3=\\frac1{27}.\n$$\n\n取等当且仅当 $a=b/2=c/3=1/\\sqrt3$。此时 $abc=2/\\sqrt3$，所以最小体积为 $3\\sqrt3$，切点为 $(1,2,3)/\\sqrt3$。",
+    "answerEn": "**Approach**\n\nRead the intercepts from the tangent plane and maximize the product of the three positive contact coordinates.\n\n**Solution**\n\nLet the contact point be $(a,b,c)$, with $a,b,c>0$. A normal to the ellipsoid is $(2a,b/2,2c/9)$. Using $a^2+b^2/4+c^2/9=1$, the point–normal plane equation becomes $ax+by/4+cz/9=1$.\n\nThe intercepts are $1/a,4/b,9/c$, so the tetrahedron has volume $V=6/(abc)$. Apply the arithmetic–geometric mean inequality to $a^2,b^2/4,c^2/9$:\n\n$$\n\\frac{a^2b^2c^2}{36}\\le\\left(\\frac{a^2+b^2/4+c^2/9}{3}\\right)^3=\\frac1{27}.\n$$\n\nEquality holds precisely when $a=b/2=c/3=1/\\sqrt3$. This gives $abc=2/\\sqrt3$, the minimum volume $3\\sqrt3$, and the contact point $(1,2,3)/\\sqrt3$."
+  }
+]

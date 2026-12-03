@@ -136,10 +136,26 @@ A machine produces $3$ items per minute for the first $2$ minutes and $5$ items 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Split at the change in rate and add the quantities produced on the two intervals.
+
+**Solution**
+
+$\displaystyle \int_0^2 3\,dt+\int_2^6 5\,dt=6+20.$
+
 The rates are constant within the two pieces. The exact total is $3\cdot2+5\cdot4=26$ items.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+按速率改变的时刻划分区间，把每段的生产量相加。
+
+**解答**
+
+$\displaystyle \int_0^2 3\,dt+\int_2^6 5\,dt=6+20.$
 
 两段内各自的速率恒定，所以精确总量为 $3\cdot2+5\cdot4=26$ 件。
 
@@ -256,10 +272,26 @@ For $f(x)=x$ on $[0,1]$, use the partition with interior point $1/4$. Give the t
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Pair each right endpoint value with the width of its own subinterval.
+
+**Solution**
+
+$\displaystyle S_R=f(1/4)(1/4-0)+f(1)(1-1/4)=1/16+12/16.$
+
 The subinterval widths are $1/4$ and $3/4$, so the right-endpoint sum is $(1/4)(1/4)+1(3/4)=13/16$. It is a finite approximation.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+对子区间分别做“右端函数值乘本段宽度”，保留两种不同的宽度。
+
+**解答**
+
+$\displaystyle S_R=f(1/4)(1/4-0)+f(1)(1-1/4)=1/16+12/16.$
 
 两段宽分别为 $1/4$ 和 $3/4$，右端和为 $(1/4)(1/4)+1(3/4)=13/16$。这是一次有限分割所得的近似值。
 
@@ -345,10 +377,30 @@ For $f(x)=-2$ on $[1,4]$, give the signed integral and geometric area.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Use nonnegative heights for area and the signed function values for the integral.
+
+**Solution**
+
+$$
+\displaystyle \int_1^4 (-2)\,dx=(-2)(4-1),\qquad \int_1^4|-2|\,dx=2(4-1)
+$$
+
 The rectangle has width $3$ and height $2$, so the integral is $-6$ and the geometric area is $6$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+面积用非负高度，带符号的积分直接使用函数值。
+
+**解答**
+
+$$
+\displaystyle \int_1^4 (-2)\,dx=(-2)(4-1),\qquad \int_1^4|-2|\,dx=2(4-1)
+$$
 
 矩形宽 $3$、高 $2$，所以积分为 $-6$，几何面积为 $6$。
 
@@ -446,10 +498,30 @@ If the value of the step function at $x=1/2$ is changed to $100$, does its integ
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Use the same partition and tags for both sums and bound just the terms tagged at the modified point.
+
+**Solution**
+
+$$
+\displaystyle |S_{\rm new}-S_{\rm old}|\le\sum_{\xi_i=1/2}100\Delta x_i\le2\cdot100\delta
+$$
+
 Let $\delta$ be the mesh of the partition. Changing the value at $1/2$ affects at most two terms of a tagged Riemann sum, even if $1/2$ is a shared endpoint. Each affected term changes by at most $100\delta$. The total change is at most $200\delta\to0$, so the integral remains $1/2$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+比较同一组分割和样点下的两个和，只估计样点恰好取修改点的项。
+
+**解答**
+
+$$
+\displaystyle |S_{\rm new}-S_{\rm old}|\le\sum_{\xi_i=1/2}100\Delta x_i\le2\cdot100\delta
+$$
 
 设分割的网格宽度为 $\delta$。改变 $1/2$ 处的函数值，黎曼和中至多有两项受影响，包括 $1/2$ 恰好为两段公共端点的情形。每项的变化量至多为 $100\delta$，总变化量至多为 $200\delta\to0$，所以积分仍为 $1/2$。
 
@@ -545,10 +617,30 @@ Why is $\int_{-2}^2 x^3\,dx=0$? Give a reason using symmetry rather than an anti
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Reflect the negative interval onto the positive one and track the integration limits.
+
+**Solution**
+
+$$
+\displaystyle \int_{-2}^{0}x^3\,dx=\int_0^2(-u)^3\,du=-\int_0^2u^3\,du
+$$
+
 Split at $0$. The intervals are reflections and $(-x)^3=-x^3$, so the negative side cancels the positive side.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+把负半区间通过变量代换映到正半区间，注意积分限方向。
+
+**解答**
+
+$$
+\displaystyle \int_{-2}^{0}x^3\,dx=\int_0^2(-u)^3\,du=-\int_0^2u^3\,du
+$$
 
 在 $0$ 处分段。两段互为镜像，且 $(-x)^3=-x^3$，所以负侧贡献与正侧贡献抵消。
 
@@ -640,10 +732,30 @@ Suppose $f$ is integrable on $[1,5]$ and $2\le f(x)\le3$ throughout that interva
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Apply monotonicity of integration in the forward direction before negating.
+
+**Solution**
+
+$$
+\displaystyle 2(5-1)\le \int_1^5 f(x)\,dx\le3(5-1),\qquad \int_5^1 f=-\int_1^5 f
+$$
+
 For the forward integral the bounds are $8$ and $12$. Reversing the limits negates the value, so the bounds are $-12$ and $-8$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先对正方向积分应用保序性，再整体取负。
+
+**解答**
+
+$$
+\displaystyle 2(5-1)\le \int_1^5 f(x)\,dx\le3(5-1),\qquad \int_5^1 f=-\int_1^5 f
+$$
 
 正向积分的界为 $8$ 和 $12$。反向后积分取相反数，所以下界和上界为 $-12$ 和 $-8$。
 
@@ -733,10 +845,26 @@ A continuous temperature ranges from $10$ to $18$ degrees. Could its average be 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Bound the mean by constants and then invoke continuity in time.
+
+**Solution**
+
+$\displaystyle 10\le\frac1{b-a}\int_a^b T(t)\,dt\le18,\qquad b>a.$
+
 The average cannot exceed $18$. If it equals $14$, the mean value theorem for integrals guarantees a time with temperature $14$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+用常数界夹住平均值，再利用温度关于时间连续。
+
+**解答**
+
+$\displaystyle 10\le\frac1{b-a}\int_a^b T(t)\,dt\le18,\qquad b>a.$
 
 平均值不能超过 $18$。若平均值为 $14$，积分中值定理保证有一个时刻的温度是 $14$。
 
@@ -865,10 +993,30 @@ Differentiate $B(x)=\int_0^x e^{-t^2}\,dt$ at $x=2$. Which value of the integran
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Write the change as an integral over a short interval and take its average using continuity.
+
+**Solution**
+
+$$
+\displaystyle\frac{B(2+h)-B(2)}{h}=\frac1h\int_2^{2+h}e^{-t^2}\,dt\longrightarrow e^{-2^2}
+$$
+
 Use the height at the current endpoint $t=2$, giving $B'(2)=e^{-4}$. The integral can stay in its original form.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+把积分增量写成当前端点附近的短区间积分，并用连续性取极限。
+
+**解答**
+
+$$
+\displaystyle\frac{B(2+h)-B(2)}{h}=\frac1h\int_2^{2+h}e^{-t^2}\,dt\longrightarrow e^{-2^2}
+$$
 
 取当前端点 $t=2$ 的高度，得 $B'(2)=e^{-4}$。积分本身可以保留原式。
 
@@ -960,10 +1108,26 @@ Differentiate $\int_{\sin x}^{2}e^t\,dt$. Which endpoint contributes zero to the
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Write the integral as a difference of endpoint antiderivative values and apply the chain rule.
+
+**Solution**
+
+$\displaystyle\frac{d}{dx}(e^2-e^{\sin x})=0-e^{\sin x}\cos x.$
+
 The upper endpoint is constant, so its term vanishes. The lower endpoint gives $-e^{\sin x}\cos x$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+写作原函数在两端的值之差，再对两项用链式法则。
+
+**解答**
+
+$\displaystyle\frac{d}{dx}(e^2-e^{\sin x})=0-e^{\sin x}\cos x.$
 
 上端固定，其贡献为零。下端项为 $-e^{\sin x}\cos x$。
 
@@ -1057,10 +1221,26 @@ Evaluate $\int_2^1 3x^2\,dx$ and explain the sign.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Evaluate an antiderivative in the endpoint order given in the problem.
+
+**Solution**
+
+$\displaystyle \left[x^3\right]_2^1=1^3-2^3=-(2^3-1^3).$
+
 An antiderivative is $x^3$, so $1^3-2^3=-7$. The original integrand is positive on the interval and the limits are reversed.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+按题中给定的上下限顺序代入原函数。
+
+**解答**
+
+$\displaystyle \left[x^3\right]_2^1=1^3-2^3=-(2^3-1^3).$
 
 原函数可取 $x^3$，所以 $1^3-2^3=-7$。被积函数在区间上为正，但积分限方向反了。
 
@@ -1167,10 +1347,30 @@ Evaluate $\int_0^2 2x e^{x^2}\,dx$ with $u=x^2$. What are the transformed limits
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Map both endpoints into the new variable and evaluate entirely in that variable.
+
+**Solution**
+
+$$
+x=0\Rightarrow u=0,\quad x=2\Rightarrow u=4,\qquad [e^u]_0^4=e^4-e^0
+$$
+
 They are $0$ and $4$, and $du=2x\,dx$. The answer is $\int_0^4e^u\,du=e^4-1$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+根据两个旧端点计算新变量的取值，积分全程使用同一变量。
+
+**解答**
+
+$$
+x=0\Rightarrow u=0,\quad x=2\Rightarrow u=4,\qquad [e^u]_0^4=e^4-e^0
+$$
 
 新端点为 $0$ 和 $4$，且 $du=2x\,dx$。结果为 $\int_0^4e^u\,du=e^4-1$。
 
@@ -1264,10 +1464,30 @@ Evaluate $\int_1^e\ln x\,dx$ using integration by parts. What remains after the 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Differentiate the logarithm and integrate the constant factor.
+
+**Solution**
+
+$$
+\displaystyle u=\ln x,\quad du=\frac{dx}{x},\quad dv=dx,\quad v=x,\quad [x\ln x]_1^e=e-0
+$$
+
 Take $u=\ln x$ and $v'=1$. Then $vu'=1$, and the result is $[x\ln x]_1^e-\int_1^e1\,dx=e-(e-1)=1$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+把难以直接积分的对数留给微分，把常数函数留给积分。
+
+**解答**
+
+$$
+\displaystyle u=\ln x,\quad du=\frac{dx}{x},\quad dv=dx,\quad v=x,\quad [x\ln x]_1^e=e-0
+$$
 
 取 $u=\ln x$、$v'=1$。则 $vu'=1$，结果为 $[x\ln x]_1^e-\int_1^e1\,dx=e-(e-1)=1$。
 
@@ -1358,10 +1578,30 @@ For a wire on $[0,3]$ with constant linear density $2$ kilograms per meter, writ
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Multiply mass per unit length by a length element and sum along the rod.
+
+**Solution**
+
+$$
+\displaystyle [\mathrm{kg/m}]\,[\mathrm m]=[\mathrm{kg}],\qquad m=\int_0^3dm=\left[2x\right]_0^3
+$$
+
 The element is $dm=2\,dx$ and the mass is $\int_0^3 2\,dx=6$ kilograms.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+把单位长度的质量乘长度微元，再沿全杆累加。
+
+**解答**
+
+$$
+\displaystyle [\mathrm{kg/m}]\,[\mathrm m]=[\mathrm{kg}],\qquad m=\int_0^3dm=\left[2x\right]_0^3
+$$
 
 质量微元为 $dm=2\,dx$，总质量为 $\int_0^3 2\,dx=6$ 千克。
 
@@ -1458,10 +1698,30 @@ Use vertical strips to express the area between $y=x$ and the $x$-axis on $[-1,2
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Locate the crossing and subtract the lower graph from the upper on each piece.
+
+**Solution**
+
+$$
+\displaystyle \left[-x^2/2\right]_{-1}^0+\left[x^2/2\right]_0^2=\frac12+2
+$$
+
 The top curve changes at $0$. The area is $\int_{-1}^0(-x)\,dx+\int_0^2x\,dx=5/2$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先找两条曲线的交点，再分别写出各段的上界减下界。
+
+**解答**
+
+$$
+\displaystyle \left[-x^2/2\right]_{-1}^0+\left[x^2/2\right]_0^2=\frac12+2
+$$
 
 在 $0$ 处，上方曲线发生变化。面积为 $\int_{-1}^0(-x)\,dx+\int_0^2x\,dx=5/2$。
 
@@ -1551,10 +1811,30 @@ Find the area between $r=0$ and $r=3$ over an angular span $\pi/3$.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Subtract the inner sector from the outer sector, measuring the angle in radians.
+
+**Solution**
+
+$$
+\displaystyle A=\int_\alpha^{\alpha+\pi/3}\frac{3^2-0^2}{2}\,d\theta
+$$
+
 The squared outer and inner radii are $9$ and $0$, respectively. The result is $\frac12\cdot9\cdot\pi/3=3\pi/2$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+将区域当作外扇形减去内扇形，以弧度衡量开角。
+
+**解答**
+
+$$
+\displaystyle A=\int_\alpha^{\alpha+\pi/3}\frac{3^2-0^2}{2}\,d\theta
+$$
 
 外半径平方是 $9$，内半径平方是 $0$，所以结果为 $\frac12\cdot9\cdot\pi/3=3\pi/2$。
 
@@ -1650,10 +1930,30 @@ Find the length of $y=2x$ on $0\le x\le3$ and compare it with the straight-line 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Compute the arc length element and cross-check against the displacement vector.
+
+**Solution**
+
+$$
+\displaystyle (0,0)\longrightarrow(3,6),\qquad L=\int_0^3\sqrt{1+(2)^2}\,dx
+$$
+
 The element is $\sqrt{1+2^2}\,dx=\sqrt5\,dx$, giving $3\sqrt5$. The straight-line distance is $\sqrt{3^2+6^2}=3\sqrt5$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+求导以确定弧长微元，再由位移向量独立校验。
+
+**解答**
+
+$$
+\displaystyle (0,0)\longrightarrow(3,6),\qquad L=\int_0^3\sqrt{1+(2)^2}\,dx
+$$
 
 弧长微元为 $\sqrt{1+2^2}\,dx=\sqrt5\,dx$，积分得 $3\sqrt5$。端点直线距离为 $\sqrt{3^2+6^2}=3\sqrt5$。
 
@@ -1750,10 +2050,30 @@ Revolve the rectangular region $0\le x\le3$, $1\le y\le2$ about the $x$-axis. Fi
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Slice perpendicular to the rotation axis and identify the washer’s inner and outer radii.
+
+**Solution**
+
+$$
+\displaystyle dV=\pi(R^2-r^2)\,dx,\quad R=2,\ r=1,\quad V=\int_0^3 3\pi\,dx
+$$
+
 The washer area is $\pi(2^2-1^2)=3\pi$ at every $x$. Multiplying by length $3$ gives volume $9\pi$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+在垂直于旋转轴的平面切出圆环，分别确定内外半径。
+
+**解答**
+
+$$
+\displaystyle dV=\pi(R^2-r^2)\,dx,\quad R=2,\ r=1,\quad V=\int_0^3 3\pi\,dx
+$$
 
 每个 $x$ 的圆环面积为 $\pi(2^2-1^2)=3\pi$。乘以长度 $3$，体积为 $9\pi$。
 
@@ -1839,10 +2159,30 @@ A water slice at height $y$ must reach an outlet at height $3$. If its weight el
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Multiply each layer’s weight by its own lifting distance before integrating.
+
+**Solution**
+
+$$
+\displaystyle W=20\left[3y-\frac{y^2}{2}\right]_0^2=20(6-2)\ {\rm J}
+$$
+
 The distance is $3-y$ meters, so $W=\int_0^2 20(3-y)\,dy=80$ joules.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+每层重量乘该层到出口的距离，再沿水深积分。
+
+**解答**
+
+$$
+\displaystyle W=20\left[3y-\frac{y^2}{2}\right]_0^2=20(6-2)\ {\rm J}
+$$
 
 提升距离为 $3-y$ 米，所以 $W=\int_0^2 20(3-y)\,dy=80$ 焦耳。
 
@@ -1932,10 +2272,36 @@ A vertical triangular plate has one vertex at the liquid surface and a horizonta
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Use a horizontal strip: both its pressure and its width depend on its depth.
+
+**Solution**
+
+$$
+\begin{gathered}
+\displaystyle \frac{w(h)}{h}=\frac24,\quad dF=(\rho gh)w(h)\,dh,\\
+F=\frac{\rho g}{2}\left[\frac{h^3}{3}\right]_0^4
+\end{gathered}
+$$
+
 By similar triangles, $w(h)=h/2$ for $0\le h\le4$. Thus $F=\rho g\int_0^4 h^2/2\,dh=32\rho g/3$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+取水平薄条，其压力和宽度都取决于深度。
+
+**解答**
+
+$$
+\begin{gathered}
+\displaystyle \frac{w(h)}{h}=\frac24,\quad dF=(\rho gh)w(h)\,dh,\\
+F=\frac{\rho g}{2}\left[\frac{h^3}{3}\right]_0^4
+\end{gathered}
+$$
 
 由相似三角形，$0\le h\le4$ 上 $w(h)=h/2$。因此 $F=\rho g\int_0^4 h^2/2\,dh=32\rho g/3$。
 
@@ -2034,10 +2400,30 @@ $\int_2^\infty x^{-2}\,dx$ 是否收敛？用有限截断算出结果。
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Replace the infinite endpoint by a finite cutoff and only then take its limit.
+
+**Solution**
+
+$$
+\displaystyle \int_2^R x^{-2}\,dx=[-1/x]_2^R=\tfrac12-\tfrac1R,\quad R>2
+$$
+
 The cutoff integral is $1/2-1/R$. As $R\to\infty$ this tends to $1/2$, so it converges.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先截断上限，求出有限积分后再取极限。
+
+**解答**
+
+$$
+\displaystyle \int_2^R x^{-2}\,dx=[-1/x]_2^R=\tfrac12-\tfrac1R,\quad R>2
+$$
 
 截断积分是 $1/2-1/R$。当 $R\to\infty$ 时趋于 $1/2$，所以收敛。
 
@@ -2141,10 +2527,30 @@ Can $\int_{-1}^1 1/x\,dx$ be assigned zero as an improper integral because the f
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Split at the singularity and test the two sides with independent cutoffs.
+
+**Solution**
+
+$$
+\displaystyle \int_{-1}^{-a}\frac{dx}{x}=\ln a,\qquad\int_b^1\frac{dx}{x}=-\ln b,\quad a,b\downarrow0
+$$
+
 Split at $0$. The integral on the right diverges to $+\infty$, and the integral on the left diverges to $-\infty$. The improper integral therefore diverges. Taking symmetric cutoffs instead gives a Cauchy principal value of zero.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+在奇点处分开，以两个独立的截断参数检查收敛。
+
+**解答**
+
+$$
+\displaystyle \int_{-1}^{-a}\frac{dx}{x}=\ln a,\qquad\int_b^1\frac{dx}{x}=-\ln b,\quad a,b\downarrow0
+$$
 
 在 $0$ 处分开，右侧反常积分发散到 $+\infty$，左侧反常积分发散到 $-\infty$。因此反常积分发散。若改取对称截断，所得的零是柯西主值。
 
@@ -2242,10 +2648,30 @@ For $x\ge1$, a nonnegative $f(x)$ is at most $1/x$. Does this upper bound determ
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Look for both convergence and divergence beneath the same divergent upper bound.
+
+**Solution**
+
+$$
+\displaystyle \int_1^R\frac{dx}{x}=\ln R,\qquad \int_1^R\frac{dx}{x^2}=1-\frac1R
+$$
+
 The benchmark $\int_1^\infty dx/x$ diverges. Both $f(x)=1/x$ and $f(x)=1/x^2$ satisfy the bound. The improper integral of the first function diverges, whereas that of the second converges.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+检验同一发散上界之下能否同时出现两种结果。
+
+**解答**
+
+$$
+\displaystyle \int_1^R\frac{dx}{x}=\ln R,\qquad \int_1^R\frac{dx}{x^2}=1-\frac1R
+$$
 
 基准 $\int_1^\infty dx/x$ 发散。同一个上界容许发散的 $f(x)=1/x$，也容许收敛的 $f(x)=1/x^2$。
 
@@ -2347,10 +2773,26 @@ Express $\Gamma(5/2)$ in terms of $\Gamma(1/2)$ without evaluating the latter.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Use the recurrence to lower the argument one unit at a time until it reaches the specified half-integer.
+
+**Solution**
+
+$\Gamma(s+1)=s\Gamma(s)\ (s>0),\qquad s=\tfrac32,\ \tfrac12.$
+
 Apply the recurrence twice: $\Gamma(5/2)=(3/2)\Gamma(3/2)=(3/2)(1/2)\Gamma(1/2)=3\Gamma(1/2)/4$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+每次用递推式把自变量降低一，直到所给的半整数。
+
+**解答**
+
+$\Gamma(s+1)=s\Gamma(s)\ (s>0),\qquad s=\tfrac32,\ \tfrac12.$
 
 使用两次递推：$\Gamma(5/2)=(3/2)\Gamma(3/2)=(3/2)(1/2)\Gamma(1/2)=3\Gamma(1/2)/4$。
 

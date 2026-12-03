@@ -131,10 +131,30 @@ Can all positive real numbers with the usual addition and scalar multiplication 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Test closure under scalar multiplication and the existence of the additive identity; either failure suffices.
+
+**Solution**
+
+$$
+1\in(0,\infty),\qquad (-1)1=-1\notin(0,\infty),\qquad 0\notin(0,\infty)
+$$
+
 No. Multiplying $1$ by $-1$ leaves the set, and the additive identity $0$ is absent. Either failure already rules it out.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+检验数乘封闭与零向量要求，任一反例均可作否定结论。
+
+**解答**
+
+$$
+1\in(0,\infty),\qquad (-1)1=-1\notin(0,\infty),\qquad 0\notin(0,\infty)
+$$
 
 不能。$1$ 乘 $-1$ 会跑出集合，加法单位元 $0$ 也缺失。任一条都足以否定。
 
@@ -231,10 +251,26 @@ $[0,1]$ 上的全体实值连续函数配以逐点运算，是向量空间吗？
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Regard the continuous functions as a subset of the space of all real functions and apply the subspace test.
+
+**Solution**
+
+For continuous $f,g$ and any real $a,b$, the pointwise combination $af+bg$ is continuous. Setting $a=b=0$ gives the zero function.
+
 Yes. The zero function is continuous, and sums and real multiples of continuous functions are continuous. The remaining algebraic laws hold at each input.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+把连续函数看作全体实函数空间的子集，验证对子空间运算封闭。
+
+**解答**
+
+若 $f,g$ 连续，则对任意实数 $a,b$，逐点定义的 $af+bg$ 仍连续；取 $a=b=0$ 即得零函数。
 
 是。零函数连续，连续函数的和及实数倍仍连续，其余代数规律可对定义域中的每一点验证。
 
@@ -331,10 +367,26 @@ Find $x$ if $e_1^Tx=4$, $e_2^Tx=0$, $e_3^Tx=-2$ in standard three-dimensional sp
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Expand in the standard basis and use each dot product to select its coefficient.
+
+**Solution**
+
+$\displaystyle x=\sum_{i=1}^3(e_i^Tx)e_i=4e_1+0e_2-2e_3.$
+
 These are its individual coordinates, so $x=(4,0,-2)$. It lies in the coordinate plane defined by $x_2=0$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+把向量写成标准基的线性组合，点积选取相应的系数。
+
+**解答**
+
+$\displaystyle x=\sum_{i=1}^3(e_i^Tx)e_i=4e_1+0e_2-2e_3.$
 
 三个点积分别给出坐标，故 $x=(4,0,-2)$。它位于 $x_2=0$ 所确定的坐标平面内。
 
@@ -439,10 +491,26 @@ Take $u=(1,2)^T$ and $v=(2,-1)^T$. Can their dot product be zero while their out
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+The inner product sums matched products; the outer product retains each pairwise product separately.
+
+**Solution**
+
+$\displaystyle u^Tv=1(2)+2(-1),\qquad (uv^T)_{11}=1(2)=2\ne0.$
+
 Yes. $u^Tv=2-2=0$ but $uv^T=\begin{pmatrix}2&-1\\4&-2\end{pmatrix}$. Orthogonality cancels a sum of terms, while the outer product keeps the terms in separate positions.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+内积把配对乘积相加，外积则保留每一对分量的乘积。
+
+**解答**
+
+$\displaystyle u^Tv=1(2)+2(-1),\qquad (uv^T)_{11}=1(2)=2\ne0.$
 
 能。$u^Tv=2-2=0$，而 $uv^T=\begin{pmatrix}2&-1\\4&-2\end{pmatrix}$。正交使求和的两项相消，外积则把乘积保存在不同位置。
 
@@ -544,10 +612,30 @@ Is the set of polynomials $p$ satisfying $p(1)=0$ a subspace of $\mathcal P_2$ w
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Check the value condition for the zero polynomial and for any linear combination.
+
+**Solution**
+
+$$
+E_1:\mathcal P_2\to\mathbb R,\quad E_1(p)=p(1),\qquad \{p:p(1)=0\}=\ker E_1
+$$
+
 Yes. The zero polynomial vanishes at one, and $(ap+bq)(1)=ap(1)+bq(1)=0$ whenever both polynomials vanish there.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+检验取值条件对零多项式与任意线性组合均成立。
+
+**解答**
+
+$$
+E_1:\mathcal P_2\to\mathbb R,\quad E_1(p)=p(1),\qquad \{p:p(1)=0\}=\ker E_1
+$$
 
 构成。零多项式在输入为一时取零，且若两个多项式在该处都为零，则 $(ap+bq)(1)=ap(1)+bq(1)=0$。
 
@@ -644,10 +732,26 @@ For a nonzero row $A=[1\ 2]$, is $(-2,1)$ a member? Is $(1,-2)$?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Substitute each candidate into the homogeneous scalar equation defined by the row.
+
+**Solution**
+
+$\ker A=\{(x,y):x+2y=0\}=\{t(-2,1):t\in\mathbb R\}.$
+
 $1(-2)+2(1)=0$ puts the first in the null space. The second gives $1-4=-3$ and fails the test.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+代入由该行给出的齐次标量方程。
+
+**解答**
+
+$\ker A=\{(x,y):x+2y=0\}=\{t(-2,1):t\in\mathbb R\}.$
 
 第一个满足 $1(-2)+2(1)=0$，属于零空间。第二个给出 $1-4=-3$，不满足条件。
 
@@ -752,10 +856,26 @@ Does adding $w=(0,0,1)$ to the two directions above make every point reachable?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Match the first two coordinates and use the added direction to correct the third.
+
+**Solution**
+
+$x(1,0,1)+y(0,1,1)=(x,y,x+y),\qquad (x,y,z)-(x,y,x+y)=(z-x-y)w.$
+
 Yes. For any $(x,y,z)$ take $xu+yv+(z-x-y)w$. The last term adjusts the third coordinate independently.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先按目标的前两个分量匹配系数，再用新方向修正第三分量。
+
+**解答**
+
+$x(1,0,1)+y(0,1,1)=(x,y,x+y),\qquad (x,y,z)-(x,y,x+y)=(z-x-y)w.$
 
 能。任意 $(x,y,z)$ 都可写成 $xu+yv+(z-x-y)w$，最后一项单独补足第三个分量。
 
@@ -857,10 +977,26 @@ $(1,1,0)$ 和 $(1,1,1)$ 是否无关？从哪个分量最容易判断？
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Set the combination equal to zero and start with a coordinate where just one vector is nonzero.
+
+**Solution**
+
+$a(1,1,0)+b(1,1,1)=(a+b,a+b,b)=(0,0,0).$
+
 In a zero combination the third coordinate first forces the second coefficient to be zero. Either of the first two coordinates then forces the first coefficient to be zero.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+令线性组合为零，优先选择只有一个向量有非零坐标的位置。
+
+**解答**
+
+$a(1,1,0)+b(1,1,1)=(a+b,a+b,b)=(0,0,0).$
 
 在零组合中，第三分量先迫使第二个系数为零。再看前两个分量中的任一个，就知第一个系数也为零。
 
@@ -957,10 +1093,30 @@ In the list $(u,2u,3u)$ with $u\ne0$, which minimal spanning lists can you keep?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Test both spanning and loss of spanning after deleting any member.
+
+**Solution**
+
+$$
+\operatorname{span}\{ku\}=\{tu:t\in\mathbb R\}=\operatorname{span}\{u,2u,3u\}\quad(k=1,2,3)
+$$
+
 Any one of the three alone works. Each is nonzero and can generate the other two by scaling. The empty list spans only the zero space $\{0\}$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+极小生成组要同时满足张成原空间以及删去任何一项都会失去张成性。
+
+**解答**
+
+$$
+\operatorname{span}\{ku\}=\{tu:t\in\mathbb R\}=\operatorname{span}\{u,2u,3u\}\quad(k=1,2,3)
+$$
 
 三个向量中的任意一个都够。每个非零向量都能通过数乘生成另外两个。空组只能张成零空间 $\{0\}$。
 
@@ -1080,10 +1236,26 @@ Find a basis for the null space of the row $[0\ 1\ 1]$.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Separate the free parameters in the null-space solution and verify independence of the directions.
+
+**Solution**
+
+$a(1,0,0)+b(0,-1,1)=(a,-b,b)=0\Rightarrow a=b=0.$
+
 Here $x$ and $z$ are free and $y=-z$. The general solution is $x(1,0,0)+z(0,-1,1)$. The displayed directions form a basis.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+把零空间的通解拆成自由参数乘方向向量，并验证这两个方向无关。
+
+**解答**
+
+$a(1,0,0)+b(0,-1,1)=(a,-b,b)=0\Rightarrow a=b=0.$
 
 $x$ 与 $z$ 自由，$y=-z$。通解为 $x(1,0,0)+z(0,-1,1)$，两个方向向量就构成一组基。
 
@@ -1185,10 +1357,30 @@ $(1,t)$ 是 $\mathcal P_2$ 的基吗？是 $\mathcal P_1$ 的基吗？
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Test spanning and independence with the degree bounds of the two polynomial spaces in view.
+
+**Solution**
+
+$$
+a+bt\equiv0\Rightarrow a=b=0,\qquad a+bt\not\equiv t^2\quad(\forall a,b\in\mathbb R)
+$$
+
 It cannot produce $t^2$, so it misses a direction in $\mathcal P_2$. It is independent and spans all of $\mathcal P_1$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+分别检验张成性和线性无关性，并留意两个多项式空间的次数上界。
+
+**解答**
+
+$$
+a+bt\equiv0\Rightarrow a=b=0,\qquad a+bt\not\equiv t^2\quad(\forall a,b\in\mathbb R)
+$$
 
 它不能生成 $t^2$，所以在 $\mathcal P_2$ 中缺少一个方向。它能张成整个 $\mathcal P_1$，且线性无关，因而是后者的基。
 
@@ -1299,10 +1491,36 @@ What is the dimension of all real $2\times3$ matrices?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Use a matrix unit for each entry and compare entries to prove uniqueness.
+
+**Solution**
+
+$$
+\begin{gathered}
+\displaystyle A=\sum_{i=1}^2\sum_{j=1}^3 a_{ij}E_{ij},\\
+\left(\sum c_{ij}E_{ij}\right)_{kl}=c_{kl}
+\end{gathered}
+$$
+
 It is six. One matrix with a single one at each possible position gives six independent generators, and every input matrix is their weighted sum.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+构造每个矩阵位置的标准基矩阵，以逐项比较证明表示唯一。
+
+**解答**
+
+$$
+\begin{gathered}
+\displaystyle A=\sum_{i=1}^2\sum_{j=1}^3 a_{ij}E_{ij},\\
+\left(\sum c_{ij}E_{ij}\right)_{kl}=c_{kl}
+\end{gathered}
+$$
 
 维数为六。每个位置各放一个一、其余位置填零，得到六个无关的生成元，任何同形矩阵都是它们的加权和。
 
@@ -1404,10 +1622,26 @@ In the same basis, what vector has coordinate column $(0,1)^T$?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Interpret the coordinates as ordered basis coefficients and reconstruct the vector.
+
+**Solution**
+
+$v=[v]_{B,1}b_1+[v]_{B,2}b_2=0b_1+1b_2=b_2.$
+
 It is the second basis vector $(1,-1)$. The entries zero and one specify coefficients of the two basis vectors.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+坐标是按基的指定次序排列的系数，将其代入重组公式。
+
+**解答**
+
+$v=[v]_{B,1}b_1+[v]_{B,2}b_2=0b_1+1b_2=b_2.$
 
 就是第二个基向量 $(1,-1)$，零和一分别是两个基向量的系数。
 
@@ -1520,10 +1754,36 @@ If $P_{C\leftarrow B}=\begin{pmatrix}1&2\\0&1\end{pmatrix}$ and $[v]_C=(5,2)^T$,
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+The matrix sends $B$-coordinates to $C$-coordinates, so solve for its input.
+
+**Solution**
+
+$$
+\begin{gathered}
+\displaystyle \begin{pmatrix}1&2\\0&1\end{pmatrix}\binom{b_1}{b_2}=\binom52,\\
+\begin{pmatrix}1&2\\0&1\end{pmatrix}\binom12=\binom52
+\end{gathered}
+$$
+
 Solve $b_2=2$ and $b_1+2b_2=5$. Thus $[v]_B=(1,2)^T$. Using the displayed matrix in the forward direction verifies the result.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+给的是从 $B$ 到 $C$ 的矩阵；现已知输出坐标，需要反解输入。
+
+**解答**
+
+$$
+\begin{gathered}
+\displaystyle \begin{pmatrix}1&2\\0&1\end{pmatrix}\binom{b_1}{b_2}=\binom52,\\
+\begin{pmatrix}1&2\\0&1\end{pmatrix}\binom12=\binom52
+\end{gathered}
+$$
 
 反解 $b_2=2$ 与 $b_1+2b_2=5$，得 $[v]_B=(1,2)^T$。再用题给矩阵正向乘一次，就能验算。
 
@@ -1620,10 +1880,26 @@ In the same bases, what polynomial has $C$-coordinates $(1,0,1)$?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Reconstruct in the shifted basis before expanding in the power basis.
+
+**Solution**
+
+$p(t)=1\cdot1+0\cdot(t-1)+1\cdot(t-1)^2=1+(t^2-2t+1).$
+
 Read the coefficients directly to get $1+(t-1)^2=t^2-2t+2$. Its $B$-coordinates are $(2,-2,1)$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先按平移后的基重组多项式，再展开读取普通幂基的系数。
+
+**解答**
+
+$p(t)=1\cdot1+0\cdot(t-1)+1\cdot(t-1)^2=1+(t^2-2t+1).$
 
 按系数重组得 $1+(t-1)^2=t^2-2t+2$，它的 $B$ 基坐标为 $(2,-2,1)$。
 
@@ -1740,10 +2016,26 @@ For $\begin{pmatrix}0&1&2\\0&2&4\end{pmatrix}$, select a column-space basis and 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Inspect proportional rows and columns to find one nonzero spanning direction for each space.
+
+**Solution**
+
+$c_1=0,\quad c_3=2c_2,\quad c_2\ne0;\qquad r_2=2r_1,\quad r_1\ne0.$
+
 The pivot is in column two, whose original vector is $(1,2)^T$. The first row $(0,1,2)$ spans the row space since the second doubles it.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+用成比例的行与列直接找出各空间的一条非零生成方向。
+
+**解答**
+
+$c_1=0,\quad c_3=2c_2,\quad c_2\ne0;\qquad r_2=2r_1,\quad r_1\ne0.$
 
 主元在第二列，取原列 $(1,2)^T$。第一行 $(0,1,2)$ 张成行空间，因为第二行是其两倍。
 
@@ -1840,10 +2132,26 @@ A $4\times2$ matrix has independent columns. What is its rank? Can it reach ever
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Use the maximum number of independent columns and compare the image dimension with the target dimension.
+
+**Solution**
+
+$\dim\operatorname{im}A=2<4=\dim\mathbb R^4.$
+
 Its rank is two. Its column space has dimension two inside a four-dimensional space, so some targets cannot be reached.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+秩是独立列的最大数，比较列空间维数与目标维数即可判断满射性。
+
+**解答**
+
+$\dim\operatorname{im}A=2<4=\dim\mathbb R^4.$
 
 秩为二。列空间只有二维，而输出空间为四维，因此有些目标不可达。
 
@@ -1940,10 +2248,30 @@ Could a linear map from $\mathbb R^4$ to $\mathbb R^2$ have a one-dimensional ke
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Bound the rank by the codomain dimension and apply rank–nullity in the domain.
+
+**Solution**
+
+$$
+\operatorname{rank}T\le2,\qquad \dim\ker T=4-\operatorname{rank}T\ge4-2
+$$
+
 A one-dimensional kernel would require rank $4-1=3$, exceeding the output dimension $2$. The kernel has dimension at least two.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+由陪域维数限制秩，再用秩与零度之和等于定义域维数。
+
+**解答**
+
+$$
+\operatorname{rank}T\le2,\qquad \dim\ker T=4-\operatorname{rank}T\ge4-2
+$$
 
 一维核将要求秩为 $4-1=3$，超过输出空间的维数 $2$。核的维数至少为二。
 

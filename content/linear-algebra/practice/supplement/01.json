@@ -1,0 +1,163 @@
+[
+  {
+    "paper": 108,
+    "number": "一（7）",
+    "page": 296,
+    "kind": "填空题",
+    "topics": [
+      "la-homogeneous",
+      "la-echelon-pivots"
+    ],
+    "title": "由行和找出解方向",
+    "prompt": "三阶矩阵 $A$ 每行元素之和都为零，且其伴随矩阵不为零。$Ax=0$ 的通解为 $\\underline{\\qquad}$。",
+    "promptEn": "The rows of a $3\\times3$ matrix $A$ all sum to zero, and its adjugate is nonzero. The general solution of $Ax=0$ is $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n行和给出一个显式零向量方向，非零二阶余子式给出秩的下界。\n\n**解答**\n\n$$\nA(1,1,1)^{\\mathsf T}=0,\\qquad 2\\le\\operatorname{rank}A<3.\n$$\n\n$x=t(1,1,1)^{\\mathsf T}$，$t\\in\\mathbb R$。行和给出这个非零解，所以秩小于三。一个二阶余子式非零，所以秩恰为二，解空间只有一个自由参数。",
+    "answerEn": "**Approach**\n\nUse the row sums for a kernel direction and the nonzero cofactor for a lower bound on rank.\n\n**Solution**\n\n$$\nA(1,1,1)^{\\mathsf T}=0,\\qquad 2\\le\\operatorname{rank}A<3.\n$$\n\n$x=t(1,1,1)^{\\mathsf T}$, $t\\in\\mathbb R$. The row sums give a nonzero null vector. A nonzero cofactor gives rank at least two, hence exactly two and just one free parameter.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 111,
+    "number": "一（5）",
+    "page": 305,
+    "kind": "填空题",
+    "topics": [
+      "la-homogeneous",
+      "la-underdetermined"
+    ],
+    "title": "用伴随矩阵的列写通解",
+    "prompt": "已知 $\\det A=0$，其伴随矩阵的两个列向量 $\\beta_1,\\beta_2$ 不相等。用这两个向量写出 $Ax=0$ 的通解 $\\underline{\\qquad}$。",
+    "promptEn": "Assume $\\det A=0$ and that two columns $\\beta_1,\\beta_2$ of its adjugate are unequal. Express the general solution of $Ax=0$ in terms of them: $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n利用伴随矩阵的恒等式，并用一个非零余子式确定零空间的维数。\n\n**解答**\n\n$$\nA\\operatorname{adj}(A)=(\\det A)I=0,\\qquad A(\\beta_1-\\beta_2)=0.\n$$\n\n$x=t(\\beta_1-\\beta_2)$，$t\\in\\mathbb R$。由 $A\\operatorname{adj}(A)=0$，两列都是解。它们不同，故伴随矩阵非零，$r(A)=n-1$；两列的非零差即张成解空间。",
+    "answerEn": "**Approach**\n\nUse the adjugate identity and infer the dimension of the kernel from a nonzero cofactor.\n\n**Solution**\n\n$$\nA\\operatorname{adj}(A)=(\\det A)I=0,\\qquad A(\\beta_1-\\beta_2)=0.\n$$\n\n$x=t(\\beta_1-\\beta_2)$, $t\\in\\mathbb R$. Both columns are null vectors since $A\\operatorname{adj}(A)=0$. Their difference is nonzero; a nonzero cofactor and $\\det A=0$ give rank $n-1$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 115,
+    "number": "一（10）",
+    "page": 318,
+    "kind": "填空题",
+    "topics": [
+      "la-homogeneous",
+      "la-row-operations"
+    ],
+    "title": "三个解向量的替换",
+    "prompt": "设 $A$ 为 $n$ 阶矩阵，$r(A)=n-3$，$\\alpha_1,\\alpha_2,\\alpha_3$ 是三个线性无关的齐次解。向量组 $\\alpha_1+\\alpha_2,\\alpha_2+\\alpha_3,\\alpha_3+\\alpha_1$ $\\underline{\\qquad}$（填“是”或“不是”）基础解系。",
+    "promptEn": "Let $A$ have order $n$ and rank $n-3$, with independent null vectors $\\alpha_1,\\alpha_2,\\alpha_3$. Are $\\alpha_1+\\alpha_2,\\alpha_2+\\alpha_3,\\alpha_3+\\alpha_1$ a basis of the null space? $\\underline{\\qquad}$.",
+    "answer": "**思路**\n\n将新向量的线性组合按原三个独立向量重新收集系数。\n\n**解答**\n\n$$\n(a+c)\\alpha_1+(a+b)\\alpha_2+(b+c)\\alpha_3=0.\n$$\n\n是。若用 $a,b,c$ 作系数的组合为零，则 $a+c=a+b=b+c=0$，推出三者全零。\n\n三个无关齐次解足以张成三维解空间。",
+    "answerEn": "**Approach**\n\nCollect coefficients of the original three independent solutions in a relation among their pairwise sums.\n\n**Solution**\n\n$$\n(a+c)\\alpha_1+(a+b)\\alpha_2+(b+c)\\alpha_3=0.\n$$\n\nYes. A vanishing combination with coefficients $a,b,c$ gives $a+c=a+b=b+c=0$ and hence $a=b=c=0$. Three independent vectors span this three-dimensional null space.",
+    "solutionOrigin": "本站编写",
+    "adaptation": "取原选项改为填空判断"
+  },
+  {
+    "paper": 109,
+    "number": "五",
+    "page": 300,
+    "kind": "计算题",
+    "topics": [
+      "la-row-operations",
+      "la-rref"
+    ],
+    "title": "有冗余方程的四元系统",
+    "prompt": "设方程组 $Ax=b$ 的增广矩阵为 $\\begin{pmatrix}1&1&2&3&1\\\\1&3&6&1&3\\\\3&-1&-2&15&3\\\\1&-5&-10&12&1\\end{pmatrix}$，求通解。",
+    "promptEn": "Find the general solution of $Ax=b$ with augmented matrix $\\begin{pmatrix}1&1&2&3&1\\\\1&3&6&1&3\\\\3&-1&-2&15&3\\\\1&-5&-10&12&1\\end{pmatrix}$.",
+    "answer": "**思路**\n\n第二行减去首行，先得到第二、三、四个分量之间的简单关系。\n\n**解答**\n\n令 $S=(R_2-R_1)/2$，得 $x_2+2x_3-x_4=1$。将 $S$ 用于第三、四行继续消元。\n\n$$\nR_3-3R_1+4S:\\quad 2x_4=4,\\qquad R_4-R_1+6S:\\quad 3x_4=6.\n$$\n\n两式均给出 $x_4=2$。任取 $x_3=s$，由 $S$ 得 $x_2=3-2s$，第一行给出 $x_1=-8$。\n\n$$\nx=(-8,3,0,2)^{\\mathsf T}+s(0,-2,1,0)^{\\mathsf T}.\n$$",
+    "answerEn": "**Approach**\n\nSubtract row one from row two to obtain a short relation among the last three variables.\n\n**Solution**\n\nSet $S=(R_2-R_1)/2$, giving $x_2+2x_3-x_4=1$. Use $S$ to eliminate the next entry in rows three and four.\n\n$$\nR_3-3R_1+4S:\\quad 2x_4=4,\\qquad R_4-R_1+6S:\\quad 3x_4=6.\n$$\n\nBoth equations give $x_4=2$. Choose $x_3=s$. Then $S$ yields $x_2=3-2s$ and row one gives $x_1=-8$.\n\n$$\nx=(-8,3,0,2)^{\\mathsf T}+s(0,-2,1,0)^{\\mathsf T}.\n$$",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 105,
+    "number": "五",
+    "page": 287,
+    "kind": "计算题",
+    "topics": [
+      "la-overdetermined",
+      "la-back-substitution"
+    ],
+    "title": "等价变换确定第四行",
+    "prompt": "方程组的增广矩阵为 $\\begin{pmatrix}1&1&4&1&3\\\\1&-1&2&1&1\\\\2&1&6&2&5\\\\2&1&7&2&t\\end{pmatrix}$。求使方程组有解的参数，并写出此时的通解。",
+    "promptEn": "The system has augmented matrix $\\begin{pmatrix}1&1&4&1&3\\\\1&-1&2&1&1\\\\2&1&6&2&5\\\\2&1&7&2&t\\end{pmatrix}$. Determine the parameters for consistency and give all solutions in that case.",
+    "answer": "**思路**\n\n用第四个系数行与前两行的关系先确定右端参数。\n\n**解答**\n\n由系数行的关系 $2R_4=3R_1+R_2$ 得 $2t=3\\cdot3+1$，故 $t=5$。此时第四行冗余。取 $S=(R_1-R_2)/2$，它给出 $x_2+x_3=1$。\n\n$$\nR_3-2R_2-3S:\\quad -x_3=0,\\qquad x_2=1,\\qquad x_1+x_4=2.\n$$\n\n取 $x_4=s$。前述行变换给出的每一个向量都满足原组，故 $t=5$ 也充分。\n\n$$\nx=(2,1,0,0)^{\\mathsf T}+s(-1,0,0,1)^{\\mathsf T}.\n$$",
+    "answerEn": "**Approach**\n\nDetermine the right-hand parameter from the relation between the fourth coefficient row and the first two.\n\n**Solution**\n\nThe coefficient-row identity $2R_4=3R_1+R_2$ requires $2t=3\\cdot3+1$, hence $t=5$. Row four is then redundant. Put $S=(R_1-R_2)/2$, giving $x_2+x_3=1$.\n\n$$\nR_3-2R_2-3S:\\quad -x_3=0,\\qquad x_2=1,\\qquad x_1+x_4=2.\n$$\n\nSet $x_4=s$. Each resulting vector satisfies the original system, so $t=5$ is sufficient.\n\n$$\nx=(2,1,0,0)^{\\mathsf T}+s(-1,0,0,1)^{\\mathsf T}.\n$$",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 118,
+    "number": "五",
+    "page": 328,
+    "kind": "计算题",
+    "topics": [
+      "la-augmented-matrix",
+      "la-underdetermined"
+    ],
+    "title": "右端项中的参数与两项自由度",
+    "prompt": "方程组的增广矩阵为 $\\begin{pmatrix}1&2&-2&2&2\\\\0&1&-1&-1&1\\\\1&1&-1&3&\\lambda\\end{pmatrix}$。求使方程组有解的参数，并写出此时的通解。",
+    "promptEn": "The system has augmented matrix $\\begin{pmatrix}1&2&-2&2&2\\\\0&1&-1&-1&1\\\\1&1&-1&3&\\lambda\\end{pmatrix}$. Determine the parameters for consistency and give all solutions in that case.",
+    "answer": "**思路**\n\n将检验相容性与写解集分开。第三个方程在常数项相配时才是冗余的。\n\n**解答**\n\n第三个系数行等于第一行减第二行，故 $\\lambda=2-1=1$。此时第三行冗余。第一行减第二行的两倍，第二行保留。\n\n$$\nx_1+4x_4=0,\\qquad x_2-x_3-x_4=1.\n$$\n\n设 $x_3=s,x_4=t$，得到全部解，并验证相容性。\n\n$$\nx=(0,1,0,0)^{\\mathsf T}+s(0,1,1,0)^{\\mathsf T}+t(-4,1,0,1)^{\\mathsf T}.\n$$",
+    "answerEn": "**Approach**\n\nCheck compatibility before writing the solution set. The third equation is redundant only if its right-hand side agrees.\n\n**Solution**\n\nThe third coefficient row is row one minus row two, so $\\lambda=2-1=1$. Row three is then redundant. Use $R_1-2R_2$ together with $R_2$.\n\n$$\nx_1+4x_4=0,\\qquad x_2-x_3-x_4=1.\n$$\n\nChoose arbitrary $x_3=s,x_4=t$ to obtain every solution and establish consistency.\n\n$$\nx=(0,1,0,0)^{\\mathsf T}+s(0,1,1,0)^{\\mathsf T}+t(-4,1,0,1)^{\\mathsf T}.\n$$",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 116,
+    "number": "一（9）",
+    "page": 321,
+    "kind": "计算题",
+    "topics": [
+      "la-homogeneous",
+      "la-echelon-pivots"
+    ],
+    "title": "重复方程的基础解系",
+    "prompt": "已知 $A=\\begin{pmatrix}1&1&1&1\\\\2&2&2&2\\end{pmatrix}$。求 $Ax=0$ 的一个基础解系。",
+    "promptEn": "Give a basis for the null space of $A=\\begin{pmatrix}1&1&1&1\\\\2&2&2&2\\end{pmatrix}$.",
+    "answer": "**思路**\n\n只保留非零独立行，依次将每个自由分量置一，其余自由分量置零。\n\n**解答**\n\n下式三个自由参数的系数向量即为所求基础解系。对增广矩阵作初等行变换，简化行阶梯形的非零行为 $\\begin{pmatrix}1&1&1&1&0\\end{pmatrix}$。\n\n$$\nx_1=-x_2-x_3-x_4,\\qquad \\dim\\ker A=4-1=3.\n$$\n\n依主元列回代得 $x=s(-1,1,0,0)^{\\mathsf T}+t(-1,0,1,0)^{\\mathsf T}+u(-1,0,0,1)^{\\mathsf T}$，其中 $s,t,u$ 为任意实数。",
+    "answerEn": "**Approach**\n\nRetain the single independent row and activate one free coordinate at a time.\n\n**Solution**\n\nThe three coefficient vectors of the free parameters below form the requested basis. The nonzero rows in reduced row echelon form are $\\begin{pmatrix}1&1&1&1&0\\end{pmatrix}$.\n\n$$\nx_1=-x_2-x_3-x_4,\\qquad \\dim\\ker A=4-1=3.\n$$\n\nReading off the pivot variables gives $x=s(-1,1,0,0)^{\\mathsf T}+t(-1,0,1,0)^{\\mathsf T}+u(-1,0,0,1)^{\\mathsf T}$, with arbitrary real $s,t,u$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 117,
+    "number": "一（9）",
+    "page": 324,
+    "kind": "计算题",
+    "topics": [
+      "la-solution-set",
+      "la-homogeneous"
+    ],
+    "title": "用解的平均值找齐次方向",
+    "prompt": "四元非齐次方程组的系数秩为三，三个解满足 $\\alpha_1=(2,0,0,7)^{\\mathsf T}$，$\\alpha_2+\\alpha_3=(2,0,0,8)^{\\mathsf T}$。求通解。",
+    "promptEn": "The coefficient matrix of a nonhomogeneous system in four unknowns has rank three. Three solutions satisfy $\\alpha_1=(2,0,0,7)^{\\mathsf T}$ and $\\alpha_2+\\alpha_3=(2,0,0,8)^{\\mathsf T}$. Find all solutions.",
+    "answer": "**思路**\n\n构造另一个非齐次解后与已知解相减，并检验差非零。\n\n**解答**\n\n平均值 $(\\alpha_2+\\alpha_3)/2=(1,0,0,4)^{\\mathsf T}$ 也是解；它与 $\\alpha_1$ 的差给出非零齐次方向 $(1,0,0,3)^{\\mathsf T}$。\n\n零空间是一维，故通解为 $\\alpha_1+t(1,0,0,3)^{\\mathsf T}$。",
+    "answerEn": "**Approach**\n\nConstruct a second particular solution and subtract the first one, checking that the difference is nonzero.\n\n**Solution**\n\nThe midpoint $(1,0,0,4)^{\\mathsf T}$ is also a solution. Subtract it from $\\alpha_1$ to obtain $(1,0,0,3)^{\\mathsf T}$, which spans the one-dimensional null space.\n\nHence $x=\\alpha_1+t(1,0,0,3)^{\\mathsf T}$, $t\\in\\mathbb R$.",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 110,
+    "number": "五",
+    "page": 303,
+    "kind": "综合解答题",
+    "topics": [
+      "la-echelon-pivots",
+      "la-overdetermined"
+    ],
+    "title": "参数消元与不相容的奇异值",
+    "prompt": "已知 $A=\\begin{pmatrix}1-t&2&-2\\\\2&4-t&-4\\\\2&4&t-4\\end{pmatrix}$，$b=(1,2,t+2)^{\\mathsf T}$，且 $Ax=b$ 有无穷多解。求参数及通解。",
+    "promptEn": "Let $A=\\begin{pmatrix}1-t&2&-2\\\\2&4-t&-4\\\\2&4&t-4\\end{pmatrix}$ and $b=(1,2,t+2)^{\\mathsf T}$. Given infinitely many solutions, find $t$ and the solution set.",
+    "answer": "**思路**\n\n把三式中重复的线性式记为 $w$，分开考察允许除以 $t$ 的情形。\n\n**解答**\n\n设 $w=x_1+2x_2-2x_3-1$，把各式公共的线性部分提出后，原方程依次等价于 $w=tx_1,\\ 2w=tx_2,\\ 2w=t(1-x_3)$。\n\n若 $t\\ne0$，则 $x_1=w/t,\\ x_2=2w/t,\\ x_3=1-2w/t$。代回 $w$ 的定义得 $w=9w/t-3$，即 $(t-9)w=-3t$。当 $t=9$ 时矛盾，其他非零 $t$ 唯一确定 $w$，进而唯一确定 $x$。\n\n若 $t=0$，三个方程均归结为 $w=0$，此时有无穷多解。令 $x_2=s,x_3=u$，则 $x_1=1-2s+2u$，故所求参数和通解为\n\n$$\nt=0,\\qquad x=(1,0,0)^{\\mathsf T}+s(-2,1,0)^{\\mathsf T}+u(2,0,1)^{\\mathsf T},\\quad s,u\\in\\mathbb R .\n$$",
+    "answerEn": "**Approach**\n\nUse $w$ for the recurring linear expression and treat $t=0$ before dividing by $t$.\n\n**Solution**\n\nSet $w=x_1+2x_2-2x_3-1$. Collecting the common linear expression rewrites the three equations as $w=tx_1,\\ 2w=tx_2,\\ 2w=t(1-x_3)$.\n\nIf $t\\ne0$, then $x_1=w/t,\\ x_2=2w/t,\\ x_3=1-2w/t$. Substitution into the definition of $w$ gives $w=9w/t-3$, or $(t-9)w=-3t$. For $t=9$ this is inconsistent. Every other nonzero $t$ gives one value of $w$, hence one solution $x$.\n\nIf $t=0$, all equations reduce to $w=0$ and infinitely many solutions result. Taking $x_2=s,x_3=u$ gives $x_1=1-2s+2u$. Thus the required parameter and all solutions are\n\n$$\nt=0,\\qquad x=(1,0,0)^{\\mathsf T}+s(-2,1,0)^{\\mathsf T}+u(2,0,1)^{\\mathsf T},\\quad s,u\\in\\mathbb R .\n$$",
+    "solutionOrigin": "本站编写"
+  },
+  {
+    "paper": 119,
+    "number": "二（1）",
+    "page": 331,
+    "kind": "综合解答题",
+    "topics": [
+      "la-gaussian-elimination",
+      "la-back-substitution"
+    ],
+    "title": "无解、唯一解与参数特例",
+    "prompt": "考虑 $x_1+2x_2+x_3=1,\\ 2x_1+3x_2+(\\lambda+2)x_3=3,\\ x_1+\\lambda x_2-2x_3=0$。何时无解、何时有唯一解？求 $\\lambda=3$ 时的通解。",
+    "promptEn": "For $x_1+2x_2+x_3=1$, $2x_1+3x_2+(\\lambda+2)x_3=3$ and $x_1+\\lambda x_2-2x_3=0$, classify the cases of inconsistency and uniqueness. Solve for $\\lambda=3$.",
+    "answer": "**思路**\n\n消元到只含 $x_3$ 的一式，分别比较系数和常数项是否同时为零。\n\n**解答**\n\n第二式减首式的两倍得 $x_2=\\lambda x_3-1$。\n\n$$\n(\\lambda-3)(\\lambda+1)x_3=\\lambda-3.\n$$\n\n第三式减首式，再代入 $x_2$，得到 $(\\lambda-3)(\\lambda+1)x_3=\\lambda-3$。\n\n故 $\\lambda=-1$ 无解，$\\lambda\\notin\\{-1,3\\}$ 时解唯一。\n\n$\\lambda=3$ 时令 $x_3=t$ 回代，得 $x=(3,-1,0)^{\\mathsf T}+t(-7,3,1)^{\\mathsf T}$。",
+    "answerEn": "**Approach**\n\nEliminate down to one equation for $x_3$ and distinguish a contradictory last row from an identically zero one.\n\n**Solution**\n\nTwice row one subtracted from row two gives $x_2=\\lambda x_3-1$.\n\n$$\n(\\lambda-3)(\\lambda+1)x_3=\\lambda-3.\n$$\n\nUse this in row three minus row one to obtain $(\\lambda-3)(\\lambda+1)x_3=\\lambda-3$.\n\nThus $\\lambda=-1$ is inconsistent and all $\\lambda\\notin\\{-1,3\\}$ give a unique solution.\n\nFor $\\lambda=3$ take $x_3=t$; back substitution gives $x=(3,-1,0)^{\\mathsf T}+t(-7,3,1)^{\\mathsf T}$.",
+    "solutionOrigin": "本站编写"
+  }
+]

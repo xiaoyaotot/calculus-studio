@@ -59,7 +59,8 @@
       if (style === 'square') {
         data.push(`<rect x="${px(x) - 5}" y="${py(y) - 5}" width="10" height="10" class="graph-square"/>`);
       } else {
-        data.push(`<circle cx="${px(x)}" cy="${py(y)}" r="${style === 'sample' ? 5.5 : 4.6}" class="graph-${style}"/>`);
+        const radius = style === 'sample-ring' ? 9 : (style === 'sample' ? 5.5 : 4.6);
+        data.push(`<circle cx="${px(x)}" cy="${py(y)}" r="${radius}" class="graph-${style}"/>`);
       }
       if (label) text(point, label, dx, dy, anchor);
     };
@@ -271,32 +272,45 @@
       return [x, x + (side === 'left' ? 2 : 1)];
     };
     return {
-      controls: [choice('side', 'Sample side / 取样侧', ['left', 'right'], d.initialSide, { labels: [sides.left, sides.right] }),
-        choice('distance', 'Distance to 3 / 到 3 的距离', values, d.initialDistance, { slider: true })],
+      controls: [choice('side', '取样侧 / Sample side', ['left', 'right'], d.initialSide, { labels: ['左侧 / Left', '右侧 / Right'] }),
+        choice('distance', '到 3 的距离 h / Distance from 3', values, d.initialDistance, { slider: true })],
       pick(x, state) {
-        state.side = x < a ? 'left' : 'right';
         const distance = Math.abs(x - a);
-        state.distance = values.reduce((best, value) => Math.abs(value - distance) < Math.abs(best - distance) ? value : best);
+        const side = distance < 1e-12 ? state.side : (x < a ? 'left' : 'right');
+        return { side, distance: values.reduce((best, value) => Math.abs(value - distance) < Math.abs(best - distance) ? value : best) };
       },
       draw({ side, distance }) {
+        const left = side === 'left', intercept = left ? 2 : 1;
+        const limit = a + intercept, sign = left ? '−' : '+';
+        const point = sample(side, distance);
         const plot = graph([a - 0.28, a + 0.28], [3.3, 8.65], { xTicks: [2.8, 3, 3.2], yTicks: [4, 5, 8] });
         plot.line([a, 3.3], [a, 8.65], 'guide');
+        plot.line([a - 0.28, limit], [a + 0.28, limit], 'limit-level');
         plot.curve((x) => x + 2, a - 0.28, a);
         plot.curve((x) => x + 1, a, a + 0.28, 'secondary');
-        const point = sample(side, distance);
         plot.line([point[0], 3.3], point, 'sample-line');
         plot.mark(point, 'sample');
-        plot.mark([a, a + 2], 'open', 'Left-hand limit / 左极限 5', -16, -10, 'end');
-        plot.mark([a, a + 1], 'open', 'Right-hand limit / 右极限 4', 16, 21, 'start');
+        plot.mark([a, a + 2], 'open', 'L₋ = ' + fmt(a + 2), -14, -12, 'end');
+        plot.mark([a, a + 1], 'open', 'L₊ = ' + fmt(a + 1), 14, 22, 'start');
         plot.mark([a, d.pointValue], 'square', 'f(3) = ' + d.pointValue, 12, 4, 'start');
-        return chart(plot, sides[side] + ' · |x − 3| = ' + fmt(distance) + ' · x = ' +
-          fmt(point[0]) + ' · f(x) = ' + fmt(point[1]));
+        plot.mark(point, 'sample-ring');
+        return {
+          ...chart(plot, [`x = ${a} ${sign} ${fmt(distance)} = ${fmt(point[0])}`, `f(x) = x + ${intercept} = ${fmt(point[1])}`]),
+          explanation: {
+            zh: `从${left ? '左' : '右'}侧取样，函数值比 ${limit} ${left ? '小' : '大'} h = ${fmt(distance)}。在这一支上，误差恰好等于 h，因此 h 趋于 0 时，f(x) 趋于 ${limit}。`,
+            en: `On the ${left ? 'left' : 'right'} branch the sample is h = ${fmt(distance)} ${left ? 'below' : 'above'} ${limit}. Its distance from ${limit} equals h, so f(x) tends to ${limit} as h tends to zero.`,
+          },
+        };
       },
-      fallback: () => table(['Location / 位置', 'x', 'f(x)'], [
-        ...['left', 'right'].flatMap((side) => [0.1, 0.01].map((distance) =>
-          [sides[side], ...sample(side, distance).map((number) => fmt(number))])),
-        ['Point value / 点值', a, d.pointValue],
-      ]),
+      fallback: () => table(['取样侧 / Side', 'h', 'x', 'f(x)'], [
+        ...['left', 'right'].flatMap((side) => values.map((distance) =>
+          [sides[side], fmt(distance), ...sample(side, distance).map((number) => fmt(number))])),
+        ['点值 / At the point', '—', a, d.pointValue],
+      ]) + '<p class="component-static-status">' +
+        readingMarkup({status: [`L₋ = ${a + 2}`, `L₊ = ${a + 1}`, `f(${a}) = ${d.pointValue}`], explanation: {
+          zh: '两支趋近不同高度，因此双侧极限不存在。单独改变点值不会改变任何一侧的极限。',
+          en: 'The branches approach different heights, so the two-sided limit does not exist. Changing the value at the point alone leaves both one-sided limits unchanged.',
+        }}) + '</p>',
     };
   };
 
@@ -600,26 +614,59 @@
 
   plots['mvt-secant-flatten'] = (d) => {
     const pos = d.tangentPosition;
+    const [a, b] = d.domain, secantSlope = (b * b - a * a) / (b - a);
     function draw({ position, flattened }) {
-      const shift = flattened ? 2 : 0, [a, b] = d.domain;
-      const f = (x) => x * x - shift * x;
+      const shift = flattened ? secantSlope : 0;
+      const f = (x) => x * x - (flattened ? a * a + shift * (x - a) : 0);
       const slope = 2 * position - shift;
+      const chord = secantSlope - shift, gap = slope - chord;
       const plot = graph([-0.1, 2.1], [-1.3, 4.5], { xTicks: [0, 1, 2], yTicks: [-1, 0, 2, 4] });
       plot.curve(f, a, b);
       plot.line([a, f(a)], [b, f(b)], 'secondary');
       slopeLine(plot, d.domain, [position, f(position)], slope, 'tangent');
       for (const x of d.domain) plot.mark([x, f(x)], 'filled', pair([x, f(x)]), 0, x === a ? -12 : 18);
       plot.mark([position, f(position)], 'square');
-      const viewName = flattened ? 'h(x) = x² − 2x' : 'f(x) = x²';
-      return chart(plot, viewName + ' · x = ' + fmt(position) + ' · Secant slope / 割线斜率 ' + (2 - shift) +
-        ' · Tangent slope / 切线斜率 ' + fmt(slope) + (position === 1 ? ' · Equal slopes / 斜率相等' : ''));
+      const symbol = flattened ? 'h' : 'f';
+      const signedNumber = (value) => fmt(value).replace('-', '−');
+      const key = `<div class="slope-key"><span class="key-secant">割线 / Secant　${signedNumber(chord)}</span>
+        <span class="key-tangent">切线 / Tangent　${signedNumber(slope)}</span></div>`;
+      let zh, en;
+      if (Math.abs(gap) < 1e-8) {
+        zh = flattened ? '差函数在此处有水平切线。加回割线的斜率，原函数在同一横坐标处的导数就是 2。'
+          : '切线与端点割线平行。切换到差函数，同一横坐标处的切线将变为水平。';
+        en = flattened ? 'The tangent to the difference function is horizontal here. Adding the secant slope back gives a derivative of 2 at the same abscissa on the original curve.'
+          : 'The tangent is parallel to the endpoint secant. Switch to the difference function to see a horizontal tangent at the same abscissa.';
+      } else {
+        const right = gap < 0;
+        zh = (flattened ? '减去割线后，两条直线的斜率都减去 2，斜率差不变。' : '本例中，切线斜率随切点横坐标增大而增大。') +
+          (right ? '当前切线斜率较小，向右移动切点可使两者相等。' : '当前切线斜率较大，向左移动切点可使两者相等。');
+        en = (flattened ? 'Subtracting the secant line lowers both slopes by 2, preserving their difference. ' : 'On this parabola the tangent slope increases with the abscissa. ') +
+          (right ? 'The tangent slope is smaller. Move the point right to find equal slopes.' : 'The tangent slope is larger. Move the point left to find equal slopes.');
+      }
+      return { markup: plot.svg() + key,
+        status: [`${symbol}′(${fmt(position)}) = ${signedNumber(slope)}`, `Δm = ${signedNumber(slope)} − ${signedNumber(chord)} = ${signedNumber(gap)}`],
+        explanation: { zh, en } };
     }
     return {
-      controls: [choice('flattened', 'Curve view / 曲线视图', [false, true], false,
-        { labels: ['Original curve / 原曲线', 'Subtract the secant line / 减去割线对应的一次函数'] }),
-      range('position', 'Tangency point / 切点 x', pos.min, pos.max, pos.step, pos.initial)],
+      controls: [choice('flattened', '曲线 / Curve', [false, true], false,
+        { labels: ['原函数 / Original · f(x) = x²', '差函数 / Difference · h(x) = x² − 2x'] }),
+      range('position', '切点横坐标 t / Tangency point t', pos.min, pos.max, pos.step, pos.initial)],
+      pick(x) {
+        const bounded = Math.max(pos.min, Math.min(pos.max, x));
+        return { position: Number(fmt(pos.min + Math.round((bounded - pos.min) / pos.step) * pos.step)) };
+      },
       draw,
-      fallback: () => [false, true].map((flattened) => combinedView(draw({ position: 1, flattened }))).join(''),
+      fallback: () => [false, true].map((flattened) => {
+        const result = draw({ position: 1, flattened });
+        const title = flattened ? '差函数 / Difference function　h(x) = x² − 2x' : '原函数 / Original function　f(x) = x²';
+        return `<p><strong>${title}</strong></p>` + combinedView({ ...result, explanation: flattened ? {
+          zh: '差函数的端点等高。t = 1 处的切线水平，与割线的斜率同为 0。',
+          en: 'The difference function has equal endpoint values. At t = 1 its tangent and secant both have slope zero.',
+        } : {
+          zh: '在 t = 1 处，切线与经过两端点的割线都具有斜率 2。',
+          en: 'At t = 1 both the tangent and the secant through the endpoints have slope 2.',
+        } });
+      }).join(''),
     };
   };
 
@@ -849,8 +896,15 @@
     return Object.fromEntries((component.controls ?? []).map((control) => [control.key, control.initial]));
   }
 
+  function readingMarkup(result) {
+    if (!result.explanation) return escape(result.status);
+    return `<span class="component-calculation">${result.status.map(term => `<span>${escape(term)}</span>`).join(' ')}</span>
+      <span class="component-reading" lang="zh-CN">${escape(result.explanation.zh)}</span>
+      <span class="component-reading" lang="en">${escape(result.explanation.en)}</span>`;
+  }
+
   function combinedView(result) {
-    return result.markup + (result.status ? `<p class="component-static-status">${escape(result.status)}</p>` : '');
+    return result.markup + (result.status ? `<p class="component-static-status">${readingMarkup(result)}</p>` : '');
   }
 
   function staticFigure(spec) {
@@ -899,7 +953,7 @@
     const refresh = () => {
       const result = component.draw(state);
       visual.innerHTML = result.markup;
-      status.textContent = result.status;
+      status.innerHTML = readingMarkup(result);
       status.hidden = !result.status;
       if (next) next.disabled = Boolean(result.finished);
       for (const [key, input] of inputs) {
@@ -939,18 +993,20 @@
         const position = (event.clientX - bounds.left) / bounds.width * Number(plot.dataset.viewWidth);
         const fraction = (position - Number(plot.dataset.plotLeft)) / Number(plot.dataset.plotWidth);
         const min = Number(plot.dataset.xMin), max = Number(plot.dataset.xMax);
-        component.pick(min + (max - min) * fraction, state);
+        const changes = component.pick(min + (max - min) * fraction, state);
+        if (Object.entries(changes).every(([key, value]) => state[key] === value)) return;
+        Object.assign(state, changes);
         refresh();
       };
       visual.addEventListener('pointerdown', (event) => {
-        if (event.button !== 0 || !event.target.closest('.component-plot')) return;
+        if (pointer !== undefined || event.button !== 0 || !event.target.closest('.component-plot')) return;
         pointer = event.pointerId;
         visual.setPointerCapture(pointer);
         pick(event);
       });
       visual.addEventListener('pointermove', (event) => { if (event.pointerId === pointer) pick(event); });
       for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-        visual.addEventListener(name, () => { pointer = undefined; });
+        visual.addEventListener(name, (event) => { if (event.pointerId === pointer) pointer = undefined; });
       }
     }
     refresh();

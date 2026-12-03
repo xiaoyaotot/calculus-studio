@@ -145,10 +145,26 @@ If $G'(x)=2x$ for every real $x$ and $G(0)=4$, what is $G$? Which condition tell
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Subtract one known antiderivative and apply the mean value theorem to its difference from the unknown function.
+
+**Solution**
+
+$H(x)=G(x)-x^2,\qquad H'(x)=0,\quad H(x)=H(0)=4.$
+
 As $(x^2)'=2x$, we have $G(x)=x^2+C$. The initial value $G(0)=4$ gives $C=4$, so $G(x)=x^2+4$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+减去一个已知原函数，用中值定理确定差在实轴上是常数。
+
+**解答**
+
+$H(x)=G(x)-x^2,\qquad H'(x)=0,\quad H(x)=H(0)=4.$
 
 因为 $(x^2)'=2x$，所以 $G(x)=x^2+C$。初值 $G(0)=4$ 给出 $C=4$，从而 $G(x)=x^2+4$。
 
@@ -260,10 +276,30 @@ Evaluate $\int x^{-2}\,dx$ on $x<0$. Explain why the logarithm formula does or d
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Identify the power and differentiate the proposed antiderivative to check its sign.
+
+**Solution**
+
+$$
+\displaystyle \frac{x^{-2+1}}{-2+1}=-x^{-1},\qquad (-x^{-1})'=x^{-2}\quad(x<0)
+$$
+
 The exponent is $-2$, so raising it gives $-1$. The power rule gives $-x^{-1}+C$, whose derivative is $x^{-2}$. The logarithm formula is for the exponent $-1$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先识别幂指数，再对候选原函数求导验算符号。
+
+**解答**
+
+$$
+\displaystyle \frac{x^{-2+1}}{-2+1}=-x^{-1},\qquad (-x^{-1})'=x^{-2}\quad(x<0)
+$$
 
 被积函数的指数是 $-2$，提高一次得到 $-1$。用幂函数积分公式得到 $-x^{-1}+C$，其导数是 $x^{-2}$。对数公式对应的被积函数指数为 $-1$。
 
@@ -355,10 +391,30 @@ Evaluate $\int dx/\sqrt{9-x^2}$ and state the largest open interval on which thi
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Normalize the radical to the arcsine form and require a real, nonzero denominator.
+
+**Solution**
+
+$$
+\displaystyle u=x/3,\quad \frac{dx}{\sqrt{9-x^2}}=\frac{3\,du}{3\sqrt{1-u^2}},\quad |u|<1
+$$
+
 The denominator has the square-root form with $a=3$. The result is $\arcsin(x/3)+C$ on $(-3,3)$. At each endpoint the denominator is zero.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+把根号化为标准反正弦形式，同时确定实数分母存在且非零的范围。
+
+**解答**
+
+$$
+\displaystyle u=x/3,\quad \frac{dx}{\sqrt{9-x^2}}=\frac{3\,du}{3\sqrt{1-u^2}},\quad |u|<1
+$$
 
 分母是 $a=3$ 的平方根形式，因此在 $(-3,3)$ 上结果为 $\arcsin(x/3)+C$。两个端点的分母都为零。
 
@@ -452,10 +508,26 @@ Evaluate $\int (2e^x-3\sin x)\,dx$. Which derivative checks the sign of the trig
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Use linearity to integrate the exponential and sine contributions separately.
+
+**Solution**
+
+$\displaystyle \int(2e^x-3\sin x)\,dx=2e^x-3(-\cos x)+C.$
+
 The result is $2e^x+3\cos x+C$. Since $(\cos x)'=-\sin x$, the positive coefficient $3$ yields the negative sine term.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+利用积分的线性分别还原指数项与正弦项。
+
+**解答**
+
+$\displaystyle \int(2e^x-3\sin x)\,dx=2e^x-3(-\cos x)+C.$
 
 结果是 $2e^x+3\cos x+C$。因为 $(\cos x)'=-\sin x$，所以正系数 $3$ 求导后给出负的正弦项。
 
@@ -566,10 +638,30 @@ Evaluate $\int x(1+x^2)^4\,dx$. Identify the factor that must go outside the int
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Identify a constant multiple of the derivative of the inner polynomial.
+
+**Solution**
+
+$$
+\displaystyle \int x(1+x^2)^4\,dx=\tfrac12\int u^4\,du=\frac{u^5}{10}+C
+$$
+
 For $u=1+x^2$, we have $x\,dx=du/2$. Thus use $1/2$ outside the integral and obtain $(1+x^2)^5/10+C$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+被积式中寻找内层多项式的导数，并保留常数倍。
+
+**解答**
+
+$$
+\displaystyle \int x(1+x^2)^4\,dx=\tfrac12\int u^4\,du=\frac{u^5}{10}+C
+$$
 
 令 $u=1+x^2$，则 $x\,dx=du/2$。因此积分号外应有因子 $1/2$，结果是 $(1+x^2)^5/10+C$。
 
@@ -677,10 +769,30 @@ If you instead choose $x=t^2$ with $t<0$, what expressions replace $\sqrt{x}$ an
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Use the nonnegative square root and work consistently on the negative branch.
+
+**Solution**
+
+$$
+\displaystyle\frac{dx}{\sqrt{x}(1+\sqrt{x})}=\frac{2t\,dt}{(-t)(1-t)}=-\frac{2\,dt}{1-t},\qquad t<0
+$$
+
 Now $\sqrt{x}=|t|=-t$ while $dx=2t\,dt$ still holds. The inverse on this branch is $t=-\sqrt{x}$. The transformed integrand is $-2/(1-t)$ and still gives $2\ln(1+\sqrt{x})+C$ after converting back.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+根号取非负值，先在指定的负支上改写它再换微分。
+
+**解答**
+
+$$
+\displaystyle\frac{dx}{\sqrt{x}(1+\sqrt{x})}=\frac{2t\,dt}{(-t)(1-t)}=-\frac{2\,dt}{1-t},\qquad t<0
+$$
 
 此时 $\sqrt{x}=|t|=-t$，而 $dx=2t\,dt$ 仍然成立。这一分支的反解是 $t=-\sqrt{x}$。变换后的被积函数为 $-2/(1-t)$，换回去仍得到 $2\ln(1+\sqrt{x})+C$。
 
@@ -785,10 +897,26 @@ You set $x=3\sin t$ in $\int dx/\sqrt{9-x^2}$. Why is the transformed denominato
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Fix a monotone branch of the substitution before simplifying the square root.
+
+**Solution**
+
+$\sqrt{9-9\sin^2t}=3\sqrt{\cos^2t}=3|\cos t|.$
+
 On $-\pi/2<t<\pi/2$, $\cos t>0$, so $3|\cos t|=3\cos t$. The numerator $dx=3\cos t\,dt$ cancels the denominator, leaving $\int dt=t+C$. Converting back gives $\arcsin(x/3)+C$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先限定三角代换的单调分支，再决定平方根的符号。
+
+**解答**
+
+$\sqrt{9-9\sin^2t}=3\sqrt{\cos^2t}=3|\cos t|.$
 
 在 $-\pi/2<t<\pi/2$ 上，$\cos t>0$，所以 $3|\cos t|=3\cos t$。分子 $dx=3\cos t\,dt$ 可以与分母约去，剩下 $\int dt=t+C$。换回后得到 $\arcsin(x/3)+C$。
 
@@ -890,10 +1018,30 @@ Evaluate $\int\ln x\,dx$ on $x>0$. Which factor can you include to make the prod
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+View the logarithm as a product with one and differentiate the factor that simplifies.
+
+**Solution**
+
+$$
+\displaystyle \int\ln x\,dx=x\ln x-\int x\frac{dx}{x}=x\ln x-\int1\,dx
+$$
+
 Write the integrand as $\ln x\cdot1$. With $u=\ln x$ and $dv=dx$, we get $du=dx/x$ and $v=x$. The remaining integrand simplifies to $1$, giving $x\ln x-x+C$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+把对数乘以常数函数，然后选择微分后能化简的因子。
+
+**解答**
+
+$$
+\displaystyle \int\ln x\,dx=x\ln x-\int x\frac{dx}{x}=x\ln x-\int1\,dx
+$$
 
 把被积函数写成 $\ln x\cdot1$。取 $u=\ln x$、$dv=dx$，则 $du=dx/x$，$v=x$。剩余被积函数化为 $1$，得到 $x\ln x-x+C$。
 
@@ -999,10 +1147,26 @@ Apply the reduction formula twice to obtain an antiderivative of $x^2 e^x$.
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Integrate by parts to lower the polynomial degree and substitute down to the exponential base case.
+
+**Solution**
+
+$I_0=e^x,\quad I_n=x^ne^x-nI_{n-1},\quad I_2=x^2e^x-2(xe^x-I_0).$
+
 The base case gives $I_1=xe^x-e^x$. Then $I_2=x^2e^x-2I_1=e^x(x^2-2x+2)$. Add $C$ to describe the family.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+每次分部积分把多项式次数降一；回代到最低次的指数积分。
+
+**解答**
+
+$I_0=e^x,\quad I_n=x^ne^x-nI_{n-1},\quad I_2=x^2e^x-2(xe^x-I_0).$
 
 通过基础情形得到 $I_1=xe^x-e^x$。再求得 $I_2=x^2e^x-2I_1=e^x(x^2-2x+2)$。加上 $C$ 就得到所有原函数。
 
@@ -1101,10 +1265,26 @@ Write the form of the partial fraction decomposition of $1/[x^2(x^2+1)]$ with un
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Use a constant numerator at each power of a linear factor and a linear numerator over an irreducible quadratic.
+
+**Solution**
+
+Clearing denominators gives $1=Ax(x^2+1)+B(x^2+1)+(Cx+D)x^2$. Comparing coefficients yields $B=1,D=-1,A=C=0$.
+
 The factor $x$ occurs with multiplicity two, while $x^2+1$ is irreducible over the reals. The form is $A/x+B/x^2+(Cx+D)/(x^2+1)$. Only solving for the coefficients tells you whether one of these terms vanishes.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+给实线性因子的每个幂次配常数分子，给不可约二次因子配一次分子。
+
+**解答**
+
+清分母得到 $1=Ax(x^2+1)+B(x^2+1)+(Cx+D)x^2$，比较系数可核对 $B=1,D=-1,A=C=0$。
 
 因子 $x$ 的重数为二，而 $x^2+1$ 在实数范围内不可约。应写成 $A/x+B/x^2+(Cx+D)/(x^2+1)$。哪些项最终为零，要在求出系数后才能确定。
 
@@ -1206,10 +1386,30 @@ Evaluate $\int[1/(x-1)+1/(x-1)^2]\,dx$. Do both terms produce logarithms?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Translate the variable and integrate the two different powers separately.
+
+**Solution**
+
+$$
+\displaystyle u=x-1\ne0,\quad \int(u^{-1}+u^{-2})\,du=\ln|u|-u^{-1}+C
+$$
+
 The first term gives $\ln|x-1|$. The second gives $-1/(x-1)$ by the power rule. The sum is $\ln|x-1|-1/(x-1)+C$, with the constant chosen separately on each side of $1$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+令平移后的变量为新变量，根据幂指数分别积分。
+
+**解答**
+
+$$
+\displaystyle u=x-1\ne0,\quad \int(u^{-1}+u^{-2})\,du=\ln|u|-u^{-1}+C
+$$
 
 第一项给出 $\ln|x-1|$，第二项用幂函数积分公式得到 $-1/(x-1)$。总结果为 $\ln|x-1|-1/(x-1)+C$，其中 $1$ 两侧的区间可以分别选取常数。
 
@@ -1332,10 +1532,30 @@ With $a=1$ and $n=3$, what multiple of $I_2$ appears? What tells you that repeat
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Insert the parameters into the recurrence and follow the decrease of its index.
+
+**Solution**
+
+$$
+\displaystyle I_3=\frac{x}{4(1+x^2)^2}+\frac34 I_2,\qquad 3\longrightarrow2\longrightarrow1
+$$
+
 The coefficient is $(2\cdot3-3)/(2(3-1))=3/4$. Each step decreases the positive integer exponent by one, so it reaches the known $I_1$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+将给定参数直接代入递推式，然后追踪指标的递减。
+
+**解答**
+
+$$
+\displaystyle I_3=\frac{x}{4(1+x^2)^2}+\frac34 I_2,\qquad 3\longrightarrow2\longrightarrow1
+$$
 
 系数为 $(2\cdot3-3)/(2(3-1))=3/4$。每一步都把正整数指数减一，因此最终会到达已知的 $I_1$。
 
@@ -1437,10 +1657,30 @@ Under the substitution $t=\tan(x/2)$, express $dx/(1-\cos x)$ in terms of $t$ an
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Transform both the cosine and the differential, then test the transformed denominator.
+
+**Solution**
+
+$$
+\displaystyle\frac{dx}{1-\cos x}=\frac{2\,dt/(1+t^2)}{1-(1-t^2)/(1+t^2)}=\frac{dt}{t^2}
+$$
+
 Here $1-\cos x=2t^2/(1+t^2)$, so the expression becomes $dt/t^2$. The denominator excludes $t=0$. Integrating gives $-1/t+C=-\cot(x/2)+C$ wherever the substitution is valid. The result can also be checked directly at points where the original integrand is defined but $t$ is undefined.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+同时换掉余弦和微分，检查换元范围内分母何时为零。
+
+**解答**
+
+$$
+\displaystyle\frac{dx}{1-\cos x}=\frac{2\,dt/(1+t^2)}{1-(1-t^2)/(1+t^2)}=\frac{dt}{t^2}
+$$
 
 这里 $1-\cos x=2t^2/(1+t^2)$，所以化为 $dt/t^2$。分母要求排除 $t=0$。积分后得到 $-1/t+C=-\cot(x/2)+C$，先在换元有效的区间上成立。若某些点上原被积函数有定义而 $t$ 无定义，还可以直接求导来检验结果在这些点是否成立。
 
@@ -1542,10 +1782,30 @@ How would you change $F$ so that its derivative is still $e^{-x^2}$ and its valu
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Set the initial value by adding a constant and verify the derivative with the fundamental theorem of calculus.
+
+**Solution**
+
+$$
+\displaystyle G(x)=2+\int_0^x e^{-t^2}\,dt,\qquad G(0)=2,\quad G'(x)=e^{-x^2}
+$$
+
 Since $F(0)=0$, use $F(x)+2$. The constant changes the value at $0$ by $2$ and contributes zero to the derivative.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+通过加常数调整初值，用微积分基本定理核对导数。
+
+**解答**
+
+$$
+\displaystyle G(x)=2+\int_0^x e^{-t^2}\,dt,\qquad G(0)=2,\quad G'(x)=e^{-x^2}
+$$
 
 因为 $F(0)=0$，所以改用 $F(x)+2$。常数使函数在 $0$ 处的值增加 $2$，对导数的贡献为零。
 

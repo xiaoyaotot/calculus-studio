@@ -10,8 +10,8 @@
     "title": "从远处的导数判断函数差",
     "prompt": "已知 $\\lim_{x\\to+\\infty}f'(x)=A$，则 $\\lim_{x\\to+\\infty}[f(x+1)-f(x-1)]=\\underline{\\qquad}$。",
     "promptEn": "If $f'(x)\\to A$ as $x\\to+\\infty$, then $\\lim_{x\\to+\\infty}[f(x+1)-f(x-1)]=\\underline{\\qquad}$.",
-    "answer": "在 $[x-1,x+1]$ 用拉格朗日中值定理，差值等于 $2f'(\\xi_x)$，其中 $x-1<\\xi_x<x+1$。随 $x\\to+\\infty$，也有 $\\xi_x\\to+\\infty$，故答案为 $2A$。",
-    "answerEn": "The mean value theorem on $[x-1,x+1]$ gives $f(x+1)-f(x-1)=2f'(\\xi_x)$. Since $\\xi_x>x-1\\to+\\infty$, the limit is $2A$.",
+    "answer": "**思路** 把两个自变量的固定间距用中值定理提出来，并验证中间点也趋于正无穷。\n\n**解答**\n\n$$\n\\frac{f(x+1)-f(x-1)}{(x+1)-(x-1)}=f'(\\xi_x)\\longrightarrow A.\n$$\n\n在 $[x-1,x+1]$ 用拉格朗日中值定理，差值等于 $2f'(\\xi_x)$，其中 $x-1<\\xi_x<x+1$。随 $x\\to+\\infty$，也有 $\\xi_x\\to+\\infty$，故答案为 $2A$。",
+    "answerEn": "**Approach** Factor out the fixed distance by the mean value theorem and track the intermediate point as the interval moves right.\n\n**Solution**\n\n$$\n\\frac{f(x+1)-f(x-1)}{(x+1)-(x-1)}=f'(\\xi_x)\\longrightarrow A.\n$$\n\nThe mean value theorem on $[x-1,x+1]$ gives $f(x+1)-f(x-1)=2f'(\\xi_x)$. Since $\\xi_x>x-1\\to+\\infty$, the limit is $2A$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -25,8 +25,8 @@
     "title": "指数衰减曲线向下弯曲的区间",
     "prompt": "曲线 $y=x^2e^{-x}$ 满足 $y''<0$ 的区间为 $\\underline{\\qquad}$。",
     "promptEn": "For $y=x^2e^{-x}$, the interval on which $y''<0$ is $\\underline{\\qquad}$.",
-    "answer": "$y'=(2x-x^2)e^{-x}$，$y''=(x^2-4x+2)e^{-x}$。指数因子为正，二次项在两根之间为负，因此填 $(2-\\sqrt2,2+\\sqrt2)$。",
-    "answerEn": "Differentiate twice to get $y''=(x^2-4x+2)e^{-x}$. The quadratic is negative between its roots, so the answer is $(2-\\sqrt2,2+\\sqrt2)$.",
+    "answer": "**思路** 二次求导后提出指数因子，把剩下的不等式配方。\n\n**解答**\n\n$$\nx^2-4x+2=(x-2)^2-2<0\\iff |x-2|<\\sqrt2.\n$$\n\n$y'=(2x-x^2)e^{-x}$，$y''=(x^2-4x+2)e^{-x}$。指数因子为正，二次项在两根之间为负，因此填 $(2-\\sqrt2,2+\\sqrt2)$。",
+    "answerEn": "**Approach** Factor out the exponential after differentiating twice, then complete the square in the remaining inequality.\n\n**Solution**\n\n$$\nx^2-4x+2=(x-2)^2-2<0\\iff |x-2|<\\sqrt2.\n$$\n\nDifferentiate twice to get $y''=(x^2-4x+2)e^{-x}$. The quadratic is negative between its roots, so the answer is $(2-\\sqrt2,2+\\sqrt2)$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -40,8 +40,8 @@
     "title": "对数差的五次项",
     "prompt": "$\\ln\\frac{1+x}{1-x}$ 在 $x=0$ 的麦克劳林展开中，$x^5$ 项的系数为 $\\underline{\\qquad}$。",
     "promptEn": "The coefficient of $x^5$ in the Maclaurin expansion of $\\ln\\frac{1+x}{1-x}$ is $\\underline{\\qquad}$.",
-    "answer": "导数为 $2/(1-x^2)=2(1+x^2+x^4+O(x^6))$。从 $0$ 积到 $x$，五次项为 $\\tfrac25 x^5$，故系数是 $\\tfrac25$。",
-    "answerEn": "The derivative is $2/(1-x^2)=2(1+x^2+x^4+O(x^6))$. Integrating from $0$ to $x$ gives the coefficient $2/5$.",
+    "answer": "**思路** 先求导，再将几何级数逐项积分；对数在原点为零可确定积分常数。\n\n**解答**\n\n$$\n\\ln\\frac{1+x}{1-x}=2\\int_0^x(1+t^2+t^4+O(t^6))\\,dt=2x+\\frac{2x^3}{3}+\\frac{2x^5}{5}+O(x^7).\n$$\n\n导数为 $2/(1-x^2)=2(1+x^2+x^4+O(x^6))$。从 $0$ 积到 $x$，五次项为 $\\tfrac25 x^5$，故系数是 $\\tfrac25$。",
+    "answerEn": "**Approach** Differentiate and integrate the geometric series term by term. The value at zero fixes the integration constant.\n\n**Solution**\n\n$$\n\\ln\\frac{1+x}{1-x}=2\\int_0^x(1+t^2+t^4+O(t^6))\\,dt=2x+\\frac{2x^3}{3}+\\frac{2x^5}{5}+O(x^7).\n$$\n\nThe derivative is $2/(1-x^2)=2(1+x^2+x^4+O(x^6))$. Integrating from $0$ to $x$ gives the coefficient $2/5$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -55,8 +55,8 @@
     "title": "一次求导简化三角极限",
     "prompt": "求 $\\displaystyle\\lim_{x\\to0}\\frac{\\sin x-x\\cos x}{\\sin^3x}$。",
     "promptEn": "Evaluate $\\displaystyle\\lim_{x\\to0}\\frac{\\sin x-x\\cos x}{\\sin^3x}$.",
-    "answer": "这是 $0/0$ 型。在 $0$ 的去心小邻域中，分母的导数 $3\\sin^2x\\cos x$ 非零。用一次洛必达法则，约去 $\\sin x$，便得 $\\lim_{x\\to0}\\frac{x}{3\\sin x\\cos x}=\\tfrac13$。",
-    "answerEn": "The quotient is of type $0/0$, and the denominator derivative $3\\sin^2x\\cos x$ is nonzero in a punctured neighborhood of zero. Apply l’Hôpital’s rule once and cancel $\\sin x$ to obtain $\\lim_{x\\to0}x/(3\\sin x\\cos x)=1/3$.",
+    "answer": "**思路** 分子的导数只剩 $x\\sin x$，一次洛必达便可转成标准正弦极限。\n\n**解答**\n\n$$\n\\frac{(\\sin x-x\\cos x)'}{(\\sin^3x)'}=\\frac{x\\sin x}{3\\sin^2x\\cos x}=\\frac13\\,\\frac{x}{\\sin x}\\frac{1}{\\cos x}.\n$$\n\n这是 $0/0$ 型。在 $0$ 的去心小邻域中，分母的导数 $3\\sin^2x\\cos x$ 非零。用一次洛必达法则，约去 $\\sin x$，便得 $\\lim_{x\\to0}\\frac{x}{3\\sin x\\cos x}=\\tfrac13$。",
+    "answerEn": "**Approach** The numerator differentiates to $x\\sin x$, so one application of l’Hôpital’s rule reduces the problem to the standard sine limit.\n\n**Solution**\n\n$$\n\\frac{(\\sin x-x\\cos x)'}{(\\sin^3x)'}=\\frac{x\\sin x}{3\\sin^2x\\cos x}=\\frac13\\,\\frac{x}{\\sin x}\\frac{1}{\\cos x}.\n$$\n\nThe quotient is of type $0/0$, and the denominator derivative $3\\sin^2x\\cos x$ is nonzero in a punctured neighborhood of zero. Apply l’Hôpital’s rule once and cancel $\\sin x$ to obtain $\\lim_{x\\to0}x/(3\\sin x\\cos x)=1/3$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -70,8 +70,8 @@
     "title": "立方根曲线在两端的渐近线",
     "prompt": "求 $y=\\sqrt[3]{x^3+x^2}$ 的斜渐近线。",
     "promptEn": "Find the oblique asymptote of $y=\\sqrt[3]{x^3+x^2}$.",
-    "answer": "两端均可写作 $y=x(1+1/x)^{1/3}$。当 $x\\to\\pm\\infty$ 时，$y/x\\to1$，且由 $(1+u)^{1/3}=1+u/3+o(u)$ 有 $y-x\\to1/3$。故两端共用 $y=x+\\tfrac13$。",
-    "answerEn": "Write $y=x(1+1/x)^{1/3}$ at either end. The slope tends to $1$. Since $(1+u)^{1/3}=1+u/3+o(u)$, we get $y-x\\to1/3$ and hence $y=x+1/3$ at both ends.",
+    "answer": "**思路** 实立方根允许从正负两端提出 $x$。用立方差恒等式也能直接算出截距。\n\n**解答**\n\n$$\nu=(1+1/x)^{1/3},\\qquad y-x=x(u-1)=\\frac{x(u^3-1)}{u^2+u+1}\\longrightarrow \\frac13.\n$$\n\n两端均可写作 $y=x(1+1/x)^{1/3}$。当 $x\\to\\pm\\infty$ 时，$y/x\\to1$，且由 $(1+u)^{1/3}=1+u/3+o(u)$ 有 $y-x\\to1/3$。故两端共用 $y=x+\\tfrac13$。",
+    "answerEn": "**Approach** The real cube root lets us factor out $x$ on both tails. The difference-of-cubes identity also gives the intercept directly.\n\n**Solution**\n\n$$\nu=(1+1/x)^{1/3},\\qquad y-x=x(u-1)=\\frac{x(u^3-1)}{u^2+u+1}\\longrightarrow \\frac13.\n$$\n\nWrite $y=x(1+1/x)^{1/3}$ at either end. The slope tends to $1$. Since $(1+u)^{1/3}=1+u/3+o(u)$, we get $y-x\\to1/3$ and hence $y=x+1/3$ at both ends.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -85,8 +85,8 @@
     "title": "固定一条直角边与斜边之和",
     "prompt": "直角三角形的一条直角边与斜边之和固定为 $a>0$。求使面积最大的三边长，并说明为何取得最大值。",
     "promptEn": "In a right triangle, one leg plus the hypotenuse equals a fixed $a>0$. Find the three side lengths that maximize area and justify the maximum.",
-    "answer": "设该直角边为 $x$，则斜边为 $a-x$，另一直角边为 $\\sqrt{a^2-2ax}$，要求 $0<x<a/2$。面积平方的四倍是 $G(x)=a^2x^2-2ax^3$，导数 $G'=2ax(a-3x)$ 先正后负。于是两条直角边为 $a/3,\\ a/\\sqrt3$，斜边为 $2a/3$。",
-    "answerEn": "Let the specified leg be $x$. The hypotenuse is $a-x$ and the other leg is $\\sqrt{a^2-2ax}$, with $0<x<a/2$. Four times the squared area is $G=a^2x^2-2ax^3$. Its derivative $2ax(a-3x)$ changes from positive to negative at $a/3$. The legs are $a/3$ and $a/\\sqrt3$, and the hypotenuse is $2a/3$.",
+    "answer": "**思路** 用勾股关系消去另一条直角边。面积为正，比较其平方即可判断全局最大值。\n\n**解答**\n\n$$\n(a-x)^2-x^2=a(a-2x),\\qquad G'(x)>0\\ (0<x<a/3),\\quad G'(x)<0\\ (a/3<x<a/2).\n$$\n\n设该直角边为 $x$，则斜边为 $a-x$，另一直角边为 $\\sqrt{a^2-2ax}$，要求 $0<x<a/2$。面积平方的四倍是 $G(x)=a^2x^2-2ax^3$，导数 $G'=2ax(a-3x)$ 先正后负。于是两条直角边为 $a/3,\\ a/\\sqrt3$，斜边为 $2a/3$。",
+    "answerEn": "**Approach** Use the Pythagorean theorem to eliminate the other leg and maximize the square of the positive area.\n\n**Solution**\n\n$$\n(a-x)^2-x^2=a(a-2x),\\qquad G'(x)>0\\ (0<x<a/3),\\quad G'(x)<0\\ (a/3<x<a/2).\n$$\n\nLet the specified leg be $x$. The hypotenuse is $a-x$ and the other leg is $\\sqrt{a^2-2ax}$, with $0<x<a/2$. Four times the squared area is $G=a^2x^2-2ax^3$. Its derivative $2ax(a-3x)$ changes from positive to negative at $a/3$. The legs are $a/3$ and $a/\\sqrt3$, and the hypotenuse is $2a/3$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -100,8 +100,8 @@
     "title": "把关于所有自变量的不等式化为最值",
     "prompt": "求常数 $A$ 的取值范围，使 $x^2+A/x^4\\ge6$ 对每一个非零实数 $x$ 都成立。",
     "promptEn": "Determine all constants $A$ for which $x^2+A/x^4\\ge6$ for every nonzero real $x$.",
-    "answer": "乘以 $x^4>0$ 并设 $t=x^2>0$，得到 $A\\ge6t^2-t^3$。右端的导数为 $3t(4-t)$，故在 $t=4$ 取全局最大值 $32$。所以 $A\\in[32,+\\infty)$；当 $A=32$ 时，$x=\\pm2$ 取等。",
-    "answerEn": "Multiply by $x^4>0$ and set $t=x^2$. We need $A\\ge6t^2-t^3$ for all $t>0$. Its derivative $3t(4-t)$ shows a global maximum of $32$ at $t=4$. Thus $A\\ge32$, with equality in the original inequality at $x=\\pm2$ when $A=32$.",
+    "answer": "**思路** 把“对所有 $x$”转化为参数大于等于一元函数的最大值，并找出等号点验证必要性。\n\n**解答**\n\n$$\n32-(6t^2-t^3)=(t-4)^2(t+2)\\ge0\\quad(t>0),\\qquad t=4\\Longrightarrow A\\ge32.\n$$\n\n乘以 $x^4>0$ 并设 $t=x^2>0$，得到 $A\\ge6t^2-t^3$。右端的导数为 $3t(4-t)$，故在 $t=4$ 取全局最大值 $32$。所以 $A\\in[32,+\\infty)$；当 $A=32$ 时，$x=\\pm2$ 取等。",
+    "answerEn": "**Approach** Convert the universal inequality to a maximum problem. Use an equality point to verify that the bound on the parameter is necessary.\n\n**Solution**\n\n$$\n32-(6t^2-t^3)=(t-4)^2(t+2)\\ge0\\quad(t>0),\\qquad t=4\\Longrightarrow A\\ge32.\n$$\n\nMultiply by $x^4>0$ and set $t=x^2$. We need $A\\ge6t^2-t^3$ for all $t>0$. Its derivative $3t(4-t)$ shows a global maximum of $32$ at $t=4$. Thus $A\\ge32$, with equality in the original inequality at $x=\\pm2$ when $A=32$.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -117,8 +117,8 @@
     "title": "实立方根函数的极值与拐点",
     "prompt": "设 $f(x)=x^{5/3}-5x^{2/3}$，分数幂取实立方根。求单调区间、极值、凹凸区间及拐点。",
     "promptEn": "For $f(x)=x^{5/3}-5x^{2/3}$, with powers interpreted by the real cube root, determine monotonicity, extrema, concavity and inflection points.",
-    "answer": "$x\\ne0$ 时，$f'(x)=5(x-2)/(3\\sqrt[3]x)$。函数在 $(-\\infty,0)$ 与 $(2,\\infty)$ 递增，在 $(0,2)$ 递减，故极大值为 $f(0)=0$，极小值为 $f(2)=-3\\sqrt[3]4$。又 $f''=10(x+1)/(9x^{4/3})$，在 $(-\\infty,-1)$ 向下弯曲，在 $(-1,0)$ 和 $(0,\\infty)$ 向上弯曲。唯一拐点是 $(-1,-6)$；在 $0$ 两侧凹凸性相同。",
-    "answerEn": "For $x\\ne0$, $f'=5(x-2)/(3\\sqrt[3]x)$. It is positive on $(-\\infty,0)$ and $(2,\\infty)$ and negative on $(0,2)$, giving a local maximum of $0$ at $0$ and a local minimum of $-3\\sqrt[3]4$ at $2$. Since $f''=10(x+1)/(9x^{4/3})$, the graph is concave down on $(-\\infty,-1)$ and up on $(-1,0)$ and $(0,\\infty)$. Only $(-1,-6)$ is an inflection point.",
+    "answer": "**思路** 一阶导数在原点无定义，需把它列入极值候选；拐点另由两侧曲率决定。\n\n**解答**\n\n$$\nf(x)=x^{2/3}(x-5),\\quad f'=\\tfrac53 x^{-1/3}(x-2),\\qquad f''=\\tfrac{10}{9}x^{-4/3}(x+1)\\quad(x\\ne0).\n$$\n\n$x\\ne0$ 时，$f'(x)=5(x-2)/(3\\sqrt[3]x)$。函数在 $(-\\infty,0)$ 与 $(2,\\infty)$ 递增，在 $(0,2)$ 递减，故极大值为 $f(0)=0$，极小值为 $f(2)=-3\\sqrt[3]4$。又 $f''=10(x+1)/(9x^{4/3})$，在 $(-\\infty,-1)$ 向下弯曲，在 $(-1,0)$ 和 $(0,\\infty)$ 向上弯曲。唯一拐点是 $(-1,-6)$；在 $0$ 两侧凹凸性相同。",
+    "answerEn": "**Approach** Include zero as a candidate for an extremum because the derivative is undefined there. Determine inflection by comparing curvature across each candidate.\n\n**Solution**\n\n$$\nf(x)=x^{2/3}(x-5),\\quad f'=\\tfrac53 x^{-1/3}(x-2),\\qquad f''=\\tfrac{10}{9}x^{-4/3}(x+1)\\quad(x\\ne0).\n$$\n\nFor $x\\ne0$, $f'=5(x-2)/(3\\sqrt[3]x)$. It is positive on $(-\\infty,0)$ and $(2,\\infty)$ and negative on $(0,2)$, giving a local maximum of $0$ at $0$ and a local minimum of $-3\\sqrt[3]4$ at $2$. Since $f''=10(x+1)/(9x^{4/3})$, the graph is concave down on $(-\\infty,-1)$ and up on $(-1,0)$ and $(0,\\infty)$. Only $(-1,-6)$ is an inflection point.",
     "solutionOrigin": "本站编写"
   },
   {
@@ -133,8 +133,8 @@
     "title": "两端导数平均值的余项",
     "prompt": "$f$ 在区间 $I$ 上三阶可导，$[a,b]\\subset I$ 且 $a<b$。证明存在 $\\xi\\in(a,b)$，使 $f(b)=f(a)+\\tfrac{b-a}{2}[f'(a)+f'(b)]-\\tfrac{(b-a)^3}{12}f'''(\\xi)$。",
     "promptEn": "Suppose $f$ is three times differentiable on $I$ and $[a,b]\\subset I$ with $a<b$. Show that for some $\\xi\\in(a,b)$, $f(b)=f(a)+\\tfrac{b-a}{2}[f'(a)+f'(b)]-\\tfrac{(b-a)^3}{12}f'''(\\xi)$.",
-    "answer": "取 $F(x)=f(x)-f(a)-\\tfrac{x-a}{2}[f'(a)+f'(x)]$，$H(x)=f'(x)-f'(a)-(x-a)f''(x)$。有 $F(a)=H(a)=0$，$F'=H/2$，$H'=-(x-a)f'''(x)$。对 $F(x)$ 和 $(x-a)^3$ 用柯西中值定理，得 $F(b)/(b-a)^3=H(u)/[6(u-a)^2]$，其中 $a<u<b$。再在 $[a,u]$ 对 $H(x)$ 和 $(x-a)^2$ 用同一定理，有 $H(u)/(u-a)^2=-f'''(\\xi)/2$。合并即得所证。",
-    "answerEn": "Set $F(x)=f(x)-f(a)-\\frac{x-a}{2}[f'(a)+f'(x)]$ and $H(x)=f'(x)-f'(a)-(x-a)f''(x)$. Then $F(a)=H(a)=0$, $F'=H/2$ and $H'=-(x-a)f'''(x)$. Cauchy’s mean value theorem for $F$ and $(x-a)^3$ gives $F(b)/(b-a)^3=H(u)/[6(u-a)^2]$ at some $u\\in(a,b)$. Apply it again to $H$ and $(x-a)^2$ on $[a,u]$: $H(u)/(u-a)^2=-f'''(\\xi)/2$ for some $\\xi\\in(a,u)$. Combine the two identities.",
+    "answer": "**思路** 把所要估计的余项与 $(b-a)^3$ 作比，连续两次应用柯西中值定理，逐次降幂。\n\n**证明**\n\n固定 $a$，定义余项 $F(x)=f(x)-f(a)-\\tfrac{x-a}{2}[f'(a)+f'(x)]$，并令 $H(x)=f'(x)-f'(a)-(x-a)f''(x)$。由乘积法则，$F(a)=H(a)=0$，且 $F'(x)=H(x)/2,\\ H'(x)=-(x-a)f'''(x)$。\n\n先在 $[a,b]$ 对 $F(x)$ 与 $(x-a)^3$ 用柯西中值定理，得到 $u\\in(a,b)$。再在 $[a,u]$ 对 $H(x)$ 与 $(x-a)^2$ 用同一定理，得到 $\\xi\\in(a,u)$。两个分母的导数在相应的开区间都不为零，因此\n\n$$\n\\begin{aligned}\\frac{F(b)}{(b-a)^3}&=\\frac{F'(u)}{3(u-a)^2}=\\frac16\\frac{H(u)-H(a)}{(u-a)^2}\\\\&=\\frac{H'(\\xi)}{12(\\xi-a)}=-\\frac{f'''(\\xi)}{12}.\\end{aligned}\n$$\n\n乘回 $(b-a)^3$ 并代入 $F(b)$ 的定义，即得所求公式。两个中间点的次序保证 $\\xi\\in(a,b)$。",
+    "answerEn": "**Approach** Divide the remainder by the cube of the interval length. Two applications of the Cauchy mean value theorem lower the power successively.\n\n**Proof**\n\nFix $a$ and define the remainder $F(x)=f(x)-f(a)-\\tfrac{x-a}{2}[f'(a)+f'(x)]$. Set $H(x)=f'(x)-f'(a)-(x-a)f''(x)$. The product rule gives $F(a)=H(a)=0$ and $F'(x)=H(x)/2,\\ H'(x)=-(x-a)f'''(x)$.\n\nApply the Cauchy mean value theorem on $[a,b]$ to $F(x)$ and $(x-a)^3$ to obtain $u\\in(a,b)$. Apply it again on $[a,u]$ to $H(x)$ and $(x-a)^2$ to obtain $\\xi\\in(a,u)$. The derivative of each denominator is nonzero in its corresponding open interval, giving\n\n$$\n\\begin{aligned}\\frac{F(b)}{(b-a)^3}&=\\frac{F'(u)}{3(u-a)^2}=\\frac16\\frac{H(u)-H(a)}{(u-a)^2}\\\\&=\\frac{H'(\\xi)}{12(\\xi-a)}=-\\frac{f'''(\\xi)}{12}.\\end{aligned}\n$$\n\nMultiply by $(b-a)^3$ and insert the definition of $F(b)$ to obtain the claimed formula. The nested intervals ensure $\\xi\\in(a,b)$.",
     "solutionOrigin": "本站编写",
     "sourceSolution": "证明略（附提示）"
   },
@@ -150,8 +150,8 @@
     "title": "由水平线的高度分类讨论根数",
     "prompt": "随实参数 $k$ 变化，方程 $x-\\frac{\\pi}{2}\\sin x=k$ 在开区间 $(0,\\pi/2)$ 内有几个根？说明各个临界值的情形。",
     "promptEn": "Classify the number of roots of $x-\\frac{\\pi}{2}\\sin x=k$ on $(0,\\pi/2)$ as $k$ varies over the reals, including the boundary cases.",
-    "answer": "设 $g=x-\\tfrac\\pi2\\sin x$，则 $g'=1-\\tfrac\\pi2\\cos x$ 在 $c=\\arccos(2/\\pi)$ 左侧为负、右侧为正。极小值是 $m=c-\\tfrac12\\sqrt{\\pi^2-4}$，两端的单侧极限均为 $0$，而端点都不在区间内。故 $m<k<0$ 有两根，$k=m$ 有一根，$k<m$ 或 $k\\ge0$ 无根。",
-    "answerEn": "For $g=x-\\tfrac\\pi2\\sin x$, the derivative $1-\\tfrac\\pi2\\cos x$ changes from negative to positive at $c=\\arccos(2/\\pi)$. The minimum is $m=c-\\tfrac12\\sqrt{\\pi^2-4}$. Both endpoint limits are $0$ and neither endpoint is included. Thus there are two roots for $m<k<0$, one for $k=m$, and none for $k<m$ or $k\\ge0$.",
+    "answer": "**思路** 把根数看作水平线与函数图像的交点数；开区间的端点值只能用作极限。\n\n**解答**\n\n令 $g(x)=x-(\\pi/2)\\sin x$。由于 $g'=1-(\\pi/2)\\cos x$ 且 $g''=(\\pi/2)\\sin x>0$，导数只在 $c=\\arccos(2/\\pi)$ 处为零。函数在 $(0,c)$ 严格递减，在 $(c,\\pi/2)$ 严格递增。\n\n$$\nm=g(c)=c-\\tfrac12\\sqrt{\\pi^2-4}<\\lim_{x\\to0^+}g(x)=0.\n$$\n\n两端的单侧极限都是零。严格单调及连续性说明每个开半区间的值域均为 $(m,0)$。因此 $m<k<0$ 时各有一根，共两根；$k=m$ 时只有 $x=c$ 一根；$k<m$ 或 $k\\ge0$ 时无根。特别地，开区间不含可使 $g=0$ 的两个端点。",
+    "answerEn": "**Approach** Count intersections with a horizontal line. Values approached at the endpoints do not themselves yield roots on the open interval.\n\n**Solution**\n\nPut $g(x)=x-(\\pi/2)\\sin x$. Since $g'=1-(\\pi/2)\\cos x$ and $g''=(\\pi/2)\\sin x>0$, the derivative vanishes only at $c=\\arccos(2/\\pi)$. The function decreases strictly on $(0,c)$ and increases strictly on $(c,\\pi/2)$.\n\n$$\nm=g(c)=c-\\tfrac12\\sqrt{\\pi^2-4}<\\lim_{x\\to0^+}g(x)=0.\n$$\n\nBoth one-sided endpoint limits are zero. By continuity and strict monotonicity, each open half-interval has image $(m,0)$. Hence $m<k<0$ yields one root on each side, $k=m$ gives just the root $c$, and $k<m$ or $k\\ge0$ gives no roots. For $k=0$, neither endpoint belongs to the specified interval.",
     "solutionOrigin": "本站编写"
   }
 ]

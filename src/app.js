@@ -155,7 +155,7 @@
   function searchItem(id, title, href, description, aliases = []) {
     const keys = [id, titleText(title.zh), titleText(title.en), ...aliases];
     if (course.titleAliases?.[id]) keys.push(course.titleAliases[id]);
-    return { title, href, description: course.name + ' · ' + description, keys: keys.map(searchKey) };
+    return { id, title, href, description: course.name + ' · ' + description, keys: keys.map(searchKey) };
   }
 
   function searchIndex() {
@@ -182,6 +182,48 @@
     return items;
   }
 
+  const blockPriority = { rule: 0, boundary: 1, proof: 2, steps: 3, why: 4 };
+  let mathRenderer;
+  function loadSearchMath() {
+    if (!mathRenderer) mathRenderer = new Promise((resolve) => {
+      const script = document.createElement('script');
+      script.src = './math/katex.min.js';
+      script.onload = resolve;
+      script.onerror = () => { mathRenderer = undefined; resolve(); };
+      document.head.append(script);
+    });
+    return mathRenderer;
+  }
+
+  function loadPassages(index) {
+    if (index.loadingPassages || index.passages) return;
+    const courseId = course.id;
+    index.loadingPassages = Promise.all([loadChapter('body', 'search'), loadSearchMath()]).then(([body]) => {
+      index.passages = new Map(Object.entries(body).map(([id, lines]) => [id, lines.map(([kind, lang, sentence]) =>
+        ({ kind, lang, sentence, key: searchKey(sentence) })).sort((a,b) => blockPriority[a.kind] - blockPriority[b.kind])]));
+      const input = main.querySelector('#course-search');
+      if (course?.id === courseId && input?.value) showSearchResults(input.value);
+    }).catch(() => {
+      const status = main.querySelector('#course-search-results:not([hidden]) .search-count');
+      if (course?.id === courseId && status) status.textContent = '正文索引暂时无法加载。仍可搜索题名和编号，重新输入可重试正文检索。';
+    }).finally(() => { index.loadingPassages = undefined; });
+  }
+
+  function searchExcerpt(passage, value) {
+    if (!passage) return '';
+    const needle = value.trim().split(/[\s'’‐‑–-]+/u).filter(Boolean)
+      .map(word => word.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')).join("[\\s'’‐‑–-]*");
+    const match = new RegExp('(' + needle + ')', 'igu');
+    const markup = passage.sentence.split(/(\$[^$\n]+\$)/gu).map(part => {
+      if (part.startsWith('$') && part.endsWith('$')) {
+        const tex = part.slice(1, -1);
+        return globalThis.katex?.renderToString(tex, {throwOnError: false, trust: false}) ?? escapeHtml(plainTitleMath(tex));
+      }
+      return part.split(match).map((word, i) => i % 2 ? '<mark>' + escapeHtml(word) + '</mark>' : escapeHtml(word)).join('');
+    }).join('');
+    return `<span class="search-excerpt" lang="${passage.lang === 'zh' ? 'zh-CN' : 'en'}">${markup}</span>`;
+  }
+
   function showSearchResults(value) {
     const query = searchKey(value);
     const results = document.querySelector('#course-search-results');
@@ -190,20 +232,36 @@
     outlineList.hidden = Boolean(query);
     if (!query) return;
 
-    const matches = searchIndex()
-      .filter((item) => item.keys.some((key) => key.includes(query)))
-      .sort((a, b) => Number(b.keys.includes(query)) - Number(a.keys.includes(query)));
+    const index = courseIndex(course);
+    const withBody = query.length >= 2 && /\p{L}/u.test(query);
+    if (withBody) loadPassages(index);
+    const matches = [];
+    for (const item of searchIndex()) {
+      const passage = withBody && index.passages?.get(item.id)?.find(line => line.key.includes(query));
+      let rank;
+      if (item.keys.slice(0, 3).includes(query)) rank = 0;
+      else if (item.keys.includes(query)) rank = 1;
+      else if (item.keys.some(key => key.includes(query))) rank = 2;
+      else if (passage) rank = 3 + blockPriority[passage.kind];
+      else continue;
+      const href = rank > 2 ? item.href + '?passage=' + passage.kind + '.' + passage.lang : item.href;
+      matches.push({ ...item, href, passage, rank });
+    }
+    matches.sort((a, b) => a.rank - b.rank);
     const visible = matches.slice(0, 25);
     const status = matches.length > visible.length
       ? `找到 ${matches.length} 项，显示前 ${visible.length} 项。`
       : `找到 ${matches.length} 项。`;
 
-    results.querySelector('.search-count').textContent = status;
+    const pending = withBody && !index.passages;
+    results.querySelector('.search-count').textContent = pending ? '正在检索讲义正文…' : status;
+    const focused = results.contains(document.activeElement) ? document.activeElement.closest('.search-result')?.hash : null;
     results.querySelector('.search-results-list').innerHTML = visible.length
       ? `<ul class="task-list">${visible.map((item) => `<li><a class="task-row search-result" href="${item.href}">
-          <span><strong>${bilingualTitle(item.title)}</strong><small>${item.description}</small></span>
+          <span><strong>${bilingualTitle(item.title)}</strong><small>${item.description}</small>${searchExcerpt(item.passage, value)}</span>
         </a></li>`).join('')}</ul>`
-      : '<p class="empty-state">没有找到相关内容。可以换一个名称或输入章节编号。</p>';
+      : pending ? '' : '<p class="empty-state">没有找到相关内容。可以换一个术语或输入章节编号。</p>';
+    if (focused) [...results.querySelectorAll('.search-result')].find(link => link.hash === focused)?.focus({ preventScroll: true });
   }
 
   function rememberListControl(control) {
@@ -526,6 +584,22 @@
         }
       }
       container.dataset.loaded = 'ready';
+      const current = route();
+      if (current.page === 'topic' && current.id === task.id) {
+        const where = new URLSearchParams(current.query).get('passage');
+        const match = /^(rule|steps|boundary|proof|why)\.(zh|en)$/u.exec(where ?? '');
+        if (match) {
+          const block = container.querySelector('.lesson-' + match[1]);
+          const panel = block?.querySelector('.lesson-language-panel[lang="' + (match[2] === 'zh' ? 'zh-CN' : 'en') + '"]');
+          if (panel) {
+            if (panel.hidden) block.querySelector('[aria-controls="' + panel.id + '"]').click();
+            const heading = block.querySelector('.lesson-block-title');
+            heading.tabIndex = -1;
+            heading.focus({ preventScroll: true });
+            block.scrollIntoView({ block: 'start' });
+          }
+        }
+      }
     } catch {
       delete container.dataset.loaded;
       container.innerHTML = '<p class="lecture-loading" role="status">讲解暂时无法加载。</p>' +
@@ -548,12 +622,23 @@
     return unsavedCourses.has(course.id) ? '暂未保存，请导出备份' : '已保存在此浏览器';
   }
 
-  function topicPage(task) {
+  function questionLocation(id) {
+    if (!id) return;
+    for (const [sheet, chapters] of [['章节训练卷', course.practice], ['补充训练卷', course.supplements]]) {
+      for (const [chapter, questions] of Object.entries(chapters ?? {})) {
+        const index = questions.indexOf(id);
+        if (index >= 0) return { chapter, sheet, number: index + 1 };
+      }
+    }
+  }
+
+  function topicPage(task, from) {
     const { chapter, section } = sections.get(task.sectionNumber);
     const record = recordFor(task);
     const index = course.tasks.indexOf(task);
     const previous = course.tasks[index - 1];
     const next = course.tasks[index + 1];
+    const paper = questionLocation(from);
     return `
       <header class="page-heading lesson-heading">
         <p class="breadcrumb">
@@ -561,6 +646,7 @@
           <a href="${chapterUrl(chapter)}">第 ${chapter.number} 章</a> <span aria-hidden="true">/</span>
           <a href="${sectionUrl(section)}">${section.number} ${section.title.zh}</a>
         </p>
+        ${paper ? `<a class="paper-return" href="${courseUrl('outline/' + paper.chapter + '/' + from)}?resume=1">← 返回第 ${paper.chapter} 章${paper.sheet} · 第 ${paper.number} 题</a>` : ''}
         <h1>${bilingualTitle(task.title)}</h1>
         ${textbookReference(entriesByNumber.get(task.outlineNumber))}
       </header>
@@ -609,7 +695,9 @@
   }
 
   function render({ moveFocus = false, rememberVisit = true } = {}) {
-    const { courseId, page, id, entryId, query } = route();
+    const current = route();
+    let { id, entryId } = current;
+    const { courseId, page, query } = current;
     setCourse(courses.get(courseId));
     selectedTasks = undefined;
     if (!course) {
@@ -617,6 +705,13 @@
       document.title = '数学学习站 · 课程总览';
       if (moveFocus) { main.focus({ preventScroll: true }); window.scrollTo(0, 0); }
       return;
+    }
+    const options = new URLSearchParams(query);
+    const savedPaper = history.state?.paperReturn;
+    const returning = page === 'outline' && savedPaper?.hash === location.hash && savedPaper.course === courseId;
+    if (returning) {
+      id = savedPaper.chapter;
+      entryId = savedPaper.question;
     }
     const firstChapter = course.chapters[0];
     // Older saved links now open the exercises at their place in the outline.
@@ -640,7 +735,7 @@
       selectedTask = tasksById.get(id);
       if (rememberVisit) rememberTask(id);
       activeChapter = sections.get(selectedTask.sectionNumber).chapter.number;
-      html = topicPage(selectedTask);
+      html = topicPage(selectedTask, options.get('from'));
     } else if (page === 'section' && sections.has(id)) {
       activeNav = 'outline';
       const context = sections.get(id);
@@ -676,7 +771,7 @@
     document.title = (selectedTask ? titleText(selectedTask.title.zh) + ' · ' : '') + course.name + ' · 数学学习站';
     const savedList = history.state?.courseList;
     if (savedList?.hash === location.hash && typeof savedList.value === 'string') {
-      if (page === 'outline' && savedList.value) {
+      if (page === 'outline' && savedList.value && !returning) {
         main.querySelector('#course-search').value = savedList.value;
         showSearchResults(savedList.value);
       }
@@ -701,6 +796,13 @@
       populateExercises(panel, loadChapter).then(() => {
         const item = panel.isConnected && document.getElementById(entryId);
         if (!item) return;
+        if (returning || options.get('resume') === '1') {
+          restorePaper(panel, entryId, returning ? savedPaper : null);
+        } else {
+          // A question permalink lands below the toolbar. Expose its controls while leaving its answer folded.
+          panel.classList.add('show-exam-tools');
+          panel.querySelector('[data-exam-tools]').setAttribute('aria-pressed', 'true');
+        }
         item.querySelector('[data-question-number]').focus({ preventScroll: true });
         item.scrollIntoView({ block: 'start' });
       });

@@ -21,6 +21,48 @@
       "topics": [
         "la-fangcheng"
       ]
+    },
+    {
+      "title": "Row Reduction",
+      "source": "Georgia Tech · Interactive Linear Algebra",
+      "format": "在线教材",
+      "language": "English",
+      "note": "从 §1.2.1 开始，把方程相加、换序与增广矩阵的行变换逐步对应。",
+      "url": "https://textbooks.math.gatech.edu/ila/row-reduction.html",
+      "topics": ["la-augmented-matrix", "la-row-operations", "la-gaussian-elimination", "la-rref"]
+    }
+  ],
+  "3": [
+    {
+      "title": "Basis and Dimension",
+      "source": "Georgia Tech · Interactive Linear Algebra",
+      "format": "在线教材",
+      "language": "English",
+      "note": "先读平面上两个非共线向量的例子，再看已知空间维数时，怎样用线性无关性或张成性判定一组向量是基。",
+      "url": "https://textbooks.math.gatech.edu/ila/dimension.html",
+      "topics": ["la-basis", "la-dimension"]
+    }
+  ],
+  "4": [
+    {
+      "title": "Lecture 15 · Projections onto Subspaces",
+      "source": "MIT OpenCourseWare · Gilbert Strang",
+      "format": "课程视频",
+      "language": "English",
+      "note": "跟着第一条直线投影的推导，找出哪个向量与直线正交，再看这个条件如何推广到子空间。",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-15-projections-onto-subspaces/",
+      "topics": ["la-projection-line"]
+    }
+  ],
+  "6": [
+    {
+      "title": "Diagonalization",
+      "source": "Georgia Tech · Interactive Linear Algebra",
+      "format": "在线教材",
+      "language": "English",
+      "note": "对照特征向量在 P 中的列与 D 中特征值的位置，再读用对角化求矩阵幂的例题。",
+      "url": "https://textbooks.math.gatech.edu/ila/diagonalization.html",
+      "topics": ["la-diagonalize", "la-matrix-powers"]
     }
   ],
   "course": [

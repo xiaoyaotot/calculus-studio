@@ -343,6 +343,24 @@ progress::-moz-progress-bar { background: var(--progress); }
 .lesson-language-panel :is(p, li) { overflow-wrap: anywhere; }
 .lesson-answer { margin-top: 0.95rem; padding-top: 0.8rem; border-top: 1px solid var(--border); }
 .lesson-answer > .lesson-languages { margin-top: 0.7rem; }
+.solution-guidance { padding: .45rem .85rem .55rem; border-inline-start: 2px solid var(--accent); background: var(--accent-light); }
+.solution-guidance > strong, .solution-derivation > summary { font: 650 .91rem/1.6 var(--body-font, system-ui); color: var(--accent); }
+.solution-guidance > strong { display: block; margin-bottom: .25rem; }
+.solution-guidance > p { margin: 0; }
+.solution-derivation { margin-top: .65rem; }
+.solution-derivation > summary { width: fit-content; padding: .25rem 0; cursor: pointer; }
+.solution-steps { min-width: 0; padding-block: .25rem; }
+.solution-steps > :first-child { margin-top: 0; }
+.solution-steps > :last-child { margin-bottom: 0; }
+.solution-steps p + p, .solution-steps li + li { margin-top: .55em; }
+.solution-steps :is(ol, ul) { padding-inline-start: 1.55em; }
+.solution-steps .katex-display > .katex { min-width: 0; }
+.solution-steps .katex-display .katex-html {
+  display: flex; align-items: baseline; flex-wrap: wrap; row-gap: .35em;
+  width: max-content; max-width: 100%; margin-inline: auto;
+}
+.lesson-block { scroll-margin-block-start: 7.5rem; }
+.paper-return { display: inline-block; margin: .4rem 0; font-size: .94rem; }
 .lecture-loading { color: var(--muted); padding: 0.35rem 0; }
 
 .course-search {
@@ -373,6 +391,10 @@ progress::-moz-progress-bar { background: var(--progress); }
 .outline-counts { color: var(--muted); font-size: 0.91rem; font-variant-numeric: tabular-nums; }
 .outline-counts span { margin-inline: 0.4em; color: #738378; }
 .search-count { color: var(--muted); margin-bottom: 0.65rem; }
+.search-result > span { min-width: 0; }
+.search-excerpt { display: block; max-width: 76ch; margin-top: .48rem; line-height: 1.65; font-family: var(--display-font); overflow-wrap: anywhere; }
+.search-excerpt mark { color: inherit; background: #f6e4a5; }
+.search-excerpt .katex { font-size: 1em; }
 .outline-list { display: grid; gap: 0; }
 .outline-list > .learning-resources { margin-bottom: 1rem; }
 .outline-chapter {
@@ -513,16 +535,23 @@ progress::-moz-progress-bar { background: var(--progress); }
 }
 .course-component figcaption { display: grid; gap: 0.25rem; font-size: 0.9rem; color: var(--muted); }
 .component-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.7rem 1.05rem; margin-top: 0.8rem; }
-.component-control { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 0.45rem; min-width: min(100%, 11rem); font-size: 0.9rem; font-weight: 650; }
+.component-control { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 0.45rem; min-width: min(100%, 11rem); max-width: 100%; font-size: 0.9rem; font-weight: 650; }
 .component-control input, .component-control select { grid-column: 1 / -1; min-width: 0; min-height: 2rem; }
 .component-control input { width: 100%; accent-color: var(--accent); }
 .component-control select { padding: 0.35rem 0.45rem; background: var(--surface); border: 1px solid var(--border); border-radius: 0.35rem; }
 .component-control-value, .component-status, .component-static-status, .component-table { font-variant-numeric: tabular-nums; }
 .component-steps { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 .component-visual { min-width: 0; margin-top: 0.55rem; }
-.component-draggable { cursor: ew-resize; touch-action: pan-y; }
+.component-draggable .component-plot { cursor: ew-resize; touch-action: pan-y; }
 .component-status { font-size: 0.9rem; margin-top: 0.45rem; color: var(--text); }
 .component-static-status { font-size: 0.9rem; margin-block: 0.3rem 0.65rem; }
+.component-calculation { display: flex; flex-wrap: wrap; gap: .08rem 1.15rem; padding: .48rem 0; border-block: 1px solid var(--border); font: 1.08rem/1.58 var(--display-font); color: var(--text); }
+.component-reading { display: block; margin-top: .38rem; line-height: 1.55; }
+.component-reading[lang="en"] { color: var(--muted); }
+.slope-key { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; justify-content: center; margin-bottom: .55rem; font-size: .88rem; }
+.slope-key span { display: inline-flex; align-items: center; gap: .35rem; }
+.slope-key span::before { content: ""; width: 1.5rem; border-top: 2px dashed #5166a1; }
+.slope-key .key-tangent::before { border-top: 3px dotted #934818; }
 .component-fallback { margin-top: 0.85rem; border-top: 1px solid var(--border); padding-top: 0.58rem; }
 .component-fallback[open] > summary { margin-bottom: 0.55rem; }
 .component-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0.5rem; }
@@ -552,6 +581,11 @@ progress::-moz-progress-bar { background: var(--progress); }
 .graph-open { fill: #f5f9f6; stroke: #245c50; stroke-width: 2; }
 .graph-square { fill: #236b65; stroke: #fff; stroke-width: 1; }
 .graph-sample { fill: #f2c8e4; stroke: #823267; stroke-width: 2.35; }
+.graph-sample-ring { fill: none; stroke: #823267; stroke-width: 1.6; }
+.graph-limit-level { stroke: #62756e; stroke-width: 1.3; stroke-dasharray: 3 5; }
+@media (max-width: 37rem) {
+  :is([data-component="one-sided-branch-approach"], [data-component="mvt-secant-flatten"]) .component-plot text { font-size: 20px; }
+}
 .topic-navigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; margin-top: 1.1rem; }
 .topic-navigation a {
   display: grid;

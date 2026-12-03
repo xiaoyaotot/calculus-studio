@@ -118,10 +118,30 @@ On $\mathcal P_1$, does $\langle p,q\rangle=p(0)q(0)$ define an inner product?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+For positive definiteness, test whether a nonzero polynomial can have zero inner product with itself.
+
+**Solution**
+
+$$
+p(1)=1\Rightarrow p\ne0,\qquad \langle p,p\rangle=p(0)^2=0^2=0\quad(p(t)=t)
+$$
+
 Take the nonzero polynomial $p(t)=t$. Its self-product is $0$, so positive definiteness fails. Symmetry and bilinearity alone are insufficient.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+检验正定性时，需要排除非零函数的自内积为零的可能。
+
+**解答**
+
+$$
+p(1)=1\Rightarrow p\ne0,\qquad \langle p,p\rangle=p(0)^2=0^2=0\quad(p(t)=t)
+$$
 
 取非零多项式 $p(t)=t$，它的自内积为 $0$，违背正定性。只有对称性和双线性还不够。
 
@@ -223,10 +243,26 @@ In $\mathbb R^3$, use only $e_1,e_2$ on $v=(2,3,4)$. What vector does the coeffi
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Extract coordinates along the given orthonormal directions and inspect the residual.
+
+**Solution**
+
+$(v^Te_1)e_1+(v^Te_2)e_2=2e_1+3e_2,\qquad v-2e_1-3e_2=4e_3.$
+
 It gives $(2,3,0)$, the projection onto their plane. The residual $(0,0,4)$ is perpendicular to both chosen directions.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+只沿给定正交单位方向提取坐标，检验余下的分量。
+
+**解答**
+
+$(v^Te_1)e_1+(v^Te_2)e_2=2e_1+3e_2,\qquad v-2e_1-3e_2=4e_3.$
 
 得 $(2,3,0)$，即在它们张成的平面上的投影。残差 $(0,0,4)$ 与两个已选方向均垂直。
 
@@ -323,10 +359,30 @@ $\operatorname{diag}(2,1/2)$ 的行列式为一，它是正交矩阵吗？
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Orthogonality requires unit column norms as well as pairwise orthogonality.
+
+**Solution**
+
+$$
+Q^TQ=\begin{pmatrix}2&0\\0&1/2\end{pmatrix}^2=\begin{pmatrix}4&0\\0&1/4\end{pmatrix}\ne I_2
+$$
+
 Its first column has length $2$, so it fails the unit-length test. Its Gram matrix is $\operatorname{diag}(4,1/4)$, different from the identity.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+正交矩阵需要每一列都是单位向量，而且不同列彼此正交。
+
+**解答**
+
+$$
+Q^TQ=\begin{pmatrix}2&0\\0&1/2\end{pmatrix}^2=\begin{pmatrix}4&0\\0&1/4\end{pmatrix}\ne I_2
+$$
 
 第一列长度为 $2$，不满足单位长度条件。其列的内积矩阵为 $\operatorname{diag}(4,1/4)$，与单位阵不同。
 
@@ -423,10 +479,26 @@ For $W=\operatorname{span}((1,1))$ in the usual plane, split $(2,0)$ as one vect
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Write the component in the line as a multiple of its generator and enforce orthogonality of the residual.
+
+**Solution**
+
+$[(2,0)-a(1,1)]\cdot(1,1)=(2-a)-a=0\Rightarrow a=1.$
+
 The projection onto $W$ is $(1,1)$. Subtracting leaves $(1,-1)\in W^\perp$. Their sum is the given vector, and their dot product vanishes.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+将平面内的成分设成生成向量的数乘，用残差正交来定系数。
+
+**解答**
+
+$[(2,0)-a(1,1)]\cdot(1,1)=(2-a)-a=0\Rightarrow a=1.$
 
 在 $W$ 上的投影为 $(1,1)$，相减余下 $(1,-1)\in W^\perp$。两者之和正好是给定向量，点积也为零。
 
@@ -554,10 +626,26 @@ Apply the process to $(1,0),(2,0),(1,1)$, skipping redundant vectors. What survi
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Subtract projections onto the previously retained unit directions and discard any zero residual.
+
+**Solution**
+
+$v_2-2e_1=(2,0)-(2,0)=0,\qquad v_3-e_1=(1,1)-(1,0)=(0,1).$
+
 The first unit vector is $(1,0)$. The second gives zero residual. Removing the horizontal projection from the third leaves $(0,1)$, already unit.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+每个输入都减去它在已经保留的单位方向上的投影；零残差跳过。
+
+**解答**
+
+$v_2-2e_1=(2,0)-(2,0)=0,\qquad v_3-e_1=(1,1)-(1,0)=(0,1).$
 
 第一个单位向量是 $(1,0)$。第二个残差为零。第三个减去水平投影后剩下 $(0,1)$，已是单位向量。
 
@@ -675,10 +763,36 @@ For $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ find the eigenvalue and describe al
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Find the characteristic roots and solve the homogeneous eigensystem, excluding the zero vector.
+
+**Solution**
+
+$$
+\begin{gathered}
+\det(\lambda I-A)=\det\begin{pmatrix}\lambda&-1\\0&\lambda\end{pmatrix}=\lambda^2,\\
+A(x,y)^T=(y,0)^T
+\end{gathered}
+$$
+
 The polynomial is $\lambda^2$, so the only eigenvalue is zero. The equation $Av=0$ requires $y=0$. The eigenvectors are all $(x,0)$ with $x\ne0$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+先解特征方程，再解对应齐次系统，并排除零向量。
+
+**解答**
+
+$$
+\begin{gathered}
+\det(\lambda I-A)=\det\begin{pmatrix}\lambda&-1\\0&\lambda\end{pmatrix}=\lambda^2,\\
+A(x,y)^T=(y,0)^T
+\end{gathered}
+$$
 
 特征多项式为 $\lambda^2$，唯一特征值为零。$Av=0$ 要求 $y=0$，故特征向量是全部形如 $(x,0)$ 且 $x\ne0$ 的向量。
 
@@ -785,10 +899,30 @@ Over the complex numbers a three-by-three matrix has only the eigenvalue $4$ and
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Read algebraic multiplicity from the characteristic polynomial and geometric multiplicity from the nullity of the shifted matrix.
+
+**Solution**
+
+$$
+\chi_A(\lambda)=(\lambda-4)^3,\qquad E_4=\ker(A-4I),\qquad \dim E_4=3-\operatorname{rank}(A-4I)
+$$
+
 The algebraic multiplicity is three when the characteristic polynomial splits with that sole root. Rank–nullity gives $\dim E_4=3-1=2$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+代数重数来自特征多项式，几何重数来自相应齐次系统的零度。
+
+**解答**
+
+$$
+\chi_A(\lambda)=(\lambda-4)^3,\qquad E_4=\ker(A-4I),\qquad \dim E_4=3-\operatorname{rank}(A-4I)
+$$
 
 特征多项式完全分解且只有这一个根，故代数重数为三。由秩–零化度定理，$\dim E_4=3-1=2$，几何重数为二。
 
@@ -885,10 +1019,26 @@ A three-by-three matrix has eigenvalues $2,2,a$ and trace $7$. Find $a$ and the 
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Count the eigenvalues with algebraic multiplicity; the trace gives their sum and the determinant their product.
+
+**Solution**
+
+$\operatorname{tr}A=2+2+a=7,\qquad \det A=2^2a.$
+
 The trace gives $a=7-2-2=3$. The determinant is $2\cdot2\cdot3=12$, with the repeated root counted twice.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+将特征值按代数重数列出；迹给出和，行列式给出积。
+
+**解答**
+
+$\operatorname{tr}A=2+2+a=7,\qquad \det A=2^2a.$
 
 由迹得 $a=7-2-2=3$。行列式为 $2\cdot2\cdot3=12$，重根在乘积中也应出现两次。
 
@@ -985,10 +1135,30 @@ $I_2$ 与 $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ 能相似吗？比较它们关�
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Solve both shifted homogeneous systems and use the bijection of eigenspaces under change of basis.
+
+**Solution**
+
+$$
+B=P^{-1}AP\Rightarrow (B-I)v=0\ \Longleftrightarrow\ (A-I)Pv=0,\quad \dim E_1(B)=\dim E_1(A)
+$$
+
 For the identity the eigenspace has dimension two. For the second matrix it consists of $(x,0)$ and has dimension one. An invertible change of basis cannot change that dimension.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+解两个矩阵的 $(A-I)v=0$，并说明可逆换基如何在特征空间间给出一一对应。
+
+**解答**
+
+$$
+B=P^{-1}AP\Rightarrow (B-I)v=0\ \Longleftrightarrow\ (A-I)Pv=0,\quad \dim E_1(B)=\dim E_1(A)
+$$
 
 单位阵的相应空间为二维。第二个矩阵的相应空间由 $(x,0)$ 组成，只有一维。可逆换基不能改变这个维数。
 
@@ -1116,10 +1286,30 @@ The diagonal of $D$ is reordered to $(3,2)$. What must change in the constructio
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Read the diagonalization identity column by column and reorder each eigenvector along with its eigenvalue.
+
+**Solution**
+
+$$
+P'=[v_3\ v_2],\quad Av_3=3v_3,\ Av_2=2v_2\Rightarrow AP'=[3v_3\ 2v_2]=P'\operatorname{diag}(3,2)
+$$
+
 Swap the columns of $P$ as well. Each column of $AP$ must be the matching column of $P$ multiplied by the eigenvalue in that position.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+读出对角化恒等式的每一列，再将特征向量与对应特征值同步重排。
+
+**解答**
+
+$$
+P'=[v_3\ v_2],\quad Av_3=3v_3,\ Av_2=2v_2\Rightarrow AP'=[3v_3\ 2v_2]=P'\operatorname{diag}(3,2)
+$$
 
 同时交换 $P$ 的两列。$AP$ 的每一列都必须等于 $P$ 对应列乘相同位置的特征值。
 
@@ -1211,10 +1401,26 @@ With the same matrix, what is $A^{10}(1,0)^T$?
 <details class="lesson-answer">
 <summary>Show solution / 查看解析</summary>
 
+**Approach**
+
+Iterate along the input’s eigendirection to avoid multiplying ten full matrices.
+
+**Solution**
+
+$Av=2v\Rightarrow A^{k+1}v=A(2^kv)=2^{k+1}v,\qquad v=(1,0)^T.$
+
 The input is already an eigenvector for two. Each update doubles it, so the answer is $(2^{10},0)^T=(1024,0)^T$.
 
 <details class="lesson-chinese">
 <summary>Show Chinese / 显示中文</summary>
+
+**思路**
+
+直接沿输入所在的特征方向迭代，避免进行十次完整矩阵乘法。
+
+**解答**
+
+$Av=2v\Rightarrow A^{k+1}v=A(2^kv)=2^{k+1}v,\qquad v=(1,0)^T.$
 
 输入本身就是特征值二的特征向量。每步翻倍，故结果为 $(2^{10},0)^T=(1024,0)^T$。
 
