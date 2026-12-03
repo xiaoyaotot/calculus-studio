@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const kinds = ['填空题', '计算题', '综合解答题'];
+const englishKinds = ['Fill in the blanks', 'Calculations', 'Extended problems'];
 const sourceNotes = new Map([
   ['未附解答', '原书未附解答。'],
   ['证明略', '原书省略了证明。'],
@@ -10,20 +11,17 @@ const numerals = ['一', '二', '三', '四', '五', '六', '七'];
 const escapeHtml = (value) => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
 function examSheet(chapter, title, sections, isSupplement, course) {
-  return `<div class="exam-toolbar" aria-label="本卷工具">
-      <div class="exam-language" role="group" aria-label="整卷题干语言"><span>题干</span>
-        <button type="button" data-exam-lang="zh" aria-pressed="true">中文</button>
-        <button type="button" data-exam-lang="en" aria-pressed="false" lang="en">English</button>
-      </div>
-      <div class="exam-actions"><button type="button" data-exam-tools aria-pressed="false">解析与出处</button>
-        <button type="button" data-print-exam>打印本卷</button></div>
-    </div>
-    <article class="exam-paper"${course.id === 'linear-algebra' ? ' data-linear-algebra' : ''}${isSupplement ? ' data-supplement' : ''} aria-labelledby="exam-title-${chapter}">
+  return `<article class="exam-paper"${course.id === 'linear-algebra' ? ' data-linear-algebra' : ''}${isSupplement ? ' data-supplement' : ''} aria-labelledby="exam-title-${chapter}">
       <header class="exam-header">
-        <div class="exam-running-head"><span>${escapeHtml(course.name === course.title.zh ? '数学学习站' : course.name)}</span><span>${escapeHtml(course.title.zh)}（${escapeHtml(course.volume.zh)}）</span></div>
-        <h2 id="exam-title-${chapter}">第${numerals[Number(chapter) - 1] ?? chapter}章<span class="exam-title-gap"> </span>${title.zh}</h2>
-        <p class="exam-subtitle">${isSupplement ? '补充训练卷' : '章节训练卷'}</p>
+        <div class="exam-running-head"><span>${escapeHtml(course.name === course.title.zh ? '数学学习站' : course.name)}</span><span>${escapeHtml(course.title.zh)}（${escapeHtml(course.volume.zh)}）</span>
+          <button type="button" data-print-exam>打印本卷</button></div>
+        <h2 id="exam-title-${chapter}">${notebookLanguages.title('第' + (numerals[Number(chapter) - 1] ?? chapter) + '章　' + title.zh, 'Chapter ' + chapter + ' · ' + title.en)}</h2>
+        <p class="exam-subtitle">${notebookLanguages.title(isSupplement ? '补充训练卷' : '章节训练卷', isSupplement ? 'Supplementary exercises' : 'Chapter exercises')}</p>
       </header>
+      <div class="exam-toolbar" aria-label="本卷工具">
+        ${notebookLanguages.controls('整卷语言')}
+        <div class="exam-actions"><button type="button" data-exam-tools aria-pressed="false">解析与出处</button></div>
+      </div>
       ${sections.join('')}
       <footer class="exam-footer"><span>题源 · 《大邮数学集》1.5.0</span><a href="https://pub.fa-555.com/bump-1.5.0#page=7" target="_blank" rel="noopener noreferrer">编者署名及许可</a></footer>
     </article>`;
@@ -70,10 +68,10 @@ async function buildSheet({ number: chapter, title }, isSupplement, { papers, ta
       ids.push(id);
       const blank = (text) => kind === '填空题' ? text.replaceAll('\\underline{\\qquad}', '\\underline{\\hspace{3.5em}}') : text;
       const promptPanels = bilingualPanels({ chinese: blank(prompt), english: blank(promptEn) }, id + '-q', 'question');
-      const solutionPanels = bilingualPanels({ chinese: answer, english: answerEn }, id + '-a', 'answer', null);
+      const solutionPanels = bilingualPanels({ chinese: answer, english: answerEn }, id + '-a', 'answer');
       const concepts = topics.map(topicId => {
         const title = tasks.get(topicId).title;
-        return `<a data-exercise-topic href="#/course/${course.id}/topic/${topicId}?from=${id}">${title.zh} <span lang="en">${title.en}</span></a>`;
+        return `<a data-exercise-topic href="#/course/${course.id}/topic/${topicId}?from=${id}">${notebookLanguages.title(title.zh, title.en)}</a>`;
       }).join('');
       const adaptation = entry.adaptation ? escapeHtml(entry.adaptation) + ' · ' : '';
       const sourceLabel = `${adaptation}${escapeHtml(source.title)} · ${escapeHtml(number)} · 书内第 ${page} 页`;
@@ -88,7 +86,7 @@ async function buildSheet({ number: chapter, title }, isSupplement, { papers, ta
           <h4 class="exam-number" data-question-number id="${id}-heading" tabindex="-1" aria-label="第 ${ids.length} 题">${ids.length}.</h4>
           <div class="exam-prompt">${promptPanels}</div>
           <div class="exam-question-tools">
-            <details class="exam-solution lesson-answer"><summary>查看解析 / Show solution</summary>${solutionPanels}
+            <details class="exam-solution lesson-answer"><summary>${notebookLanguages.title('查看解析', 'Show solution')}</summary>${solutionPanels}
               <nav class="exercise-concepts" aria-label="关联知识点"><strong>关联知识点</strong>${concepts}</nav>${credit}</details>
             <a class="exercise-source" href="https://pub.fa-555.com/bump-1.5.0#page=${page + 14}" target="_blank" rel="noopener noreferrer">${sourceLabel} ↗</a>
           </div>
@@ -97,7 +95,7 @@ async function buildSheet({ number: chapter, title }, isSupplement, { papers, ta
     }
     const part = sections.length;
     sections.push(`<section class="exam-section" data-part="${part + 1}" aria-labelledby="exam-part-${chapter}-${part}">
-        <h3 id="exam-part-${chapter}-${part}">${numerals[part]}、${kind}<small>（共 ${count} 题）</small></h3>${exercises.join('')}
+        <h3 id="exam-part-${chapter}-${part}">${notebookLanguages.title(numerals[part] + '、' + kind + '<small>（共 ' + count + ' 题）</small>', (part + 1) + '. ' + englishKinds[part] + ' <small>(' + count + ' questions)</small>')}</h3>${exercises.join('')}
       </section>`);
   }
   if (ids.length !== entries.length) throw new Error('Unknown exercise type in chapter ' + chapter);

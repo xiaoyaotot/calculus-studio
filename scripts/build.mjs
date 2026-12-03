@@ -3,6 +3,7 @@ import { micromark } from 'micromark';
 import { math, mathHtml } from 'micromark-extension-math';
 import '../src/components.js';
 import '../src/linear-visuals.js';
+import '../src/languages.js';
 import { buildPractice } from './practice.mjs';
 import { searchPassages } from './search-passages.mjs';
 import { renderDerivation } from './derivation.mjs';
@@ -33,12 +34,6 @@ function markdownBody(source) {
   return renderMarkdown(source.replace(/<!--[\s\S]*?-->/gu, '').trim());
 }
 
-const languageLabels = {
-  lesson: ['讲解语言', '中文讲解', '英文讲解'],
-  question: ['题干语言', '中文题干', '英文题干'],
-  answer: ['解析语言', '中文解析', '英文解析'],
-};
-
 function solutionBody(source, lang) {
   const sections = /^\s*\*\*(思路|Approach)\*\*\s*([\s\S]*?)\s*^\*\*(解答|证明|Solution|Proof)\*\*\s*([\s\S]+)$/mu.exec(source);
   if (!sections) return '<div class="solution-steps derivation-flow">' + renderDerivation(source, lang, markdownBody) + '</div>';
@@ -48,19 +43,14 @@ function solutionBody(source, lang) {
     renderDerivation(steps, lang, markdownBody) + '</div></details>';
 }
 
-function bilingualPanels({ chinese, english }, id, type, initial = 'zh', body = markdownBody) {
-  const [group, zhLabel, enLabel] = languageLabels[type];
+function bilingualPanels({ chinese, english }, id, type, body = markdownBody) {
   const languages = [
-    { code: 'zh', lang: 'zh-CN', label: zhLabel, source: chinese },
-    { code: 'en', lang: 'en', label: enLabel, source: english },
+    { code: 'zh', lang: 'zh-CN', source: chinese },
+    { code: 'en', lang: 'en', source: english },
   ];
-  return `<div class="lesson-languages" data-lesson-languages>
-    <div class="lesson-language-controls" role="group" aria-label="${group}">
-      ${languages.map(({ code, label }) => `<button type="button" class="button small lesson-language-button"
-        data-toggle-lesson-language aria-expanded="${code === initial}" aria-controls="${id}-${code}">${label}</button>`).join('')}
-    </div>
+  return `<div class="lesson-languages">
     <div class="lesson-language-panels">${languages.map(({ code, lang, source }) =>
-      `<div class="lesson-language-panel" id="${id}-${code}" lang="${lang}"${code === initial ? '' : ' hidden'}>${type === 'answer' ? solutionBody(source, code) : body(source, code)}</div>`).join('')}
+      `<div class="lesson-language-panel" id="${id}-${code}" lang="${lang}"${code === 'zh' ? '' : ' hidden'}>${type === 'answer' ? solutionBody(source, code) : body(source, code)}</div>`).join('')}
     </div></div>`;
 }
 
@@ -121,8 +111,8 @@ function parseBlocks(source, id, componentIds) {
       if (!solution) throw new Error('Missing closed self-check answer for ' + id);
       const solutionContents = splitBilingual(solution[1], id + '/answer');
       if (solutionContents.tail) throw new Error('Unexpected content after Chinese answer for ' + id);
-      answer = `<details class="lesson-answer"><summary>查看解析 / Show solution</summary>
-        ${bilingualPanels(solutionContents, blockId + '-answer', 'answer', null)}</details>`;
+      answer = `<details class="lesson-answer"><summary>${notebookLanguages.title('查看解析', 'Show solution')}</summary>
+        ${bilingualPanels(solutionContents, blockId + '-answer', 'answer')}</details>`;
     } else if (tail) {
       throw new Error('Unexpected content after Chinese explanation in ' + id + '/' + kind);
     }
@@ -130,9 +120,9 @@ function parseBlocks(source, id, componentIds) {
       ? (source, lang) => '<div class="derivation-flow">' + renderDerivation(source, lang, markdownBody) + '</div>'
       : markdownBody;
     return `<section class="lesson-block lesson-${kind}" aria-labelledby="${blockId}-title">
-      <h2 class="lesson-block-title" id="${blockId}-title"><span lang="zh-CN">${inlineMarkdown(chineseTitle[1])}</span>
-        <span class="title-en" lang="en">${inlineMarkdown(heading[1])}</span></h2>
-      ${bilingualPanels({ english, chinese: chinese.slice(chineseTitle[0].length) }, blockId, kind === 'check' ? 'question' : 'lesson', 'zh', body)}
+      <h2 class="lesson-block-title" data-language-pair id="${blockId}-title"><span lang="zh-CN">${inlineMarkdown(chineseTitle[1])}</span>
+        <span class="title-en" lang="en" hidden>${inlineMarkdown(heading[1])}</span></h2>
+      ${bilingualPanels({ english, chinese: chinese.slice(chineseTitle[0].length) }, blockId, kind === 'check' ? 'question' : 'lesson', body)}
       ${figures.join('\n')}${answer}</section>`;
   }).join('\n');
   if (checks !== 1) throw new Error('Expected one self-check for ' + id);

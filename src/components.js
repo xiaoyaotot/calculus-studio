@@ -649,7 +649,7 @@
     }
     return {
       controls: [choice('flattened', '曲线 / Curve', [false, true], false,
-        { labels: ['原函数 / Original · f(x) = x²', '差函数 / Difference · h(x) = x² − 2x'] }),
+        { labels: [['原函数 · f(x) = x²', 'Original · f(x) = x²'], ['差函数 · h(x) = x² − 2x', 'Difference · h(x) = x² − 2x']] }),
       range('position', '切点横坐标 t / Tangency point t', pos.min, pos.max, pos.step, pos.initial)],
       pick(x) {
         const bounded = Math.max(pos.min, Math.min(pos.max, x));
@@ -914,17 +914,30 @@
     return `<figure class="course-component" data-component="${escape(spec.id)}">
       <figcaption><span lang="zh-CN">${escape(spec.a11y.zh)}</span><span lang="en">${escape(spec.a11y.en)}</span></figcaption>
       <div class="component-live" hidden></div>
-      <details class="component-fallback" open><summary>静态参考 / Static reference</summary>${fallback}</details></figure>`;
+      <details class="component-fallback" open><summary>${notebookLanguages.title('静态参考', 'Static reference')}</summary>${fallback}</details></figure>`;
+  }
+
+  function controlLabel(label) {
+    // Older diagram specs store each bilingual control label as a single
+    // string. Parse only those labels, leaving formulas and values intact.
+    if (typeof label !== 'string') return label;
+    const parts = label.split(' / ');
+    if (parts.length !== 2) return label;
+    const [left, right] = parts;
+    const han = /\p{Script=Han}/u;
+    if (han.test(left) === han.test(right)) return label;
+    return han.test(left) ? [left, right] : [right, left];
   }
 
   function controlMarkup(control) {
     if (control.stepLimit) {
       return `<div class="component-steps">
-        <button class="button small" type="button" data-component-step="next">Next step / 下一步</button>
-        <button class="button small" type="button" data-component-step="reset">Reset / 重置</button>
+        <button class="button small" type="button" data-component-step="next">${notebookLanguages.title('下一步', 'Next step')}</button>
+        <button class="button small" type="button" data-component-step="reset">${notebookLanguages.title('重置', 'Reset')}</button>
       </div>`;
     }
-    const label = escape(control.label);
+    const names = controlLabel(control.label);
+    const label = Array.isArray(names) ? notebookLanguages.title(...names.map(escape)) : escape(names);
     if (control.slider || !control.values) {
       const min = control.values ? 0 : control.min;
       const max = control.values ? control.values.length - 1 : control.max;
@@ -934,8 +947,7 @@
         <input data-setting="${control.key}" type="range" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;
     }
     return `<label class="component-control">${label}<select data-setting="${control.key}">
-      ${control.values.map((value, index) => `<option value="${index}"${value === control.initial ? ' selected' : ''}>
-        ${escape(control.labels?.[index] ?? value)}</option>`).join('')}</select></label>`;
+      ${control.values.map((value, index) => notebookLanguages.option(index, controlLabel(control.labels?.[index] ?? value), escape, value === control.initial)).join('')}</select></label>`;
   }
 
   function mount(figure, spec) {
@@ -954,6 +966,7 @@
       const result = component.draw(state);
       visual.innerHTML = result.markup;
       status.innerHTML = readingMarkup(result);
+      notebookLanguages.sync(figure);
       status.hidden = !result.status;
       if (next) next.disabled = Boolean(result.finished);
       for (const [key, input] of inputs) {

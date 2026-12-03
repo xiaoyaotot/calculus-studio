@@ -5,8 +5,7 @@ function rememberPaper(panel, question) {
   const snapshot = {
     hash: location.hash, course: document.body.dataset.course, chapter: panel.dataset.exercises, question,
     tools: panel.classList.contains('show-exam-tools'),
-    languages: [...panel.querySelectorAll('.lesson-language-panels')].map(group =>
-      [...group.children].filter(text => !text.hidden).map(text => text.id)),
+    languageOrder: notebookLanguages.orderOf(panel),
     answers: [...panel.querySelectorAll('.exam-solution[open]')].map(answer => answer.closest('.exam-question').id),
     folded: [...panel.querySelectorAll('.solution-derivation:not([open])')].map(detail => detail.closest('[lang]').id),
   };
@@ -22,10 +21,8 @@ function restorePaper(panel, question, historySnapshot) {
   if (!saved) {
     try { saved = JSON.parse(sessionStorage.getItem(key)); } catch { /* A fresh tab can open the question directly. */ }
   }
-  const groups = [...panel.querySelectorAll('.lesson-language-panels')];
   const valid = saved?.question === question && saved.course === document.body.dataset.course &&
-    saved.chapter === panel.dataset.exercises && saved.languages?.length === groups.length &&
-    saved.languages.every(Array.isArray) && Array.isArray(saved.answers) && Array.isArray(saved.folded);
+    saved.chapter === panel.dataset.exercises && Array.isArray(saved.answers) && Array.isArray(saved.folded);
   const tools = valid ? saved.tools : true;
   panel.classList.toggle('show-exam-tools', tools);
   panel.querySelector('[data-exam-tools]').setAttribute('aria-pressed', String(tools));
@@ -34,22 +31,18 @@ function restorePaper(panel, question, historySnapshot) {
     answer.open = valid ? saved.answers.includes(id) : id === question;
   }
   if (!valid) return;
-  groups.forEach((group, index) => {
-    const order = saved.languages[index];
-    const texts = [...group.children];
-    for (const text of texts) {
-      text.hidden = !order.includes(text.id);
-      document.querySelector('[aria-controls="' + text.id + '"]').setAttribute('aria-expanded', String(!text.hidden));
-    }
-    for (const id of order) {
-      const text = texts.find(node => node.id === id);
-      if (text) group.append(text);
-    }
-  });
+  let order = saved.languageOrder;
+  if (!notebookLanguages.valid(order) && Array.isArray(saved.languages)) {
+    // Old snapshots stored separate panel IDs for each question. Resume the
+    // language the reader was using at the question they followed.
+    const oldGroup = prefix => saved.languages.find(group => Array.isArray(group) && group.length &&
+      group.every(id => id === prefix + 'zh' || id === prefix + 'en'));
+    order = (oldGroup(question + '-a-') ?? oldGroup(question + '-q-'))?.map(id => id.split('-').at(-1));
+  }
+  if (notebookLanguages.valid(order)) notebookLanguages.set(panel, order);
   for (const detail of panel.querySelectorAll('.solution-derivation')) {
     detail.open = !saved.folded.includes(detail.closest('[lang]').id);
   }
-  syncLanguageControls(panel);
 }
 
 const paperLoads = new WeakMap();
@@ -63,6 +56,7 @@ function populateExercises(panel, loadChapter) {
   const request = loadChapter(key, 'practice').then(html => {
     if (!panel.isConnected) return;
     body.innerHTML = html;
+    notebookLanguages.set(panel, notebookLanguages.preferred('paper', notebookLanguages.orderOf(document.querySelector('#main'))));
     panel.dataset.loaded = 'ready';
   }).catch(() => {
     delete panel.dataset.loaded;
@@ -73,15 +67,6 @@ function populateExercises(panel, loadChapter) {
   });
   paperLoads.set(panel, request);
   return request;
-}
-
-function syncLanguageControls(panel) {
-  for (const button of panel.querySelectorAll('[data-exam-lang]')) {
-    const lang = button.dataset.examLang === 'zh' ? 'zh-CN' : 'en';
-    const texts = [...panel.querySelectorAll('.exam-prompt .lesson-language-panel[lang="' + lang + '"]')];
-    const count = texts.filter((text) => !text.hidden).length;
-    button.setAttribute('aria-pressed', count === texts.length ? 'true' : count ? 'mixed' : 'false');
-  }
 }
 
 (() => {
@@ -113,24 +98,24 @@ function syncLanguageControls(panel) {
     }
     const control = event.target.closest('button');
     if (!control) return;
-    if (control.hasAttribute('data-print-exam')) {
+    if (control.hasAttribute('data-reading-choice')) {
+      const toolbar = control.closest('.exam-toolbar');
+      const edge = toolbar.getBoundingClientRect().bottom;
+      // When using the pinned toolbar halfway down a paper, expanding all
+      // preceding translations must not send the reader to a different question.
+      const question = [...panel.querySelectorAll('.exam-question')].find(item => item.getBoundingClientRect().bottom > edge);
+      const top = question?.getBoundingClientRect().top;
+      notebookLanguages.toggle(panel, control.dataset.readingChoice, 'paper');
+      if (question && top < window.innerHeight && toolbar.getBoundingClientRect().top <= parseFloat(getComputedStyle(toolbar).top) + 1) {
+        const updated = question.getBoundingClientRect();
+        window.scrollBy(0, updated.top - Math.max(top, edge - updated.height + 24));
+      }
+    } else if (control.hasAttribute('data-print-exam')) {
       preparePrint();
       window.print();
     } else if (control.hasAttribute('data-exam-tools')) {
       const showing = panel.classList.toggle('show-exam-tools');
       control.setAttribute('aria-pressed', String(showing));
-    } else if (control.hasAttribute('data-exam-lang')) {
-      const lang = control.dataset.examLang === 'zh' ? 'zh-CN' : 'en';
-      const opening = control.getAttribute('aria-pressed') !== 'true';
-      for (const text of panel.querySelectorAll('.exam-prompt .lesson-language-panel[lang="' + lang + '"]')) {
-        if (opening && text.hidden) text.parentElement.append(text);
-        text.hidden = !opening;
-        document.querySelector('[aria-controls="' + text.id + '"]').setAttribute('aria-expanded', String(opening));
-      }
-      syncLanguageControls(panel);
-    } else if (control.closest('.exam-prompt') && control.hasAttribute('data-toggle-lesson-language')) {
-      // app.js handles the individual language button in the same click event.
-      queueMicrotask(() => syncLanguageControls(panel));
     }
   });
 })();

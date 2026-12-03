@@ -7,6 +7,10 @@
   const unsavedCourses = new Set();
   const chapterLoads = new Map();
   const main = document.querySelector('#main');
+  const header = document.querySelector('.app-header');
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--reader-header-height', header.getBoundingClientRect().height + 'px');
+  }).observe(header);
   const sidebar = document.querySelector('#course-sidebar');
   const backupDialog = document.querySelector('#backup-dialog');
   const backupFile = document.querySelector('#backup-file');
@@ -127,7 +131,7 @@
   }
 
   function bilingualTitle({ zh, en }) {
-    return `<span class="title-zh">${zh}</span> <span class="title-en" lang="en">${en}</span>`;
+    return notebookLanguages.title(zh, en);
   }
 
   const titleSymbols = { varepsilon: 'ε', delta: 'δ', Gamma: 'Γ', phi: 'φ', infty: '∞', to: '→', sin: 'sin' };
@@ -261,6 +265,7 @@
           <span><strong>${bilingualTitle(item.title)}</strong><small>${item.description}</small>${searchExcerpt(item.passage, value)}</span>
         </a></li>`).join('')}</ul>`
       : pending ? '' : '<p class="empty-state">没有找到相关内容。可以换一个术语或输入章节编号。</p>';
+    notebookLanguages.sync(results);
     if (focused) [...results.querySelectorAll('.search-result')].find(link => link.hash === focused)?.focus({ preventScroll: true });
   }
 
@@ -352,6 +357,7 @@
           </a>`;
         }).join('')}
       </nav>`;
+    notebookLanguages.set(sidebar, notebookLanguages.orderOf(main));
   }
 
   function nextStudyTask() {
@@ -367,7 +373,7 @@
     const primary = next
       ? buttonLink(taskUrl(next), state.lastTopicId ? '继续学习' : '开始学习', 'primary')
       : buttonLink(courseUrl('outline'), '查看课程目录', 'primary');
-    const taskHint = next ? `<p class="next-hint">${state.lastTopicId ? '接下来读' : '首篇讲义'} <a href="${taskUrl(next)}">${next.title.zh}</a></p>` : '';
+    const taskHint = next ? `<p class="next-hint">${state.lastTopicId ? '接下来读' : '首篇讲义'} <a href="${taskUrl(next)}">${bilingualTitle(next.title)}</a></p>` : '';
     return `
       <section class="dashboard-hero">
         <div class="hero-copy">
@@ -388,7 +394,7 @@
       </section>
       <div class="dashboard-bar">
         <div><p class="chapter-reference">第 ${chapter.number} 章</p>
-          <h2><a href="${chapterUrl(chapter)}">${bilingualTitle(chapter.title)}</a></h2></div>
+          <h2><a href="${chapterUrl(chapter)}">${bilingualTitle(chapter.title)}</a></h2>${notebookLanguages.controls('目录语言')}</div>
         <a class="review-link" href="${courseUrl('review')}"><span>待复习</span> <strong>${progress.review}</strong></a>
       </div>
       <div class="section-grid">
@@ -429,7 +435,7 @@
     if (!regular?.length) return '';
     const extra = course.supplements?.[chapter.number] ?? [];
     const showExtra = target === 'supplement' || extra.includes(target);
-    return `<details class="chapter-practice" data-exercises="${chapter.number}" data-sheet="${showExtra ? 'supplement' : 'exercises'}">
+    return `<details class="chapter-practice" data-language-scope="zh" data-exercises="${chapter.number}" data-sheet="${showExtra ? 'supplement' : 'exercises'}">
       <summary>章节练习<span class="exercise-count">${regular.length + extra.length} 道</span></summary>
       <nav class="exam-switcher" aria-label="选择本章试卷">
         <a href="${chapterUrl(chapter)}/exercises"${showExtra ? '' : ' aria-current="page"'}>章节训练卷 · ${regular.length} 题</a>
@@ -445,6 +451,7 @@
           <p class="eyebrow">${escapeHtml(course.name)} <span aria-hidden="true">/</span> ${escapeHtml(course.volume.zh)}</p>
           <h1>课程目录</h1>
           <p class="outline-counts">${course.chapters.length} 章 <span aria-hidden="true">/</span> ${sections.size} 节 <span aria-hidden="true">/</span> ${course.tasks.length} 个知识点</p>
+          ${notebookLanguages.controls('目录语言')}
         </div>
         <div class="course-search" role="search" aria-label="课程搜索">
           <label for="course-search">在${escapeHtml(course.name)}中搜索</label>
@@ -490,7 +497,7 @@
             ${record.completed ? '<span class="pill completed">已学完</span>' : ''}
             ${record.needsReview && view !== 'review' ? '<span class="pill review">待复习</span>' : ''}
           </span>
-        </a>${withLectures ? `<details class="lesson-preview"><summary>阅读讲义 / Read lesson</summary>
+        </a>${withLectures ? `<details class="lesson-preview"><summary>${notebookLanguages.title('阅读讲义', 'Read lesson')}</summary>
           ${lecturePlaceholder(task)}</details>` : ''}</li>`;
       }).join('')}
     </ul>`;
@@ -502,11 +509,12 @@
     return `
       <header class="page-heading">
         <p class="breadcrumb"><a href="${chapterUrl(chapter)}">第 ${chapter.number} 章目录</a>
-          ${subsection ? `<span aria-hidden="true">/</span> <a href="${sectionUrl(section)}">${section.number} ${section.title.zh}</a>` : ''}
+          ${subsection ? `<span aria-hidden="true">/</span> <a href="${sectionUrl(section)}">${section.number} ${bilingualTitle(section.title)}</a>` : ''}
         </p>
         <h1>${entry.number} ${bilingualTitle(entry.title)}</h1>
         ${textbookReference(entry)}
         <p>已学完 ${progress.completed} / ${progress.total} 项</p>
+        ${notebookLanguages.controls('本节语言')}
       </header>
       <div class="list-toolbar"><h2>本节知识点</h2>
         <label for="task-filter">筛选
@@ -525,6 +533,7 @@
     return `<header class="page-heading">
       <h1>待复习</h1>
       <p>${escapeHtml(course.name)} · 共 ${tasks.length} 项</p>
+      ${tasks.length ? notebookLanguages.controls('列表语言') : ''}
     </header>
     ${taskRows(tasks, '在知识点页勾选「待复习」，就能在这里找到它。', 'review')}`;
   }
@@ -583,6 +592,7 @@
           console.warn('Using the static version of ' + spec.id, error);
         }
       }
+      notebookLanguages.sync(container);
       container.dataset.loaded = 'ready';
       const current = route();
       if (current.page === 'topic' && current.id === task.id) {
@@ -592,7 +602,11 @@
           const block = container.querySelector('.lesson-' + match[1]);
           const panel = block?.querySelector('.lesson-language-panel[lang="' + (match[2] === 'zh' ? 'zh-CN' : 'en') + '"]');
           if (panel) {
-            if (panel.hidden) block.querySelector('[aria-controls="' + panel.id + '"]').click();
+            if (panel.hidden) {
+              const order = [...notebookLanguages.orderOf(main), match[2]];
+              notebookLanguages.set(main, order);
+              notebookLanguages.set(sidebar, order);
+            }
             const heading = block.querySelector('.lesson-block-title');
             heading.tabIndex = -1;
             heading.focus({ preventScroll: true });
@@ -644,19 +658,20 @@
         <p class="breadcrumb">
           <a href="${courseUrl()}">${escapeHtml(course.name)}</a> <span aria-hidden="true">/</span>
           <a href="${chapterUrl(chapter)}">第 ${chapter.number} 章</a> <span aria-hidden="true">/</span>
-          <a href="${sectionUrl(section)}">${section.number} ${section.title.zh}</a>
+          <a href="${sectionUrl(section)}">${section.number} ${bilingualTitle(section.title)}</a>
         </p>
         ${paper ? `<a class="paper-return" href="${courseUrl('outline/' + paper.chapter + '/' + from)}?resume=1">← 返回第 ${paper.chapter} 章${paper.sheet} · 第 ${paper.number} 题</a>` : ''}
         <h1>${bilingualTitle(task.title)}</h1>
         ${textbookReference(entriesByNumber.get(task.outlineNumber))}
+        ${notebookLanguages.controls('讲义语言')}
       </header>
       <div class="lesson-layout">
         <article class="lesson-content" aria-label="知识点内容">
           ${task.prerequisites.length ? `<section class="lesson-prerequisites"><h2>先修知识</h2>${prerequisiteList(task)}</section>` : ''}
           ${lecturePlaceholder(task)}
           <nav class="topic-navigation" aria-label="知识点导航">
-            ${previous ? `<a href="${taskUrl(previous)}"><small>上一个知识点</small><strong>${previous.title.zh}</strong></a>` : ''}
-            ${next ? `<a href="${taskUrl(next)}" class="topic-next"><small>下一个知识点</small><strong>${next.title.zh}</strong></a>` : `<a class="topic-next" href="${sectionUrl(section)}"><small>返回本节</small><strong>${section.title.zh}</strong></a>`}
+            ${previous ? `<a href="${taskUrl(previous)}"><small>上一个知识点</small><strong>${bilingualTitle(previous.title)}</strong></a>` : ''}
+            ${next ? `<a href="${taskUrl(next)}" class="topic-next"><small>下一个知识点</small><strong>${bilingualTitle(next.title)}</strong></a>` : `<a class="topic-next" href="${sectionUrl(section)}"><small>返回本节</small><strong>${bilingualTitle(section.title)}</strong></a>`}
           </nav>
         </article>
         <aside class="learning-record" aria-labelledby="record-title">
@@ -701,6 +716,7 @@
     setCourse(courses.get(courseId));
     selectedTasks = undefined;
     if (!course) {
+      delete main.dataset.languageScope;
       main.innerHTML = courseId ? '<h1>未找到课程</h1><p><a href="#/">返回课程总览</a></p>' : courseOverview();
       document.title = '数学学习站 · 课程总览';
       if (moveFocus) { main.focus({ preventScroll: true }); window.scrollTo(0, 0); }
@@ -768,6 +784,7 @@
       else link.removeAttribute('aria-current');
     }
     main.innerHTML = html;
+    notebookLanguages.set(main, notebookLanguages.preferred('reading'));
     document.title = (selectedTask ? titleText(selectedTask.title.zh) + ' · ' : '') + course.name + ' · 数学学习站';
     const savedList = history.state?.courseList;
     if (savedList?.hash === location.hash && typeof savedList.value === 'string') {
@@ -832,7 +849,9 @@
       if (value === 'review') return record.needsReview;
       return true;
     });
-    document.querySelector('#section-task-list').innerHTML = taskRows(filtered, '没有符合筛选条件的知识点。', 'section');
+    const list = document.querySelector('#section-task-list');
+    list.innerHTML = taskRows(filtered, '没有符合筛选条件的知识点。', 'section');
+    notebookLanguages.sync(list);
   }
 
   function showSavedStatus(task) {
@@ -878,13 +897,13 @@
       populateExercises(retryExercises.closest('[data-exercises]'), loadChapter);
       return;
     }
-    const language = event.target.closest('[data-toggle-lesson-language]');
+    const language = event.target.closest('[data-reading-choice]');
     if (language) {
-      const panel = document.getElementById(language.getAttribute('aria-controls'));
-      const opening = panel.hidden;
-      if (opening) panel.parentElement.append(panel);
-      panel.hidden = !opening;
-      language.setAttribute('aria-expanded', String(opening));
+      const scope = language.closest('[data-language-scope]');
+      if (scope === main) {
+        notebookLanguages.toggle(main, language.dataset.readingChoice, 'reading');
+        notebookLanguages.set(sidebar, notebookLanguages.orderOf(main));
+      }
       return;
     }
     const retry = event.target.closest('[data-retry-lecture]');

@@ -14,6 +14,12 @@
 .exam-switcher [aria-current] { color: var(--accent); font-weight: 650; border-bottom: 2px solid currentColor; }
 .exam-question-tools .solution-credit { font-size: .83rem; margin-block: .35rem; }
 .exam-toolbar {
+  position: sticky;
+  top: var(--reader-header-height, 4.7rem);
+  z-index: 1;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding-block: .35rem;
   max-width: 52rem;
   margin: .6rem auto .75rem;
   display: flex;
@@ -23,9 +29,8 @@
   flex-wrap: wrap;
   font-size: .82rem;
 }
-.exam-language, .exam-actions { display: flex; align-items: center; gap: .25rem; }
-.exam-language > span { color: var(--muted); margin-right: .35rem; }
-.exam-toolbar button {
+.exam-actions { display: flex; align-items: center; gap: .25rem; font-family: system-ui, sans-serif; }
+.exam-actions button {
   background: transparent;
   border: 1px solid transparent;
   border-radius: .3rem;
@@ -33,9 +38,8 @@
   color: #48584e;
   line-height: 1.5;
 }
-.exam-toolbar button:hover, .exam-toolbar button[aria-pressed="true"] { background: #e8eee9; color: #234a39; }
-.exam-toolbar button[aria-pressed="mixed"] { text-decoration: underline dotted; }
-.exam-toolbar [data-print-exam] { border-color: #b8c4ba; background: white; margin-left: .2rem; }
+.exam-actions button:hover, .exam-actions button[aria-pressed="true"] { background: #e8eee9; color: #234a39; }
+.exam-running-head [data-print-exam] { margin-inline-start: auto; border: 1px solid var(--border); border-radius: .3rem; background: white; color: var(--text); padding: .27rem .53rem; font: .8rem/1.5 system-ui, sans-serif; white-space: nowrap; }
 .exam-paper {
   --ink: #242421;
   --paper-line: #8b8a82;
@@ -57,7 +61,7 @@
   font-size: .81rem;
   letter-spacing: .055em;
 }
-.exam-running-head { border-bottom: 1px solid var(--paper-line); padding-bottom: .45rem; }
+.exam-running-head { align-items: center; flex-wrap: wrap; border-bottom: 1px solid var(--paper-line); padding-bottom: .45rem; }
 .exam-header h2 {
   margin: 1.65rem auto .25rem;
   text-align: center;
@@ -87,7 +91,7 @@
   position: relative;
   padding-left: 2.15rem;
   margin: .65rem 0 .95rem;
-  scroll-margin-top: 6rem;
+  scroll-margin-top: calc(var(--reader-header-height, 4.7rem) + 4rem);
 }
 .exam-number {
   position: absolute;
@@ -98,9 +102,6 @@
   font-variant-numeric: lining-nums tabular-nums;
 }
 .exam-prompt { min-width: 0; }
-.exam-prompt .lesson-languages { display: flex; flex-direction: column; }
-.exam-prompt .lesson-language-controls { display: none; order: 2; }
-.exam-prompt .lesson-language-panels { display: block; }
 .exam-prompt .lesson-language-panel, .exam-solution .lesson-language-panel {
   margin: 0; padding: 0; border: 0;
   max-width: 100%;
@@ -115,13 +116,6 @@
 .exam-section[data-part="3"] .exam-workspace { height: 3.1rem; }
 .exam-question-tools { display: none; }
 .show-exam-tools .exam-question-tools { display: block; }
-.show-exam-tools .exam-prompt .lesson-language-controls { display: flex; }
-.show-exam-tools .exam-prompt .lesson-language-controls { margin-top: .35rem; }
-.exam-paper .lesson-language-button {
-  min-height: 0;
-  padding: .18rem .45rem;
-  font: .78rem/1.55 system-ui, sans-serif;
-}
 .exam-solution.lesson-answer { border: 0; margin: .32rem 0; padding: 0; }
 .exam-solution > summary, .exercise-source { font: .83rem/1.65 system-ui, sans-serif; }
 .exercise-source { color: var(--muted); }
@@ -133,8 +127,9 @@
 .exercise-concepts a > [lang="en"] { font-family: var(--paper-serif); }
 .exam-paper .solution-steps > p + p { margin-top: 0; }
 @container bilingual (min-width: 38rem) {
-  .exam-solution .lesson-language-panels { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: 1rem; }
-  .exam-solution .lesson-language-panel:not([hidden]) ~ .lesson-language-panel:not([hidden]) { border-top: 0; border-inline-start: 1px solid var(--border); margin-top: .5rem; padding: 0 0 0 .8rem; }
+  .exam-paper .lesson-language-panels { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: 1rem; }
+  .exam-paper .lesson-language-panel:not([hidden]) ~ .lesson-language-panel:not([hidden]) { border-top: 0; border-inline-start: 1px solid var(--border); margin-top: 0; padding: 0 0 0 .8rem; }
+  .exam-solution .lesson-language-panel:not([hidden]) ~ .lesson-language-panel:not([hidden]) { margin-top: .5rem; }
 }
 .exam-footer { margin-top: 1rem; padding-top: .55rem; border-top: 1px solid var(--paper-line); font-size: .76rem; }
 .exam-footer a { color: inherit; }
@@ -149,7 +144,14 @@
   .exam-prompt .lesson-language-panel, .exam-solution .lesson-language-panel { font-size: 1rem; }
   .exam-solution[open] { margin-inline-start: -1.6rem; padding-inline: .55rem; }
   .exam-toolbar { gap: .3rem; }
-  .exam-toolbar button { padding-inline: .38rem; min-height: 2.2rem; }
+  .exam-toolbar .reading-language-control { gap: .3rem; }
+  .exam-toolbar .reading-language-options button { padding-inline: .48rem; }
+  .exam-actions button { padding-inline: .38rem; min-height: 2.2rem; }
+  .exam-question { scroll-margin-top: calc(var(--reader-header-height, 6rem) + 6rem); }
+}
+@media screen and (max-width: 360px) {
+  .exam-toolbar .reading-language-control { gap: .2rem; font-size: .8rem; }
+  .exam-toolbar .reading-language-options button { padding-inline: .36rem; }
 }
 @page chapter-exam {
   size: A4 portrait;
@@ -163,7 +165,7 @@
   .printing-exam main > :not(.outline-list), .printing-exam .outline-list > :not(:has(.print-exam)),
   .printing-exam .outline-chapter > summary, .printing-exam .outline-body > :not(.print-exam),
   .printing-exam .print-exam > summary, .printing-exam .exam-switcher, .printing-exam .exam-toolbar,
-  .printing-exam .exam-question-tools, .printing-exam .exam-prompt .lesson-language-controls,
+  .printing-exam .exam-question-tools, .printing-exam [data-print-exam],
   .printing-exam .exam-footer a { display: none !important; }
   .printing-exam :is(.app-shell, .outline-list, .outline-chapter, .outline-body, .print-exam, .exam-paper) {
     display: block; width: auto; max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0;

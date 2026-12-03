@@ -309,16 +309,17 @@ progress::-moz-progress-bar { background: var(--progress); }
 .lesson-preview[open] > summary { margin-bottom: 0.8rem; }
 .lesson-block-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.75rem; font-family: var(--display-font); }
 .lesson-block-title .title-en { margin: 0; font: italic 1rem/1.4 Georgia, serif; }
-.lesson-language-controls { display: flex; flex-wrap: wrap; gap: 0.25rem; }
-.lesson-language-controls .lesson-language-button {
-  min-height: 2.5rem; padding: 0.35rem 0.55rem; font-size: 0.86rem;
-  border: 1px solid transparent; border-bottom: 2px solid transparent; border-radius: 0;
-  background: transparent; color: var(--muted);
-}
-.lesson-language-controls .lesson-language-button:hover { color: var(--accent); background: var(--accent-light); }
-.lesson-language-button[aria-expanded="true"] {
-  border-bottom-color: var(--accent); color: var(--accent);
-}
+.reading-language-control { display: inline-flex; align-items: center; gap: .5rem; color: var(--muted); font: .85rem/1.4 system-ui, sans-serif; }
+.reading-language-options { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--border); border-radius: .5rem; background: var(--surface); }
+.reading-language-options button { min-height: 2rem; padding: .25rem .7rem; border: 0; border-radius: .33rem; color: var(--muted); background: transparent; font: inherit; }
+.reading-language-options button:hover { background: var(--accent-light); color: var(--accent); }
+.reading-language-options button[aria-pressed="true"] { background: var(--accent); color: white; }
+.reading-language-options button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.page-heading .reading-language-control, .dashboard-bar .reading-language-control { margin-block-start: .65rem; }
+[data-language-pair]:has(> [lang="zh-CN"][hidden]) > .title-en { margin: 0; max-width: 100%; color: inherit; font: inherit; }
+[data-language-pair] > .title-en:first-child { margin-inline-start: 0; }
+[data-language-pair] > .title-en:not([hidden]) + .title-zh { margin-inline-start: .35em; }
+.lesson-block-title > .title-en + .title-zh { margin-inline-start: 0; }
 .lesson-languages { container: bilingual / inline-size; }
 .lesson-language-panels { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
 .lesson-language-panel {

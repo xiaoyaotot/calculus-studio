@@ -439,6 +439,7 @@
         announcement.textContent = '初始增广矩阵 / Initial augmented matrix';
       }
       figure.dataset.laStep = String(step);
+      notebookLanguages.sync(figure);
     };
     buttons.back.addEventListener('click', () => { step = Math.max(step - 1, 0); paint(); });
     buttons.next.addEventListener('click', () => { step = Math.min(step + 1, states.length - 1); paint(); });
@@ -475,7 +476,7 @@
         <input type="range" data-la-setting="${key}" min="${control.min}" max="${control.max}" step="${control.step}"></label>`;
     }
     return `<label class="la-field"><span>${name}</span><select data-la-setting="${key}">
-      ${options.map((option, i) => `<option value="${i}">${escape(optionText(option))}</option>`).join('')}
+      ${options.map((label, i) => notebookLanguages.option(i, label, escape)).join('')}
       </select></label>`;
   }
 
@@ -511,14 +512,17 @@
         const input = figure.querySelector('[data-la-setting="' + key + '"]');
         if (input) input.value = String(value);
         const display = figure.querySelector('[data-la-value="' + key + '"]');
-        if (display) display.textContent = type === 'stepper'
-          ? `${value + 1} / ${options.length} · ${optionText(options[value])}` : number(value);
+        if (display && type === 'stepper') {
+          const label = options[value];
+          display.innerHTML = `${value + 1} / ${options.length} · ${Array.isArray(label) ? bil(...label) : escape(label)}`;
+        } else if (display) display.textContent = number(value);
         if (type === 'stepper') for (const button of figure.querySelectorAll('[data-la-step-key="' + key + '"]')) {
           const next = value + Number(button.dataset.delta);
           button.disabled = next < 0 || next >= options.length;
         }
       }
       reset.disabled = controls.every(({ key, initial: start }) => state[key] === start);
+      notebookLanguages.sync(figure);
     }
     function update(key, value) {
       if (value === state[key]) return;
@@ -598,7 +602,7 @@
     if (reference) {
       const details = document.createElement('details');
       details.className = 'la-reference';
-      details.innerHTML = '<summary>静态读图 / Static reference</summary>';
+      details.innerHTML = '<summary>' + bil('静态读图', 'Static reference') + '</summary>';
       details.append(reference);
       figure.append(details);
     }
