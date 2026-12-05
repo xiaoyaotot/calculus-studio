@@ -1,4 +1,4 @@
-name: Deploy Calculus Studio
+name: Deploy Mathematics Studio
 
 on:
   push:
